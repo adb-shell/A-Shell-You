@@ -64,7 +64,7 @@ OpenWorld 自定义 Android 命令复用 mouse mask/url 通道，包括 blank、
 
 安全边界：UI 密码/按钮可见性不是协议授权；endpoint 必须独立检查 session permission。当前部分 Mouse/Touch/Key 和自定义 mask 未形成完整 server-side gate，列为 P0/P1。
 
-PC浮层扩展（2026-11-29 T001）：`remote_keyboard.dart` 的 `RemoteKeyboardController` 由 `RemotePage` 独占并经Provider提供给工具栏；`RemoteDisplayLayout` 将 `RemoteKeyboardLayer` 放在普通/ADB指针监听层的同级上方。实体模式逐键复用 `sessionInputString` / `sessionInputKey`，Android原路由裁定ADB优先；ADB控制恢复中不向无障碍双发。虚拟模式键帽为 `IgnorePointer`，原触摸层接收原始指针，无字符发送。标题和尺寸操作不透传。会话内保存比例布局，未发送队列最多32项；关闭/失焦/不可控/断线取消待发，不重放。无输入历史、剪贴板或布局持久化。详见[媒体与输入](14_ADB_MIRROR.md)及[任务](../tasks/T-2026-11-29-001-pc-floating-keyboard.md)，仅V0。
+PC浮层扩展（2026-11-29 T001，T003外观续改）：`remote_keyboard.dart` 的 `RemoteKeyboardController` 由 `RemotePage` 独占并经Provider提供给工具栏；`RemoteDisplayLayout` 将 `RemoteKeyboardLayer` 放在普通/ADB指针监听层的同级上方。实体模式逐键复用 `sessionInputString` / `sessionInputKey`，Android原路由裁定ADB优先；ADB控制恢复中不向无障碍双发。虚拟模式键帽为 `IgnorePointer`，原触摸层接收原始指针，无字符发送。T003以紧凑图标/四页签代替标题状态，移除底部尺寸栏，保留键帽外拖动/缩放；ABC、123、符号、纯数字按页保存会话内比例布局。实体Shift/布局键仅本地操作，实际字符/编辑键继续受原canSend约束；虚拟键帽包括功能键一律穿透。未发送队列最多32项；关闭/失焦/不可控/断线取消待发，不重放。无输入历史、剪贴板或布局持久化。详见[媒体与输入](14_ADB_MIRROR.md)及[T003任务](../tasks/T-2026-11-29-003-pc-keyboard-redesign.md)，本批V0，T002成功构建不覆盖新外观。
 
 ## 6. Clipboard 与文件模块
 

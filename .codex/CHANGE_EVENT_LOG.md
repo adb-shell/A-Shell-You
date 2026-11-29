@@ -1,5 +1,17 @@
 # OpenWorld Change Event Log
 
+## CE-20261129-T004-01：键盘重设计提交编译授权
+
+用户明确“提交编译，不监控”；初始test/9b405da，12文件均属T003，index空、无并行活动任务，远端test一致、main/d081cb4。建立T004与STATE/WORK-r1，准备精确提交push及单次Both/常规编译。沿用既有测试签名/Artifacts，不改工作流/版本、不合main；受理后不查询run/jobs/logs/artifacts、不重试dispatch。
+
+## CE-20261129-T003-02：键盘重设计与纯数字源码交付
+
+唯一产品源码remote_keyboard.dart：去标题/状态/尺寸栏，40像素图标工具栏，圆角浅灰手机键盘、蓝色确认、QWERTY/长空格和4布局含纯数字。KeyCap显式区分本地Shift/切页与字符/编辑键，虚拟IgnorePointer保持；页独立比例几何，右下角手柄在键帽之外，最小视口128×156。修正初扫闭合括号后词法/import/diff及新增链接V0通过，输入gate/send/queue/dispose与HEAD文本一致。03/13/14/矩阵及全局记忆同步，STATE/WORK-r2，complete/T8仅源码。test/9b405da与index/版本不变，未提交/编译/设备，旧CI不覆盖本批；N/A — no decision delta。
+
+## CE-20261129-T003-01：键盘外观与纯数字布局启动
+
+当前用户明确授权移除OpenWorld标题/状态及尺寸栏，参照手机输入法布局重做键盘并增加纯数字页。test/9b405da clean、无活动任务，建立T003及STATE/WORK-r1。仅PC remote_keyboard.dart和必要文档，保留输入/虚拟穿透/权限/临时队列边界；本轮V0，不提交/编译，不新增品牌图片、输入法引擎或采集。
+
 ## CE-20261129-T002-03：双端SUCCESS与产物核验交付
 
 run46264714068最终API completed/success，updated_at 13:21:12 UTC / 22:21:12 Asia/Tokyo；Native141352004537、APK141353129313、Windows141352004763全部SUCCESS。两个build-info的source/run/attempt一致；小型ZIP的SHA256及三成品SHA256SUMS与Actions digest一致，APK v1/v2与Windows四项测试签名验证通过。APK15312415351、EXE15312079098、ZIP15311749966有效至2026-12-13，未下载/执行安装包。Build/Debug/Actions、Matrix、T001/T002及全局记忆同步，STATE/WORK-r3、complete/T8；设备FK-PC01—08仍NOT_RUN。纯文档回执补交test、不二次dispatch；main/版本保持，无生产发布，N/A — no decision delta。

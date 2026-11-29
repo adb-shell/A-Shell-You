@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-11-29 / T-2026-11-29-003 / complete T8（源码/V0）：按用户要求移除键盘OpenWorld标题、状态及底部尺寸栏，手机输入法式浅灰圆角键帽/蓝色确认、QWERTY与长空格，新增纯数字并保留ABC/123/符号。工具栏40像素和独立缩放手柄，实体局部Shift/切页不发标签，虚拟全部键帽穿透，布局页分别保存会话内几何。仅remote_keyboard.dart产品变化，gate/send/queue/dispose与HEAD一致；词法/import/diff/链接静态核对通过，03/13/14/矩阵及全局记忆同步。未提交/编译/设备，test/9b405da与版本保持，T002成功CI不覆盖本批。STATE/WORK-r2 / CE-01/02 / N/A — no decision delta，[任务](../docs/tasks/T-2026-11-29-003-pc-keyboard-redesign.md)。
+
 2026-11-29 / T-2026-11-29-002 / complete T8：用户“提交并编译”，已将T001代码及文档提交推送test/a1d4a64（“新增PC投屏悬浮键盘双模式”，21文件822增/25删）。单次Both/常规编译run46264714068精确源码，21:54:52受理，22:21:12 Asia/Tokyo全部SUCCESS；Android Native/APK与Windows EXE通过，APK/EXE/ZIP与build-info上传、哈希和临时测试签名核实。成品有效至2026-12-13，FK-PC01—08设备NOT_RUN。回执仅Markdown补交，不二次编排、不合main/改版本/生产发布。STATE/WORK-r3 / CE-01—03 / N/A — no decision delta，[任务/下载](../docs/tasks/T-2026-11-29-002-pc-floating-keyboard-build.md)。
 
 2026-11-29 / T-2026-11-29-001 / complete T8（源码/V0）：按用户明确方案实现PC投屏悬浮键盘，实体ADB优先/无障碍兜底、虚拟点击穿透，两模式独立宽高/拖动/数字字母符号/OpenWorld，无输入采集或保存。5Dart（含1新增）+1Kotlin，普通/ADB几何复用、事件不双发、不可控/失焦/断线清待发，Android当前焦点编辑及临时缓冲清理。词法/import/diff与静态命中/链路/生命周期、新增链接检查完成；FK-PC01—08运行NOT_RUN，未analyze/测试/编译/暂存/提交/推送。test/d081cb4保持，工作区留待审阅。02/03/04/10/13/14/矩阵与全局记忆同步；STATE/WORK-r2 / CE-01/02 / N/A — no decision delta。[任务](../docs/tasks/T-2026-11-29-001-pc-floating-keyboard.md)。

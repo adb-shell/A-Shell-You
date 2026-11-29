@@ -14,7 +14,20 @@ import '../adb/remote_adb_session_state.dart';
 
 enum RemoteKeyboardMode { hidden, physical, visual }
 enum RemoteKeyboardTarget { ordinary, adb }
-enum _KeyPage { numbers, letters, symbols }
+enum _KeyPage { letters, numbers, symbols, digitsOnly }
+
+enum _KeyAction { text, backspace, enter, shift, space, numbers, letters, symbols, gap }
+
+class _KeyCap {
+  const _KeyCap(this.label, {this.action = _KeyAction.text, this.flex = 10, this.icon});
+  final String label;
+  final _KeyAction action;
+  final int flex;
+  final IconData? icon;
+
+  bool get isLocal => action == _KeyAction.shift || action == _KeyAction.numbers ||
+      action == _KeyAction.letters || action == _KeyAction.symbols;
+}
 
 /// RemotePage owns this state. No input history, clipboard or persisted settings.
 class RemoteKeyboardController extends ChangeNotifier {
@@ -32,7 +45,7 @@ class RemoteKeyboardController extends ChangeNotifier {
   RemoteKeyboardMode _mode = RemoteKeyboardMode.hidden;
   RemoteKeyboardMode get mode => _mode;
   RemoteKeyboardTarget target = RemoteKeyboardTarget.ordinary;
-  _KeyPage _page = _KeyPage.numbers;
+  _KeyPage _page = _KeyPage.letters;
   bool uppercase = false;
   bool locked = false;
   double opacity = 0.55;
@@ -143,7 +156,7 @@ class RemoteKeyboardController extends ChangeNotifier {
     _notify();
   }
 
-  String get _placementKey => '${target.name}:${mode.name}';
+  String get _placementKey => '${target.name}:${mode.name}:${_page.name}';
   Rect get placement => _placements[_placementKey] ??
       const Rect.fromLTWH(0.05, 0.65, 0.9, 0.3);
 
@@ -240,6 +253,15 @@ class RemoteKeyboardLayer extends StatefulWidget {
 }
 
 class _RemoteKeyboardLayerState extends State<RemoteKeyboardLayer> {
+  static const _toolbarHeight = 40.0;
+  static const _topInset = _toolbarHeight + 8;
+  static const _bottomInset = 28.0;
+  static const _panelColor = Color(0xffe8ebf0);
+  static const _keyColor = Color(0xfffdfefe);
+  static const _functionColor = Color(0xffd5dce6);
+  static const _inkColor = Color(0xff253246);
+  static const _accentColor = Color(0xff3478f6);
+
   RemoteKeyboardController get c => widget.controller;
   Size? _sourceSize;
   bool _geometryPending = false;
@@ -247,6 +269,7 @@ class _RemoteKeyboardLayerState extends State<RemoteKeyboardLayer> {
   Offset? _gesturePosition;
   Rect? _imageGeometry;
   Size? _viewport;
+  _KeyPage? _layoutPage;
 
   void _endGesture() { _gestureRect = null; _gesturePosition = null; }
 
@@ -324,10 +347,11 @@ class _RemoteKeyboardLayerState extends State<RemoteKeyboardLayer> {
       final paused = c.ffi.ffiModel.screenPausedByDeveloper.value;
       final resuming = c.ffi.ffiModel.screenResumePending.value;
       final image = _imageRect(constraints.biggest);
-      if (_imageGeometry != image || _viewport != constraints.biggest) {
+      if (_imageGeometry != image || _viewport != constraints.biggest || _layoutPage != c._page) {
         _endGesture();
         _imageGeometry = image;
         _viewport = constraints.biggest;
+        _layoutPage = c._page;
       }
       final hasFrame = widget.target == RemoteKeyboardTarget.adb
           ? c.mirror.hasFrame.value : !waiting;
@@ -337,7 +361,9 @@ class _RemoteKeyboardLayerState extends State<RemoteKeyboardLayer> {
         return const SizedBox.shrink();
       }
       final box = constraints.biggest;
-      if (box.width < 128 || box.height < 192) return const SizedBox.shrink();
+      if (box.width < 128 || box.height < _topInset + _bottomInset + 80) {
+        return const SizedBox.shrink();
+      }
       final visual = c.mode == RemoteKeyboardMode.visual;
       final placement = c.placement;
       final minWidth = math.min(160.0, box.width - 16);
@@ -346,17 +372,17 @@ class _RemoteKeyboardLayerState extends State<RemoteKeyboardLayer> {
       final width = visual ? image.width * placement.width
           : (image.width * placement.width).clamp(minWidth, box.width - 16).toDouble();
       final height = visual ? image.height * placement.height
-          : (image.height * placement.height).clamp(80.0, box.height - 112).toDouble();
+          : (image.height * placement.height).clamp(80.0, box.height - _topInset - _bottomInset).toDouble();
       final left = visual ? image.left + image.width * placement.left
           : (image.left + image.width * placement.left).clamp(8.0, box.width - width - 8).toDouble();
       final top = visual ? image.top + image.height * placement.top
-          : (image.top + image.height * placement.top).clamp(76.0, box.height - height - 36).toDouble();
+          : (image.top + image.height * placement.top).clamp(_topInset, box.height - height - _bottomInset).toDouble();
       final keys = Rect.fromLTWH(left, top, width, height);
-      final chromeWidth = math.min(math.max(224.0, width), box.width - 16);
+      final chromeWidth = math.min(width, box.width - 16);
       final chromeLeft = (keys.center.dx - chromeWidth / 2)
           .clamp(8.0, box.width - chromeWidth - 8).toDouble();
-      Widget chrome(Widget child, double height) => _chrome(FittedBox(fit: BoxFit.fill,
-          child: SizedBox(width: math.max(224.0, chromeWidth), height: height, child: child)));
+      Widget chrome(Widget child) => _chrome(FittedBox(fit: BoxFit.fill,
+          child: SizedBox(width: math.max(320.0, chromeWidth), height: _toolbarHeight, child: child)));
       void place(Rect rect) => c.place(Rect.fromLTWH(
         (rect.left - image.left) / image.width,
         (rect.top - image.top) / image.height,
@@ -367,8 +393,8 @@ class _RemoteKeyboardLayerState extends State<RemoteKeyboardLayer> {
         final next = Rect.fromLTWH(
           (base.left + delta.dx).clamp(visual ? image.left : 8.0,
               visual ? math.max(image.left, image.right - base.width) : box.width - base.width - 8).toDouble(),
-          (base.top + delta.dy).clamp(visual ? image.top : 76.0,
-              visual ? math.max(image.top, image.bottom - base.height) : box.height - base.height - 36).toDouble(),
+          (base.top + delta.dy).clamp(visual ? image.top : _topInset,
+              visual ? math.max(image.top, image.bottom - base.height) : box.height - base.height - _bottomInset).toDouble(),
           base.width, base.height,
         );
         _gestureRect = next;
@@ -382,23 +408,21 @@ class _RemoteKeyboardLayerState extends State<RemoteKeyboardLayer> {
                   : box.width - base.left - 8).toDouble(),
           (base.height + delta.dy).clamp(visual ? math.min(48.0, image.height) : 80.0,
               visual ? math.max(math.min(48.0, image.height), image.bottom - base.top)
-                  : box.height - base.top - 36).toDouble(),
+                  : box.height - base.top - _bottomInset).toDouble(),
         );
         if (_gestureRect != null) _gestureRect = next;
         place(next);
       }
       return Stack(children: [
-        Positioned(left: chromeLeft, top: top - 68, width: chromeWidth, height: 68,
+        Positioned(left: chromeLeft, top: top - _toolbarHeight, width: chromeWidth, height: _toolbarHeight,
           child: chrome(_header(move, (position) {
             _gestureRect = keys;
             _gesturePosition = position;
-          }), 68)),
+          }))),
         Positioned.fromRect(rect: keys, child: c.mode == RemoteKeyboardMode.visual
           ? IgnorePointer(child: Opacity(opacity: c.opacity, child: _keyBody(false)))
           : ExcludeFocus(child: Listener(behavior: HitTestBehavior.opaque,
               child: _keyBody(true)))),
-        Positioned(left: chromeLeft, top: keys.bottom, width: chromeWidth, height: 28,
-          child: chrome(_sizeBar(width, height, resize), 28)),
         if (!c.locked)
           Positioned(left: chromeLeft + chromeWidth - 20, top: keys.bottom + 4, width: 20, height: 20,
             child: MouseRegion(cursor: SystemMouseCursors.resizeDownRight,
@@ -410,109 +434,173 @@ class _RemoteKeyboardLayerState extends State<RemoteKeyboardLayer> {
                 onPanUpdate: (event) => _drag(resize, event.globalPosition),
                 onPanEnd: (_) => _endGesture(),
                 onPanCancel: _endGesture,
-                child: const ColoredBox(color: Color(0xff365b82),
-                  child: Icon(Icons.south_east, size: 16, color: Colors.white))))),
+                child: Tooltip(message: '拖动调整键盘大小', child: DecoratedBox(
+                  decoration: BoxDecoration(color: _panelColor, borderRadius: BorderRadius.circular(6)),
+                  child: const Icon(Icons.south_east, size: 14, color: _inkColor)))))),
       ]);
     })),
   );
 
   Widget _chrome(Widget child) => ExcludeFocus(child: Listener(
     behavior: HitTestBehavior.opaque,
-    child: Material(color: const Color(0xff23364b), child: child),
+    child: Material(color: _panelColor,
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+      clipBehavior: Clip.antiAlias, child: child),
   ));
 
-  Widget _small(String label, VoidCallback? action, {bool selected = false}) =>
-      SizedBox(height: 28, child: TextButton(
+  Widget _tool(IconData icon, String tooltip, VoidCallback action, {bool selected = false}) =>
+      SizedBox(width: 28, height: 32, child: Tooltip(message: tooltip, child: TextButton(
         onPressed: action,
-        style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 5),
-          minimumSize: const Size(28, 28), tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          foregroundColor: Colors.white, disabledForegroundColor: Colors.white38,
-          backgroundColor: selected ? Colors.white24 : Colors.transparent),
-        child: Text(label, style: const TextStyle(fontSize: 11)),
-      ));
+        style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: Size.zero,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          foregroundColor: selected ? _accentColor : _inkColor,
+          backgroundColor: selected ? const Color(0xffd7e5ff) : Colors.transparent,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(7))),
+        child: Icon(icon, size: 18),
+      )));
 
-  Widget _header(ValueChanged<Offset> move, ValueChanged<Offset> beginMove) => Column(children: [
-    SizedBox(height: 36, child: Row(children: [
-      Expanded(child: MouseRegion(cursor: c.locked ? SystemMouseCursors.basic : SystemMouseCursors.move,
-        child: GestureDetector(behavior: HitTestBehavior.opaque,
+  String _pageLabel(_KeyPage page) {
+    switch (page) {
+      case _KeyPage.letters: return 'ABC';
+      case _KeyPage.numbers: return '123';
+      case _KeyPage.symbols: return '符号';
+      case _KeyPage.digitsOnly: return '纯数字';
+    }
+  }
+
+  Widget _header(ValueChanged<Offset> move, ValueChanged<Offset> beginMove) =>
+      Padding(padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4), child: Row(children: [
+      SizedBox(width: 28, height: 32, child: Tooltip(message: c.locked ? '键盘位置已锁定' : '拖动键盘',
+        child: MouseRegion(cursor: c.locked ? SystemMouseCursors.basic : SystemMouseCursors.move,
+          child: GestureDetector(behavior: HitTestBehavior.opaque,
           onPanStart: c.locked ? null : (event) => beginMove(event.globalPosition),
           onPanUpdate: c.locked ? null : (event) => _drag(move, event.globalPosition),
           onPanEnd: (_) => _endGesture(),
           onPanCancel: _endGesture,
-          child: Padding(padding: const EdgeInsets.only(left: 8), child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.center, children: [
-              const Text('OpenWorld', style: TextStyle(color: Colors.white, fontSize: 13,
-                  fontWeight: FontWeight.w600)),
-              Text(c.mode == RemoteKeyboardMode.visual ? '虚拟模式 · 点击穿透' : '实体模式 · ${c.inputState}',
-                maxLines: 1, overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: Colors.white70, fontSize: 10)),
-            ])),
-        ))),
-      _small(c.locked ? '解锁' : '锁定', c.toggleLock),
-      _small('关闭', c.close),
-    ])),
-    SizedBox(height: 32, child: Row(children: [
-      for (final page in _KeyPage.values)
-        Expanded(child: _small(page == _KeyPage.numbers ? '123' : page == _KeyPage.letters ? 'ABC' : '#+=',
-            () => c._selectPage(page), selected: page == c._page)),
-      _small(c.uppercase ? '大写' : '小写', c._page == _KeyPage.letters ? c.toggleCase : null),
-      if (c.mode == RemoteKeyboardMode.visual) _small('透明', c.cycleOpacity),
-      _small('复位', c.resetPlacement),
-    ])),
-  ]);
+          child: Icon(Icons.drag_indicator, size: 20,
+            color: c.locked ? const Color(0xffa6afbd) : const Color(0xff7c899b)),
+        )))),
+      Expanded(child: Row(children: [
+        for (final page in _KeyPage.values)
+          Expanded(flex: page == _KeyPage.digitsOnly ? 2 : 1,
+            child: Semantics(selected: c._page == page, child: TextButton(
+              onPressed: () => c._selectPage(page),
+              style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 2),
+                minimumSize: const Size(0, 32), tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                foregroundColor: c._page == page ? _accentColor : _inkColor,
+                backgroundColor: c._page == page ? Colors.white : Colors.transparent,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(7))),
+              child: Text(_pageLabel(page), maxLines: 1,
+                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
+            ))),
+      ])),
+      const SizedBox(width: 4),
+      if (c.mode == RemoteKeyboardMode.visual && c._page == _KeyPage.letters)
+        _tool(Icons.text_fields, '切换大小写提示', c.toggleCase, selected: c.uppercase),
+      _tool(c.locked ? Icons.lock : Icons.lock_open, c.locked ? '解锁位置' : '锁定位置',
+          c.toggleLock, selected: c.locked),
+      if (c.mode == RemoteKeyboardMode.visual) _tool(Icons.opacity, '切换透明度', c.cycleOpacity),
+      _tool(Icons.refresh, '重置位置和大小', c.resetPlacement),
+      _tool(Icons.close, '关闭键盘', c.close),
+    ]));
 
-  Widget _sizeBar(double width, double height, ValueChanged<Offset> resize) => Row(children: [
-    _small('宽−', c.locked ? null : () => resize(const Offset(-8, 0))),
-    _small('宽+', c.locked ? null : () => resize(const Offset(8, 0))),
-    _small('高−', c.locked ? null : () => resize(const Offset(0, -8))),
-    _small('高+', c.locked ? null : () => resize(const Offset(0, 8))),
-    Expanded(child: Tooltip(message: c.notice.isEmpty ? '拖动右下角自由调整尺寸' : c.notice,
-      child: Text('${width.round()} × ${height.round()}', textAlign: TextAlign.center,
-        maxLines: 1, style: const TextStyle(color: Colors.white70, fontSize: 10)))),
-    const SizedBox(width: 20),
-  ]);
+  List<_KeyCap> _textRow(String value) => value.split('').map((key) => _KeyCap(key)).toList();
 
-  List<List<String>> _rows() {
-    if (c._page == _KeyPage.numbers) {
-      return [['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9'], ['回车', '0', '删除']];
+  List<List<_KeyCap>> _rows() {
+    const backspace = _KeyCap('删除', action: _KeyAction.backspace, icon: Icons.backspace_outlined);
+    const enter = _KeyCap('确认', action: _KeyAction.enter);
+    if (c._page == _KeyPage.digitsOnly) {
+      return [
+        _textRow('123'), _textRow('456'), _textRow('789'),
+        [backspace, const _KeyCap('0'), const _KeyCap('确认', action: _KeyAction.enter, icon: Icons.check)],
+      ];
     }
-    final rows = c._page == _KeyPage.letters
-        ? ['1234567890', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm']
-            .map((row) => (c.uppercase ? row.toUpperCase() : row).split('')).toList()
-        : <List<String>>[
-            ['!', '@', '#', r'$', '%', '^', '&', '*', '(', ')'],
-            ['-', '_', '=', '+', '[', ']', '{', '}', '\\', '|'],
-            [';', ':', "'", '"', ',', '.', '/', '?', '<', '>'],
-            ['~', '`'],
-          ];
-    return [...rows, ['空格', '删除', '回车']];
+    if (c._page == _KeyPage.numbers) {
+      return [
+        [..._textRow('123'), backspace],
+        _textRow('456-'), _textRow('789+'),
+        [const _KeyCap('符号', action: _KeyAction.symbols), const _KeyCap('0'), const _KeyCap('.'), enter],
+      ];
+    }
+    if (c._page == _KeyPage.letters) {
+      List<_KeyCap> letters(String row) => _textRow(c.uppercase ? row.toUpperCase() : row);
+      return [
+        letters('qwertyuiop'),
+        [const _KeyCap('', action: _KeyAction.gap, flex: 5), ...letters('asdfghjkl'),
+          const _KeyCap('', action: _KeyAction.gap, flex: 5)],
+        [const _KeyCap('切换大小写', action: _KeyAction.shift, flex: 15, icon: Icons.arrow_upward),
+          ...letters('zxcvbnm'),
+          const _KeyCap('删除', action: _KeyAction.backspace, flex: 15, icon: Icons.backspace_outlined)],
+        [const _KeyCap('123', action: _KeyAction.numbers, flex: 15), const _KeyCap(','),
+          const _KeyCap('空格', action: _KeyAction.space, flex: 50), const _KeyCap('.'),
+          const _KeyCap('确认', action: _KeyAction.enter, flex: 15)],
+      ];
+    }
+    return [
+      _textRow(r'!@#$%^&*()'), _textRow(r'-_=+[]{}\|'),
+      [const _KeyCap(';'), const _KeyCap(':'), const _KeyCap("'"), const _KeyCap('"'),
+        ..._textRow(',./?<>')],
+      [const _KeyCap('ABC', action: _KeyAction.letters, flex: 15), ..._textRow('~`'),
+        const _KeyCap('空格', action: _KeyAction.space, flex: 35),
+        const _KeyCap('删除', action: _KeyAction.backspace, flex: 15, icon: Icons.backspace_outlined),
+        const _KeyCap('确认', action: _KeyAction.enter, flex: 15)],
+    ];
   }
 
-  void _press(String key) {
-    if (key == '删除') c.send('VK_BACK', control: true);
-    else if (key == '回车') c.send('VK_ENTER', control: true);
-    else c.send(key == '空格' ? ' ' : key);
+  void _press(_KeyCap key) {
+    switch (key.action) {
+      case _KeyAction.text: c.send(key.label); break;
+      case _KeyAction.backspace: c.send('VK_BACK', control: true); break;
+      case _KeyAction.enter: c.send('VK_ENTER', control: true); break;
+      case _KeyAction.space: c.send(' '); break;
+      case _KeyAction.shift: c.toggleCase(); break;
+      case _KeyAction.numbers: c._selectPage(_KeyPage.numbers); break;
+      case _KeyAction.letters: c._selectPage(_KeyPage.letters); break;
+      case _KeyAction.symbols: c._selectPage(_KeyPage.symbols); break;
+      case _KeyAction.gap: break;
+    }
   }
 
-  Widget _keyBody(bool interactive) => Material(
-    color: const Color(0xffedf1f5),
-    child: Column(children: _rows().map((row) => Expanded(child: Row(
-      children: row.map((key) => Expanded(child: Padding(
-        padding: const EdgeInsets.all(2),
-        child: interactive
-          ? SizedBox.expand(child: TextButton(
-              onPressed: c.canSend ? () => _press(key) : null,
-              style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: Size.zero,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                foregroundColor: const Color(0xff142c42), backgroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4))),
-              child: FittedBox(fit: BoxFit.scaleDown, child: Text(key, style: const TextStyle(fontSize: 16)))))
-          : DecoratedBox(decoration: BoxDecoration(color: Colors.white,
-              border: Border.all(color: const Color(0xff526d86)), borderRadius: BorderRadius.circular(4)),
-              child: Center(child: FittedBox(fit: BoxFit.scaleDown,
-                child: Text(key, style: const TextStyle(color: Color(0xff142c42), fontSize: 16))))),
-      ))).toList(),
-    ))).toList()),
+  Widget _key(_KeyCap key, bool interactive) {
+    if (key.action == _KeyAction.gap) return const SizedBox.expand();
+    final enabled = key.isLocal || c.canSend;
+    final selected = key.action == _KeyAction.shift && c.uppercase;
+    final primary = key.action == _KeyAction.enter;
+    final background = primary ? _accentColor : selected ? const Color(0xffcfe0ff)
+        : key.action == _KeyAction.text || key.action == _KeyAction.space ? _keyColor : _functionColor;
+    final foreground = primary ? Colors.white : selected ? _accentColor : _inkColor;
+    final labelColor = interactive && !enabled ? foreground.withOpacity(0.4) : foreground;
+    final radius = BorderRadius.circular(7);
+    final label = FittedBox(fit: BoxFit.scaleDown, child: key.icon != null
+        ? Icon(key.icon, size: 22, color: labelColor)
+        : Text(key.label, style: TextStyle(color: labelColor,
+            fontSize: key.action == _KeyAction.text ? 21 : 13,
+            fontWeight: primary ? FontWeight.w600 : FontWeight.w400)));
+    return Padding(padding: const EdgeInsets.all(3), child: DecoratedBox(
+      decoration: BoxDecoration(borderRadius: radius,
+        boxShadow: const [BoxShadow(color: Color(0x1c243247), offset: Offset(0, 1), blurRadius: 1)]),
+      child: interactive
+          ? Tooltip(message: key.label, child: TextButton(
+              onPressed: enabled ? () => _press(key) : null,
+              style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 2),
+                minimumSize: Size.zero, tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                backgroundColor: background, disabledBackgroundColor: background.withOpacity(0.65),
+                shape: RoundedRectangleBorder(borderRadius: radius)),
+              child: Center(child: label)))
+          : DecoratedBox(decoration: BoxDecoration(color: background, borderRadius: radius),
+              child: Padding(padding: const EdgeInsets.symmetric(horizontal: 2), child: Center(child: label))),
+    ));
+  }
+
+  Widget _keyBody(bool interactive) => ClipRRect(
+    borderRadius: const BorderRadius.vertical(bottom: Radius.circular(12)),
+    child: Material(color: _panelColor,
+      child: Padding(padding: const EdgeInsets.fromLTRB(3, 0, 3, 4),
+        child: Column(children: _rows().map((row) => Expanded(child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: row.map((key) => Expanded(flex: key.flex, child: _key(key, interactive))).toList(),
+        ))).toList()),
+      ),
+    ),
   );
 }

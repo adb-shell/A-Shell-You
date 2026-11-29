@@ -1,5 +1,11 @@
 # OpenWorld Project State
 
+2026-11-29 / STATE-20261129-004-r1：T004 active/T5。用户要求提交编译且不监控；T003的12份改动在test/9b405da待提交，index空，origin/test一致。提交推送后单次Build-Clients-BT/Both/常规编译，不查询本次运行/日志/产物；main/版本/设备保持。WORK-r1 / CE-20261129-T004-01，[任务](../docs/tasks/T-2026-11-29-004-pc-keyboard-redesign-build.md)。
+
+2026-11-29 / STATE-20261129-003-r2：T003 complete/T8（源码/V0）。remote_keyboard.dart去OpenWorld标题/状态/底部尺寸栏，40像素图标页签栏、浅灰圆角白键/蓝色确认、错位QWERTY/长空格，四页ABC/123/符号/纯数字；纯数字0—9与删除确认，局部Shift/页切换不发送文字，虚拟全键帽穿透。按页保存内存几何、独立拖动/缩放；原权限/send/queue/dispose与HEAD一致。词法/import/diff/新增链接V0通过，未提交/编译/设备，旧T002成功CI不覆盖新外观。test/9b405da/版本保持；WORK-r2 / CE-20261129-T003-01/02，[任务](../docs/tasks/T-2026-11-29-003-pc-keyboard-redesign.md)。下方为开始阶段。
+
+2026-11-29 / STATE-20261129-003-r1：T003 active/T5，test/9b405da clean起点。用户要求去掉键盘OpenWorld标题/状态和底部尺寸栏，按手机输入法样式重设计并增加纯数字布局；本轮C2+V0，输入通道/虚拟穿透保持，不提交/编译。T002成功CI仅覆盖旧外观。WORK-r1 / CE-20261129-T003-01，[任务](../docs/tasks/T-2026-11-29-003-pc-keyboard-redesign.md)。
+
 2026-11-29 / STATE-20261129-002-r3：T002 complete/T8。悬浮键盘源码a1d4a645601f8ddbde4f2aaca532a60c4987c375已推送test，单次Both/常规编译run46264714068精确匹配，于22:21:12 Asia/Tokyo completed/success；Android Native/APK和Windows EXE全部SUCCESS。APK/EXE/ZIP与build-info上传，源码/哈希/临时测试签名证据核对，产物有效至2026-12-13。FK-PC01—08设备NOT_RUN；回执仅Markdown补交test，不二次编排，main/d081cb4及版本保持。WORK-r3 / CE-01—03 / N/A — no decision delta，[任务及下载](../docs/tasks/T-2026-11-29-002-pc-floating-keyboard-build.md)。下方为构建期间时点。
 
 2026-11-29 / STATE-20261129-002-r2：T002 active/T6。悬浮键盘源码已提交推送test/a1d4a645601f8ddbde4f2aaca532a60c4987c375，21文件822增/25删；本地/远端SHA核实。21:54:52 Asia/Tokyo单次Both/常规编译HTTP204，[run46264714068](https://github.com/adb-shell/A-Shell-You/actions/runs/46264714068)精确源码匹配、in_progress，最终结果待核实。main/版本不变，设备NOT_RUN；WORK-r2 / CE-20261129-T002-01/02，[任务](../docs/tasks/T-2026-11-29-002-pc-floating-keyboard-build.md)。

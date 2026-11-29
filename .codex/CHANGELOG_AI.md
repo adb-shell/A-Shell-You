@@ -1,5 +1,7 @@
 # OpenWorld AI Changelog
 
+2026-11-29 T003：PC悬浮键盘去标题/状态/底部尺寸栏，改40像素紧凑图标页签、浅灰圆角白键/蓝色确认；ABC错位QWERTY、数字符号和新增纯数字0—9+删除确认，各页内存几何、独立拖动缩放。实体本地Shift/页切换与实际输入分开，虚拟全部键帽穿透，输入gate/queue/生命周期未变。1Dart与必要文档，V0词法/import/diff/链接核对通过；未提交/编译，test/9b405da与版本保持，FK-PC01—09运行NOT_RUN。STATE/WORK-r2 / CE-01/02，complete T8仅源码，N/A — no decision delta，[任务](../docs/tasks/T-2026-11-29-003-pc-keyboard-redesign.md)。
+
 2026-11-29 T002：悬浮键盘源码a1d4a64已提交推送test，Both/常规编译run46264714068精确匹配，于22:21:12 Asia/Tokyo全部SUCCESS；Android Native/APK和Windows EXE均通过。构建信息/source/哈希/临时测试签名核实，APK/EXE/ZIP至2026-12-13有效。回执纯文档补交，不二次编排；main/d081cb4、版本与工作流保持，设备FK-PC01—08未执行。STATE/WORK-r3 / CE-01—03 / complete T8，Decision/ADR/Baseline/资产reviewed-no-change，N/A — no decision delta。[交付任务](../docs/tasks/T-2026-11-29-002-pc-floating-keyboard-build.md)。
 
 2026-11-29 T001：完成PC工具栏悬浮键盘两模式、可拖动/独立缩放/3页/OpenWorld；实体复用原输入ADB优先，虚拟键帽穿透原触摸，不收集/保存内容。补Android当前输入焦点编辑与临时缓冲清理。6份源码V0词法/import/diff、输入/命中/几何/生命周期与新增链接检查通过；无analyze/测试/编译/设备，未暂存/提交/推送。test/d081cb4与版本不变，配套新PC/Android的FK-PC01—08待验。领域/矩阵/状态/历史/事件/记忆同步，STATE/WORK-r2、CE-01/02、complete T8仅源码/V0，N/A — no decision delta；Baseline/ADR/资产等reviewed-no-change。[任务](../docs/tasks/T-2026-11-29-001-pc-floating-keyboard.md)。

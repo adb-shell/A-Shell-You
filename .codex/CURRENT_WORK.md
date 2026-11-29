@@ -1,15 +1,15 @@
 # OpenWorld Current Work Registry
 
 Schema Version：`1.0`
-Registry Revision：`WORK-20261129-002-r3`
+Registry Revision：`WORK-20261129-004-r1`
 Last Updated：2026-11-29
-Active Task Count：0
+Active Task Count：1
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-无活动任务。T-2026-11-29-002提交推送与双端编译已完成；设备验收未执行。
+T-2026-11-29-004 / active / T5：用户“提交编译，不监控”，交付T003的12文件并push test，单次Both/常规编译后不查run/jobs/logs/artifacts。初始test/9b405da，远端一致；main/版本保持。STATE/WORK-r1 / CE-20261129-T004-01，[任务](../docs/tasks/T-2026-11-29-004-pc-keyboard-redesign-build.md)。
 
 ## 2. Concurrent Session Rules
 
@@ -24,6 +24,8 @@ Active Task Count：0
 `active / awaiting-confirmation / blocked / paused / handoff / stale-review-required / conflict / complete / cancelled / none`
 
 ## 4. Last Closed Task
+
+2026-11-29 / T-2026-11-29-003 / complete T8（源码/V0）：PC悬浮键盘去OpenWorld标题/状态/底部尺寸栏，手机输入法式圆角键帽/蓝色确认、ABC错位QWERTY/长空格、123/符号/纯数字四页；顶部图标操作与右下独立缩放，各页内存位置。原ADB优先/无障碍、虚拟全键帽穿透及输入gate/队列/生命周期保持；1Dart+必要文档，词法/import/diff/新增链接V0通过。test/9b405da/版本保持，未提交/编译/设备；旧T002成功CI不覆盖新外观。STATE/WORK-r2 / CE-20261129-T003-01/02 / N/A — no decision delta，[任务](../docs/tasks/T-2026-11-29-003-pc-keyboard-redesign.md)。
 
 2026-11-29 / T-2026-11-29-002 / complete T8：源码a1d4a64已提交推送test，Both/常规编译run46264714068精确head_sha，22:21:12 Asia/Tokyo全部SUCCESS，Android Native/APK和Windows EXE通过。APK/EXE/ZIP及build-info上传，源码/哈希/临时测试签名核实；成品有效至2026-12-13。领域/矩阵/全局记忆与回执同步，纯文档补交test、不二次编排；main/d081cb4与版本保持，FK-PC01—08设备NOT_RUN。STATE/WORK-r3 / CE-20261129-T002-01—03 / N/A — no decision delta，[任务/下载](../docs/tasks/T-2026-11-29-002-pc-floating-keyboard-build.md)。
 
