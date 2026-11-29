@@ -1,5 +1,7 @@
 # OpenWorld Commercial Test Matrix
 
+2026-11-29 T002交付：T001源码已提交推送test/a1d4a64，Both/常规编译run46264714068精确匹配源SHA，Android Native/APK与Windows EXE全部SUCCESS，V2 PASS；产物/源码/哈希/测试签名已核实。FK-PC01—08仍NOT_RUN，下方“未提交/编译”为源码阶段时点，不以构建通过冒充运行验收。[交付记录](docs/tasks/T-2026-11-29-002-pc-floating-keyboard-build.md)。
+
 ## 2026-11-29 PC悬浮键盘 / T001
 
 本批仅源码/V0（词法、局部依赖、调用链、生命周期、差异/文档链接），无analyze、测试、构建或设备操作；下表必须在配套新PC/Android正式产物执行，旧CI不覆盖。[任务](docs/tasks/T-2026-11-29-001-pc-floating-keyboard.md)。

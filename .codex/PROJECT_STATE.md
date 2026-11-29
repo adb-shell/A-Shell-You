@@ -1,5 +1,9 @@
 # OpenWorld Project State
 
+2026-11-29 / STATE-20261129-002-r3：T002 complete/T8。悬浮键盘源码a1d4a645601f8ddbde4f2aaca532a60c4987c375已推送test，单次Both/常规编译run46264714068精确匹配，于22:21:12 Asia/Tokyo completed/success；Android Native/APK和Windows EXE全部SUCCESS。APK/EXE/ZIP与build-info上传，源码/哈希/临时测试签名证据核对，产物有效至2026-12-13。FK-PC01—08设备NOT_RUN；回执仅Markdown补交test，不二次编排，main/d081cb4及版本保持。WORK-r3 / CE-01—03 / N/A — no decision delta，[任务及下载](../docs/tasks/T-2026-11-29-002-pc-floating-keyboard-build.md)。下方为构建期间时点。
+
+2026-11-29 / STATE-20261129-002-r2：T002 active/T6。悬浮键盘源码已提交推送test/a1d4a645601f8ddbde4f2aaca532a60c4987c375，21文件822增/25删；本地/远端SHA核实。21:54:52 Asia/Tokyo单次Both/常规编译HTTP204，[run46264714068](https://github.com/adb-shell/A-Shell-You/actions/runs/46264714068)精确源码匹配、in_progress，最终结果待核实。main/版本不变，设备NOT_RUN；WORK-r2 / CE-20261129-T002-01/02，[任务](../docs/tasks/T-2026-11-29-002-pc-floating-keyboard-build.md)。
+
 2026-11-29 / STATE-20261129-002-r1：T002 active/T5。用户明确要求提交并编译，接续T001源码；test/d081cb4上20文件均属本任务，index空，远端main/test同SHA。准备提交推送test并单次Build-Clients-BT/Both/常规编译，当前无不监控限制；main/版本保持，设备不执行。WORK-r1 / CE-20261129-T002-01，[交付任务](../docs/tasks/T-2026-11-29-002-pc-floating-keyboard-build.md)。下方为源码阶段时点。
 
 2026-11-29 / STATE-20261129-001-r2：T001 complete/T8（源码/V0）。PC Android投屏工具栏新增悬浮键盘：实体ADB优先/无障碍兜底，虚拟键帽穿透，两模式拖动/独立宽高/3页和OpenWorld标识；不保存输入，有限待发取消不重放。Android删除/回车限当前焦点并清理临时编辑缓冲。6份源码词法/相对import、diff、调用链/命中/生命周期及新增链接V0通过；FK-PC01—08、analyze/构建/设备NOT_RUN。test/d081cb4保持，工作区未提交/暂存；版本/协议/生成桥不变。WORK-r2 / CE-20261129-T001-01/02 / N/A — no decision delta，[任务](../docs/tasks/T-2026-11-29-001-pc-floating-keyboard.md)。下方r1为启动时点。

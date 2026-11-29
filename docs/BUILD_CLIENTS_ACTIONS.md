@@ -1,5 +1,7 @@
 # GitHub Actions 客户端编译
 
+2026-11-29 T002：test/a1d4a645601f8ddbde4f2aaca532a60c4987c375已推送；21:54:52 Asia/Tokyo单次Both/常规编译，[run46264714068](https://github.com/adb-shell/A-Shell-You/actions/runs/46264714068)精确源码匹配，22:21:12全部SUCCESS。Android APK、Windows EXE/ZIP与build-info上传并核实源码/哈希/测试签名；成品至2026-12-13有效。版本/CI配置不变，设备验收未执行，回执纯文档不二次dispatch。[交付任务及下载](tasks/T-2026-11-29-002-pc-floating-keyboard-build.md)。
+
 2026-11-27 T002：test/e1526fa2a6fa2b688d965bb56ba6b422f5ac9a07已推送，远端一致；14:21:49 UTC / 23:21:49 Asia/Tokyo单次Build-Clients-BT/Both/常规编译HTTP204。不监控，未查询新run/jobs/logs/artifacts，最终结果unknown。[工作流入口](https://github.com/adb-shell/A-Shell-You/actions/workflows/Build-Clients-BT.yml) / [交付任务](tasks/T-2026-11-27-002-adb-package-build.md)。回执仅文档补交，不二次编排；版本/CI配置保持。
 
 2026-11-21 T004：保活与界面文案源码test/b12cbdb已推送，18:38:40 Asia/Tokyo单次Both/常规编译获HTTP204；[run44890553076](https://github.com/adb-shell/A-Shell-You/actions/runs/44890553076)精确匹配源码。用户补充不监控后停止查询，不取消构建；最终编译/产物结果未知。回执文档补交不再dispatch，见[任务](tasks/T-2026-11-21-004-adb-resilience-build.md)。

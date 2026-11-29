@@ -1,5 +1,7 @@
 # OpenWorld 构建系统 / Build System
 
+2026-11-29 T002：悬浮键盘源码test/a1d4a64已提交推送，21:54:52 Asia/Tokyo单次Build-Clients-BT/Both/常规编译；[run46264714068](https://github.com/adb-shell/A-Shell-You/actions/runs/46264714068)精确匹配完整源SHA，于22:21:12以SUCCESS结束，Android Native/APK与Windows EXE全部通过。APK/EXE/ZIP及build-info上传，哈希/临时测试签名证据核实。版本/工作流/工具链未改，设备FK-PC01—08仍NOT_RUN；回执纯文档补交，不二次编排。[交付任务及下载](../tasks/T-2026-11-29-002-pc-floating-keyboard-build.md)。
+
 2026-11-27 T002：ADB改包/切网取消修复test/e1526fa已推送；23:21:49 Asia/Tokyo单次Build-Clients-BT/test/Both/常规编译HTTP204，准确源码SHA已核对。按要求不监控、未查询run/jobs/logs/artifacts，最终结果unknown；回执只改文档、不二次编排。旧CI不覆盖，工具链/版本保持，[交付任务](../tasks/T-2026-11-27-002-adb-package-build.md)。
 
 2026-11-21 T004：ADB保活T002与文案T003已一起推送test/b12cbdb；18:38:40 Asia/Tokyo单次Build-Clients-BT/Both/常规编译HTTP204，run44890553076精确匹配。用户补充不监控后停止查询，不取消构建，最终结果未知；没有本批成品/签名/hash结果。回执只改文档、不再编排，[交付任务](../tasks/T-2026-11-21-004-adb-resilience-build.md)；下方为历史时点。

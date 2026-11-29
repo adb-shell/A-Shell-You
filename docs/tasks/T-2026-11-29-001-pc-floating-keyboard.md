@@ -1,5 +1,7 @@
 # T-2026-11-29-001 — PC Android 投屏悬浮键盘
 
+后续交付（2026-11-29 T002）：本任务源码已提交推送test/a1d4a645601f8ddbde4f2aaca532a60c4987c375，并启动Both/常规编译run46264714068，结果见[编译任务](T-2026-11-29-002-pc-floating-keyboard-build.md)。下文“未提交/未编译”为本任务源码交付时点，设备验收仍待执行。
+
 ## 0. Metadata / T0 Authority
 
 - Status：complete / T8（用户指定的源码及V0范围）；2026-11-29 Asia/Tokyo，运行验收未执行。

@@ -1,5 +1,13 @@
 # OpenWorld Change Event Log
 
+## CE-20261129-T002-03：双端SUCCESS与产物核验交付
+
+run46264714068最终API completed/success，updated_at 13:21:12 UTC / 22:21:12 Asia/Tokyo；Native141352004537、APK141353129313、Windows141352004763全部SUCCESS。两个build-info的source/run/attempt一致；小型ZIP的SHA256及三成品SHA256SUMS与Actions digest一致，APK v1/v2与Windows四项测试签名验证通过。APK15312415351、EXE15312079098、ZIP15311749966有效至2026-12-13，未下载/执行安装包。Build/Debug/Actions、Matrix、T001/T002及全局记忆同步，STATE/WORK-r3、complete/T8；设备FK-PC01—08仍NOT_RUN。纯文档回执补交test、不二次dispatch；main/版本保持，无生产发布，N/A — no decision delta。
+
+## CE-20261129-T002-02：a1d4a64推送与双端构建受理
+
+21文件精确stage、diff及18处新本地链接检查通过；提交a1d4a645601f8ddbde4f2aaca532a60c4987c375“新增PC投屏悬浮键盘双模式”，822增/25删，push test成功，远端/API SHA一致。21:54:52 Asia/Tokyo单次Build-Clients-BT/Both/常规编译HTTP204；run46264714068/22/attempt1精确匹配源码，in_progress。STATE/WORK-r2，T6待实际构建结果；仅补回执，不二次编排，main/版本/设备保持。
+
 ## CE-20261129-T002-01：悬浮键盘Git交付与双编译启动
 
 最新用户“提交并编译”授权提交当前T001源码，并推送test供既有CI获取；20份改动与上轮一致，index空，main/test远端同d081cb4，无hooks/并行任务。审查Build-Clients-BT手动Both/常规编译及测试签名/Artifacts边界，不合main/改版本/生产发布。建立T002与STATE/WORK-r1，待提交及单次dispatch；当前允许核实构建结果，历史不监控指令不自动继承。

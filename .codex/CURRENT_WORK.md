@@ -1,15 +1,15 @@
 # OpenWorld Current Work Registry
 
 Schema Version：`1.0`
-Registry Revision：`WORK-20261129-002-r1`
+Registry Revision：`WORK-20261129-002-r3`
 Last Updated：2026-11-29
-Active Task Count：1
+Active Task Count：0
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-T-2026-11-29-002 / active / T5：按当前“提交并编译”交付T001的20文件，在test提交推送并执行Both/常规编译；初始d081cb4、index空、远端main/test同SHA。当前无停止监控指令，核实准确源SHA及实际结果；不合main/改版本/生产发布/设备。STATE/WORK-20261129-002-r1 / CE-20261129-T002-01，[任务](../docs/tasks/T-2026-11-29-002-pc-floating-keyboard-build.md)。
+无活动任务。T-2026-11-29-002提交推送与双端编译已完成；设备验收未执行。
 
 ## 2. Concurrent Session Rules
 
@@ -24,6 +24,8 @@ T-2026-11-29-002 / active / T5：按当前“提交并编译”交付T001的20�
 `active / awaiting-confirmation / blocked / paused / handoff / stale-review-required / conflict / complete / cancelled / none`
 
 ## 4. Last Closed Task
+
+2026-11-29 / T-2026-11-29-002 / complete T8：源码a1d4a64已提交推送test，Both/常规编译run46264714068精确head_sha，22:21:12 Asia/Tokyo全部SUCCESS，Android Native/APK和Windows EXE通过。APK/EXE/ZIP及build-info上传，源码/哈希/临时测试签名核实；成品有效至2026-12-13。领域/矩阵/全局记忆与回执同步，纯文档补交test、不二次编排；main/d081cb4与版本保持，FK-PC01—08设备NOT_RUN。STATE/WORK-r3 / CE-20261129-T002-01—03 / N/A — no decision delta，[任务/下载](../docs/tasks/T-2026-11-29-002-pc-floating-keyboard-build.md)。
 
 2026-11-29 / T-2026-11-29-001 / complete T8（源码/V0）：PC Android投屏工具栏两模式键盘完成，实体ADB优先/无障碍兜底、虚拟键帽穿透，数字/字母/符号、OpenWorld、拖动/独立宽高/锁定/复位。6源码含新增remote_keyboard.dart，补Android当前焦点编辑和临时缓冲清理，无输入采集/保存；词法/import/diff、命中/几何/调用链/生命周期及新增链接V0核对。02/03/04/10/13/14、矩阵与全局记忆已同步。test/d081cb4保持，未暂存/提交/推送/编译/设备，FK-PC01—08 NOT_RUN。STATE/WORK-r2 / CE-20261129-T001-01/02 / N/A — no decision delta，[任务](../docs/tasks/T-2026-11-29-001-pc-floating-keyboard.md)。
 

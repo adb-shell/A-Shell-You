@@ -1,5 +1,7 @@
 # OpenWorld Project Memory
 
+2026-11-29 T002：PC悬浮键盘已提交推送test/a1d4a64，单次Both/常规编译run46264714068于22:21:12 Asia/Tokyo全部SUCCESS，Android与Windows成品已上传，源码/哈希/临时测试签名已核实。回执纯文档补交，不再次编排；main/d081cb4与2.0.26版本保持。FK-PC01—08实际输入/穿透/缩放和隐私仍待设备验收，不能仅凭编译通过保证OEM行为。STATE/WORK-r3 / CE-01—03，[任务/下载](../docs/tasks/T-2026-11-29-002-pc-floating-keyboard-build.md)。
+
 2026-11-29 T001：PC投屏悬浮键盘在工作区完成；新remote_keyboard.dart由RemotePage所有，工具栏选实体/虚拟及普通/ADB附着，数字/字母/符号、OpenWorld、拖动/独立宽高、锁定/复位。实体原KeyEvent/seq由AndroidADB优先，虚拟IgnorePointer不发字；仅会话内几何和有限临时待发，退出/失焦等取消不重放，无采集/持久化。Android编辑键当前焦点及缓冲finally清理；不恢复此前撤销的Android悬浮键盘。6源码V0通过，未提交/编译/真机，test/d081cb4与版本保持。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-11-29-001-pc-floating-keyboard.md)。
 
 2026-11-28 T001：ADB包名兼容、断线取消与提示修复已合入main并推送，合并提交3c520c7、说明“修复ADB的包名问题”。main/test本地远端同步，首轮同SHA/0-0；回执纯文档补交两支保持对齐，主工作区test等待工作。版本不变，不编译/监控。[合并任务](../docs/tasks/T-2026-11-28-001-adb-package-main-merge.md)。
