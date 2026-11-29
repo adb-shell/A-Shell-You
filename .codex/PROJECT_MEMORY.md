@@ -1,5 +1,7 @@
 # OpenWorld Project Memory
 
+2026-11-29 T004：键盘新外观与纯数字页已提交推送test/92d28a4，22:50:45 Asia/Tokyo单次Both/常规编译HTTP204。用户明确不监控，未查本次运行/日志/产物，最终结果unknown；不能用T002旧成功CI代表本批。纯文档回执补交、不二次编排，main/版本不变，设备FK-PC01—09仍待验。STATE/WORK-r2 / CE-01/02，[交付任务](../docs/tasks/T-2026-11-29-004-pc-keyboard-redesign-build.md)。
+
 2026-11-29 T003：按用户新要求移除键盘OpenWorld标题/状态和底部尺寸栏，产品名称不变。PC组件改为浅灰圆角手机输入法式键帽/蓝色确认，ABC错位QWERTY与长空格、123、符号及纯数字页（0—9+删除确认）；顶部图标拖动/锁定/透明度/复位/关闭，右下独立缩放，各页内存布局。原实体ADB优先/无障碍与虚拟全键帽穿透、输入不保存保持。唯一产品源码remote_keyboard.dart，V0通过，未提交/编译，test/9b405da/版本不变；T002产物只含旧外观。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-11-29-003-pc-keyboard-redesign.md)。
 
 2026-11-29 T002：PC悬浮键盘已提交推送test/a1d4a64，单次Both/常规编译run46264714068于22:21:12 Asia/Tokyo全部SUCCESS，Android与Windows成品已上传，源码/哈希/临时测试签名已核实。回执纯文档补交，不再次编排；main/d081cb4与2.0.26版本保持。FK-PC01—08实际输入/穿透/缩放和隐私仍待设备验收，不能仅凭编译通过保证OEM行为。STATE/WORK-r3 / CE-01—03，[任务/下载](../docs/tasks/T-2026-11-29-002-pc-floating-keyboard-build.md)。

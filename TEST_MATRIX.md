@@ -1,5 +1,7 @@
 # OpenWorld Commercial Test Matrix
 
+2026-11-29 T004交付：T003源码已提交推送test/92d28a4，22:50:45 Asia/Tokyo单次Both/常规编译HTTP204。按用户要求不监控，V2结果unknown，FK-PC01—09仍NOT_RUN；T002旧成功不覆盖本批新外观，下方未提交/编译为原观察时点。[交付记录](docs/tasks/T-2026-11-29-004-pc-keyboard-redesign-build.md)。
+
 2026-11-29 T003：悬浮键盘去标题/状态/尺寸栏，手机输入法式四页含纯数字，图标拖动/缩放及页独立几何；仅源码/V0，新外观未提交/编译。T002成功run不覆盖本批；补FK-PC09并按现界面更新04/05，全部设备NOT_RUN。[外观任务](docs/tasks/T-2026-11-29-003-pc-keyboard-redesign.md)。
 
 2026-11-29 T002交付：T001源码已提交推送test/a1d4a64，Both/常规编译run46264714068精确匹配源SHA，Android Native/APK与Windows EXE全部SUCCESS，V2 PASS；产物/源码/哈希/测试签名已核实。FK-PC01—08仍NOT_RUN，下方“未提交/编译”为源码阶段时点，不以构建通过冒充运行验收。[交付记录](docs/tasks/T-2026-11-29-002-pc-floating-keyboard-build.md)。

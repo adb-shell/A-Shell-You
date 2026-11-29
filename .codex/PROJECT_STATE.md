@@ -1,5 +1,7 @@
 # OpenWorld Project State
 
+2026-11-29 / STATE-20261129-004-r2：T004 complete/T8（Git交付与单次编排受理）。键盘新外观/纯数字源码92d28a482b333edf31bb7e1a8b96808482afa8d8已提交推送test，远端一致；22:50:45 Asia/Tokyo单次Both/常规编译HTTP204。按用户要求不监控，未查询run/jobs/logs/artifacts，最终结果unknown；旧T002成功不覆盖本批。回执仅Markdown补交test、不二次dispatch，main/d081cb4/版本保持，设备NOT_RUN。WORK-r2 / CE-20261129-T004-01/02 / N/A — no decision delta，[任务](../docs/tasks/T-2026-11-29-004-pc-keyboard-redesign-build.md)。下方为前阶段时点。
+
 2026-11-29 / STATE-20261129-004-r1：T004 active/T5。用户要求提交编译且不监控；T003的12份改动在test/9b405da待提交，index空，origin/test一致。提交推送后单次Build-Clients-BT/Both/常规编译，不查询本次运行/日志/产物；main/版本/设备保持。WORK-r1 / CE-20261129-T004-01，[任务](../docs/tasks/T-2026-11-29-004-pc-keyboard-redesign-build.md)。
 
 2026-11-29 / STATE-20261129-003-r2：T003 complete/T8（源码/V0）。remote_keyboard.dart去OpenWorld标题/状态/底部尺寸栏，40像素图标页签栏、浅灰圆角白键/蓝色确认、错位QWERTY/长空格，四页ABC/123/符号/纯数字；纯数字0—9与删除确认，局部Shift/页切换不发送文字，虚拟全键帽穿透。按页保存内存几何、独立拖动/缩放；原权限/send/queue/dispose与HEAD一致。词法/import/diff/新增链接V0通过，未提交/编译/设备，旧T002成功CI不覆盖新外观。test/9b405da/版本保持；WORK-r2 / CE-20261129-T003-01/02，[任务](../docs/tasks/T-2026-11-29-003-pc-keyboard-redesign.md)。下方为开始阶段。

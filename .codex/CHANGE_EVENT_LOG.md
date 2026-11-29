@@ -1,5 +1,9 @@
 # OpenWorld Change Event Log
 
+## CE-20261129-T004-02：92d28a4推送与不监控编排回执
+
+13文件精确stage、17处新增本地链接和diff通过；提交92d28a482b333edf31bb7e1a8b96808482afa8d8“重设计悬浮键盘并增加纯数字布局”，308增/113删，push test成功，远端/API SHA一致。22:50:45 Asia/Tokyo单次Build-Clients-BT/Both/常规编译HTTP204；受理后按用户要求不查run/jobs/logs/artifacts，不重试/取消，最终结果unknown。Task/T003指针、Build/Debug/Actions、矩阵与全局记忆同步，STATE/WORK-r2、complete/T8；仅Markdown回执补交、不二次编排，main/版本/设备保持，N/A — no decision delta。
+
 ## CE-20261129-T004-01：键盘重设计提交编译授权
 
 用户明确“提交编译，不监控”；初始test/9b405da，12文件均属T003，index空、无并行活动任务，远端test一致、main/d081cb4。建立T004与STATE/WORK-r1，准备精确提交push及单次Both/常规编译。沿用既有测试签名/Artifacts，不改工作流/版本、不合main；受理后不查询run/jobs/logs/artifacts、不重试dispatch。

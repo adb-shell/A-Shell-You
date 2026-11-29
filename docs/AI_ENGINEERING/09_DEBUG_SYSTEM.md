@@ -1,5 +1,7 @@
 # OpenWorld 调试与验证体系 / Debug System
 
+2026-11-29 T004：test/92d28a4键盘重设计与纯数字布局已推送，单次Both/常规编译HTTP204；不监控、不查运行日志或产物，V2结果unknown。FK-PC01—09仍NOT_RUN，T002旧成功不能证明本批编译或UI通过。[交付任务](../tasks/T-2026-11-29-004-pc-keyboard-redesign-build.md)。
+
 2026-11-29 T002：悬浮键盘源码test/a1d4a64的Both/常规编译run46264714068精确head_sha，Android Native/APK与Windows EXE全部SUCCESS，V2 PASS；产物/哈希/临时测试签名核对完成。FK-PC01—08真机/隐私负例仍NOT_RUN，编译成功不证明焦点编辑、OEM注入或虚拟层穿透效果，见[交付任务](../tasks/T-2026-11-29-002-pc-floating-keyboard-build.md)。
 
 2026-11-27 T002：test/e1526fa已推送并单次触发Both/常规编译HTTP204；不监控、未读取新运行/日志/产物，V2结果unknown，ADB-P19—P22与既有真机回归NOT_RUN。HTTP204不等于编译通过；详见[回执](../tasks/T-2026-11-27-002-adb-package-build.md)。
