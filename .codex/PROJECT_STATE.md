@@ -1,5 +1,15 @@
 # OpenWorld Project State
 
+2026-11-29 / STATE-20261129-010-r1：T010 active/T5。用户要求提交编译并明确选择恢复备份最新键盘；本地test已从d081cb4快进69819c0，再apply b726084，17文件与备份精确一致，index空。准备提交推送test与单次Both/常规编译，沿用不监控；main/d081cb4/版本保持。WORK-r1 / CE-20261129-T010-01，[任务](../docs/tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。
+
+2026-11-29 / STATE-20261129-006-r2：T006 complete/T8源码/V0，键盘首次/复位全宽贴底、高30%，两模式4档透明度同步上方菜单/手柄；手柄底部无空位进菜单，保留虚拟穿透及手动布局。唯一产品增量remote_keyboard.dart，T005其他产品和输入gate/send/生命周期未改；词法/import/diff通过。test/69819c0/index/版本保持，未提交/编译/设备，T004unknown不监控。WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-11-29-006-pc-keyboard-edge-opacity.md)。
+
+2026-11-29 / STATE-20261129-006-r1：T006 active/T5，test/69819c0，保全T005未提交源码/文档。用户要求初始键盘左右等宽贴底、透明度可调，并同步顶部菜单。C2/V0，增量仅PC组件与必要文档，不提交/编译/设备，T004unknown不监控。WORK-r1 / CE-20261129-T006-01，[任务](../docs/tasks/T-2026-11-29-006-pc-keyboard-edge-opacity.md)。
+
+2026-11-29 / STATE-20261129-005-r2：T005 complete/T8（源码/V0）。键盘两模式可拖出手机画面、跨分隔线在工作区缩放；符号/123进底行，中英置句号右侧，纯数字保留。虚拟布局/Shift仅本地，其余原指针穿透。手机IME语言切换走ADB Map/chr204，字母/空格按键交手机；仅无障碍需点手机语言键，Android拒绝掉线竞态Map语言键。2Dart+1Rust+1Kotlin及必要文档，词法/import/差异/新增链接V0通过，原gate/生命周期保留。test/69819c0、index、版本不变，未提交/编译/设备，不监控T004。WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-11-29-005-pc-keyboard-layout.md)。下方为启动时点。
+
+2026-11-29 / STATE-20261129-005-r1：T005 active/T5，test/69819c0 clean起点。按用户要求放开虚拟键盘拖动范围、符号/123移入底行、句号右侧中英键；确认中文由手机IME处理，ADB专用语言按键，仅无障碍需点手机语言键。C2/V0，不提交/编译/设备，不监控T004。WORK-r1 / CE-20261129-T005-01，[任务](../docs/tasks/T-2026-11-29-005-pc-keyboard-layout.md)。
+
 2026-11-29 / STATE-20261129-004-r2：T004 complete/T8（Git交付与单次编排受理）。键盘新外观/纯数字源码92d28a482b333edf31bb7e1a8b96808482afa8d8已提交推送test，远端一致；22:50:45 Asia/Tokyo单次Both/常规编译HTTP204。按用户要求不监控，未查询run/jobs/logs/artifacts，最终结果unknown；旧T002成功不覆盖本批。回执仅Markdown补交test、不二次dispatch，main/d081cb4/版本保持，设备NOT_RUN。WORK-r2 / CE-20261129-T004-01/02 / N/A — no decision delta，[任务](../docs/tasks/T-2026-11-29-004-pc-keyboard-redesign-build.md)。下方为前阶段时点。
 
 2026-11-29 / STATE-20261129-004-r1：T004 active/T5。用户要求提交编译且不监控；T003的12份改动在test/9b405da待提交，index空，origin/test一致。提交推送后单次Build-Clients-BT/Both/常规编译，不查询本次运行/日志/产物；main/版本/设备保持。WORK-r1 / CE-20261129-T004-01，[任务](../docs/tasks/T-2026-11-29-004-pc-keyboard-redesign-build.md)。

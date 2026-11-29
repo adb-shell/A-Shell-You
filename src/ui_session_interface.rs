@@ -863,6 +863,18 @@ impl<T: InvokeUiSession> Session<T> {
         shift: bool,
         command: bool,
     ) {
+        if name == "VK_LANGUAGE_SWITCH" {
+            // Android's native language key, carried by the existing Map wire
+            // format. Do not reinterpret this name on other peer platforms.
+            if self.peer_platform() == "Android" && press {
+                let mut key_event = KeyEvent::new();
+                key_event.set_chr(204); // KeyEvent.KEYCODE_LANGUAGE_SWITCH
+                key_event.mode = KeyboardMode::Map.into();
+                key_event.press = true;
+                self.send_key_event(&key_event);
+            }
+            return;
+        }
         let chars: Vec<char> = name.chars().collect();
         if chars.len() == 1 {
             let key = Key::_Raw(chars[0] as _);

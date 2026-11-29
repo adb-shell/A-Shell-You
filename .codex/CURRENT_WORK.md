@@ -1,15 +1,15 @@
 # OpenWorld Current Work Registry
 
 Schema Version：`1.0`
-Registry Revision：`WORK-20261129-004-r2`
+Registry Revision：`WORK-20261129-010-r1`
 Last Updated：2026-11-29
-Active Task Count：0
+Active Task Count：1
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-无活动任务。T-2026-11-29-004提交推送与单次编译请求完成；按用户要求不监控，构建最终结果unknown。
+T-2026-11-29-010 / active T5 / Codex：用户明确选定恢复最新键盘备份、提交编译；本地test已快进69819c0并apply b726084，17文件完整恢复，准备提交推送与单次Both/常规编译，沿用不监控。main/版本保持。STATE-r1 / CE-20261129-T010-01，[任务](../docs/tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。
 
 ## 2. Concurrent Session Rules
 
@@ -24,6 +24,10 @@ Active Task Count：0
 `active / awaiting-confirmation / blocked / paused / handoff / stale-review-required / conflict / complete / cancelled / none`
 
 ## 4. Last Closed Task
+
+2026-11-29 / T-2026-11-29-006 / complete T8源码/V0：默认两模式键盘100%画面宽、30%高且底边贴齐；手动布局保留，复位恢复贴边。实体/虚拟都可切30/55/80/100%不透明度，键帽/顶部菜单/手柄同一Opacity；底部无空位时缩放柄进菜单，手势期间不换挂载位置。仅remote_keyboard.dart产品增量，T005其他产品SHA及gate/send/生命周期一致；词法/import/diff通过，设备待验。未提交/编译/监控，HEAD/index/版本保持，STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-11-29-006-pc-keyboard-edge-opacity.md)。
+
+2026-11-29 / T-2026-11-29-005 / complete T8（源码/V0）：虚拟/实体键盘提升整个投屏工作区、可跨手机边缘/分隔线拖动缩放；底行符号/123/逗号/空格/句号/中英/确认，纯数字图标保留。虚拟Shift/布局局部拦截，其余穿透。手机IME语言切换用ADB Map/chr204及字母按键，仅无障碍提示手机点选；ADB专用队列复查、Android无障碍拒绝竞态语言键。四源码词法/import/差异/新增链接及调用链V0通过；未提交/编译/设备、不监控T004，test/69819c0/index/版本保持。STATE/WORK-r2 / CE-20261129-T005-01/02 / N/A — no decision delta，[任务](../docs/tasks/T-2026-11-29-005-pc-keyboard-layout.md)。
 
 2026-11-29 / T-2026-11-29-004 / complete T8（Git与编排）：键盘新外观/纯数字源码test/92d28a4已推送，22:50:45 Asia/Tokyo单次Both/常规编译HTTP204；按用户要求不监控，未查run/jobs/logs/artifacts，不重试或取消，最终结果unknown。回执/Build/Debug/Actions/矩阵及全局记忆同步，纯Markdown补交、不二次编排；main/d081cb4、版本保持，设备NOT_RUN。STATE/WORK-r2 / CE-20261129-T004-01/02 / N/A — no decision delta，[任务](../docs/tasks/T-2026-11-29-004-pc-keyboard-redesign-build.md)。
 

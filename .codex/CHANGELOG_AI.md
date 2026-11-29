@@ -1,5 +1,9 @@
 # OpenWorld AI Changelog
 
+2026-11-29 T006：remote_keyboard.dart默认100%宽/30%高贴底，首次/复位与手动布局区分；实体/虚拟统一4档透明度，同步键帽/菜单/手柄。缩放柄在底部空间不足时进入菜单且手势中不换位置；输入gate/send/生命周期及T005其他产品保持。V0词法/import/diff通过，未提交/编译/设备，STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-11-29-006-pc-keyboard-edge-opacity.md)。
+
+2026-11-29 T005：PC键盘浮层改为工作区顶层，可跨手机边界/双画面分隔线移动缩放；底行符号/123/逗号/空格/句号/中英/确认，纯数字图标入口。虚拟绘制层穿透、Shift/布局格子本地截获。ADB中英使用现有Map/chr204，字母/空格按键交手机IME；单无障碍语言键禁用/提示点选，PC队列复查与Android拒绝防竞态。2Dart+1Rust+1Kotlin，V0词法/局部import/差异/链接及输入链检查通过；未提交/编译/设备，T004unknown不监控，HEAD/版本不变。STATE/WORK-r2 / CE-01/02 / complete T8源码，[任务](../docs/tasks/T-2026-11-29-005-pc-keyboard-layout.md)。
+
 2026-11-29 T004：键盘重设计/纯数字源码92d28a4已提交推送test，22:50:45 Asia/Tokyo单次Both/常规编译HTTP204；按要求不监控，最终结果unknown，无本次run/产物核实，不以T002旧成功代替。回执纯文档补交，不二次编排；main/版本/设备保持。STATE/WORK-r2 / CE-01/02 / complete T8仅Git与编排，Decision/ADR/Baseline/资产reviewed-no-change，N/A — no decision delta。[交付任务](../docs/tasks/T-2026-11-29-004-pc-keyboard-redesign-build.md)。
 
 2026-11-29 T003：PC悬浮键盘去标题/状态/底部尺寸栏，改40像素紧凑图标页签、浅灰圆角白键/蓝色确认；ABC错位QWERTY、数字符号和新增纯数字0—9+删除确认，各页内存几何、独立拖动缩放。实体本地Shift/页切换与实际输入分开，虚拟全部键帽穿透，输入gate/queue/生命周期未变。1Dart与必要文档，V0词法/import/diff/链接核对通过；未提交/编译，test/9b405da与版本保持，FK-PC01—09运行NOT_RUN。STATE/WORK-r2 / CE-01/02，complete T8仅源码，N/A — no decision delta，[任务](../docs/tasks/T-2026-11-29-003-pc-keyboard-redesign.md)。

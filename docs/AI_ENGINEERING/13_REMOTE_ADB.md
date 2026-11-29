@@ -67,7 +67,9 @@ Shell栏无鼠标悬浮小字提示，图标语义名称仍保留；按钮回调
 
 ### PC悬浮键盘（2026-11-29 T001）
 
-Android普通远控窗口新增独立“悬浮键盘”按钮，提供实体/虚拟两种模式，不依赖原无障碍键盘设置菜单是否可用。实体字符通过原 `KeyEvent.seq`，删除/回车通过完整 `VK_BACK` / `VK_ENTER` press发送，PC不附带修饰键；已有Android路由优先ADB，无ADB才走无障碍。T003按用户要求移除键盘标题/通道状态及尺寸栏，改为手机输入法式外观和ABC/123/符号/纯数字页；Shell/ADB优先存在但touchReady未恢复时仍禁用实际输入键，不重复投递。仅ADB可用也可显示菜单和输入。发送返回只表示交给原链，不能证明目标App接受。纯提示的虚拟模式不发字符，键帽内布局/Shift等功能键也穿透；本地切页/提示大小写使用键帽外工具栏。使用/几何见[媒体文档](14_ADB_MIRROR.md)，T003仅V0，旧T002双端构建不覆盖本批外观，设备仍待验。
+Android普通远控窗口新增独立“悬浮键盘”按钮，提供实体/虚拟两模式，不依赖原无障碍键盘菜单。实体沿用sessionInputString/sessionInputKey、VK_BACK/VK_ENTER完整press，Android裁定ADB优先，无ADB走无障碍；ADB恢复中禁用，不重复投递。T005将符号/123移入底行，增加句号右侧中英键，两模式可跨出手机画面在整个投屏工作区拖动。虚拟绘制层IgnorePointer，Shift/布局键局部拦截；字符/编辑/语言键及间隙穿透原触摸，不发送字符。纯数字页仍只有0—9/删除/确认。
+
+中英键仅实体ADB可用：VK_LANGUAGE_SWITCH由ui_session_interface.rs转成既有KeyboardMode.Map/chr204，Android LocalAdbKeyboard通过原控制socket发送完整down/up；字母使用Legacy/chr经offerCharacter，空格使用ControlKey.Space，让手机IME处理。ADB专用待发在出队复查；无障碍入口显式丢弃Map语言键以封住掉线竞态。无协议字段/生成桥/权限变化，不使用shell或剪贴板，不维护语言状态或PC候选词。仅无障碍保持直接文字输入，语言键提示在投屏点击手机中英键；第三方IME是否支持需设备验证。发送完成仍仅代表交给原链。使用/几何及限制见[媒体文档](14_ADB_MIRROR.md)和[T005](../tasks/T-2026-11-29-005-pc-keyboard-layout.md)，本批V0，既有CI不覆盖。
 
 ## 状态同步与执行通道
 

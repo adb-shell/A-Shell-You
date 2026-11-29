@@ -91,21 +91,19 @@ class _RemoteDisplayLayoutState extends State<RemoteDisplayLayout> {
         final width = constraints.maxWidth;
         final dividerWidth = width.clamp(0.0, 1.0).toDouble();
         final ordinaryWidth = both ? (width - dividerWidth) / 2 : width;
+        final adbLeft = both ? ordinaryWidth + dividerWidth : 0.0;
         return ColoredBox(color: kColorCanvas, child: Stack(fit: StackFit.expand, children: [
           Positioned(key: const ValueKey('ordinary-display'), left: 0, top: 0, bottom: 0, width: ordinaryWidth,
             child: Offstage(offstage: !showOrdinary,
               child: ClipRect(child: Stack(fit: StackFit.expand, children: [
                 Offstage(offstage: !_ordinaryVisible, child: widget.ordinary),
-                Positioned.fill(child: Offstage(offstage: !_ordinaryVisible,
-                  child: RemoteKeyboardLayer(controller: widget.keyboard,
-                    target: RemoteKeyboardTarget.ordinary))),
                 if (waitingText != null) IgnorePointer(child: Center(
                   child: Padding(padding: const EdgeInsets.all(24),
                     child: Text(waitingText, textAlign: TextAlign.center,
                       style: const TextStyle(color: Colors.white70, fontSize: 14,
                         shadows: [Shadow(color: Colors.black87, blurRadius: 4)]))))),
               ])))),
-          Positioned(key: const ValueKey('adb-display'), left: both ? ordinaryWidth + dividerWidth : 0, top: 0, right: 0, bottom: 0,
+          Positioned(key: const ValueKey('adb-display'), left: adbLeft, top: 0, right: 0, bottom: 0,
             child: Offstage(offstage: !adb && showOrdinary,
               child: ClipRect(child: Stack(fit: StackFit.expand, children: [
                 AnimatedBuilder(animation: widget.mirror, builder: (context, _) =>
@@ -113,11 +111,22 @@ class _RemoteDisplayLayoutState extends State<RemoteDisplayLayout> {
                       ? RemoteAdbMirrorView(mirror: widget.mirror, onFocusRequested: widget.onAdbFocusRequested,
                           alignment: both ? Alignment.centerLeft : Alignment.center)
                       : const SizedBox.expand()),
-                RemoteKeyboardLayer(controller: widget.keyboard, target: RemoteKeyboardTarget.adb,
-                    alignment: both ? Alignment.centerLeft : Alignment.center),
               ])))),
           if (both) Positioned(left: ordinaryWidth, top: 0, bottom: 0, width: dividerWidth,
             child: ColoredBox(color: Theme.of(context).dividerColor.withOpacity(0.65))),
+          // Keep both keyboard layers mounted, above both input surfaces. Their
+          // alignment uses the source pane; dragging uses the whole workspace.
+          Positioned.fill(key: const ValueKey('ordinary-keyboard'),
+            child: Offstage(offstage: !_ordinaryVisible,
+              child: RemoteKeyboardLayer(controller: widget.keyboard,
+                target: RemoteKeyboardTarget.ordinary,
+                surfaceBounds: Rect.fromLTWH(0, 0, ordinaryWidth, constraints.maxHeight)))),
+          Positioned.fill(key: const ValueKey('adb-keyboard'),
+            child: Offstage(offstage: !adb,
+              child: RemoteKeyboardLayer(controller: widget.keyboard,
+                target: RemoteKeyboardTarget.adb,
+                surfaceBounds: Rect.fromLTWH(adbLeft, 0, width - adbLeft, constraints.maxHeight),
+                alignment: both ? Alignment.centerLeft : Alignment.center))),
         ]));
       });
     }));

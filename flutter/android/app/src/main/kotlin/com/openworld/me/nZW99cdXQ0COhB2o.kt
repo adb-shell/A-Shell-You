@@ -1095,6 +1095,12 @@ class nZW99cdXQ0COhB2o : AccessibilityService() {
         val keyEvent = KeyEvent.parseFrom(data)
         val keyboardMode = keyEvent.getMode()
 
+        // Language switching belongs to the phone IME via ADB system injection.
+        // If ADB disappears after the PC queued this key, never deliver it to an
+        // editor via AccessibilityInputConnection or the legacy node fallback.
+        if (keyboardMode == KeyboardMode.Map && keyEvent.hasChr() &&
+            keyEvent.getChr() == KeyEventAndroid.KEYCODE_LANGUAGE_SWITCH) return
+
         // Explicit remote text (including Ctrl+V) must be committed once, without
         // relying on background clipboard access or a synthetic key-up event.
         if (keyEvent.hasSeq()) {

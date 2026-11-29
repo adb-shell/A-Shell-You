@@ -1,5 +1,25 @@
 # OpenWorld Change Event Log
 
+## CE-20261129-T010-01：明确恢复最新键盘备份并提交编译
+
+本地d081cb4/云端test69819c0/最新键盘在stash的三套来源经用户明确选定“恢复备份中的最新键盘改动，提交并编译”。本地test快进69819c0并apply b726084（保留stash），15 tracked+2 new逐文件换行归一化后与备份相同；index空，diff检查通过。T010/STATE/WORK-r1建立，17源码文档及任务回执待提交推送，随后单次Both/常规编译，沿用不监控；main/版本/工作流保持。
+
+## CE-20261129-T006-02：默认贴边与菜单透明度源码交付
+
+remote_keyboard.dart默认Rect(0,0.7,1,0.3)、image.bottom反算top、usesDefaultPlacement区分手动布局；实体边距释放、小画面最小尺寸不超初始。单一Opacity覆盖键帽/菜单/手柄，两模式4档不透明度30/55/80/100%；底部不足24px时手柄移入菜单专属格，手势期间固定挂载避免中断。T005其余产品SHA与输入/队列/生命周期块未改，词法/import/diff V0通过。03/14/矩阵FK-PC11与全局记忆r2同步；仅源码，未提交/编译/设备，test/69819c0/index/版本保持，不监控T004，N/A — no decision delta。
+
+## CE-20261129-T006-01：默认贴边与统一透明度启动
+
+用户要求初始全宽贴投屏底部、支持调透明度，补充菜单同步。test/69819c0上T005的15 tracked modified+任务文档保留，index空、无活动任务；记录源码快照，建立T006及STATE/WORK-r1。C2/V0，仅remote_keyboard.dart及必要文档增量，输入/Android/Rust保持，不提交/编译/设备或监控T004。
+
+## CE-20261129-T005-02：工作区浮层与底行输入交付
+
+完成两Dart、一Rust、一Kotlin：固定key键盘层移至双画面上方，surfaceBounds保持来源对齐，工作区拖动/缩放、超视口手柄可找回；符号/123入底行，中英在句号右侧，纯数字图标保留。虚拟仅本地布局/Shift截获，其余键帽与间隙穿透。Android peer+完整press的VK_LANGUAGE_SWITCH映射既有Map/chr204，ADB字母/空格按键交手机IME；仅无障碍中英禁用/提示点手机，队列adbOnly复查、Android入口拒绝竞态语言键。词法/import/Rust局部括号、32符号清单、原gate/生命周期对比、4源码范围/diff/新增链接V0通过。03/04/13/14/矩阵及全局记忆r2同步，complete/T8仅源码；未提交/编译/设备，HEAD test/69819c0/index/版本保持，T004不监控且unknown。N/A — no decision delta；IME真机能力待验。
+
+## CE-20261129-T005-01：跨画面拖动与底行键盘启动
+
+用户明确调整虚拟拖动范围和符号/123/中英键位置，补充语言交由手机输入法处理。test/69819c0 clean/index空/无活动任务，建立T005及STATE/WORK-r1。C2源码/V0，Flutter浮层与Rust Android专用语言键，复用现有输入协议；仅无障碍语言切换限制明确说明。无Git写入/编译/设备/依赖/版本变更，不查询T004编译结果。
+
 ## CE-20261129-T004-02：92d28a4推送与不监控编排回执
 
 13文件精确stage、17处新增本地链接和diff通过；提交92d28a482b333edf31bb7e1a8b96808482afa8d8“重设计悬浮键盘并增加纯数字布局”，308增/113删，push test成功，远端/API SHA一致。22:50:45 Asia/Tokyo单次Build-Clients-BT/Both/常规编译HTTP204；受理后按用户要求不查run/jobs/logs/artifacts，不重试/取消，最终结果unknown。Task/T003指针、Build/Debug/Actions、矩阵与全局记忆同步，STATE/WORK-r2、complete/T8；仅Markdown回执补交、不二次编排，main/版本/设备保持，N/A — no decision delta。

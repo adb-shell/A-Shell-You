@@ -1,5 +1,9 @@
 # OpenWorld Task History
 
+2026-11-29 / T-2026-11-29-006 / complete T8源码/V0：按用户要求默认键盘全宽贴投屏底部，两模式透明度及上方菜单/手柄统一；30/55/80/100%不透明度，底部无空位手柄进菜单，原虚拟穿透和手动布局保留。仅1Dart产品增量，T005输入链和其他源码完整保留，V0词法/import/diff通过，FK-PC11待设备。未提交/编译，HEAD/index/版本保持，T004不监控。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-11-29-006-pc-keyboard-edge-opacity.md)。
+
+2026-11-29 / T-2026-11-29-005 / complete T8源码/V0：按用户要求虚拟键盘可拖出手机画面、跨投屏工作区；符号/123移入底行，中英在句号右侧，纯数字保留。用户确认中文由手机IME处理，ADB专用语言键/字母按键，单无障碍提示手机点选；虚拟布局键本地，其余穿透。4源码词法/import/diff/链接及输入链审查通过，未提交/编译/设备，test/69819c0/版本保持，不监控T004。STATE/WORK-r2 / CE-01/02 / N/A — no decision delta，[任务](../docs/tasks/T-2026-11-29-005-pc-keyboard-layout.md)。
+
 2026-11-29 / T-2026-11-29-004 / complete T8（提交推送与单次编排）：按“提交编译，不监控”交付T003，源码92d28a4（13文件308增/113删）已推送test，远端一致；22:50:45 Asia/Tokyo单次Build-Clients-BT/Both/常规编译HTTP204。不查run/jobs/logs/artifacts、不重试/取消，最终V2结果unknown；FK-PC01—09仍NOT_RUN。Build/Debug/Actions/矩阵及全局记忆同步，回执仅Markdown补交、不二次编排。main/d081cb4及版本保持；STATE/WORK-r2 / CE-01/02 / N/A — no decision delta，[任务](../docs/tasks/T-2026-11-29-004-pc-keyboard-redesign-build.md)。
 
 2026-11-29 / T-2026-11-29-003 / complete T8（源码/V0）：按用户要求移除键盘OpenWorld标题、状态及底部尺寸栏，手机输入法式浅灰圆角键帽/蓝色确认、QWERTY与长空格，新增纯数字并保留ABC/123/符号。工具栏40像素和独立缩放手柄，实体局部Shift/切页不发标签，虚拟全部键帽穿透，布局页分别保存会话内几何。仅remote_keyboard.dart产品变化，gate/send/queue/dispose与HEAD一致；词法/import/diff/链接静态核对通过，03/13/14/矩阵及全局记忆同步。未提交/编译/设备，test/9b405da与版本保持，T002成功CI不覆盖本批。STATE/WORK-r2 / CE-01/02 / N/A — no decision delta，[任务](../docs/tasks/T-2026-11-29-003-pc-keyboard-redesign.md)。
