@@ -1,5 +1,7 @@
 # OpenWorld Project State
 
+2026-11-30 / STATE-20261129-010-r2：T010 complete/T8（Git交付与编排受理）。用户明确恢复备份最新键盘，17文件逐一校验，18文件提交推送test/93d53b3a3cb5341f871e51ebc1ee3f2325916505。00:01:34 Asia/Tokyo单次Both/常规编译HTTP204，沿用不监控，最终结果unknown；未查本次run/jobs/logs/artifacts，不二次dispatch。回执纯文档补交test，main/d081cb4/版本保持，设备FK-PC01—11 NOT_RUN，备份保留。WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。
+
 2026-11-29 / STATE-20261129-010-r1：T010 active/T5。用户要求提交编译并明确选择恢复备份最新键盘；本地test已从d081cb4快进69819c0，再apply b726084，17文件与备份精确一致，index空。准备提交推送test与单次Both/常规编译，沿用不监控；main/d081cb4/版本保持。WORK-r1 / CE-20261129-T010-01，[任务](../docs/tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。
 
 2026-11-29 / STATE-20261129-006-r2：T006 complete/T8源码/V0，键盘首次/复位全宽贴底、高30%，两模式4档透明度同步上方菜单/手柄；手柄底部无空位进菜单，保留虚拟穿透及手动布局。唯一产品增量remote_keyboard.dart，T005其他产品和输入gate/send/生命周期未改；词法/import/diff通过。test/69819c0/index/版本保持，未提交/编译/设备，T004unknown不监控。WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-11-29-006-pc-keyboard-edge-opacity.md)。

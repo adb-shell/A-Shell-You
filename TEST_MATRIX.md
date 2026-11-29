@@ -1,5 +1,7 @@
 # OpenWorld Commercial Test Matrix
 
+2026-11-30 T010交付：T005/T006最新键盘源码从备份完整恢复、提交推送test/93d53b3；00:01:34 Asia/Tokyo单次Both/常规编译HTTP204。沿用不监控，V2结果unknown，FK-PC01—11仍NOT_RUN；恢复/静态检查不替代编译器或真机结果。[交付记录](docs/tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。
+
 2026-11-29 T006：默认两模式键盘全宽贴投屏底部、双模式透明度与上方菜单/手柄同步；底部无空间时缩放柄移入菜单，保留T005输入行为。V0通过、设备FK-PC11待验，未提交/编译。[贴边与透明度任务](docs/tasks/T-2026-11-29-006-pc-keyboard-edge-opacity.md)。
 
 2026-11-29 T005：键盘浮层提升至整个投屏工作区，虚拟可跨画面拖动/缩放；符号/123移入底行、中英键交给手机IME（实体仅ADB，虚拟穿透）。新增FK-PC10，更新04/05/09；源码/V0，未提交/编译/设备，不监控T004。[布局任务](docs/tasks/T-2026-11-29-005-pc-keyboard-layout.md)。

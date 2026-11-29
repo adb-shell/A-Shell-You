@@ -1,5 +1,7 @@
 # GitHub Actions 客户端编译
 
+2026-11-30 T010：test/93d53b3a3cb5341f871e51ebc1ee3f2325916505已提交推送，包含备份恢复的最新键盘布局/贴边/统一透明度；00:01:34 Asia/Tokyo单次Both/常规编译HTTP204。沿用不监控，未查run/jobs/logs/artifacts，最终结果unknown，无已核实本次run/产物链接；回执纯文档补交、不二次编排，main/版本/CI配置保持。[工作流入口](https://github.com/adb-shell/A-Shell-You/actions/workflows/Build-Clients-BT.yml) / [交付任务](tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。
+
 2026-11-29 T004：test/92d28a482b333edf31bb7e1a8b96808482afa8d8已提交推送；22:50:45 Asia/Tokyo单次Build-Clients-BT/Both/常规编译HTTP204。按要求不监控，未查run/jobs/logs/artifacts，最终结果unknown；无已核实的本批run或产物链接。回执纯文档补交、不二次编排，版本/CI配置保持。[工作流入口](https://github.com/adb-shell/A-Shell-You/actions/workflows/Build-Clients-BT.yml) / [交付任务](tasks/T-2026-11-29-004-pc-keyboard-redesign-build.md)。
 
 2026-11-29 T002：test/a1d4a645601f8ddbde4f2aaca532a60c4987c375已推送；21:54:52 Asia/Tokyo单次Both/常规编译，[run46264714068](https://github.com/adb-shell/A-Shell-You/actions/runs/46264714068)精确源码匹配，22:21:12全部SUCCESS。Android APK、Windows EXE/ZIP与build-info上传并核实源码/哈希/测试签名；成品至2026-12-13有效。版本/CI配置不变，设备验收未执行，回执纯文档不二次dispatch。[交付任务及下载](tasks/T-2026-11-29-002-pc-floating-keyboard-build.md)。

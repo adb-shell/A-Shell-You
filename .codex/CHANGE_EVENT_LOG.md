@@ -1,5 +1,9 @@
 # OpenWorld Change Event Log
 
+## CE-20261129-T010-02：93d53b3推送与双端编译受理
+
+2026-11-30：18文件精确stage、diff及30处新本地链接通过，提交93d53b3a3cb5341f871e51ebc1ee3f2325916505“完善悬浮键盘布局、贴边与透明度”，348增/119删，push test成功、远端/API完整SHA一致。2026-11-29 15:01:34 UTC / 11-30 00:01:34 Asia/Tokyo单次workflow394791509 Both/常规编译HTTP204，沿用不监控，不查run/jobs/logs/artifacts，最终结果unknown。T005/T006、Build/Debug/Actions/矩阵及全局记忆r2同步，纯Markdown回执补交、不二次编排；main/版本/设备保持，恢复备份保留，N/A — no decision delta。
+
 ## CE-20261129-T010-01：明确恢复最新键盘备份并提交编译
 
 本地d081cb4/云端test69819c0/最新键盘在stash的三套来源经用户明确选定“恢复备份中的最新键盘改动，提交并编译”。本地test快进69819c0并apply b726084（保留stash），15 tracked+2 new逐文件换行归一化后与备份相同；index空，diff检查通过。T010/STATE/WORK-r1建立，17源码文档及任务回执待提交推送，随后单次Both/常规编译，沿用不监控；main/版本/工作流保持。

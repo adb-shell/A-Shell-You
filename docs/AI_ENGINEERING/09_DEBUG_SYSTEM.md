@@ -1,5 +1,7 @@
 # OpenWorld 调试与验证体系 / Debug System
 
+2026-11-30 T010：test/93d53b3最新键盘布局/贴边/透明度源码已推送，00:01:34 Asia/Tokyo单次Both/常规编译HTTP204；沿用不监控，不查运行/日志/产物，V2结果unknown。恢复17文件与备份精确一致、diff/本地链接V0通过；FK-PC01—11仍NOT_RUN，旧构建不覆盖本批。[交付任务](../tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。
+
 2026-11-29 T004：test/92d28a4键盘重设计与纯数字布局已推送，单次Both/常规编译HTTP204；不监控、不查运行日志或产物，V2结果unknown。FK-PC01—09仍NOT_RUN，T002旧成功不能证明本批编译或UI通过。[交付任务](../tasks/T-2026-11-29-004-pc-keyboard-redesign-build.md)。
 
 2026-11-29 T002：悬浮键盘源码test/a1d4a64的Both/常规编译run46264714068精确head_sha，Android Native/APK与Windows EXE全部SUCCESS，V2 PASS；产物/哈希/临时测试签名核对完成。FK-PC01—08真机/隐私负例仍NOT_RUN，编译成功不证明焦点编辑、OEM注入或虚拟层穿透效果，见[交付任务](../tasks/T-2026-11-29-002-pc-floating-keyboard-build.md)。

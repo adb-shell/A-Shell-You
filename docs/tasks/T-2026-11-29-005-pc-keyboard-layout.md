@@ -1,5 +1,7 @@
 # T-2026-11-29-005 — PC悬浮键盘自由拖动与底行布局
 
+后续交付：2026-11-30 T010将本任务与T006从备份完整恢复，提交推送test/93d53b3a3cb5341f871e51ebc1ee3f2325916505；00:01:34 Asia/Tokyo单次Both/常规编译HTTP204，沿用不监控，最终结果unknown。[交付任务](T-2026-11-29-010-pc-keyboard-layout-build.md)。下方未提交/编译为源码阶段记录，设备仍待验。
+
 ## T0 / Metadata / Authority
 
 - 2026-11-29 Asia/Tokyo；Status complete / T8（源码/V0）；用户为Product owner，Codex负责Flutter/Rust/Android及输入安全审查，沿用openworld-flutter-engineer/openworld-master与相关领域规则，无子代理。

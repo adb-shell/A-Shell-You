@@ -1,5 +1,7 @@
 # T-2026-11-29-006 — 键盘默认贴边与统一透明度
 
+后续交付：2026-11-30 T010将本任务与T005从备份完整恢复，提交推送test/93d53b3a3cb5341f871e51ebc1ee3f2325916505；00:01:34 Asia/Tokyo单次Both/常规编译HTTP204，沿用不监控，最终结果unknown。[交付任务](T-2026-11-29-010-pc-keyboard-layout-build.md)。下方未提交/编译为源码阶段记录，设备仍待验。
+
 ## T0 / Metadata / Authority
 
 - 2026-11-29 Asia/Tokyo；complete / T8（源码/V0）；用户为Product owner，Codex / openworld-flutter-engineer负责实现与输入命中自审，无子代理，Release N/A（不构建）。

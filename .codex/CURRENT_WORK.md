@@ -1,15 +1,15 @@
 # OpenWorld Current Work Registry
 
 Schema Version：`1.0`
-Registry Revision：`WORK-20261129-010-r1`
-Last Updated：2026-11-29
-Active Task Count：1
+Registry Revision：`WORK-20261129-010-r2`
+Last Updated：2026-11-30
+Active Task Count：0
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-T-2026-11-29-010 / active T5 / Codex：用户明确选定恢复最新键盘备份、提交编译；本地test已快进69819c0并apply b726084，17文件完整恢复，准备提交推送与单次Both/常规编译，沿用不监控。main/版本保持。STATE-r1 / CE-20261129-T010-01，[任务](../docs/tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。
+无活动任务。T-2026-11-29-010恢复、提交推送及单次编译请求完成；源码test/93d53b3，沿用不监控，最终构建结果unknown。
 
 ## 2. Concurrent Session Rules
 
@@ -24,6 +24,8 @@ T-2026-11-29-010 / active T5 / Codex：用户明确选定恢复最新键盘备�
 `active / awaiting-confirmation / blocked / paused / handoff / stale-review-required / conflict / complete / cancelled / none`
 
 ## 4. Last Closed Task
+
+2026-11-30 / T-2026-11-29-010 / complete T8（Git与编排）：用户明确选定恢复备份中的最新键盘；17文件完整恢复，18文件提交推送test/93d53b3a3cb5341f871e51ebc1ee3f2325916505。00:01:34 Asia/Tokyo单次Both/常规编译HTTP204，沿用不监控、未查运行/产物，最终结果unknown。回执纯Markdown补交、不二次编排；main/d081cb4/版本保持，设备FK-PC01—11 NOT_RUN。STATE/WORK-r2 / CE-20261129-T010-01/02 / N/A — no decision delta，[任务](../docs/tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。
 
 2026-11-29 / T-2026-11-29-006 / complete T8源码/V0：默认两模式键盘100%画面宽、30%高且底边贴齐；手动布局保留，复位恢复贴边。实体/虚拟都可切30/55/80/100%不透明度，键帽/顶部菜单/手柄同一Opacity；底部无空位时缩放柄进菜单，手势期间不换挂载位置。仅remote_keyboard.dart产品增量，T005其他产品SHA及gate/send/生命周期一致；词法/import/diff通过，设备待验。未提交/编译/监控，HEAD/index/版本保持，STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-11-29-006-pc-keyboard-edge-opacity.md)。
 

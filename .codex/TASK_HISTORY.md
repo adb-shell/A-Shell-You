@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-11-30 / T-2026-11-29-010 / complete T8（Git与编排）：用户明确恢复备份最新键盘后提交编译；本地test快进69819c0、apply b726084并核对17文件，提交推送93d53b3。00:01:34 Asia/Tokyo单次Both/常规编译HTTP204，沿用不监控，最终结果unknown；回执纯文档补交，不二次dispatch。main/d081cb4/版本保持，设备FK-PC01—11 NOT_RUN，备份保留。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。
+
 2026-11-29 / T-2026-11-29-006 / complete T8源码/V0：按用户要求默认键盘全宽贴投屏底部，两模式透明度及上方菜单/手柄统一；30/55/80/100%不透明度，底部无空位手柄进菜单，原虚拟穿透和手动布局保留。仅1Dart产品增量，T005输入链和其他源码完整保留，V0词法/import/diff通过，FK-PC11待设备。未提交/编译，HEAD/index/版本保持，T004不监控。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-11-29-006-pc-keyboard-edge-opacity.md)。
 
 2026-11-29 / T-2026-11-29-005 / complete T8源码/V0：按用户要求虚拟键盘可拖出手机画面、跨投屏工作区；符号/123移入底行，中英在句号右侧，纯数字保留。用户确认中文由手机IME处理，ADB专用语言键/字母按键，单无障碍提示手机点选；虚拟布局键本地，其余穿透。4源码词法/import/diff/链接及输入链审查通过，未提交/编译/设备，test/69819c0/版本保持，不监控T004。STATE/WORK-r2 / CE-01/02 / N/A — no decision delta，[任务](../docs/tasks/T-2026-11-29-005-pc-keyboard-layout.md)。
