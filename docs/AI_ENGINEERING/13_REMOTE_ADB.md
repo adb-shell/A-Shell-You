@@ -65,6 +65,10 @@ Shell栏无鼠标悬浮小字提示，图标语义名称仍保留；按钮回调
 - 状态apiVersion=4、textInputSupported、clipboardSyncSupported用于协商；纯文本UTF-8≤16KiB、JSON≤32KiB，文本不拼入shell或落盘。显式输入队列4项，自动同步1在途+1最新待发、显式优先；ACK预算10秒。ACK表示服务处理消息，不保证目标输入框允许粘贴。
 - 尊重只读、剪贴板开关和原首次同步选项；按session/instance/epoch复查，关闭/断线/撤销清队列且不重放。accessibilityPasteRequests仅为PC Rust→Dart本地结果字段，无新peer字段或PC网络轮询。
 
+### PC悬浮键盘（2026-11-29 T001）
+
+Android普通远控窗口新增独立“悬浮键盘”按钮，提供实体/虚拟两种模式，不依赖原无障碍键盘设置菜单是否可用。实体字符通过原 `KeyEvent.seq`，删除/回车通过完整 `VK_BACK` / `VK_ENTER` press发送，PC不附带修饰键；已有Android路由优先ADB，无ADB才走无障碍。标题显示真实输入通道；Shell/ADB优先存在但touchReady未恢复时禁用实体键帽，不重复投递。仅ADB可用也可显示菜单和输入。发送返回只表示交给原链，不能证明目标App接受。纯提示的虚拟模式不发字符，依赖既有触摸处理。使用/几何见[媒体文档](14_ADB_MIRROR.md)，V0，未编译/设备验证。
+
 ## 状态同步与执行通道
 
 - Android `LocalAdbManager`保存共享状态，`instance`区分进程实例，`revision`随真实快照变化递增。配对、连接、任务数等变化经独立 `RemoteAdbNative.state` 推送；新订阅收到最近快照，不传播配对码、命令或输出。

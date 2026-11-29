@@ -1,5 +1,7 @@
 # OpenWorld AI Changelog
 
+2026-11-29 T001：完成PC工具栏悬浮键盘两模式、可拖动/独立缩放/3页/OpenWorld；实体复用原输入ADB优先，虚拟键帽穿透原触摸，不收集/保存内容。补Android当前输入焦点编辑与临时缓冲清理。6份源码V0词法/import/diff、输入/命中/几何/生命周期与新增链接检查通过；无analyze/测试/编译/设备，未暂存/提交/推送。test/d081cb4与版本不变，配套新PC/Android的FK-PC01—08待验。领域/矩阵/状态/历史/事件/记忆同步，STATE/WORK-r2、CE-01/02、complete T8仅源码/V0，N/A — no decision delta；Baseline/ADR/资产等reviewed-no-change。[任务](../docs/tasks/T-2026-11-29-001-pc-floating-keyboard.md)。
+
 2026-11-28 T001：按“修复ADB的包名问题”创建合并提交3c520c7，main/e3fd784完整合入test/a736146，无冲突、产品与test一致；test快进main并原子推送，两支本地远端同SHA、0/0。回执纯文档补交两支保持对齐，主工作区test等待工作；无版本变化、编译或监控，e1526fa结果unknown。STATE/WORK-20261128-001-r2 / CE-01/02 / complete T8，[任务](../docs/tasks/T-2026-11-28-001-adb-package-main-merge.md)。
 
 2026-11-27 / T002：T001源码已提交推送test/e1526fa，远端一致；23:21:49 Asia/Tokyo单次Both/常规编译HTTP204。按要求不监控、未查新运行，最终结果unknown。回执仅文档补交、不二次编排；main/版本保持，设备NOT_RUN。STATE/WORK-20261127-002-r2 / CE-01/02 / complete T8（Git与编排），[任务](../docs/tasks/T-2026-11-27-002-adb-package-build.md)。

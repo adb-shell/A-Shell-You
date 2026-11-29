@@ -21,6 +21,7 @@ import '../../models/zego_voice_call_model.dart';
 import '../../common/shared_state.dart';
 import '../../utils/image.dart';
 import '../widgets/remote_toolbar.dart';
+import '../widgets/remote_keyboard.dart';
 import '../widgets/kb_layout_type_chooser.dart';
 import '../widgets/tabbar_widget.dart';
 import '../adb/remote_adb_session_state.dart';
@@ -109,6 +110,7 @@ class _RemotePageState extends State<RemotePage>
   late FFI _ffi;
   late final RemoteAdbSessionState _remoteAdbState;
   late final RemoteAdbMirror _remoteAdbMirror;
+  late final RemoteKeyboardController _remoteKeyboard;
 
   SessionID get sessionId => _ffi.sessionId;
 
@@ -128,6 +130,7 @@ class _RemotePageState extends State<RemotePage>
     _ffi = FFI(widget.sessionId);
     _remoteAdbState = RemoteAdbSessionState(_ffi.sessionId);
     _remoteAdbMirror = RemoteAdbMirror(_ffi, sessionState: _remoteAdbState);
+    _remoteKeyboard = RemoteKeyboardController(_ffi, _remoteAdbMirror, _remoteAdbState);
     _remoteAdbMirror.hasFrame.addListener(_onAdbFrameAvailability);
     _ffi.zegoVoiceCallModel.addListener(_handleZegoVoiceCallPanelState);
     Get.put<FFI>(_ffi, tag: widget.id);
@@ -191,6 +194,7 @@ class _RemotePageState extends State<RemotePage>
   @override
   void onWindowBlur() {
     super.onWindowBlur();
+    _remoteKeyboard.setWindowFocused(false);
     // On windows, we use `focus` way to handle keyboard better.
     // Now on Linux, there's some rdev issues which will break the input.
     // We disable the `focus` way for non-Windows temporarily.
@@ -206,6 +210,7 @@ class _RemotePageState extends State<RemotePage>
   @override
   void onWindowFocus() {
     super.onWindowFocus();
+    _remoteKeyboard.setWindowFocused(true);
     // See [onWindowBlur].
     if (isWindows) {
       _isWindowBlur = false;
@@ -216,6 +221,7 @@ class _RemotePageState extends State<RemotePage>
   @override
   void onWindowRestore() {
     super.onWindowRestore();
+    _remoteKeyboard.setWindowFocused(true);
     // On windows, we use `onWindowRestore` way to handle window restore from
     // a minimized state.
     if (isWindows) {
@@ -230,6 +236,7 @@ class _RemotePageState extends State<RemotePage>
   @override
   void onWindowMaximize() {
     super.onWindowMaximize();
+    _remoteKeyboard.setWindowFocused(true);
     if (!isLinux) {
       WakelockPlus.enable();
     }
@@ -238,6 +245,7 @@ class _RemotePageState extends State<RemotePage>
   @override
   void onWindowMinimize() {
     super.onWindowMinimize();
+    _remoteKeyboard.setWindowFocused(false);
     if (!isLinux) {
       WakelockPlus.disable();
     }
@@ -278,6 +286,7 @@ class _RemotePageState extends State<RemotePage>
     _ffi.zegoVoiceCallModel.removeListener(_handleZegoVoiceCallPanelState);
     _zegoVoicePanelEdgeOffset.dispose();
     _rawKeyFocusNode.dispose();
+    _remoteKeyboard.dispose();
     _remoteAdbState.dispose();
     _remoteAdbMirror.hasFrame.removeListener(_onAdbFrameAvailability);
     _remoteAdbMirror.dispose();
@@ -371,7 +380,8 @@ class _RemotePageState extends State<RemotePage>
                   },
                   inputModel: _ffi.inputModel,
                   child: !isWeb && _ffi.connType == ConnType.defaultConn && _ffi.ffiModel.isPeerAndroid
-                      ? RemoteDisplayLayout(ffi: _ffi, mirror: _remoteAdbMirror, ordinary: getBodyForDesktop(context),
+                      ? RemoteDisplayLayout(ffi: _ffi, mirror: _remoteAdbMirror, keyboard: _remoteKeyboard,
+                          ordinary: getBodyForDesktop(context),
                           onAdbFocusRequested: () {
                             _isWindowBlur = false;
                             if (!_rawKeyFocusNode.hasFocus) _rawKeyFocusNode.requestFocus();
@@ -885,6 +895,7 @@ class _RemotePageState extends State<RemotePage>
           ChangeNotifierProvider.value(value: _ffi.canvasModel),
           ChangeNotifierProvider.value(value: _ffi.recordingModel),
           ChangeNotifierProvider.value(value: _remoteAdbState),
+          ChangeNotifierProvider.value(value: _remoteKeyboard),
         ], child: buildBody(context)));
   }
 

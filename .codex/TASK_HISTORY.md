@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-11-29 / T-2026-11-29-001 / complete T8（源码/V0）：按用户明确方案实现PC投屏悬浮键盘，实体ADB优先/无障碍兜底、虚拟点击穿透，两模式独立宽高/拖动/数字字母符号/OpenWorld，无输入采集或保存。5Dart（含1新增）+1Kotlin，普通/ADB几何复用、事件不双发、不可控/失焦/断线清待发，Android当前焦点编辑及临时缓冲清理。词法/import/diff与静态命中/链路/生命周期、新增链接检查完成；FK-PC01—08运行NOT_RUN，未analyze/测试/编译/暂存/提交/推送。test/d081cb4保持，工作区留待审阅。02/03/04/10/13/14/矩阵与全局记忆同步；STATE/WORK-r2 / CE-01/02 / N/A — no decision delta。[任务](../docs/tasks/T-2026-11-29-001-pc-floating-keyboard.md)。
+
 2026-11-28 / T-2026-11-28-001 / complete T8：用户要求合main、推送并指定说明“修复ADB的包名问题”，完成后回test等待。现有main工作区no-ff合入test/a736146，生成3c520c71c484a5e4e7ebdfc8f85286b600ade8de，parents e3fd784/a736146；无冲突，非Markdown产品tree与test一致。主工作区test快进main、原子推送两支成功，远端同3c520c7、0/0且clean。回执Markdown补交后两支保持相同SHA，主工作区test；无编译/监控/版本/发布。STATE/WORK-20261128-001-r2 / CE-01/02，相关决策/基线/资产与验证结论保持。[任务](../docs/tasks/T-2026-11-28-001-adb-package-main-merge.md)。
 
 2026-11-27 / T-2026-11-27-002 / complete T8：按用户“提交并推送，然后执行双编译”，T001既有改动及交付任务提交e1526fa2a6fa2b688d965bb56ba6b422f5ac9a07、push origin/test并核实远端一致。28文件403增/63删，精确范围/diff/22链接检查通过。23:21:49 Asia/Tokyo单次Build-Clients-BT/Both/常规编译HTTP204，沿用不监控，未查询run/jobs/logs/artifacts，最终结果unknown。回执文档补交、不二次编排；main/版本保持、设备待验。STATE/WORK-20261127-002-r2 / CE-01/02，[任务](../docs/tasks/T-2026-11-27-002-adb-package-build.md)。

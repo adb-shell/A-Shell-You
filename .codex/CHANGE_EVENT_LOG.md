@@ -1,5 +1,17 @@
 # OpenWorld Change Event Log
 
+## CE-20261129-T002-01：悬浮键盘Git交付与双编译启动
+
+最新用户“提交并编译”授权提交当前T001源码，并推送test供既有CI获取；20份改动与上轮一致，index空，main/test远端同d081cb4，无hooks/并行任务。审查Build-Clients-BT手动Both/常规编译及测试签名/Artifacts边界，不合main/改版本/生产发布。建立T002与STATE/WORK-r1，待提交及单次dispatch；当前允许核实构建结果，历史不监控指令不自动继承。
+
+## CE-20261129-T001-02：PC悬浮键盘源码与V0交付
+
+新增remote_keyboard.dart，接入RemotePage/toolbar/双画面，提取ADB共用图像矩形；Android当前输入焦点删除/回车与临时缓冲清理。实体原KeyEvent/seq、ADB优先，控制恢复不双发；虚拟IgnorePointer，标题/尺寸区不透传，布局内存化，旋转需重新对齐。窗口/会话/只读/暂停清待发、不保存输入。6源码词法/相对import、diff、链路/生命周期与新增链接V0核对；修正初扫发现的多余闭合括号。02/03/04/10/13/14、矩阵及全局状态/历史/记忆同步；STATE/WORK-r2，T8 complete仅源码/V0。test/d081cb4未变，未暂存/提交/编译/设备，FK-PC01—08 NOT_RUN，N/A — no decision delta。
+
+## CE-20261129-T001-01：PC投屏悬浮键盘实施启动
+
+用户明确授权按只读分析方案实现代码及静态检查，不提交或编译。test/d081cb4 clean、无活动任务；建立T-2026-11-29-001与STATE/WORK-r1、active/T5。两模式共用PC界面，实体复用KeyEvent/seq及Android ADB优先，虚拟IgnorePointer，独立会话/真实图像几何；补当前输入焦点与临时缓冲边界。不恢复已撤销Android应用内键盘，不复制逆向样本资源，无新增权限/协议/依赖。
+
 ## CE-20261128-T001-02：main合并推送与test对齐回执
 
 main/e3fd784完整合入test/a736146，no-ff无冲突，产品tree与test来源一致；新增合并提交3c520c71c484a5e4e7ebdfc8f85286b600ade8de，标题“修复ADB的包名问题”，parents e3fd784/a736146。主工作区test快进main并git push --atomic origin main test成功；ls-remote两支同3c520c7、本地0/0、完整tree一致、两工作区clean。

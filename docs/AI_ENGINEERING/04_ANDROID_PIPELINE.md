@@ -1,5 +1,7 @@
 # OpenWorld Android 完整链路 / Android Pipeline
 
+2026-11-29 T001：PC浮层复用原KeyEvent/seq，不新增Android悬浮窗口、权限或JNI。`nZW99cdXQ0COhB2o.sendFocusedEditingKey` 将无Ctrl/Alt/Meta的删除/回车限定到当前输入连接或 `FOCUS_INPUT` 可编辑节点；不遍历其他候选节点。33+优先当前AccessibilityInputConnection；节点fallback只在DOWN计算一次，30+回车在节点提供时使用 `ACTION_IME_ENTER`，其他情况沿用编辑模拟。`trySendKeyEvent` 在finally清空临时EditText，已有seq选区替换路径保持。旧系统/自绘编辑器可能拒绝编辑或无法执行IME确认，需FK-PC02/03真机；本轮V0、未构建。[任务](../tasks/T-2026-11-29-001-pc-floating-keyboard.md)。
+
 2026-11-07 T004：Android Rust在认证后的普通远控连接之间实施开发者画面优先；暂停普通帧/截图/ADB输出和盲输入，保留连接、设备状态与ZEGO。策略不更改Kotlin/JNI采集入口，不停止MediaProjection、不自动申请权限；最后开发者离开后只刷新既有正常源/等待ADB关键帧。实际控制流与异常清理见[协议](06_NETWORK_PROTOCOL.md)、[ADR-0028](../ADR/0028-developer-screen-priority.md)。V0，双端/真机待验；下文为历史沿革。
 
 2026-11-07当前身份：开放世界 / OpenWorld / openworld / com.openworld.me。原功能合同保持，ADB及构建引用同步；实施起点为main/7361d39，已交付test；准确源码SHA、编译run与验收结果以本次迁移回执为准。见[本次迁移](OPENWORLD_IDENTITY_MIGRATION_2026-11-07.md)。下文旧日期记录为功能沿革，产品术语/路径按当前名称映射；冻结原文以对应Task/Baseline为准。

@@ -1,5 +1,11 @@
 # OpenWorld 安全模型 / Security Model
 
+## 2026-11-29：PC悬浮键盘输入边界
+
+新增组件只发送用户主动点选的当次字符/编辑键；不读取目标字段回传PC、不保存输入历史/布局、不记录内容或使用剪贴板，不新增端点/权限/协议字段。内存待发队列上限32，关闭、失焦、只读、暂停、断线及销毁取消待发；已交给原传输的事件不能撤回，超时不自动重试或跨通道重发。原Android低版本无障碍编辑仍需临时读取当前焦点文本计算选区，临时EditText在finally清空；不作为采集结果上传/持久化。
+
+实体按键与浮层控制区域拦截本地pointer，虚拟键帽IgnorePointer只让原触摸链处理一次。ADB已接管但未ready时暂停实体发送；无ADB才检查真实且未过期的无障碍状态。PC gate不替代端点授权，既有Android输入permission缺口不因本功能消除。独立实现，无逆向样本代码/资源；V0自审完成，FK-PC01—08运行/隐私负例NOT_RUN。见[任务](../tasks/T-2026-11-29-001-pc-floating-keyboard.md)。
+
 2026-11-21 T002：恢复仍须INFO/真实UID探测通过才connected；暂时查询失败拒绝本次执行但不销毁daemon，确认安装变化才退出。新增App lease仅shell/root能查询，核对generation及实际ready；lease存活不替代授权，明确拒绝停止服务。STOP只需原完整owner UID，不依赖PackageManager查询；它只减少权限。单维护线程合并事件，验证线程/队列有界、失败退避；无互相拉起进程、force-stop绕过、自动adbd激活或用户命令重放。V0自审，ADB-P13—P18负例NOT_RUN，详见[合同](16_EMBEDDED_ADB.md)。
 
 ## 2026-11-21：本应用专属 Shell 服务

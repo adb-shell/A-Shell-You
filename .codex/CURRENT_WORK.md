@@ -1,15 +1,15 @@
 # OpenWorld Current Work Registry
 
 Schema Version：`1.0`
-Registry Revision：`WORK-20261128-001-r2`
-Last Updated：2026-11-28
-Active Task Count：0
+Registry Revision：`WORK-20261129-002-r1`
+Last Updated：2026-11-29
+Active Task Count：1
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-none。T-2026-11-28-001已完成“修复ADB的包名问题”合并推送，main/test同步对齐；回执纯文档补交两支，主工作区保留test等待工作。无编译/监控。
+T-2026-11-29-002 / active / T5：按当前“提交并编译”交付T001的20文件，在test提交推送并执行Both/常规编译；初始d081cb4、index空、远端main/test同SHA。当前无停止监控指令，核实准确源SHA及实际结果；不合main/改版本/生产发布/设备。STATE/WORK-20261129-002-r1 / CE-20261129-T002-01，[任务](../docs/tasks/T-2026-11-29-002-pc-floating-keyboard-build.md)。
 
 ## 2. Concurrent Session Rules
 
@@ -24,6 +24,8 @@ none。T-2026-11-28-001已完成“修复ADB的包名问题”合并推送，mai
 `active / awaiting-confirmation / blocked / paused / handoff / stale-review-required / conflict / complete / cancelled / none`
 
 ## 4. Last Closed Task
+
+2026-11-29 / T-2026-11-29-001 / complete T8（源码/V0）：PC Android投屏工具栏两模式键盘完成，实体ADB优先/无障碍兜底、虚拟键帽穿透，数字/字母/符号、OpenWorld、拖动/独立宽高/锁定/复位。6源码含新增remote_keyboard.dart，补Android当前焦点编辑和临时缓冲清理，无输入采集/保存；词法/import/diff、命中/几何/调用链/生命周期及新增链接V0核对。02/03/04/10/13/14、矩阵与全局记忆已同步。test/d081cb4保持，未暂存/提交/推送/编译/设备，FK-PC01—08 NOT_RUN。STATE/WORK-r2 / CE-20261129-T001-01/02 / N/A — no decision delta，[任务](../docs/tasks/T-2026-11-29-001-pc-floating-keyboard.md)。
 
 2026-11-28 / T-2026-11-28-001 / complete T8：main/e3fd784完整合入test/a736146，no-ff提交3c520c7，说明“修复ADB的包名问题”；无冲突，产品tree与test输入一致。test快进main并原子push两支，远端同3c520c7、本地0/0、两工作区clean；回执仅Markdown补交两支并保持对齐，主工作区test。版本不变，不编译/监控；STATE/WORK-20261128-001-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-11-28-001-adb-package-main-merge.md)。
 

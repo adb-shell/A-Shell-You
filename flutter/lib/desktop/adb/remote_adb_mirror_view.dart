@@ -5,7 +5,22 @@ import 'package:flutter/material.dart';
 import '../../common.dart' show isWindows;
 import '../../consts.dart';
 import '../../models/platform_model.dart' show bind;
+import '../../models/model.dart' show CanvasModel;
 import 'remote_adb_mirror.dart';
+
+/// Shared by frame painting/touch mapping and the PC keyboard's visual anchor.
+Rect adbImageRect(Size box, int sourceWidth, int sourceHeight,
+    bool physicalGeometry, CanvasModel canvas, Alignment alignment) {
+  if (sourceWidth <= 0 || sourceHeight <= 0 || box.isEmpty) return Rect.zero;
+  final divisor = math.max(1, sourceWidth ~/ 350);
+  final captureScale = physicalGeometry ? 1.0 / divisor : 1.0;
+  final width = sourceWidth * captureScale;
+  final height = sourceHeight * captureScale;
+  final adaptive = canvas.viewStyle.style == kRemoteViewStyleAdaptive;
+  final scale = adaptive ? math.min(box.width / width, box.height / height) *
+      (canvas.viewStyle.scale > 0 ? canvas.scale / canvas.viewStyle.scale : 1.0) : canvas.scale;
+  return alignment.inscribe(Size(width * scale, height * scale), Offset.zero & box);
+}
 
 /// Inline ADB surface. Its pointer events never enter the ordinary image canvas.
 class RemoteAdbMirrorView extends StatelessWidget {
@@ -71,18 +86,9 @@ class _AdbFrameState extends State<_AdbFrame> {
   DateTime _lastMove = DateTime.fromMillisecondsSinceEpoch(0);
 
   Rect _imageRect() {
-    if (_image == null || _sourceWidth <= 0 || _sourceHeight <= 0 || _box.isEmpty) return Rect.zero;
-    // Match ordinary capture dimensions, then the ordinary canvas's selected view scale.
-    final divisor = math.max(1, _sourceWidth ~/ 350);
-    final captureScale = _physicalGeometry
-        ? 1.0 / divisor : 1.0;
-    final width = _sourceWidth * captureScale;
-    final height = _sourceHeight * captureScale;
-    final canvas = widget.mirror.ffi.canvasModel;
-    final adaptive = canvas.viewStyle.style == kRemoteViewStyleAdaptive;
-    final scale = adaptive ? math.min(_box.width / width, _box.height / height) *
-        (canvas.viewStyle.scale > 0 ? canvas.scale / canvas.viewStyle.scale : 1.0) : canvas.scale;
-    return widget.alignment.inscribe(Size(width * scale, height * scale), Offset.zero & _box);
+    if (_image == null) return Rect.zero;
+    return adbImageRect(_box, _sourceWidth, _sourceHeight, _physicalGeometry,
+        widget.mirror.ffi.canvasModel, widget.alignment);
   }
 
   void _touch(int action, Offset local) {

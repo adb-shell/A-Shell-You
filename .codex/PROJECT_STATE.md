@@ -1,5 +1,11 @@
 # OpenWorld Project State
 
+2026-11-29 / STATE-20261129-002-r1：T002 active/T5。用户明确要求提交并编译，接续T001源码；test/d081cb4上20文件均属本任务，index空，远端main/test同SHA。准备提交推送test并单次Build-Clients-BT/Both/常规编译，当前无不监控限制；main/版本保持，设备不执行。WORK-r1 / CE-20261129-T002-01，[交付任务](../docs/tasks/T-2026-11-29-002-pc-floating-keyboard-build.md)。下方为源码阶段时点。
+
+2026-11-29 / STATE-20261129-001-r2：T001 complete/T8（源码/V0）。PC Android投屏工具栏新增悬浮键盘：实体ADB优先/无障碍兜底，虚拟键帽穿透，两模式拖动/独立宽高/3页和OpenWorld标识；不保存输入，有限待发取消不重放。Android删除/回车限当前焦点并清理临时编辑缓冲。6份源码词法/相对import、diff、调用链/命中/生命周期及新增链接V0通过；FK-PC01—08、analyze/构建/设备NOT_RUN。test/d081cb4保持，工作区未提交/暂存；版本/协议/生成桥不变。WORK-r2 / CE-20261129-T001-01/02 / N/A — no decision delta，[任务](../docs/tasks/T-2026-11-29-001-pc-floating-keyboard.md)。下方r1为启动时点。
+
+2026-11-29 / STATE-20261129-001-r1：T001 active/T5，test/d081cb4 clean起点。用户明确批准PC投屏悬浮键盘两模式、ADB优先/无障碍兜底、点击穿透、拖动缩放和无输入采集/保存；C2/V0，不提交/编译。Flutter主体及Android当前焦点兼容调整，协议/JNI/版本不变。WORK-20261129-001-r1 / CE-20261129-T001-01，[任务](../docs/tasks/T-2026-11-29-001-pc-floating-keyboard.md)。
+
 2026-11-28 / STATE-20261128-001-r2：T001 complete/T8。main/e3fd784合入test/a736146，no-ff提交3c520c71c484a5e4e7ebdfc8f85286b600ade8de，说明“修复ADB的包名问题”。test快进对齐并原子推送两支；首轮远端main/test同3c520c7、本地0/0、完整tree一致、两工作区clean。回执仅Markdown补交并保持两支同SHA，主工作区test等待工作。无版本/产品增改，不触发或监控CI，e1526fa编译结果unknown。CE-20261128-T001-01/02 / [任务](../docs/tasks/T-2026-11-28-001-adb-package-main-merge.md)。
 
 2026-11-27 / STATE-20261127-002-r2：T001改包/切网取消修复已提交推送test/e1526fa2a6fa2b688d965bb56ba6b422f5ac9a07，远端SHA一致；23:21:49 Asia/Tokyo单次Build-Clients-BT/Both/常规编译HTTP204。按要求不监控、未查询新运行，最终结果unknown；回执仅文档补交、不二次编排。T002 complete/T8仅Git交付与编排请求，main/e3fd784、版本保持，设备NOT_RUN。CE-20261127-T002-01/02 / [任务](../docs/tasks/T-2026-11-27-002-adb-package-build.md)。

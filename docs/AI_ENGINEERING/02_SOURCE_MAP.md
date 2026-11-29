@@ -124,6 +124,7 @@ ADB模块位于localadb：AdbVideoCapture/AdbVideoSurface负责GPU视频，AdbSc
 | `flutter/lib/mobile/pages/` | server、connection、remote、file；Android 非 outgoing-only 主页装载 ServerPage 和右侧 LocalAdbPage |
 | `flutter/lib/mobile/adb/` | 独立本机ADB页面和bridge，见12_LOCAL_ADB.md |
 | `flutter/lib/desktop/adb/`、`src/remote_adb.rs` | PC ADB菜单/controller、Shell栏/session state、专用请求/回执与独立JNI，见13_REMOTE_ADB.md |
+| `flutter/lib/desktop/widgets/remote_keyboard.dart` | PRIMARY / PC悬浮键盘controller与视图；RemotePage所有，工具栏入口，RemoteDisplayLayout叠层；实体KeyEvent/seq、虚拟IgnorePointer，无输入历史，见14_ADB_MIRROR.md（2026-11-29 T001，V0） |
 | `flutter/lib/common/widgets/` | dialog、overlay、input、peer cards |
 | `flutter/lib/native/`, `utils/` | platform/FFI utilities |
 | `flutter/lib/web/` | web bridge；多处 TODO/DORMANT |
