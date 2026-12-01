@@ -1,5 +1,11 @@
 # OpenWorld Project State
 
+2026-12-02 / STATE-20261202-006-r1：T006 active/T5，用户要求提交并编译验证页布局调整；test/c93a098、14份T005改动/index空、无活动任务。精确commit/push test与单次Both/常规编译，沿用不监控，main/d081cb4及版本/工作流保持。WORK-r1 / CE-20261202-T006-01，[任务](../docs/tasks/T-2026-12-02-006-identity-spacing-build.md)。
+
+2026-12-02 / STATE-20261202-005-r2：T005 complete/T8（源码/V0）。验证页框下三行说明移除，副标题与六格通过padding30→54dp整体下移24dp，内间距/标题/X/键盘保持；输入/回传/清理与无FLAG_SECURE未改。精确源码差异/diff/新链接V0通过，IDV-15设备待验；14文件（1Java+13Markdown）留test/c93a098工作区/index空，main/d081cb4及版本保持，无提交/编译/设备/监控。WORK-r2 / CE-01/02 / ADR-0031、D-039，[任务](../docs/tasks/T-2026-12-02-005-identity-page-spacing.md)。下方r1为实施前观察。
+
+2026-12-02 / STATE-20261202-005-r1：T005 active/T5，用户要求移除验证页输入框下方三行文字、副标题/六格稍向下移；计划顶部padding30→54dp、保留内间距与键盘/关闭。起点test/c93a098 clean/index空、无活动任务；C2/V0，main/版本保持，不提交/编译/设备/监控。WORK-r1 / CE-20261202-T005-01，[任务](../docs/tasks/T-2026-12-02-005-identity-page-spacing.md)。
+
 2026-12-02 / STATE-20261202-004-r2：T004 complete/T8（Git交付与编排受理）。黑屏修复15文件已提交推送test/fdd2ebbf90ec403ac0f13a8f47b8b9634842ab85“修复验证界面导致PC黑屏的问题”；暂存集合/Java两行删除/diff/23处新链接通过。01:04:59 Asia/Tokyo单次Both/常规编译HTTP204，触发前ref完整SHA同源、clean；按要求不监控，V2unknown，IDV-01/02/08/14设备待验。回执纯Markdown补交、不二次编排，main/d081cb4/版本/工作流保持。WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-02-004-identity-capture-build.md)。
 
 2026-12-02 / STATE-20261202-004-r1：T004 active/T5，用户明确授权验证页黑屏修复commit/push test及一次Both/常规编译，不监控。起点test/0a92a66、14份T003成果/index空、无活动任务；仅Git交付/编排，main/d081cb4与版本/工作流保持。WORK-r1 / CE-20261202-T004-01，[任务](../docs/tasks/T-2026-12-02-004-identity-capture-build.md)。

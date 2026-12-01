@@ -1,15 +1,15 @@
 # OpenWorld Current Work Registry
 
 Schema Version：`1.0`
-Registry Revision：`WORK-20261202-004-r2`
+Registry Revision：`WORK-20261202-006-r1`
 Last Updated：2026-12-02
-Active Task Count：0
+Active Task Count：1
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-None。T-2026-12-02-004已完成黑屏修复Git交付与双端编译请求受理；按要求不监控，最终构建/设备结果未知。
+T-2026-12-02-006 / active T5 / Release：用户要求提交并编译T005，承接test推送与双端常规编译，沿用不监控。起点test/c93a098、14份T005成果/index空；main/版本/工作流保持。STATE-r1 / CE-20261202-T006-01，[任务](../docs/tasks/T-2026-12-02-006-identity-spacing-build.md)。
 
 ## 2. Concurrent Session Rules
 
@@ -24,6 +24,8 @@ None。T-2026-12-02-004已完成黑屏修复Git交付与双端编译请求受理
 `active / awaiting-confirmation / blocked / paused / handoff / stale-review-required / conflict / complete / cancelled / none`
 
 ## 4. Last Closed Task
+
+2026-12-02 / T-2026-12-02-005 / complete T8（源码/V0）：移除验证页六格下三行说明，内容顶部padding30→54dp，副标题/六格整体下移24dp且内间距32dp保持。标题/X/键盘、输入/回传/清理与黑屏修复不变；精确源码差异/diff/新链接V0通过，IDV-15及关联用例NOT_RUN。14文件（1Java+13Markdown）留test/c93a098工作区/index空，main/版本保持，无提交/编译/设备/监控。STATE/WORK-r2 / CE-01/02 / ADR-0031、D-039，[任务](../docs/tasks/T-2026-12-02-005-identity-page-spacing.md)。
 
 2026-12-02 / T-2026-12-02-004 / complete T8（Git与编排）：15文件提交推送test/fdd2ebbf90ec403ac0f13a8f47b8b9634842ab85“修复验证界面导致PC黑屏的问题”，暂存集合/两行Java差异/diff/23处新链接通过。01:04:59 Asia/Tokyo单次Both/常规编译HTTP204，触发前ref同源；不监控，未查运行/日志/产物，V2unknown，IDV-01/02/08/14待验。纯Markdown回执补交不二次编排，main/版本保持。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-004-identity-capture-build.md)。
 

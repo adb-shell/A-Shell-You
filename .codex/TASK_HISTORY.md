@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-02 / T-2026-12-02-005 / complete T8（源码/V0）：用户要求移除验证页输入框下三行文字、下移副标题/框；删除说明块并增加24dp顶部留白，内间距32dp保持。产品仅Java2增/8删，原输入/关闭/投屏逻辑保全；精确差异/diff/新链接V0通过，IDV-15设备待验。14文件留test/c93a098工作区/index空，main/版本保持，未提交/编译/设备/监控。STATE/WORK-r2 / CE-01/02 / D-039、ADR-0031，[任务](../docs/tasks/T-2026-12-02-005-identity-page-spacing.md)。
+
 2026-12-02 / T-2026-12-02-004 / complete T8（Git与编排）：用户明确提交推送test、双编译、不监控；15文件已提交推送fdd2ebb“修复验证界面导致PC黑屏的问题”。01:04:59 Asia/Tokyo单次Both/常规编译HTTP204，触发前ref同源；未查run/jobs/logs/artifacts，最终unknown、设备待验。回执纯Markdown补交，不二次触发，main/版本保持；STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-004-identity-capture-build.md)。
 
 2026-12-02 / T-2026-12-02-003 / complete T8（源码/V0）：用户要求移除验证输入导致PC黑屏的限制，删除Activity的FLAG_SECURE与导入，三种启动方式均使用此页。保持六位掩码/回传/关闭，精确源码差异/identity范围/diff/新链接V0通过；IDV-14/01/02/08设备NOT_RUN。14文件（1Java+13Markdown）在test/0a92a66工作区，index/main/版本保持；未提交/编译/设备/监控。STATE/WORK-r2 / CE-01/02 / ADR-0031、D-039，[任务](../docs/tasks/T-2026-12-02-003-identity-capture-visible.md)。

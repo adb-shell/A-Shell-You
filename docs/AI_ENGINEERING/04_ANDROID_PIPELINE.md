@@ -1,5 +1,7 @@
 # OpenWorld Android 完整链路 / Android Pipeline
 
+2026-12-02 T005：IdentityVerificationActivity移除六格下三行说明TextView，内容顶部padding30→54dp，副标题与六格下移24dp、内间距32dp保持；原ScrollView/X/数字键盘、输入/回传/清理和无FLAG_SECURE保持。只改本页文案/布局；[任务](../tasks/T-2026-12-02-005-identity-page-spacing.md)，设备显示待验。
+
 2026-12-02 T003：移除IdentityVerificationActivity主动添加的FLAG_SECURE及导入，三种拉起方式共用的验证页允许已有投屏采集；六格掩码/满位回传/取消清理保持，不改MediaProjection、ADB媒体或任何服务生命周期。覆盖下方历史FLAG_SECURE描述；[任务](../tasks/T-2026-12-02-003-identity-capture-visible.md)，正式构建/设备待验。
 
 2026-12-02 T001：验证manager接入normal / 运行中的AccessibilityService / 已激活Binder执行固定am start本应用入口；当前ActivityInfo/package/UID/user核验，主Activity只消费当前adb lease token并在resume后显示私有页。命令8秒取消，非普通模式10秒无onResume则失败；锁屏拒绝、取消不重开，不启用权限/不配对。原白色六格页保持，详见[会话验证码](17_IDENTITY_VERIFICATION.md)，源码/V0，设备NOT_RUN。

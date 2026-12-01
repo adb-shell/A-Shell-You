@@ -1,5 +1,17 @@
 # OpenWorld Change Event Log
 
+## CE-20261202-T006-01：验证页布局提交与双端编译授权
+
+2026-12-02：用户要求提交并编译，承接test推送与Android/PC双端范围，沿用不监控。起点test/c93a098、14份T005成果/index空，无并行任务；精确stage/commit/push与单次Both/常规编译，main/版本/工作流保持。受理后不查运行/日志/产物、不重试/取消；STATE/WORK-r1，[任务](../docs/tasks/T-2026-12-02-006-identity-spacing-build.md)。
+
+## CE-20261202-T005-02：验证页说明移除与间距V0
+
+2026-12-02：Activity删除六格下说明TextView块、内容顶部padding30→54dp及注释同步；产品精确2增/8删，其余原文保持，包含32dp内间距、键盘、输入/回传/清理和无FLAG_SECURE。diff/新增链接/14文件范围V0通过，正式显示IDV-15待验。17/04/10、ADR/D-039、矩阵及全局记忆同步STATE/WORK-r2；test/c93a098工作区/index空，main/版本保持，未提交/编译/设备/监控。[任务](../docs/tasks/T-2026-12-02-005-identity-page-spacing.md)。
+
+## CE-20261202-T005-01：验证页文案与间距调整授权
+
+2026-12-02：用户明确移除密码框下三行文字、下移副标题和框。起点test/c93a098 clean/index空、无活动任务；仅C2 Activity文案/布局与C1必要文档，保留输入/回传、黑屏修复、三种启动。不提交/编译/设备/监控；STATE/WORK-r1，[任务](../docs/tasks/T-2026-12-02-005-identity-page-spacing.md)。
+
 ## CE-20261202-T004-02：黑屏修复推送与双端编译受理
 
 2026-12-02：15文件精确stage，暂存集合/Java两行删除/diff/23处新链接通过；提交fdd2ebbf90ec403ac0f13a8f47b8b9634842ab85（134增/9删）并push test。触发前GitHub ref完整SHA同源、clean，workflow394791509 path/active核对。01:04:59 Asia/Tokyo / 2026-12-01 16:04:59 UTC单次Both/常规编译POST HTTP204；按要求不监控，不查run/jobs/logs/artifacts、不重试/取消，最终unknown。STATE/WORK-r2及交付文档同步，回执纯Markdown补交不二次编排；main/版本保持，D-039/ADR/Baseline/资产无新增变化。[任务](../docs/tasks/T-2026-12-02-004-identity-capture-build.md)。

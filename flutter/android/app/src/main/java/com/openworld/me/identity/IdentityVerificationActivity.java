@@ -77,14 +77,14 @@ public final class IdentityVerificationActivity extends Activity {
         header.addView(close, new FrameLayout.LayoutParams(dp(56), -1, Gravity.START));
         root.addView(header, new LinearLayout.LayoutParams(-1, dp(64)));
 
-        // Scroll the explanatory area on small/landscape/font-scaled screens; keep
+        // Scroll the verification content on small/landscape/font-scaled screens; keep
         // the dismiss button and the keypad reachable without an IME.
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
         content.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
-        content.setPadding(dp(24), dp(30), dp(24), dp(20));
+        content.setPadding(dp(24), dp(54), dp(24), dp(20));
         TextView subtitle = text("请输入验证码，以验证身份。", 21);
         content.addView(subtitle, new LinearLayout.LayoutParams(-1, -2));
         LinearLayout boxes = new LinearLayout(this);
@@ -103,12 +103,6 @@ public final class IdentityVerificationActivity extends Activity {
             boxes.addView(cell, p);
             cells[i] = cell;
         }
-        TextView disclosure = text("开放世界 · 应用身份验证\n请输入双方约定的本次验证码\n输入满6位后将发送给当前协助者", 13);
-        disclosure.setTextColor(Color.rgb(110, 110, 110));
-        disclosure.setLineSpacing(dp(4), 1);
-        LinearLayout.LayoutParams hintParams = new LinearLayout.LayoutParams(-1, -2);
-        hintParams.topMargin = dp(22);
-        content.addView(disclosure, hintParams);
         scroll.addView(content);
         root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
 

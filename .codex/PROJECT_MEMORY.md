@@ -1,5 +1,7 @@
 # OpenWorld Project Memory
 
+2026-12-02 T005：验证页六格下三行说明已按用户要求移除；副标题/六格整体下移24dp（顶部padding54dp），原32dp间距与标题/X/键盘保持。输入/回传和无FLAG_SECURE保持；源码/V0完成，test/c93a098工作区未提交/编译/设备/监控，main/版本保持。当前合同[17_IDENTITY_VERIFICATION](../docs/AI_ENGINEERING/17_IDENTITY_VERIFICATION.md)、[任务](../docs/tasks/T-2026-12-02-005-identity-page-spacing.md)；IDV-15待验，STATE/WORK-r2 / CE-01/02 / D-039、ADR-0031。以下为历史。
+
 2026-12-02 T004：验证页黑屏修复已提交推送test/fdd2ebb；01:04:59 Asia/Tokyo单次Both/常规编译HTTP204。用户明确不监控，未查运行/日志/产物，最终unknown；旧构建不可覆盖本批。回执仅Markdown补交不二次编排，main/版本保持，设备IDV-01/02/08/14待验。STATE/WORK-r2 / CE-01/02，[交付任务](../docs/tasks/T-2026-12-02-004-identity-capture-build.md)。以下未提交为历史观察。
 
 2026-12-02 T003：用户要求验证页显示期间PC不黑屏，已从IdentityVerificationActivity移除FLAG_SECURE及唯一导入；允许本页参与已有投屏，不再宣称防截图/录屏。六格圆点与满位回传/清理原逻辑保持；产品仅两行删除，V0通过，正式构建/设备NOT_RUN。test/0a92a66工作区未提交，main/版本保持，不监控旧构建。当前合同[17_IDENTITY_VERIFICATION](../docs/AI_ENGINEERING/17_IDENTITY_VERIFICATION.md)、[任务](../docs/tasks/T-2026-12-02-003-identity-capture-visible.md)；STATE/WORK-r2 / CE-01/02 / D-039、ADR-0031。以下为历史。
