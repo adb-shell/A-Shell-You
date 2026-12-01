@@ -2,6 +2,8 @@
 
 依据[TASK_TEMPLATE](../../TASK_TEMPLATE.md)，2026-12-02 Asia/Tokyo；complete / T8（源码/V0，正式显示待验）。
 
+后续[T006交付](T-2026-12-02-006-identity-spacing-build.md)：布局调整已提交推送test/1d9c29f，2026-12-02 01:16:51 Asia/Tokyo单次Both/常规编译HTTP204；沿用不监控，最终unknown。下方未提交/编译为T005源码阶段观察，设备验收仍待执行。
+
 ## T0. Authority / Baseline
 
 - 用户明确要求移除App验证页密码框下方三行文字，将副标题和密码框稍向下移动、保持美观。授权C2该页文案/布局及C1必要文档，C0/V0检查；未授权本轮Git、编译/测试/analyze/codegen、设备、版本或发布。旧CI继续不监控。

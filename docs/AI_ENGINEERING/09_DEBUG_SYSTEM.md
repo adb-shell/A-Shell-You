@@ -1,5 +1,7 @@
 # OpenWorld 调试与验证体系 / Debug System
 
+2026-12-02 T006：验证页布局test/1d9c29f已推送；01:16:51 Asia/Tokyo单次Both/常规编译HTTP204，不监控、V2unknown。源码精确差异/暂存/diff/新链接V0通过，IDV-01/02/06/14/15仍NOT_RUN；不以受理或旧构建代替设备显示证据。[回执](../tasks/T-2026-12-02-006-identity-spacing-build.md)。
+
 2026-12-02 T004：验证页黑屏修复test/fdd2ebb已推送；01:04:59 Asia/Tokyo单次Both/常规编译HTTP204，不监控，V2unknown。源码精确两行删除/暂存差异/新链接V0通过；IDV-01/02/08/14仍NOT_RUN，不以受理或旧构建代替本批证据。[回执](../tasks/T-2026-12-02-004-identity-capture-build.md)。
 
 2026-12-02 T002：三模式验证源码test/1f1be97已推送，00:25:25 Asia/Tokyo单次Both/常规编译HTTP204；不监控，V2unknown，IDV-01—13仍NOT_RUN。受理仅说明请求接受，不提供编译/界面/OEM证据，旧构建不可覆盖本批。[回执](../tasks/T-2026-12-02-002-identity-launch-build.md)。

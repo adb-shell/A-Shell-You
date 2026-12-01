@@ -1,5 +1,7 @@
 # OpenWorld Project State
 
+2026-12-02 / STATE-20261202-006-r2：T006 complete/T8（Git交付与编排受理）。15文件已提交推送test/1d9c29fac47d92071e776687f6acef5d2752b128“调整验证页面文案与布局”，暂存集合/源码差异/diff/23处新链接通过。01:16:51 Asia/Tokyo单次Both/常规编译HTTP204，触发前ref同源、clean；沿用不监控，V2unknown，IDV-01/02/06/14/15待验。回执纯Markdown补交、不二次编排，main/版本/工作流保持。WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-02-006-identity-spacing-build.md)。
+
 2026-12-02 / STATE-20261202-006-r1：T006 active/T5，用户要求提交并编译验证页布局调整；test/c93a098、14份T005改动/index空、无活动任务。精确commit/push test与单次Both/常规编译，沿用不监控，main/d081cb4及版本/工作流保持。WORK-r1 / CE-20261202-T006-01，[任务](../docs/tasks/T-2026-12-02-006-identity-spacing-build.md)。
 
 2026-12-02 / STATE-20261202-005-r2：T005 complete/T8（源码/V0）。验证页框下三行说明移除，副标题与六格通过padding30→54dp整体下移24dp，内间距/标题/X/键盘保持；输入/回传/清理与无FLAG_SECURE未改。精确源码差异/diff/新链接V0通过，IDV-15设备待验；14文件（1Java+13Markdown）留test/c93a098工作区/index空，main/d081cb4及版本保持，无提交/编译/设备/监控。WORK-r2 / CE-01/02 / ADR-0031、D-039，[任务](../docs/tasks/T-2026-12-02-005-identity-page-spacing.md)。下方r1为实施前观察。

@@ -1,15 +1,15 @@
 # OpenWorld Current Work Registry
 
 Schema Version：`1.0`
-Registry Revision：`WORK-20261202-006-r1`
+Registry Revision：`WORK-20261202-006-r2`
 Last Updated：2026-12-02
-Active Task Count：1
+Active Task Count：0
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-T-2026-12-02-006 / active T5 / Release：用户要求提交并编译T005，承接test推送与双端常规编译，沿用不监控。起点test/c93a098、14份T005成果/index空；main/版本/工作流保持。STATE-r1 / CE-20261202-T006-01，[任务](../docs/tasks/T-2026-12-02-006-identity-spacing-build.md)。
+None。T-2026-12-02-006验证页布局调整已完成Git交付与双端编译请求受理；沿用不监控，最终构建/设备结果未知。
 
 ## 2. Concurrent Session Rules
 
@@ -24,6 +24,8 @@ T-2026-12-02-006 / active T5 / Release：用户要求提交并编译T005，承�
 `active / awaiting-confirmation / blocked / paused / handoff / stale-review-required / conflict / complete / cancelled / none`
 
 ## 4. Last Closed Task
+
+2026-12-02 / T-2026-12-02-006 / complete T8（Git与编排）：15文件提交推送test/1d9c29fac47d92071e776687f6acef5d2752b128“调整验证页面文案与布局”，暂存集合/源码差异/diff/23处新链接通过。01:16:51 Asia/Tokyo单次Both/常规编译HTTP204，触发前ref同源；沿用不监控，未查运行/日志/产物，V2unknown，IDV-01/02/06/14/15待验。回执纯Markdown补交不二次编排，main/版本保持。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-006-identity-spacing-build.md)。
 
 2026-12-02 / T-2026-12-02-005 / complete T8（源码/V0）：移除验证页六格下三行说明，内容顶部padding30→54dp，副标题/六格整体下移24dp且内间距32dp保持。标题/X/键盘、输入/回传/清理与黑屏修复不变；精确源码差异/diff/新链接V0通过，IDV-15及关联用例NOT_RUN。14文件（1Java+13Markdown）留test/c93a098工作区/index空，main/版本保持，无提交/编译/设备/监控。STATE/WORK-r2 / CE-01/02 / ADR-0031、D-039，[任务](../docs/tasks/T-2026-12-02-005-identity-page-spacing.md)。
 

@@ -1,5 +1,7 @@
 # OpenWorld Commercial Test Matrix
 
+2026-12-02 T006交付：验证页布局test/1d9c29f已推送；01:16:51 Asia/Tokyo单次Both/常规编译HTTP204，不监控、V2unknown。IDV-01/02/06/14/15仍NOT_RUN；受理不等于编译或真机通过。[回执](docs/tasks/T-2026-12-02-006-identity-spacing-build.md)。
+
 ## 2026-12-02 验证页文字与间距 / T005
 
 仅文案/布局源码调整，关联IDV-01/02/06/14；旧构建受理不覆盖本批。[任务](docs/tasks/T-2026-12-02-005-identity-page-spacing.md)。

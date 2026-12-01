@@ -1,6 +1,6 @@
 # T-2026-12-02-006 — 验证页布局调整提交与双端编译
 
-依据[TASK_TEMPLATE](../../TASK_TEMPLATE.md)，2026-12-02 Asia/Tokyo；implementing / T5。
+依据[TASK_TEMPLATE](../../TASK_TEMPLATE.md)，2026-12-02 Asia/Tokyo；complete / T8（Git交付与编排请求受理）。
 
 ## T0. Authority / Baseline
 
@@ -19,16 +19,18 @@
 
 ## T5/T6. Execution / Verification
 
-待执行：15文件精确暂存（14份T005成果+本任务）；暂存集合、Java文案/间距差异、diff/新增本地链接检查；commit/push并核对ref；单次dispatch后保存脱敏回执。HTTP204仅表示受理，不表示编译通过。
+15文件精确暂存（14份T005成果+本任务），暂存集合、Java仅目标文案块/padding/注释变化、git diff --cached --check与23处新增本地链接通过。提交 **1d9c29fac47d92071e776687f6acef5d2752b128**，说明“调整验证页面文案与布局”，123增/13删；push origin/test成功。触发前GitHub ref API完整SHA同源、工作区clean，workflow394791509 path及active状态核验。
 
-沿用T005源码V0，无产品语义增量；V1/V3 NOT_RUN、V2最终待定，V4/V5 N/A。不查询run ID、产物/hash/签名/日志，不以旧构建替代本批。
+**2026-12-02 01:16:51 Asia/Tokyo / 2026-12-01 16:16:51 UTC**，单次POST workflow394791509、ref=test、Platform=Both、BuildMode=常规编译，返回 **HTTP204 accepted**。脱敏回执`.git/codex-builds/T-2026-12-02-006-dispatch.json`，无凭据落盘。沿用不监控，未查run/jobs/logs/artifacts、不重试/取消；未取得run ID或产物，V2最终 **unknown**。[工作流入口](https://github.com/adb-shell/A-Shell-You/actions/workflows/Build-Clients-BT.yml)。
+
+沿用T005源码V0，无产品语义增量；V1/V3 NOT_RUN、V2最终unknown，V4/V5 N/A。不查询run ID、产物/hash/签名/日志，不以旧构建或HTTP受理替代本批编译/真机通过。
 
 ## Security / Release / Documentation
 
 仅授权的Git交付和既有CI，无新权限/凭据/外部资产；核验origin和workflow path/state，认证只传GitHub。G2/G3未建立，无生产发布。
 
-完成后同步Task/State/Work/Changelog/History/Event/Memory、当前合同、Build/Debug/Actions、矩阵与入口；回执仅Markdown补交，不二次触发。Baseline/ADR/D-039/External Registry/规则/Skills reviewed-no-change，无新决策/资产。保持test，main及Rust/portable2.0.26、Flutter2.0.26+59不变。
+已同步Task/State/Work/Changelog/History/Event/Memory、当前合同、Build/Debug/Actions、矩阵与入口；回执仅Markdown补交，不二次触发。Baseline/ADR/D-039/External Registry/规则/Skills reviewed-no-change，无新决策/资产。保持test，main及Rust/portable2.0.26、Flutter2.0.26+59不变。
 
 ## T7/T8. Handoff
 
-待记录源码SHA、编译请求受理时间及停止边界；不监控，最终编译/设备结果不可宣称通过。
+STATE/WORK-20261202-006-r2 / CE-20261202-T006-02，N/A — no decision delta。源码1d9c29f已推送，单次双端编排HTTP204受理；回执纯Markdown补交推送，不二次触发。保持test，main/d081cb4与版本/工作流不变。沿用不监控，最终编译/设备结果unknown/NOT_RUN；完成范围仅Git交付与请求受理。

@@ -1,5 +1,7 @@
 # 会话身份验证码 / Identity Verification
 
+2026-12-02 T006交付：验证页移除三行/下移24dp已提交推送test/1d9c29fac47d92071e776687f6acef5d2752b128；01:16:51 Asia/Tokyo单次Both/常规编译HTTP204。沿用不监控、最终unknown，IDV-01/02/06/14/15待真机；下方未提交/编译为源码阶段观察。[交付回执](../tasks/T-2026-12-02-006-identity-spacing-build.md)。
+
 2026-12-02 / [T005](../tasks/T-2026-12-02-005-identity-page-spacing.md)：按用户要求移除六格下方三行说明，副标题与六格整体下移24dp（内容顶部padding30→54dp），两者间距32dp保持；标题/X和底部数字键盘原位。无输入/回传、启动/采集变更；源码阶段，正式显示待验，下方编译受理不覆盖本批。
 
 2026-12-02 T004交付：验证页移除FLAG_SECURE的修复已提交推送test/fdd2ebbf90ec403ac0f13a8f47b8b9634842ab85；01:04:59 Asia/Tokyo单次Both/常规编译HTTP204。按要求不监控、最终unknown，IDV-01/02/08/14仍待真机；下方未提交/编译为源码阶段观察。[交付回执](../tasks/T-2026-12-02-004-identity-capture-build.md)。
