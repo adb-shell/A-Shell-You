@@ -2,6 +2,8 @@
 
 依据[TASK_TEMPLATE](../../TASK_TEMPLATE.md)，2026-12-02 Asia/Tokyo；complete / T8（源码/V0，正式计时运行待验）。
 
+后续[T008交付](T-2026-12-02-008-identity-timeout-build.md)：PC说明/五分钟期限已提交推送test/f777f7e，2026-12-02 01:25:46 Asia/Tokyo单次Both/常规编译HTTP204；按要求不监控，最终unknown。下方未提交/编译为T007源码阶段观察，正式计时与真机仍待验。
+
 ## T0. Authority / Baseline
 
 - 用户要求移除PC验证码数字框下方文字说明，将2分钟改为5分钟。C2授权PC UI及实现实际期限的共享Rust逻辑，C1必要文档，C0/V0；本轮未授权Git、编译/测试/analyze/codegen、设备、版本或发布。继续不监控旧CI。

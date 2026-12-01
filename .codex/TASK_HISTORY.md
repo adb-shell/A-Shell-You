@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-02 / T-2026-12-02-008 / complete T8（Git与编排）：用户明确提交推送test、双编译、不监控；18文件已提交推送f777f7e“精简PC验证说明并延长验证期限至五分钟”。01:25:46 Asia/Tokyo单次Both/常规编译HTTP204，触发前ref同源，未查运行/日志/产物，最终unknown、设备待验。回执纯Markdown补交不二次触发，main/版本保持。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-008-identity-timeout-build.md)。
+
 2026-12-02 / T-2026-12-02-007 / complete T8（源码/V0）：PC验证码下长说明删除、2分钟改5分钟；共享Rust300秒覆盖双方，entry expires_at与请求since分离，首次有效submitted后结果300秒。关闭/断线/权限/短超时保持，旧端混装仍可能120秒；源码/词法/import/diff/新链接V0通过，IDV-16待验。17文件留test/16cf917工作区/index空，main/版本保持，未提交/编译/设备/监控。STATE/WORK-r2 / CE-01/02 / D-039、ADR-0031，[任务](../docs/tasks/T-2026-12-02-007-identity-panel-timeout.md)。
 
 2026-12-02 / T-2026-12-02-006 / complete T8（Git与编排）：用户要求提交并编译，15文件提交推送test/1d9c29f。01:16:51 Asia/Tokyo单次Both/常规编译HTTP204，触发前ref同源；沿用不监控，未查运行/日志/产物，最终unknown、设备待验。回执仅Markdown补交不二次触发，main/版本保持。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-006-identity-spacing-build.md)。

@@ -1,5 +1,7 @@
 # OpenWorld Project State
 
+2026-12-02 / STATE-20261202-008-r2：T008 complete/T8（Git交付与编排受理）。18文件已提交推送test/f777f7e6014923347ef82369288387b28d5b9d50“精简PC验证说明并延长验证期限至五分钟”，暂存集合/产品差异/diff/24处新链接通过。01:25:46 Asia/Tokyo单次Both/常规编译HTTP204，触发前ref同源、clean；按要求不监控，V2unknown，IDV-01/02/05/16待验。回执纯Markdown补交不二次编排，main/版本/工作流保持。WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-02-008-identity-timeout-build.md)。
+
 2026-12-02 / STATE-20261202-008-r1：T008 active/T5，用户明确授权PC说明/五分钟期限调整提交推送test及双端编译、不监控。test/16cf917，17份T007成果/index空、无活动任务；精确Git及单次Both/常规编译，main/d081cb4与版本/工作流保持。WORK-r1 / CE-20261202-T008-01，[任务](../docs/tasks/T-2026-12-02-008-identity-timeout-build.md)。
 
 2026-12-02 / STATE-20261202-007-r2：T007 complete/T8（源码/V0）。PC框下长说明移除，仅5分钟短提示；共享Rust请求120→300秒覆盖PC/Android，Entry清理deadline分离，有效submitted后结果最多300秒，近截止不立即消失。授权/关闭/断线/原启动短超时与32条上限保持；源码/词法/import/diff/新链接V0通过，IDV-16待验。17文件（2产品+15Markdown）留test/16cf917工作区/index空，main/版本保持；未提交/编译/设备/监控。WORK-r2 / CE-01/02 / D-039、ADR-0031，[任务](../docs/tasks/T-2026-12-02-007-identity-panel-timeout.md)。下方r1为实施前观察。

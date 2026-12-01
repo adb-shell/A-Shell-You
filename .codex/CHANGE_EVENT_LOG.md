@@ -1,5 +1,9 @@
 # OpenWorld Change Event Log
 
+## CE-20261202-T008-02：五分钟验证推送与双端编译受理
+
+2026-12-02：18文件精确stage，暂存集合/产品差异/diff/24处新链接通过；提交f777f7e6014923347ef82369288387b28d5b9d50（153增/13删）并push test。触发前GitHub ref同源、clean，workflow394791509 path/active核验；01:25:46 Asia/Tokyo / 2026-12-01 16:25:46 UTC单次Both/常规编译HTTP204。不监控，未查run/jobs/logs/artifacts、不重试/取消，最终unknown。STATE/WORK-r2和回执同步，纯Markdown补交不二次编排；main/版本保持，D-039/ADR/资产无本轮新变化。[任务](../docs/tasks/T-2026-12-02-008-identity-timeout-build.md)。
+
 ## CE-20261202-T008-01：五分钟验证提交与双端编译授权
 
 2026-12-02：用户明确T007提交推送test、Android/PC双编译、不监控。起点test/16cf917，17份成果/index空，无并行任务；精确stage/commit/push与单次Both/常规编译，main/版本/工作流保持。受理后不查运行/日志/产物、不重试/取消；STATE/WORK-r1，[任务](../docs/tasks/T-2026-12-02-008-identity-timeout-build.md)。

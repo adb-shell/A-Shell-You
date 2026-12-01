@@ -1,5 +1,7 @@
 # OpenWorld Project Memory
 
+2026-12-02 T008：PC说明精简/五分钟输入期已提交推送test/f777f7e；01:25:46 Asia/Tokyo单次Both/常规编译HTTP204。按要求不监控、最终unknown，IDV-01/02/05/16待验；完整期限需两端更新。回执纯Markdown补交不二次编排，main/版本保持。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-02-008-identity-timeout-build.md)。以下未提交为历史观察。
+
 2026-12-02 T007：PC六格下只保留“5分钟内输入”，共享Rust输入期300秒，结果从有效submitted接收时起最多300秒；关闭/断线优先清，非法/重复/迟到不续期。请求since与清理expires_at分开，未收到结果的entry600秒后续调用清理且32条上限；完整期限需两端更新，旧端仍可能120秒。源码/V0，test/16cf917工作区未提交/编译/设备/监控，main/版本保持。STATE/WORK-r2 / CE-01/02 / D-039、ADR-0031，[任务](../docs/tasks/T-2026-12-02-007-identity-panel-timeout.md)。以下为历史。
 
 2026-12-02 T006：验证页移除框下三行/下移24dp已提交推送test/1d9c29f；01:16:51 Asia/Tokyo单次Both/常规编译HTTP204。沿用不监控，最终unknown，IDV-01/02/06/14/15待验；回执纯Markdown补交不二次编排，main/版本保持。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-02-006-identity-spacing-build.md)。以下未提交为历史观察。

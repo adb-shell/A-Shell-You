@@ -1,6 +1,6 @@
 # T-2026-12-02-008 — 五分钟验证调整提交与双端编译
 
-依据[TASK_TEMPLATE](../../TASK_TEMPLATE.md)，2026-12-02 Asia/Tokyo；implementing / T5。
+依据[TASK_TEMPLATE](../../TASK_TEMPLATE.md)，2026-12-02 Asia/Tokyo；complete / T8（Git交付与编排请求受理）。
 
 ## T0. Authority / Baseline
 
@@ -19,16 +19,18 @@
 
 ## T5/T6. Execution / Verification
 
-待执行：18文件精确暂存（17份T007成果+本任务），暂存范围、产品差异、diff/新增本地链接核对；commit/push与远端ref验证，单次dispatch后保存脱敏回执。HTTP204不等于编译成功。
+18文件精确暂存（17份T007成果+本任务），暂存集合、产品差异、git diff --cached --check与24处新增本地链接通过。提交 **f777f7e6014923347ef82369288387b28d5b9d50**，说明“精简PC验证说明并延长验证期限至五分钟”，153增/13删；push origin/test成功。触发前GitHub ref API完整SHA同源、工作区clean，workflow394791509 path及active状态核验。
 
-沿用T007计时/清理/权限/词法/import V0；本轮无产品逻辑变更。V1/V3/V4 NOT_RUN，V2最终待定，V5 N/A；不查询run ID、产物、日志，不沿用旧构建证明本批。
+**2026-12-02 01:25:46 Asia/Tokyo / 2026-12-01 16:25:46 UTC**，单次POST workflow394791509、ref=test、Platform=Both、BuildMode=常规编译，返回 **HTTP204 accepted**。脱敏回执`.git/codex-builds/T-2026-12-02-008-dispatch.json`，无凭据落盘。按要求不监控，未查run/jobs/logs/artifacts、不重试/取消；未取得run ID或产物，V2最终 **unknown**。[工作流入口](https://github.com/adb-shell/A-Shell-You/actions/workflows/Build-Clients-BT.yml)。
+
+沿用T007计时/清理/权限/词法/import V0；本轮无产品逻辑变更。V1/V3/V4 NOT_RUN，V2最终unknown，V5 N/A；不查询run ID、产物、日志，不以旧构建或HTTP受理证明本批编译/真机通过。
 
 ## Security / Release / Documentation
 
 仅同源Git和既有CI，无新权限/凭据/外部资产；核验origin与workflow path/active，认证只传GitHub。G2/G3未建立，不宣称产物或发布成功。
 
-完成后同步Task/State/Work/Changelog/History/Event/Memory、当前合同、Build/Debug/Actions、矩阵与入口；回执纯Markdown补交，不二次编译。Baseline/ADR/D-039/External Registry/规则/Skills reviewed-no-change，无本轮新决策/工具链/资产。保留test，main与Rust/portable2.0.26、Flutter2.0.26+59保持。
+已同步Task/State/Work/Changelog/History/Event/Memory、当前合同、Build/Debug/Actions、矩阵与入口；回执纯Markdown补交，不二次编译。Baseline/ADR/D-039/External Registry/规则/Skills reviewed-no-change，无本轮新决策/工具链/资产。保留test，main与Rust/portable2.0.26、Flutter2.0.26+59保持。
 
 ## T7/T8. Handoff
 
-待记录源码SHA与请求受理时间；遵守不监控，最终编译/设备结果未知，不以编排完成代替验证通过。
+STATE/WORK-20261202-008-r2 / CE-20261202-T008-02，N/A — no decision delta。源码f777f7e已推送，单次双端编排HTTP204受理；回执纯Markdown补交推送，不二次触发。保留test，main/d081cb4及版本/工作流不变。遵守不监控，最终编译/设备结果unknown/NOT_RUN；完成范围仅Git交付与请求受理。

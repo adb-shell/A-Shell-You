@@ -1,5 +1,7 @@
 # OpenWorld Commercial Test Matrix
 
+2026-12-02 T008交付：PC说明/五分钟期限test/f777f7e已推送；01:25:46 Asia/Tokyo单次Both/常规编译HTTP204，不监控、V2unknown。IDV-01/02/05/16仍NOT_RUN，受理不等于编译或真机通过。[回执](docs/tasks/T-2026-12-02-008-identity-timeout-build.md)。
+
 ## 2026-12-02 PC验证码说明与五分钟期限 / T007
 
 源码/V0，完整期限需Android/PC都更新；关联IDV-01/02/05，旧构建不覆盖本批。[任务](docs/tasks/T-2026-12-02-007-identity-panel-timeout.md)。

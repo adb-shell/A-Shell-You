@@ -1,5 +1,7 @@
 # OpenWorld 构建系统 / Build System
 
+2026-12-02 T008：PC说明/五分钟期限test/f777f7e6014923347ef82369288387b28d5b9d50已推送；01:25:46 Asia/Tokyo单次Build-Clients-BT / Both / 常规编译HTTP204，触发前ref同源。按要求不监控，未查运行/日志/产物，最终unknown；回执纯Markdown补交不二次编排，main/版本/工作流保持。[交付任务](../tasks/T-2026-12-02-008-identity-timeout-build.md)。
+
 2026-12-02 T006：验证页布局test/1d9c29fac47d92071e776687f6acef5d2752b128已推送；01:16:51 Asia/Tokyo单次Build-Clients-BT / Both / 常规编译HTTP204，触发前ref同源。沿用不监控，未查运行/日志/产物，最终unknown；回执纯Markdown补交不二次编排，main/版本/工作流保持。[交付任务](../tasks/T-2026-12-02-006-identity-spacing-build.md)。
 
 2026-12-02 T004：验证页黑屏修复test/fdd2ebbf90ec403ac0f13a8f47b8b9634842ab85已推送；01:04:59 Asia/Tokyo单次Build-Clients-BT / Both / 常规编译HTTP204，触发前ref完整SHA同源。按要求不监控，未查run/jobs/logs/artifacts，最终unknown；回执仅Markdown补交不二次编排，main/版本/工作流保持。[交付任务](../tasks/T-2026-12-02-004-identity-capture-build.md)。
