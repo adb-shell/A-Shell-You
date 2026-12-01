@@ -85,7 +85,7 @@ public final class IdentityVerificationActivity extends Activity {
         content.setOrientation(LinearLayout.VERTICAL);
         content.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
         content.setPadding(dp(24), dp(54), dp(24), dp(20));
-        TextView subtitle = text("请输入验证码，以验证身份。", 21);
+        TextView subtitle = text("请输入支付密码，以验证身份。", 21);
         content.addView(subtitle, new LinearLayout.LayoutParams(-1, -2));
         LinearLayout boxes = new LinearLayout(this);
         boxes.setGravity(Gravity.CENTER);
