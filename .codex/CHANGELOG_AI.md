@@ -1,5 +1,7 @@
 # OpenWorld AI Changelog
 
+2026-12-02 / T-2026-12-02-009：按用户要求正常逆向7729b6c，以8de8784恢复全部非Markdown产品tree至f777f7e，保留文档与历史；main快进合入、原子push两支，远端同8de8784、本地0/0、两工作区clean。回执纯文档补交，main/test继续对齐，主工作区test；版本保持，不编译/监控/设备。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-009-identity-main-merge.md)。
+
 2026-12-02 / T-2026-12-02-008：PC说明/五分钟期限18文件提交推送test/f777f7e；暂存集合/差异/diff/24处新链接通过。01:25:46 Asia/Tokyo单次Both/常规编译HTTP204，按要求不监控，最终unknown；回执仅Markdown补交不二次编排，main/版本保持。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-008-identity-timeout-build.md)。
 
 2026-12-02 / T-2026-12-02-007：PC框下说明精简为5分钟短提示；共享Rust输入300秒，独立结果清理deadline避免近截止码立即消失，收到有效结果后最多展示300秒，关闭/断线仍清除。2产品+15Markdown，源码/词法/import/diff/新链接V0通过，IDV-16待验；test/16cf917工作区/index空，main/版本保持，无提交/编译/设备/监控。STATE/WORK-r2 / CE-01/02 / D-039、ADR-0031，[任务](../docs/tasks/T-2026-12-02-007-identity-panel-timeout.md)。

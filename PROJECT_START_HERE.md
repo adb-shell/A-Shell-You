@@ -1,5 +1,7 @@
 # OpenWorld Project Start Here
 
+2026-12-02 T009：按用户要求以正常回退提交8de8784恢复f777f7e产品基线，main已快进合入并与test原子推送；首轮远端两支同8de8784、本地0/0、两工作区clean。回执纯Markdown补交、两支继续同步，主工作区test等待；版本不变，不编译/监控/设备，旧编译结果仍unknown。[合并任务](docs/tasks/T-2026-12-02-009-identity-main-merge.md)。以下为历史时点。
+
 2026-12-02 T008：PC验证说明/五分钟期限18文件已提交推送test/f777f7e；01:25:46 Asia/Tokyo单次Both/常规编译HTTP204。按要求不监控，未查运行/日志/产物，最终unknown；回执纯Markdown补交不二次编排，main/版本保持、设备待验。[交付任务](docs/tasks/T-2026-12-02-008-identity-timeout-build.md)。以下为历史观察。
 
 2026-12-02 T006：验证页移除三行/下移24dp已提交推送test/1d9c29f；01:16:51 Asia/Tokyo单次Both/常规编译HTTP204。沿用不监控，未查运行/日志/产物，最终unknown；回执纯Markdown补交不二次编排，main/版本保持、设备待验。[交付任务](docs/tasks/T-2026-12-02-006-identity-spacing-build.md)。以下为历史观察。

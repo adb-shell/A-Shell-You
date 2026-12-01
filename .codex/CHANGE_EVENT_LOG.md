@@ -1,5 +1,9 @@
 # OpenWorld Change Event Log
 
+## CE-20261202-T009-02：恢复产品基线并合并推送对齐
+
+2026-12-02：git revert --no-commit 7729b6c成功，仅恢复2产品文件3处文案；934条非Markdown索引与f777f7e完全一致。加入4份登记文档后6文件暂存集合/diff/6处新链接通过，提交8de8784bb40ac00feff8273514090da1f2ad13c8。现有main工作区快进test，无冲突；git push --atomic origin main test成功，ls-remote两支同8de8784，本地0/0、两工作区clean、主工作区test。STATE/WORK-r2与任务/入口/合同/全局记忆同步，回执仅Markdown补交并继续快进对齐原子推送；版本保持，无编译/监控/设备。N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-009-identity-main-merge.md)。
+
 ## CE-20261202-T009-01：恢复基线与合并对齐授权
 
 2026-12-02：用户明确回退f777f7e、test合main/push并对齐返回test，不编译/监控。main/d081cb4、test/7729b6c本地远端同源，两工作区clean、index空/无并行任务；0/17。计划正常逆向7729b6c三处文案，非Markdown tree恢复目标，保全1239e05回执；main快进、两支原子推送、回执补交仍对齐，不强推/重写历史或变版本。STATE/WORK-r1，[任务](../docs/tasks/T-2026-12-02-009-identity-main-merge.md)。

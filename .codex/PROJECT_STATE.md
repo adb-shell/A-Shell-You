@@ -1,5 +1,7 @@
 # OpenWorld Project State
 
+2026-12-02 / STATE-20261202-009-r2：T009 complete/T8（恢复/合并/对齐）。正常逆向7729b6c，提交8de8784bb40ac00feff8273514090da1f2ad13c8；934条非Markdown索引与f777f7e完全一致，6文件精确暂存/diff/6处新链接通过，保全既有文档历史。main从d081cb4快进，原子push main/test后远端同8de8784、本地0/0，两工作区clean，主工作区test。回执纯Markdown补交，两支继续同源；版本不变，不编译/监控/设备。WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-009-identity-main-merge.md)。
+
 2026-12-02 / STATE-20261202-009-r1：T009 active/T5，用户明确恢复f777f7e、test合main/push并同步对齐后保留test，不编译/监控。输入test/7729b6c、main/d081cb4，两工作区clean、fetch后本地远端一致、0/17；仅7729b6c三处产品文案需逆向恢复，1239e05回执保全。计划正常恢复提交、main快进与原子push，两支最终同源；版本/工作流保持。WORK-r1 / CE-20261202-T009-01，[任务](../docs/tasks/T-2026-12-02-009-identity-main-merge.md)。
 
 2026-12-02 / STATE-20261202-008-r2：T008 complete/T8（Git交付与编排受理）。18文件已提交推送test/f777f7e6014923347ef82369288387b28d5b9d50“精简PC验证说明并延长验证期限至五分钟”，暂存集合/产品差异/diff/24处新链接通过。01:25:46 Asia/Tokyo单次Both/常规编译HTTP204，触发前ref同源、clean；按要求不监控，V2unknown，IDV-01/02/05/16待验。回执纯Markdown补交不二次编排，main/版本/工作流保持。WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-02-008-identity-timeout-build.md)。

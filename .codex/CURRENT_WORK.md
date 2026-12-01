@@ -1,15 +1,15 @@
 # OpenWorld Current Work Registry
 
 Schema Version：`1.0`
-Registry Revision：`WORK-20261202-009-r1`
+Registry Revision：`WORK-20261202-009-r2`
 Last Updated：2026-12-02
-Active Task Count：1
+Active Task Count：0
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-T-2026-12-02-009 / active T5 / Master + Release：用户授权恢复f777f7e产品基线、test合main并推送对齐；计划逆向提交7729b6c、main快进并原子推送，两工作区clean/远端同源。保全回执文档，不编译/监控，版本保持。STATE-r1 / CE-20261202-T009-01，[任务](../docs/tasks/T-2026-12-02-009-identity-main-merge.md)。
+None。T-2026-12-02-009已完成产品基线恢复、main合并推送与main/test同步；主工作区test等待工作，不编译/监控。
 
 ## 2. Concurrent Session Rules
 
@@ -24,6 +24,8 @@ T-2026-12-02-009 / active T5 / Master + Release：用户授权恢复f777f7e产�
 `active / awaiting-confirmation / blocked / paused / handoff / stale-review-required / conflict / complete / cancelled / none`
 
 ## 4. Last Closed Task
+
+2026-12-02 / T-2026-12-02-009 / complete T8：正常逆向7729b6c，以8de8784恢复f777f7e产品基线；934条非Markdown索引完全一致、6文件暂存/diff/6处新链接通过。main从d081cb4快进并原子push两支，远端同8de8784、本地0/0、两工作区clean。回执仅Markdown补交且同步main/test，主工作区test等待；历史和版本保持，不编译/监控/设备。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-009-identity-main-merge.md)。
 
 2026-12-02 / T-2026-12-02-008 / complete T8（Git与编排）：18文件提交推送test/f777f7e6014923347ef82369288387b28d5b9d50“精简PC验证说明并延长验证期限至五分钟”，暂存集合/产品差异/diff/24处新链接通过。01:25:46 Asia/Tokyo单次Both/常规编译HTTP204，触发前ref同源；按要求不监控，未查运行/日志/产物，V2unknown，IDV-01/02/05/16待验。回执纯Markdown补交不二次编排，main/版本保持。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-008-identity-timeout-build.md)。
 

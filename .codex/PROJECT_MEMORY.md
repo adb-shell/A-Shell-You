@@ -1,5 +1,7 @@
 # OpenWorld Project Memory
 
+2026-12-02 T009：用户要求恢复f777f7e产品基线后合main/push对齐，已正常逆向7729b6c并提交8de8784；934条非Markdown索引与目标一致，保全回执和历史。main快进、两支原子推送后同8de8784、0/0，两工作区clean，主工作区test。回执仅文档补交并继续两支对齐；版本保持，不编译/监控/设备，f777f7e旧编译最终unknown。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-02-009-identity-main-merge.md)。以下为历史观察。
+
 2026-12-02 T008：PC说明精简/五分钟输入期已提交推送test/f777f7e；01:25:46 Asia/Tokyo单次Both/常规编译HTTP204。按要求不监控、最终unknown，IDV-01/02/05/16待验；完整期限需两端更新。回执纯Markdown补交不二次编排，main/版本保持。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-02-008-identity-timeout-build.md)。以下未提交为历史观察。
 
 2026-12-02 T007：PC六格下只保留“5分钟内输入”，共享Rust输入期300秒，结果从有效submitted接收时起最多300秒；关闭/断线优先清，非法/重复/迟到不续期。请求since与清理expires_at分开，未收到结果的entry600秒后续调用清理且32条上限；完整期限需两端更新，旧端仍可能120秒。源码/V0，test/16cf917工作区未提交/编译/设备/监控，main/版本保持。STATE/WORK-r2 / CE-01/02 / D-039、ADR-0031，[任务](../docs/tasks/T-2026-12-02-007-identity-panel-timeout.md)。以下为历史。

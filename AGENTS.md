@@ -1,5 +1,7 @@
 # AGENTS.md — 开放世界 / OpenWorld v2.0.26
 
+2026-12-02 T009：按用户要求通过正常恢复提交8de8784回到f777f7e产品基线，main快进合入并与test原子推送；首轮远端两支同8de8784、本地0/0、两工作区clean。回执纯Markdown补交，两支继续对齐，主工作区test等待工作。历史/版本保持，不编译/监控/设备，旧构建仍unknown。[合并任务](docs/tasks/T-2026-12-02-009-identity-main-merge.md)。以下为历史时点。
+
 2026-12-02 T002：验证码深色侧面板及三方式拉起已提交推送test/1f1be97；00:25:25 Asia/Tokyo单次Both/常规编译HTTP204，沿用不监控、最终unknown。纯Markdown回执补交，不二次编排，main/版本保持，设备待验。[交付任务](docs/tasks/T-2026-12-02-002-identity-launch-build.md)。以下未提交/未编译为历史观察。
 
 2026-12-02 T001：验证码收集改为PC状态组左侧深色面板，菜单普通/无障碍/ADB/关闭，两侧开验证分别走无障碍/ADB。Misc43 v2显式模式/v1 normal兼容、真实组件/UID/user/token与实际presented，取消/错误明确。test/a6dca93工作区11产品文件/V0，未提交/编译/监控，main/版本保持，IDV-01—13待验。见[当前合同](docs/AI_ENGINEERING/17_IDENTITY_VERIFICATION.md)与[任务](docs/tasks/T-2026-12-02-001-identity-launch-panel.md)。以下为历史时点。
