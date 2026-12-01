@@ -1,5 +1,13 @@
 # OpenWorld Commercial Test Matrix
 
+## 2026-12-02 PC验证码说明与五分钟期限 / T007
+
+源码/V0，完整期限需Android/PC都更新；关联IDV-01/02/05，旧构建不覆盖本批。[任务](docs/tasks/T-2026-12-02-007-identity-panel-timeout.md)。
+
+| ID | 场景 | 验收 | 层级 / 结果 |
+|---|---|---|---|
+| IDV-16 | PC六格下文案；新双端超过120秒、299秒提交、300秒到期；重复/迟到、断线、关闭；旧端混装；无人poll | 仅5分钟短提示；120秒仍有效，300秒请求到期并取消/手机关闭；近截止有效提交可展示，收到后最多300秒清码；重复/迟到不续期，断线/关闭立即清；废弃entry600秒后续调用清理/32上限保持；旧端120秒限制如实保留 | V2+V3+V4 / NOT_RUN |
+
 2026-12-02 T006交付：验证页布局test/1d9c29f已推送；01:16:51 Asia/Tokyo单次Both/常规编译HTTP204，不监控、V2unknown。IDV-01/02/06/14/15仍NOT_RUN；受理不等于编译或真机通过。[回执](docs/tasks/T-2026-12-02-006-identity-spacing-build.md)。
 
 ## 2026-12-02 验证页文字与间距 / T005
@@ -46,7 +54,7 @@
 | IDV-02 | 手机X/系统Back/Home，PC按钮/菜单关闭；关闭紧邻第6位提交 | 所属请求收敛一次；双方清理；迟到回执不恢复已关闭结果；新请求不被旧dispose取消 | V3+V4 / NOT_RUN |
 | IDV-03 | 两PC同时请求、同peer多窗口、伪造/过期id、错误owner取消 | 单手机单lease；busy明确；仅发起UI session可收结果，外来取消不能关闭他人请求 | V3+V4 / NOT_RUN |
 | IDV-04 | 未认证、文件/terminal/camera会话、view-only/开发者策略暂停与过程中撤权 | endpoint拒绝；暂停提交拒绝码回传；原连接/ZEGO/ADB/采集权限保持 | V4 / NOT_RUN |
-| IDV-05 | 输入中切网/断线重连，120秒超时，结果保留期间断线/到期 | 手机watchdog结束请求；PC结果清除；重连不复活旧验证；不依赖无线调试或ADB | V3+V4 / NOT_RUN |
+| IDV-05 | 输入中切网/断线重连，300秒请求超时，结果收到后300秒内断线/到期 | 手机watchdog结束请求；PC结果清除；重连不复活旧验证；不依赖无线调试或ADB；混装旧端仍可在120秒结束 | V3+V4 / NOT_RUN |
 | IDV-06 | Android后台/锁屏、重开App、横竖屏/小屏/大字/TalkBack、进程销毁 | 不绕过OS限制；waiting_app真实；前台恢复原deadline；X/键盘可用；无输入保存/IME/日志；验证页排除于最近任务列表，不宣称阻止截图 | V3 / NOT_RUN |
 | IDV-07 | 新PC旧Android、旧PC新Android、非Android端、畸形JSON/超限/版本/非ASCII数字 | 旧端不误执行；PC无响应提示；非Androidunsupported；未知/坏字段拒绝；无聊天/ADB回退 | V2+V4 / NOT_RUN |
 | IDV-08 | Release shrink、三ABI JNI、成品仅改applicationId后测试；关闭验证页恢复普通投屏 | native符号/回调与Activity可用，按当前Context启动；验证页可投屏且六格保持圆点；原共享不重启/不重授权；PC键盘改动保持 | V2+V3 / NOT_RUN |

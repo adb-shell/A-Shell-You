@@ -1,5 +1,7 @@
 # OpenWorld Android 完整链路 / Android Pipeline
 
+2026-12-02 T007：共享Rust REQUEST_SECONDS从120改300，Android lease/isActive/report同步使用；Java watchdog仍每秒检查Rust active，无独立2分钟硬编码。Android启动10秒/ADB命令8秒、原页面布局及投屏标志保持；完整5分钟需两端更新。[任务](../tasks/T-2026-12-02-007-identity-panel-timeout.md)，源码/V0，设备待验。
+
 2026-12-02 T005：IdentityVerificationActivity移除六格下三行说明TextView，内容顶部padding30→54dp，副标题与六格下移24dp、内间距32dp保持；原ScrollView/X/数字键盘、输入/回传/清理和无FLAG_SECURE保持。只改本页文案/布局；[任务](../tasks/T-2026-12-02-005-identity-page-spacing.md)，设备显示待验。
 
 2026-12-02 T003：移除IdentityVerificationActivity主动添加的FLAG_SECURE及导入，三种拉起方式共用的验证页允许已有投屏采集；六格掩码/满位回传/取消清理保持，不改MediaProjection、ADB媒体或任何服务生命周期。覆盖下方历史FLAG_SECURE描述；[任务](../tasks/T-2026-12-02-003-identity-capture-visible.md)，正式构建/设备待验。

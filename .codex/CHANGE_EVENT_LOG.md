@@ -1,5 +1,17 @@
 # OpenWorld Change Event Log
 
+## CE-20261202-T008-01：五分钟验证提交与双端编译授权
+
+2026-12-02：用户明确T007提交推送test、Android/PC双编译、不监控。起点test/16cf917，17份成果/index空，无并行任务；精确stage/commit/push与单次Both/常规编译，main/版本/工作流保持。受理后不查运行/日志/产物、不重试/取消；STATE/WORK-r1，[任务](../docs/tasks/T-2026-12-02-008-identity-timeout-build.md)。
+
+## CE-20261202-T007-02：PC说明与五分钟期限源码/V0
+
+2026-12-02：Dart删除长说明、保留5分钟短提示；Rust共享输入300秒，Entry新增独立expires_at，有效首次submitted后结果300秒；请求since不重置、迟到/重复不续期。Android dispatch/JNI正文与HEAD一致，原控制/清理/启动短超时保持；边界源码、词法/import/diff/新增链接/17文件范围V0通过，IDV-16运行待验。17/03/04/06/10、ADR/D-039、矩阵及全局记忆同步STATE/WORK-r2；test/16cf917工作区/index空，main/版本保持，无提交/编译/设备/监控。[任务](../docs/tasks/T-2026-12-02-007-identity-panel-timeout.md)。
+
+## CE-20261202-T007-01：PC验证说明与五分钟期限授权
+
+2026-12-02：用户明确PC数字框下说明移除、2分钟改5分钟。起点test/16cf917 clean/index空、无并行任务；Dart说明精简及共享Rust300秒输入期限，处理原300秒entry清理与新请求期冲突。C2/V0与必要文档，无Git/构建/设备/监控，main/版本保持；STATE/WORK-r1，[任务](../docs/tasks/T-2026-12-02-007-identity-panel-timeout.md)。
+
 ## CE-20261202-T006-02：验证页布局推送与双端编译受理
 
 2026-12-02：15文件精确stage，暂存集合/Java差异/diff/23处新链接通过；提交1d9c29fac47d92071e776687f6acef5d2752b128（123增/13删）并push test。触发前GitHub ref同源、clean、workflow394791509 path/active核验；01:16:51 Asia/Tokyo / 2026-12-01 16:16:51 UTC单次Both/常规编译HTTP204。不监控、不查run/jobs/logs/artifacts、不重试/取消，最终unknown。STATE/WORK-r2与回执同步，纯Markdown补交不二次编排；main/版本保持，D-039/ADR/资产无新变化。[任务](../docs/tasks/T-2026-12-02-006-identity-spacing-build.md)。

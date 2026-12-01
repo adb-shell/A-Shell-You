@@ -3,7 +3,7 @@ use hbb_common::message_proto::{Message, Misc};
 use serde_json::{json, Value};
 
 const MAX_PACKET: usize = 1024;
-const REQUEST_SECONDS: u64 = 120;
+const REQUEST_SECONDS: u64 = 300;
 
 fn message(payload: String) -> Message {
     let mut misc = Misc::new();
@@ -38,8 +38,18 @@ pub mod pc {
     use std::{collections::HashMap, sync::{Arc, Mutex, RwLock}, time::{Duration, Instant}};
     use uuid::Uuid;
 
+    const RESULT_SECONDS: u64 = 300;
+
     type Sender = Arc<RwLock<Option<hbb_common::tokio::sync::mpsc::UnboundedSender<Data>>>>;
-    struct Entry { id: String, sender: Sender, since: Instant, state: String, code: Option<String>, mode: String }
+    struct Entry {
+        id: String,
+        sender: Sender,
+        since: Instant,
+        expires_at: Instant,
+        state: String,
+        code: Option<String>,
+        mode: String,
+    }
     lazy_static::lazy_static! { static ref ENTRIES: Mutex<HashMap<Uuid, Entry>> = Mutex::new(HashMap::new()); }
 
     fn send(entry: &Entry, action: &str) -> bool {
@@ -53,7 +63,8 @@ pub mod pc {
         let action = value["action"].as_str()?;
         let mut entries = ENTRIES.lock().ok()?;
         // Abandoned UI sessions must not retain a result or a live sender.
-        entries.retain(|_, e| e.since.elapsed() < Duration::from_secs(300));
+        let now = Instant::now();
+        entries.retain(|_, e| now < e.expires_at);
         if action == "start" {
             let mode = value["launchMode"].as_str().filter(|mode| valid_mode(mode))?;
             if entries.contains_key(&session_id) {
@@ -64,8 +75,12 @@ pub mod pc {
             let Some(session) = sessions::get_session_by_session_id(&session_id) else {
                 return Some(reply("", "offline", "").to_string());
             };
+            let since = Instant::now();
+            // Keep the entry long enough to report a request timeout. A received
+            // result gets its own display deadline without extending the request.
             let entry = Entry { id: Uuid::new_v4().to_string(), sender: session.sender.clone(),
-                since: Instant::now(), state: "requesting".into(), code: None, mode: mode.into() };
+                since, expires_at: since + Duration::from_secs(REQUEST_SECONDS + RESULT_SECONDS),
+                state: "requesting".into(), code: None, mode: mode.into() };
             if !send(&entry, "start") { return Some(reply("", "offline", "").to_string()); }
             let result = reply(&entry.id, &entry.state, "").to_string();
             entries.insert(session_id, entry);
@@ -110,6 +125,9 @@ pub mod pc {
         if state == "submitted" && !valid_code(code) { return; }
         e.state = state.into();
         e.code = if state == "submitted" { Some(code.into()) } else { None };
+        if state == "submitted" {
+            e.expires_at = Instant::now() + Duration::from_secs(RESULT_SECONDS);
+        }
     }
 
     pub fn disconnected<T: InvokeUiSession>(session: &Session<T>) {

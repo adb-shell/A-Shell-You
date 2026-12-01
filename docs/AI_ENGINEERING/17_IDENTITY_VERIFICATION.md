@@ -1,5 +1,7 @@
 # 会话身份验证码 / Identity Verification
 
+2026-12-02 / [T007](../tasks/T-2026-12-02-007-identity-panel-timeout.md)：PC六格下删除核对/清除长说明，仅保留“5分钟内输入”。共享Rust请求期限改300秒，覆盖PC与Android；结果展示清理改为收到有效submitted后300秒，避免近截止提交立即丢失。协议/授权与原启动短超时保持；源码/V0，完整期限需两端更新，混装旧端仍有120秒限制。下方旧构建不覆盖本批。
+
 2026-12-02 T006交付：验证页移除三行/下移24dp已提交推送test/1d9c29fac47d92071e776687f6acef5d2752b128；01:16:51 Asia/Tokyo单次Both/常规编译HTTP204。沿用不监控、最终unknown，IDV-01/02/06/14/15待真机；下方未提交/编译为源码阶段观察。[交付回执](../tasks/T-2026-12-02-006-identity-spacing-build.md)。
 
 2026-12-02 / [T005](../tasks/T-2026-12-02-005-identity-page-spacing.md)：按用户要求移除六格下方三行说明，副标题与六格整体下移24dp（内容顶部padding30→54dp），两者间距32dp保持；标题/X和底部数字键盘原位。无输入/回传、启动/采集变更；源码阶段，正式显示待验，下方编译受理不覆盖本批。
@@ -47,7 +49,7 @@ PC普通Android远控会话菜单“验证身份”有“普通一键验证 / �
 
 已认证普通会话且非 view-only、未被开发者画面策略暂停，才可 start；不依赖 Android 无障碍 keyboard availability。cancel 允许已丧失控制权的请求所有者关闭自己的匹配 id，不影响其他 PC。撤销 view-only 控制权时立即撤销 lease，连接 Drop 清理；开发者暂停通过每秒 lease 检查及提交前复核关闭/拒绝。
 
-请求期限120秒；PC 12秒未收到任何模块回执时提示检查连接/更新版本，不假报已弹出。手机即使无 PC poll 也由 watchdog 关闭；发送前 Rust 再核 deadline。PC 最终状态不能被迟到回执覆盖；code 从 Rust 表只向拥有窗口 transfer 一次，dialog 继续 poll 以在断线/关闭/从请求起5分钟到期时清除。码不落盘、不写日志/配置/聊天/剪贴板。关闭/断线为内存引用清理，不宣称 JVM/Dart 字符串物理清零。
+请求期限300秒（5分钟），由共享Rust的REQUEST_SECONDS同时约束PC与Android；后台重试/状态回执不重置请求since。PC 12秒未收到任何模块回执时提示检查连接/更新版本，不假报已弹出。手机即使无PC poll也由watchdog调用Rust isActive关闭；发送前Rust再核deadline。PC最终状态不能被迟到回执覆盖；code从Rust表只向拥有窗口transfer一次，controller继续poll以在断线/关闭/收到有效submitted后300秒清除。entry的expires_at独立于请求since，未收到结果的废弃entry在发起后600秒由后续controller调用清除，32条上限保持，不延长实际300秒请求期限。无效/重复/迟到结果不刷新deadline；码不落盘、不写日志/配置/聊天/剪贴板。关闭/断线为内存引用清理，不宣称JVM/Dart字符串物理清零。
 
 ## 4. Android 页面与后台限制
 
@@ -55,7 +57,7 @@ PC普通Android远控会话菜单“验证身份”有“普通一键验证 / �
 
 | 方式 | 启动路径与条件 | 未显示时处理 |
 |---|---|---|
-| normal | 前台Activity或应用Context的startActivity；不借用其他能力 | 等待用户打开App，仅真实resume触发同方式重试，原120秒期限不延长 |
+| normal | 前台Activity或应用Context的startActivity；不借用其他能力 | 等待用户打开App，仅真实resume触发同方式重试，原300秒期限不延长 |
 | accessibility | `nZW99cdXQ0COhB2o.launchIdentityVerification`使用已运行AccessibilityService实例startActivity | 服务不存在明确失败；10秒无真实presented终止，提示系统后台限制 |
 | adb | `LocalAdbIdentityLauncher`使用已验证Binder/独立LocalAdbClient执行固定本应用am start | 未激活立即提示；独立命令8秒中止，页面10秒无presented结束；不改用其他方式 |
 

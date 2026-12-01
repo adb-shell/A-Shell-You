@@ -1,5 +1,7 @@
 # OpenWorld 网络与协议 / Network Protocol
 
+2026-12-02 T007：Misc43/JSON v1/v2与owner/id/sender授权保持；两端共享REQUEST_SECONDS=300，替代下方历史120秒。PC仍12秒无回执拒绝；结果只在请求期限内接收一次，从有效submitted接收时计300秒展示，重复/迟到不刷新。无新wire字段/签名；混装旧端仍按其120秒约束，完整5分钟需两端更新。[任务](../tasks/T-2026-12-02-007-identity-panel-timeout.md)，源码/V0，运行待验。
+
 2026-12-02 T001：Misc43保持，JSON v2强制launchMode(normal/accessibility/adb)，回复使用lease版本；新App接受v1 normal，新PC不向旧App降级模式；新增能力缺失/启动失败/系统未显示/锁屏状态。1024bytes、owner/id/sender、120秒与授权gate保持；见[协议合同](17_IDENTITY_VERIFICATION.md)。源码/V0，双端待验，下方v1为历史。
 
 2026-12-01 T001：新增Misc43/string identity_verification，JSON v1/1024bytes；已认证普通可控会话才能start，owner/id取消与响应隔离，120秒lease；码仅供PC人工核对、不改变权限。旧端忽略43，新PC无回执超时提示。完整协议/兼容见[会话验证码](17_IDENTITY_VERIFICATION.md)，源码/V0，双端待验。

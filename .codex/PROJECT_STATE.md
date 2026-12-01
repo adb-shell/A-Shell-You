@@ -1,5 +1,11 @@
 # OpenWorld Project State
 
+2026-12-02 / STATE-20261202-008-r1：T008 active/T5，用户明确授权PC说明/五分钟期限调整提交推送test及双端编译、不监控。test/16cf917，17份T007成果/index空、无活动任务；精确Git及单次Both/常规编译，main/d081cb4与版本/工作流保持。WORK-r1 / CE-20261202-T008-01，[任务](../docs/tasks/T-2026-12-02-008-identity-timeout-build.md)。
+
+2026-12-02 / STATE-20261202-007-r2：T007 complete/T8（源码/V0）。PC框下长说明移除，仅5分钟短提示；共享Rust请求120→300秒覆盖PC/Android，Entry清理deadline分离，有效submitted后结果最多300秒，近截止不立即消失。授权/关闭/断线/原启动短超时与32条上限保持；源码/词法/import/diff/新链接V0通过，IDV-16待验。17文件（2产品+15Markdown）留test/16cf917工作区/index空，main/版本保持；未提交/编译/设备/监控。WORK-r2 / CE-01/02 / D-039、ADR-0031，[任务](../docs/tasks/T-2026-12-02-007-identity-panel-timeout.md)。下方r1为实施前观察。
+
+2026-12-02 / STATE-20261202-007-r1：T007 active/T5，用户要求PC验证码框下说明移除、2分钟改5分钟；计划Dart短提示与共享Rust期限300秒、独立结果清理deadline。test/16cf917 clean/index空、无活动任务，C2/V0；main/版本保持，不提交/编译/设备/监控。WORK-r1 / CE-20261202-T007-01，[任务](../docs/tasks/T-2026-12-02-007-identity-panel-timeout.md)。
+
 2026-12-02 / STATE-20261202-006-r2：T006 complete/T8（Git交付与编排受理）。15文件已提交推送test/1d9c29fac47d92071e776687f6acef5d2752b128“调整验证页面文案与布局”，暂存集合/源码差异/diff/23处新链接通过。01:16:51 Asia/Tokyo单次Both/常规编译HTTP204，触发前ref同源、clean；沿用不监控，V2unknown，IDV-01/02/06/14/15待验。回执纯Markdown补交、不二次编排，main/版本/工作流保持。WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-02-006-identity-spacing-build.md)。
 
 2026-12-02 / STATE-20261202-006-r1：T006 active/T5，用户要求提交并编译验证页布局调整；test/c93a098、14份T005改动/index空、无活动任务。精确commit/push test与单次Both/常规编译，沿用不监控，main/d081cb4及版本/工作流保持。WORK-r1 / CE-20261202-T006-01，[任务](../docs/tasks/T-2026-12-02-006-identity-spacing-build.md)。

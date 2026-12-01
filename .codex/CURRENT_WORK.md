@@ -1,15 +1,15 @@
 # OpenWorld Current Work Registry
 
 Schema Version：`1.0`
-Registry Revision：`WORK-20261202-006-r2`
+Registry Revision：`WORK-20261202-008-r1`
 Last Updated：2026-12-02
-Active Task Count：0
+Active Task Count：1
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-None。T-2026-12-02-006验证页布局调整已完成Git交付与双端编译请求受理；沿用不监控，最终构建/设备结果未知。
+T-2026-12-02-008 / active T5 / Release：用户明确授权T007提交推送test、Android/PC双编译、不监控。起点test/16cf917，17份T007成果/index空；精确Git与单次Both/常规编译，main/版本/工作流保持。STATE-r1 / CE-20261202-T008-01，[任务](../docs/tasks/T-2026-12-02-008-identity-timeout-build.md)。
 
 ## 2. Concurrent Session Rules
 
@@ -24,6 +24,8 @@ None。T-2026-12-02-006验证页布局调整已完成Git交付与双端编译请
 `active / awaiting-confirmation / blocked / paused / handoff / stale-review-required / conflict / complete / cancelled / none`
 
 ## 4. Last Closed Task
+
+2026-12-02 / T-2026-12-02-007 / complete T8（源码/V0）：PC六格下长说明移除，仅5分钟短提示；共享Rust输入300秒，两端一致，Entry清理expires_at与请求since分离，有效submitted后结果最多300秒。关闭/断线/授权、启动短超时和32条上限保持；字段/Android模块/计时边界/词法/import/diff/新链接V0通过，IDV-16待验。17文件（2产品+15Markdown）在test/16cf917工作区/index空，main/版本保持；未提交/编译/设备/监控。STATE/WORK-r2 / CE-01/02 / ADR-0031、D-039，[任务](../docs/tasks/T-2026-12-02-007-identity-panel-timeout.md)。
 
 2026-12-02 / T-2026-12-02-006 / complete T8（Git与编排）：15文件提交推送test/1d9c29fac47d92071e776687f6acef5d2752b128“调整验证页面文案与布局”，暂存集合/源码差异/diff/23处新链接通过。01:16:51 Asia/Tokyo单次Both/常规编译HTTP204，触发前ref同源；沿用不监控，未查运行/日志/产物，V2unknown，IDV-01/02/06/14/15待验。回执纯Markdown补交不二次编排，main/版本保持。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-006-identity-spacing-build.md)。
 

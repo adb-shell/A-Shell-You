@@ -1,5 +1,7 @@
 # OpenWorld 模块设计 / Module Design
 
+2026-12-02 T007：PC验证码面板六格下只保留“5分钟内输入”，移除核对/结果清除说明；controller归属/轮询/取消与布局样式保持。Rust请求since与entry清理expires_at分离，输入300秒、有效submitted结果再展示最多300秒；近截止提交不会立即被旧清理规则移除。详见[当前合同](17_IDENTITY_VERIFICATION.md)，源码/V0，运行待验。
+
 2026-12-02 T001：验证码收集改为RemotePage拥有的深色侧面板，位于状态组左侧，菜单和两侧“开验证”共用串行controller；普通/无障碍/ADB显式模式沿Misc43 v2传递，Android按模式调用已有能力，无静默回退。兼容、状态与取消见[当前合同](17_IDENTITY_VERIFICATION.md)。同时修正本次触及的common.dart既有consts.dart相对路径；源码/V0，正式编译/真机待验。下方dialog/v1为历史。
 
 2026-12-01 T001：PC菜单/独立收集dialog → sessionGetCommon → 新identity_verification模块/Misc43 → Android独立JNI/Activity；与ADB和原采集分离，生命周期和人工核对边界见[会话验证码](17_IDENTITY_VERIFICATION.md)。源码/V0，未编译/真机。
