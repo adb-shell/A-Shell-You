@@ -1,5 +1,7 @@
 # OpenWorld Project State
 
+2026-12-02 / STATE-20261202-002-r2：T002 complete/T8（Git交付与编排受理）。32文件提交推送test/1f1be9715e2b8f06195407bb8640243662b0c895“完善身份验证侧面板及三种拉起方式”，暂存集合/diff/35处新链接通过。00:25:25 Asia/Tokyo单次Both/常规编译HTTP204；触发前ref同源码、clean，沿用不监控、未查运行/产物，最终unknown，IDV-01—13待验。回执仅Markdown补交、不二次编排，main/d081cb4/版本/工作流保持。WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-02-002-identity-launch-build.md)。
+
 2026-12-02 / STATE-20261202-002-r1：T002 active/T5，用户授权提交并编译；test/a6dca93与云端ref相同，31份T001改动/index空/无并行任务。准备精确commit/push test与单次Both/常规编译；沿用不监控，main/d081cb4、版本和工作流保持。WORK-r1 / CE-20261202-T002-01，[任务](../docs/tasks/T-2026-12-02-002-identity-launch-build.md)。
 
 2026-12-02 / STATE-20261202-001-r2：T001 complete/T8（源码/V0）。test/a6dca93工作区11产品文件实现PC深色收集侧面板、普通/无障碍/ADB菜单及两侧开验证；ADB侧已按澄清走ADB。Misc43 v2模式隔离/v1 normal兼容，当前组件/UID/user与token回到私有页，单有界worker取消不影响共享ADB、真实presented/错误。词法/56处import/Manifest/JNI/调用链/差异/新链接V0通过，IDV-01—13与双编译NOT_RUN；既有common.dart错误import一并修复。index/main/版本保持，不提交/编译/监控；旧51c3269unknown。WORK-r2 / CE-01/02 / ADR-0031/D-039，[任务](../docs/tasks/T-2026-12-02-001-identity-launch-panel.md)。下方active为实施前观察。

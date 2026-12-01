@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-02 / T-2026-12-02-002 / complete T8（Git与编排）：用户“提交并编译”；精确提交T001与本任务共32文件、push origin/test/1f1be97，说明“完善身份验证侧面板及三种拉起方式”。00:25:25 Asia/Tokyo单次workflow394791509 Both/常规编译HTTP204。沿用不监控，未查run/jobs/logs/artifacts，不重试/取消；V2unknown，IDV-01—13 NOT_RUN。纯Markdown回执补交、不二次编排；main/d081cb4、版本和工作流保持。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-002-identity-launch-build.md)。
+
 2026-12-02 / T-2026-12-02-001 / complete T8（源码/V0）：用户五项UI/启动方式要求及明确ADB侧使用ADB；PC深色侧面板/四项菜单/两侧按钮，Android normal/运行无障碍/已激活ADB严格分离、真实onResume与能力/锁屏/失败提示。v2防旧端误降级、v1 normal兼容；真实组件/UID/user与租约token、独立有界ADB job、取消/迟到清理。11产品文件、56处相对import/词法/Manifest/JNI/调用链/diff/链接V0，原common.dart路径问题随修；IDV-01—13 NOT_RUN。源码留test/a6dca93，index/main/版本保持；未提交/编译/设备/监控。STATE/WORK-r2 / CE-01/02 / ADR-0031/D-039补充，[任务](../docs/tasks/T-2026-12-02-001-identity-launch-panel.md)。
 
 2026-12-01 / T-2026-12-01-002 / complete T8（Git与编排）：用户“提交并编译，不监控”；36文件精确提交push test/51c3269，说明“增加应用身份验证码验证功能”。23:21:41 Asia/Tokyo单次Both/常规编译HTTP204受理；未查询run/jobs/logs/artifacts、不重试或取消，V2unknown，设备NOT_RUN。回执仅文档补交、不二次编排；main/版本/配置保持。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-01-002-identity-verification-build.md)。

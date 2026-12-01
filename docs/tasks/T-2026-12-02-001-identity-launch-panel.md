@@ -2,6 +2,8 @@
 
 依据 [TASK_TEMPLATE](../../TASK_TEMPLATE.md)，2026-12-02 Asia/Tokyo；complete / T8（源码与V0，正式运行待验）。
 
+后续[T002交付](T-2026-12-02-002-identity-launch-build.md)：源码已提交推送test/1f1be97，2026-12-02 00:25:25 Asia/Tokyo单次Both/常规编译HTTP204，沿用不监控、最终unknown。下方未提交/未编译为T001源码阶段观察；不代表本批编译或真机已通过。
+
 ## T0. Authority / Baseline
 
 - 用户要求PC白色收集弹窗改为右侧监控样式、置于无障碍/ADB状态面板左侧；菜单普通一键验证/无障碍身份验证/ADB身份验证/关闭身份验证；两侧新增开验证按钮。后续明确ADB侧按钮改为ADB拉起，无障碍侧保持无障碍拉起。

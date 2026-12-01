@@ -1,15 +1,15 @@
 # OpenWorld Current Work Registry
 
 Schema Version：`1.0`
-Registry Revision：`WORK-20261202-002-r1`
+Registry Revision：`WORK-20261202-002-r2`
 Last Updated：2026-12-02
-Active Task Count：1
+Active Task Count：0
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-T-2026-12-02-002 / active T5：用户要求提交并编译；精确交付T001后push test、单次Both/常规编译，沿用不监控。test/a6dca93、31份既有改动/index空，main/版本保持。STATE-r1 / CE-20261202-T002-01，[任务](../docs/tasks/T-2026-12-02-002-identity-launch-build.md)。
+None。T-2026-12-02-002已完成Git交付与双端编译请求受理；沿用不监控，最终构建/设备结果未知。
 
 ## 2. Concurrent Session Rules
 
@@ -24,6 +24,8 @@ T-2026-12-02-002 / active T5：用户要求提交并编译；精确交付T001后
 `active / awaiting-confirmation / blocked / paused / handoff / stale-review-required / conflict / complete / cancelled / none`
 
 ## 4. Last Closed Task
+
+2026-12-02 / T-2026-12-02-002 / complete T8（Git与编排）：32文件提交推送test/1f1be9715e2b8f06195407bb8640243662b0c895“完善身份验证侧面板及三种拉起方式”，暂存范围/diff/35处新链接通过。00:25:25 Asia/Tokyo单次Both/常规编译HTTP204，触发前ref同源码；不监控，未查运行/日志/产物，V2unknown，IDV-01—13待验。纯Markdown回执补交、不二次编排，main/版本/工作流保持。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-002-identity-launch-build.md)。
 
 2026-12-02 / T-2026-12-02-001 / complete T8（源码/V0）：PC深色验证码侧面板/四项菜单，两侧开验证分别走无障碍/ADB；v2显式模式、v1 normal兼容，真实组件/token/单worker与实际显示/失败提示。11产品文件、词法/56处import/Manifest/JNI/调用链/diff/新链接V0通过，common.dart旧路径随修；IDV-01—13 NOT_RUN。test/a6dca93工作区/index空，main/版本保持；未提交/编译/监控。STATE/WORK-r2 / CE-01/02 / ADR-0031/D-039补充，[任务](../docs/tasks/T-2026-12-02-001-identity-launch-panel.md)。
 

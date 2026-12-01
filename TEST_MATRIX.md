@@ -1,5 +1,7 @@
 # OpenWorld Commercial Test Matrix
 
+2026-12-02 T002交付：侧面板/三方式源码test/1f1be97已推送；00:25:25 Asia/Tokyo单次Both/常规编译HTTP204，沿用不监控，V2最终unknown。IDV-01—13仍NOT_RUN，不以受理代替通过；[交付回执](docs/tasks/T-2026-12-02-002-identity-launch-build.md)。
+
 2026-12-01 T002交付：验证码源码test/51c3269已提交推送，23:21:41 Asia/Tokyo单次Both/常规编译HTTP204；按要求不监控，V2结果unknown，IDV-01—08仍NOT_RUN。受理不等于编译/设备通过；[交付回执](docs/tasks/T-2026-12-01-002-identity-verification-build.md)。
 
 ## 2026-12-02 三种启动方式与侧面板 / T001

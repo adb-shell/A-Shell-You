@@ -1,5 +1,9 @@
 # OpenWorld Change Event Log
 
+## CE-20261202-T002-02：1f1be97推送与双端编译受理
+
+2026-12-02：32文件精确stage，暂存集合/diff及35处新本地链接通过；提交1f1be9715e2b8f06195407bb8640243662b0c895（657增/205删）并push test。触发前GitHub ref完整SHA同源、工作区clean、workflow394791509 path/active已核对。00:25:25 Asia/Tokyo / 2026-12-01 15:25:25 UTC单次Both/常规编译POST HTTP204；沿用不监控，不查run/jobs/logs/artifacts、不重试/取消，最终unknown。T001/T002/当前合同/Build/Debug/Actions/矩阵/入口及全局记忆r2同步，纯Markdown回执补交不二次编排；main/版本保持，D-039/ADR/Baseline/资产reviewed-no-change。[任务](../docs/tasks/T-2026-12-02-002-identity-launch-build.md)。
+
 ## CE-20261202-T002-01：验证码侧面板双端交付授权
 
 2026-12-02：用户“提交并编译”；本地/云端test/a6dca93一致，31份T001改动、index空。建立T002与STATE/WORK-r1，精确commit/push后单次Build-Clients-BT Both/常规编译，沿用不监控。工作流仅测试产物/临时签名，main/版本/配置不变，生产发布不在范围。

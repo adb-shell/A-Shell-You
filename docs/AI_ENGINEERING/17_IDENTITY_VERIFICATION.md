@@ -1,5 +1,7 @@
 # 会话身份验证码 / Identity Verification
 
+2026-12-02 T002交付：上述侧面板与三种拉起源码已提交推送test/1f1be9715e2b8f06195407bb8640243662b0c895；00:25:25 Asia/Tokyo单次Both/常规编译HTTP204。沿用不监控，未查运行/日志/产物，最终unknown；以下未提交/编译为实施时点，正式运行仍待验。[交付回执](../tasks/T-2026-12-02-002-identity-launch-build.md)。
+
 2026-12-02 / [T001](../tasks/T-2026-12-02-001-identity-launch-panel.md)：test/a6dca93工作区改为PC深色侧面板与normal/accessibility/adb三种显式拉起。源码/V0，未提交/编译/设备/监控；正式运行`verification-required`。上一批[T002](../tasks/T-2026-12-01-002-identity-verification-build.md)的51c3269仅有Both/常规编译HTTP204，结果unknown，不能覆盖本批。依据[ADR-0031](../ADR/0031-session-identity-code.md)，不等于登录认证或系统身份凭证。
 
 ## 1. 产品行为

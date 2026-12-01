@@ -1,6 +1,6 @@
 # T-2026-12-02-002 — 验证侧面板与三种拉起提交及双端编译
 
-依据 [TASK_TEMPLATE](../../TASK_TEMPLATE.md)，2026-12-02 Asia/Tokyo；implementing / T5。
+依据 [TASK_TEMPLATE](../../TASK_TEMPLATE.md)，2026-12-02 Asia/Tokyo；complete / T8（Git交付与编排请求受理）。
 
 ## T0. Authority / Baseline
 
@@ -18,8 +18,12 @@
 
 ## T5/T6. Execution / Evidence
 
-待精确暂存范围、差异和新增链接复核后提交推送；单次dispatch及无敏感字段的本地回执随后记录。T001词法/56处Dart相对import/Manifest/JNI/权限/取消链V0沿用，不重复执行项目analyzer或测试。正式最高需V4，V1/V3/V4 NOT_RUN、V5 N/A，编译成功状态须明确保持unknown直到后续授权核验。
+32文件精确stage（31份T001成果+本任务），暂存集合、git diff --cached --check和35处新增本地链接通过。提交 **1f1be9715e2b8f06195407bb8640243662b0c895**，说明“完善身份验证侧面板及三种拉起方式”，657增/205删；push origin/test成功。触发前GitHub ref API完整SHA一致、工作区clean，workflow394791509注册path与state=active核验。
+
+**2026-12-02 00:25:25 Asia/Tokyo / 2026-12-01 15:25:25 UTC**，单次POST workflow394791509、ref=test、Platform=Both、BuildMode=常规编译，返回 **HTTP204 accepted**。无敏感字段的本地回执`.git/codex-builds/T-2026-12-02-002-dispatch.json`。没有查询run/jobs/logs/artifacts，不监控、不重复触发、不取消；未确认run ID或产物，V2最终结果 **unknown**。[工作流入口](https://github.com/adb-shell/A-Shell-You/actions/workflows/Build-Clients-BT.yml)。
+
+T001词法/56处Dart相对import/Manifest/JNI/权限/取消链V0沿用；本轮未运行本机编译/analyzer/设备测试。正式最高需V4，V1/V3/V4 NOT_RUN、V5 N/A，HTTP受理不等于编译成功或真机通过。
 
 ## T7/T8. Handoff
 
-完成后同步Task/STATE/WORK/Changelog/History/Event、Build/Debug/Actions与当前功能合同；回执纯Markdown补交推送，不二次触发构建。Baseline/ADR/External Registry/规则/Skills reviewed-no-change。保留test，main与版本保持；只关闭Git交付与编排受理范围。
+Task/STATE/WORK/Changelog/History/Event/Memory、入口/矩阵/Build/Debug/Actions与当前功能合同已同步r2 / CE-20261202-T002-02；回执纯Markdown补交推送，不二次触发构建，构建目标源码仍为1f1be97。Baseline/ADR/D-039/External Registry/规则/Skills reviewed-no-change，N/A — no decision delta。保留test，main/d081cb4与2.0.26 / 2.0.26+59保持；仅关闭Git交付与编排受理范围，最终编译/设备结果未知。
