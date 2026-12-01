@@ -1,5 +1,7 @@
 # OpenWorld AI Changelog
 
+2026-12-02 / T-2026-12-02-004：验证页黑屏修复15文件提交推送test/fdd2ebb，说明“修复验证界面导致PC黑屏的问题”；暂存范围/源码精确差异/diff/23处新链接通过。01:04:59 Asia/Tokyo单次Both/常规编译HTTP204，不监控、未查运行/日志/产物，最终unknown。回执仅Markdown补交、不二次编排，main/版本保持；STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-004-identity-capture-build.md)。
+
 2026-12-02 / T-2026-12-02-003：按用户报告移除身份验证页自身FLAG_SECURE及唯一导入，避免本页主动禁止投屏导致PC黑屏；六位圆点、满位回传与关闭清理逐字保持。源码精确两行删除、identity范围、diff/新增链接V0通过；14文件（1Java+13Markdown）留在test/0a92a66工作区/index空，main/版本保持。未提交/推送/编译/设备/监控，IDV-14及01/02/08待验；STATE/WORK-r2 / CE-01/02 / ADR-0031、D-039，[任务](../docs/tasks/T-2026-12-02-003-identity-capture-visible.md)。
 
 2026-12-02 T002：32文件提交推送test/1f1be97“完善身份验证侧面板及三种拉起方式”；00:25:25 Asia/Tokyo单次Both/常规编译HTTP204，沿用不监控、最终unknown，IDV-01—13待验。回执仅Markdown补交，不二次编排，main/版本/工作流保持。STATE/WORK-r2 / CE-01/02，complete T8仅Git与编排，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-002-identity-launch-build.md)。

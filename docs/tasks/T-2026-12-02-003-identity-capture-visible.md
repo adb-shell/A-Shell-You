@@ -2,6 +2,8 @@
 
 依据 [TASK_TEMPLATE](../../TASK_TEMPLATE.md)，2026-12-02 Asia/Tokyo；complete / T8（源码/V0，正式构建与设备待验）。
 
+后续[T004交付](T-2026-12-02-004-identity-capture-build.md)：修复已提交推送test/fdd2ebb，2026-12-02 01:04:59 Asia/Tokyo单次Both/常规编译HTTP204；按要求不监控，最终unknown。下方未提交/编译为T003实施时点，不能代替设备验证。
+
 ## T0. Authority / Baseline
 
 - 用户报告打开验证码页导致PC黑屏，明确要求移除该黑屏限制；C2仅本应用验证页窗口标志及必要C1文档，C0/V0检查。未授权本轮Git写入、编译/测试/analyze/codegen、设备、版本或发布；继续不监控旧CI。

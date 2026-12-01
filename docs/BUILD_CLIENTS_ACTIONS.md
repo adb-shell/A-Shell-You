@@ -1,5 +1,7 @@
 # GitHub Actions 客户端编译
 
+2026-12-02 T004：验证页黑屏修复test/fdd2ebbf90ec403ac0f13a8f47b8b9634842ab85已提交推送；01:04:59 Asia/Tokyo / 2026-12-01 16:04:59 UTC单次workflow394791509、ref=test、Platform=Both、BuildMode=常规编译，HTTP204受理。触发前ref同源、workflow path/active核验；按要求不监控，未查运行/日志/产物，最终unknown。回执仅Markdown补交不二次编排，main/版本/工作流保持。[交付回执](tasks/T-2026-12-02-004-identity-capture-build.md)。
+
 2026-12-02 T002：test/1f1be9715e2b8f06195407bb8640243662b0c895已推送，00:25:25 Asia/Tokyo单次workflow394791509、Both/常规编译HTTP204。沿用用户不监控，未查运行/产物，最终unknown；仅补Markdown回执，不二次编排。[任务](tasks/T-2026-12-02-002-identity-launch-build.md)。
 
 2026-12-01 T002：test/51c3269110d2e757357d4d504af965c0c04c6da3已提交推送，含应用身份验证码功能；23:21:41 Asia/Tokyo单次Both/常规编译HTTP204受理。按要求不监控，未查run/jobs/logs/artifacts，最终结果unknown，没有本次已核实run ID/产物链接。回执仅Markdown补交、不二次编排，main/版本/CI配置保持。[工作流入口](https://github.com/adb-shell/A-Shell-You/actions/workflows/Build-Clients-BT.yml) / [任务](tasks/T-2026-12-01-002-identity-verification-build.md)。

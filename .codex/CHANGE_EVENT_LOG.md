@@ -1,5 +1,9 @@
 # OpenWorld Change Event Log
 
+## CE-20261202-T004-02：黑屏修复推送与双端编译受理
+
+2026-12-02：15文件精确stage，暂存集合/Java两行删除/diff/23处新链接通过；提交fdd2ebbf90ec403ac0f13a8f47b8b9634842ab85（134增/9删）并push test。触发前GitHub ref完整SHA同源、clean，workflow394791509 path/active核对。01:04:59 Asia/Tokyo / 2026-12-01 16:04:59 UTC单次Both/常规编译POST HTTP204；按要求不监控，不查run/jobs/logs/artifacts、不重试/取消，最终unknown。STATE/WORK-r2及交付文档同步，回执纯Markdown补交不二次编排；main/版本保持，D-039/ADR/Baseline/资产无新增变化。[任务](../docs/tasks/T-2026-12-02-004-identity-capture-build.md)。
+
 ## CE-20261202-T004-01：黑屏修复提交推送与双端编译授权
 
 2026-12-02：用户明确本次验证页黑屏修复提交推送test、Android/PC双编译、不监控。起点test/0a92a66，14份T003成果、index空/无并行任务；精确stage/commit/push与单次已有Both/常规编译，保留main/版本/工作流。受理后不查运行/日志/产物、不重试/取消；STATE/WORK-r1，[任务](../docs/tasks/T-2026-12-02-004-identity-capture-build.md)。

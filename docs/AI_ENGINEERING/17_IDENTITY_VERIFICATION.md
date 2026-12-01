@@ -1,5 +1,7 @@
 # 会话身份验证码 / Identity Verification
 
+2026-12-02 T004交付：验证页移除FLAG_SECURE的修复已提交推送test/fdd2ebbf90ec403ac0f13a8f47b8b9634842ab85；01:04:59 Asia/Tokyo单次Both/常规编译HTTP204。按要求不监控、最终unknown，IDV-01/02/08/14仍待真机；下方未提交/编译为源码阶段观察。[交付回执](../tasks/T-2026-12-02-004-identity-capture-build.md)。
+
 2026-12-02 / [T003](../tasks/T-2026-12-02-003-identity-capture-visible.md)：按用户请求移除验证页自身的FLAG_SECURE，允许已有投屏显示该页，避免页面主动禁止采集导致PC黑屏；三种启动方式共用该Activity。六格圆点、满位回传与关闭/清理保持；源码范围，不代表已编译或真机通过。以下交付SHA属于此前构建，不覆盖本批。
 
 2026-12-02 T002交付：上述侧面板与三种拉起源码已提交推送test/1f1be9715e2b8f06195407bb8640243662b0c895；00:25:25 Asia/Tokyo单次Both/常规编译HTTP204。沿用不监控，未查运行/日志/产物，最终unknown；以下未提交/编译为实施时点，正式运行仍待验。[交付回执](../tasks/T-2026-12-02-002-identity-launch-build.md)。

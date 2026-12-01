@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-02 / T-2026-12-02-004 / complete T8（Git与编排）：用户明确提交推送test、双编译、不监控；15文件已提交推送fdd2ebb“修复验证界面导致PC黑屏的问题”。01:04:59 Asia/Tokyo单次Both/常规编译HTTP204，触发前ref同源；未查run/jobs/logs/artifacts，最终unknown、设备待验。回执纯Markdown补交，不二次触发，main/版本保持；STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-004-identity-capture-build.md)。
+
 2026-12-02 / T-2026-12-02-003 / complete T8（源码/V0）：用户要求移除验证输入导致PC黑屏的限制，删除Activity的FLAG_SECURE与导入，三种启动方式均使用此页。保持六位掩码/回传/关闭，精确源码差异/identity范围/diff/新链接V0通过；IDV-14/01/02/08设备NOT_RUN。14文件（1Java+13Markdown）在test/0a92a66工作区，index/main/版本保持；未提交/编译/设备/监控。STATE/WORK-r2 / CE-01/02 / ADR-0031、D-039，[任务](../docs/tasks/T-2026-12-02-003-identity-capture-visible.md)。
 
 2026-12-02 / T-2026-12-02-002 / complete T8（Git与编排）：用户“提交并编译”；精确提交T001与本任务共32文件、push origin/test/1f1be97，说明“完善身份验证侧面板及三种拉起方式”。00:25:25 Asia/Tokyo单次workflow394791509 Both/常规编译HTTP204。沿用不监控，未查run/jobs/logs/artifacts，不重试/取消；V2unknown，IDV-01—13 NOT_RUN。纯Markdown回执补交、不二次编排；main/d081cb4、版本和工作流保持。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-002-identity-launch-build.md)。

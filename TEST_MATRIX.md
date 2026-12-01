@@ -1,5 +1,7 @@
 # OpenWorld Commercial Test Matrix
 
+2026-12-02 T004交付：验证页黑屏修复test/fdd2ebb已提交推送；01:04:59 Asia/Tokyo单次Both/常规编译HTTP204。按要求不监控、V2最终unknown；IDV-01/02/08/14仍NOT_RUN，受理不等于编译或真机通过。[回执](docs/tasks/T-2026-12-02-004-identity-capture-build.md)。
+
 ## 2026-12-02 验证页投屏可见 / T003
 
 移除本页FLAG_SECURE，关联IDV-01/02/08。源码检查不替代构建或真机，旧编译受理不覆盖本批；[任务](docs/tasks/T-2026-12-02-003-identity-capture-visible.md)。

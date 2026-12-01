@@ -1,5 +1,7 @@
 # OpenWorld Project State
 
+2026-12-02 / STATE-20261202-004-r2：T004 complete/T8（Git交付与编排受理）。黑屏修复15文件已提交推送test/fdd2ebbf90ec403ac0f13a8f47b8b9634842ab85“修复验证界面导致PC黑屏的问题”；暂存集合/Java两行删除/diff/23处新链接通过。01:04:59 Asia/Tokyo单次Both/常规编译HTTP204，触发前ref完整SHA同源、clean；按要求不监控，V2unknown，IDV-01/02/08/14设备待验。回执纯Markdown补交、不二次编排，main/d081cb4/版本/工作流保持。WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-02-004-identity-capture-build.md)。
+
 2026-12-02 / STATE-20261202-004-r1：T004 active/T5，用户明确授权验证页黑屏修复commit/push test及一次Both/常规编译，不监控。起点test/0a92a66、14份T003成果/index空、无活动任务；仅Git交付/编排，main/d081cb4与版本/工作流保持。WORK-r1 / CE-20261202-T004-01，[任务](../docs/tasks/T-2026-12-02-004-identity-capture-build.md)。
 
 2026-12-02 / STATE-20261202-003-r2：T003 complete/T8（源码/V0）。验证页FLAG_SECURE及唯一导入删除，三种启动共用页可参与已有投屏；圆点/满位提交/关闭清理与原文一致。HEAD精确差异、identity范围、diff/新链接V0通过；IDV-14及01/02/08设备待验。14文件（1Java+13Markdown）保留test/0a92a66工作区、index空；main/d081cb4与版本保持，无提交/编译/设备/监控。WORK-r2 / CE-01/02 / ADR-0031、D-039，[任务](../docs/tasks/T-2026-12-02-003-identity-capture-visible.md)。下方r1为实施前观察。
