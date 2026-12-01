@@ -1,5 +1,7 @@
 # OpenWorld Project State
 
+2026-12-01 / STATE-20261201-002-r2：T002 complete/T8（Git交付与编排受理）。36文件提交推送test/51c3269110d2e757357d4d504af965c0c04c6da3“增加应用身份验证码验证功能”；触发前远端/API完整SHA一致、clean。23:21:41 Asia/Tokyo单次Both/常规编译HTTP204，按要求不监控，不查询run/jobs/logs/artifacts，最终结果unknown；IDV-01—08待验。回执仅Markdown补交、不二次dispatch，main/版本/工作流保持。WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-01-002-identity-verification-build.md)。
+
 2026-12-01 / STATE-20261201-002-r1：T002 active/T5。用户要求提交并编译、不监控；test/fc1e930与远端一致，35文件均为T001，index空。精确提交push test后单次Both/常规编译，HTTP受理后不查运行/日志/产物；main/版本/工作流保持。WORK-r1 / CE-20261201-T002-01，[任务](../docs/tasks/T-2026-12-01-002-identity-verification-build.md)。
 
 2026-12-01 / STATE-20261201-001-r2：T001 complete/T8（源码/V0）；15份产品文件实现PC菜单发起、手机应用内六位码满位回传自动关闭、PC人工核对；独立Misc43/JNI/Activity，不依赖ADB。owner/id/sender隔离与取消/超时/断线清码，V0通过；IDV-01—08/正式编译待验。源码留test/fc1e930工作区，index/main/版本不变、最新键盘保留，无Git写入/编译/监控/设备。WORK-r2 / CE-01/02 / D-039/ADR-0031，[任务](../docs/tasks/T-2026-12-01-001-identity-verification.md)。

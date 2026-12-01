@@ -1,5 +1,7 @@
 # OpenWorld 构建系统 / Build System
 
+2026-12-01 T002：身份验证码源码test/51c3269110d2e757357d4d504af965c0c04c6da3已提交推送，23:21:41 Asia/Tokyo单次Build-Clients-BT / Both / 常规编译HTTP204。按要求不监控，未查运行/日志/产物，最终结果unknown；仅补Markdown回执不二次编排，main/版本/构建配置保持。[交付任务](../tasks/T-2026-12-01-002-identity-verification-build.md)。
+
 2026-11-30 T010：备份中最新键盘布局/贴边/透明度已恢复并提交推送test/93d53b3a3cb5341f871e51ebc1ee3f2325916505，00:01:34 Asia/Tokyo单次Build-Clients-BT / Both / 常规编译HTTP204。沿用不监控，未查本次run/jobs/logs/artifacts，最终结果unknown；不以T002旧成功或T004受理代替。回执仅Markdown补交、不二次编排，main/版本/工作流保持。[交付任务](../tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。
 
 2026-11-29 T004：键盘新外观/纯数字源码test/92d28a4已提交推送，22:50:45 Asia/Tokyo单次Build-Clients-BT/Both/常规编译HTTP204；准确远端源码已核对。按用户要求不监控，未查run/jobs/logs/artifacts，最终结果unknown；T002成功CI不覆盖新外观。回执纯文档补交、不二次编排，main/版本/工作流保持。[交付任务](../tasks/T-2026-11-29-004-pc-keyboard-redesign-build.md)。

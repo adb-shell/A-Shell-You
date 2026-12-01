@@ -1,5 +1,9 @@
 # OpenWorld Change Event Log
 
+## CE-20261201-T002-02：51c3269推送与双端编译受理
+
+2026-12-01：36文件精确stage、暂存范围/diff及37处新本地链接通过，提交51c3269110d2e757357d4d504af965c0c04c6da3“增加应用身份验证码验证功能”（1085增/4删），push test成功，远端/API完整SHA一致。14:21:41 UTC / 23:21:41 Asia/Tokyo单次workflow394791509 Both/常规编译HTTP204；用户要求不监控，未查run/jobs/logs/artifacts、不重试或取消，最终结果unknown。T001/T002/17合同/Build/Debug/Actions/矩阵/入口及全局记忆r2同步，纯Markdown回执补交不二次编排；main/版本/设备保持，沿用D-039，无决定变化。
+
 ## CE-20261201-T002-01：验证码功能提交与编译授权
 
 2026-12-01：用户要求“提交并编译，不监控”。test/fc1e930本地/云端一致，T001的35文件/index空/无活动任务；确认workflow394791509为active、Both/常规编译与现有测试产物流程。建立T002/STATE/WORK-r1，准备精确commit/push与单次dispatch，不查run/jobs/logs/artifacts、不改main/版本/工作流。

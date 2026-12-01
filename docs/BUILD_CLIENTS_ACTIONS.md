@@ -1,5 +1,7 @@
 # GitHub Actions 客户端编译
 
+2026-12-01 T002：test/51c3269110d2e757357d4d504af965c0c04c6da3已提交推送，含应用身份验证码功能；23:21:41 Asia/Tokyo单次Both/常规编译HTTP204受理。按要求不监控，未查run/jobs/logs/artifacts，最终结果unknown，没有本次已核实run ID/产物链接。回执仅Markdown补交、不二次编排，main/版本/CI配置保持。[工作流入口](https://github.com/adb-shell/A-Shell-You/actions/workflows/Build-Clients-BT.yml) / [任务](tasks/T-2026-12-01-002-identity-verification-build.md)。
+
 2026-11-30 T010：test/93d53b3a3cb5341f871e51ebc1ee3f2325916505已提交推送，包含备份恢复的最新键盘布局/贴边/统一透明度；00:01:34 Asia/Tokyo单次Both/常规编译HTTP204。沿用不监控，未查run/jobs/logs/artifacts，最终结果unknown，无已核实本次run/产物链接；回执纯文档补交、不二次编排，main/版本/CI配置保持。[工作流入口](https://github.com/adb-shell/A-Shell-You/actions/workflows/Build-Clients-BT.yml) / [交付任务](tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。
 
 2026-11-29 T004：test/92d28a482b333edf31bb7e1a8b96808482afa8d8已提交推送；22:50:45 Asia/Tokyo单次Build-Clients-BT/Both/常规编译HTTP204。按要求不监控，未查run/jobs/logs/artifacts，最终结果unknown；无已核实的本批run或产物链接。回执纯文档补交、不二次编排，版本/CI配置保持。[工作流入口](https://github.com/adb-shell/A-Shell-You/actions/workflows/Build-Clients-BT.yml) / [交付任务](tasks/T-2026-11-29-004-pc-keyboard-redesign-build.md)。

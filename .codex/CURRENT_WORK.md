@@ -1,15 +1,15 @@
 # OpenWorld Current Work Registry
 
 Schema Version：`1.0`
-Registry Revision：`WORK-20261201-002-r1`
+Registry Revision：`WORK-20261201-002-r2`
 Last Updated：2026-12-01
-Active Task Count：1
+Active Task Count：0
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-T-2026-12-01-002 / active T5：按用户“提交并编译，不监控”交付T001，精确提交推送test并单次Both/常规编译；受理后停止查询，无版本/main/配置变化。STATE-r1 / CE-20261201-T002-01，[任务](../docs/tasks/T-2026-12-01-002-identity-verification-build.md)。
+无活动任务。T-2026-12-01-002已提交推送身份验证码源码test/51c3269，23:21:41 Asia/Tokyo双端常规编译HTTP204；按要求不监控，最终结果unknown。回执仅Markdown补交、不二次编排。
 
 ## 2. Concurrent Session Rules
 
@@ -24,6 +24,8 @@ T-2026-12-01-002 / active T5：按用户“提交并编译，不监控”交付T
 `active / awaiting-confirmation / blocked / paused / handoff / stale-review-required / conflict / complete / cancelled / none`
 
 ## 4. Last Closed Task
+
+2026-12-01 / T-2026-12-01-002 / complete T8（Git与编排）：36文件提交推送test/51c3269110d2e757357d4d504af965c0c04c6da3“增加应用身份验证码验证功能”，暂存范围/差异/37处新增链接通过。23:21:41 Asia/Tokyo单次Both/常规编译HTTP204；不监控、未查运行/日志/产物，V2unknown，IDV-01—08待验。回执纯Markdown补交、不二次编排；main/版本保持。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-01-002-identity-verification-build.md)。
 
 2026-12-01 / T-2026-12-01-001 / complete T8（源码/V0）：PC显式发起、手机应用内六位数字满位回传并关闭、PC人工核对；专用Misc43/JNI/Activity，owner/id/sender隔离、双方取消/超时/断线清理。15产品文件及必要文档，V0通过，IDV-01—08 NOT_RUN；未提交/编译/监控，test/fc1e930/index/版本不变，键盘成果保留。STATE/WORK-r2 / CE-01/02 / ADR-0031/D-039，[任务](../docs/tasks/T-2026-12-01-001-identity-verification.md)。
 

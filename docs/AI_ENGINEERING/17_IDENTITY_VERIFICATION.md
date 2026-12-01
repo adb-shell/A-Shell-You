@@ -1,6 +1,6 @@
 # 会话身份验证码 / Identity Verification
 
-2026-12-01 / T-2026-12-01-001，源码位于 test/fc1e930 工作区。`verified` 仅指源码链路；正式编译、界面与设备行为 `verification-required`。依据 [ADR-0031](../ADR/0031-session-identity-code.md)，不等于登录认证或系统身份凭证。
+2026-12-01 / T-2026-12-01-001，源码已随[T002](../tasks/T-2026-12-01-002-identity-verification-build.md)提交推送test/51c3269；23:21:41 Asia/Tokyo单次Both/常规编译HTTP204，按要求不监控、结果unknown。`verified`仅指源码链路；正式编译、界面与设备行为`verification-required`。依据[ADR-0031](../ADR/0031-session-identity-code.md)，不等于登录认证或系统身份凭证。
 
 ## 1. 产品行为
 

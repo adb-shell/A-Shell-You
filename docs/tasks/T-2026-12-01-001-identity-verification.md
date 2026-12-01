@@ -1,5 +1,7 @@
 # T-2026-12-01-001 — 会话身份验证码
 
+后续交付：2026-12-01 [T002](T-2026-12-01-002-identity-verification-build.md)已提交推送test/51c3269110d2e757357d4d504af965c0c04c6da3；23:21:41 Asia/Tokyo单次Both/常规编译HTTP204。按用户要求不监控，最终结果unknown，设备仍NOT_RUN；以下为源码交付时点记录。
+
 依据 [TASK_TEMPLATE](../../TASK_TEMPLATE.md)；状态 complete / T8（源码与V0交付），2026-12-01 Asia/Tokyo。编译与设备验收未完成，不是运行已验证。
 
 ## T0. Authority and Baseline

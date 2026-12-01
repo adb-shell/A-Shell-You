@@ -1,5 +1,7 @@
 # OpenWorld Commercial Test Matrix
 
+2026-12-01 T002交付：验证码源码test/51c3269已提交推送，23:21:41 Asia/Tokyo单次Both/常规编译HTTP204；按要求不监控，V2结果unknown，IDV-01—08仍NOT_RUN。受理不等于编译/设备通过；[交付回执](docs/tasks/T-2026-12-01-002-identity-verification-build.md)。
+
 ## 2026-12-01 会话身份验证码 / T001
 
 源码/V0检查，不等于编译或设备通过；以下全为NOT_RUN。正式需求见[任务](docs/tasks/T-2026-12-01-001-identity-verification.md)，当前合同见[17_IDENTITY_VERIFICATION](docs/AI_ENGINEERING/17_IDENTITY_VERIFICATION.md)。关联AND-01/05/08、FLT-02/04/05/07及原NET兼容/安全矩阵。

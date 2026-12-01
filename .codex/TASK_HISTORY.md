@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-01 / T-2026-12-01-002 / complete T8（Git与编排）：用户“提交并编译，不监控”；36文件精确提交push test/51c3269，说明“增加应用身份验证码验证功能”。23:21:41 Asia/Tokyo单次Both/常规编译HTTP204受理；未查询run/jobs/logs/artifacts、不重试或取消，V2unknown，设备NOT_RUN。回执仅文档补交、不二次编排；main/版本/配置保持。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-01-002-identity-verification-build.md)。
+
 2026-12-01 / T-2026-12-01-001 / complete T8源码/V0：原请求授权PC发起/手机六位码回传自动关闭/人工核对，C2精确实施15产品文件及文档；独立Misc43、App-owned Activity和PC收集窗口，单lease与权限/owner/id/sender/超时清理。静态链路/词法/Manifest/字段/JNI/import/差异/链接通过，IDV-01—08 NOT_RUN；未提交/编译/监控/设备。test/fc1e930/index/版本不变，键盘保持；STATE/WORK-r2 / CE-01/02 / D-039/ADR-0031，[任务](../docs/tasks/T-2026-12-01-001-identity-verification.md)。
 
 2026-11-30 / T-2026-11-29-010 / complete T8（Git与编排）：用户明确恢复备份最新键盘后提交编译；本地test快进69819c0、apply b726084并核对17文件，提交推送93d53b3。00:01:34 Asia/Tokyo单次Both/常规编译HTTP204，沿用不监控，最终结果unknown；回执纯文档补交，不二次dispatch。main/d081cb4/版本保持，设备FK-PC01—11 NOT_RUN，备份保留。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。

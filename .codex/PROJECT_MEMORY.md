@@ -1,5 +1,7 @@
 # OpenWorld Project Memory
 
+2026-12-01 T002：会话验证码功能已提交推送test/51c3269；23:21:41 Asia/Tokyo单次Both/常规编译获HTTP204。用户明确不监控，未查运行、日志、产物，最终结果unknown；旧构建不能证明本批功能。回执仅Markdown补交、不二次编排；main/版本保持、设备待验。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-01-002-identity-verification-build.md)。
+
 2026-12-01 T001：新增应用会话验证码，PC菜单发起→手机全屏六位输入→满位自动回传关闭→PC人工核对；并非登录/支付认证，不自动提权，不依赖ADB。独立Misc43/JNI/Activity与会话隔离/取消/断线清码，源码/V0交付在test/fc1e930工作区；未提交/编译/监控/设备，配套双端待验。见[合同](../docs/AI_ENGINEERING/17_IDENTITY_VERIFICATION.md)与[任务](../docs/tasks/T-2026-12-01-001-identity-verification.md)，D-039 / STATE/WORK-r2。
 
 2026-11-30 T010：回退/撤销后本地d081cb4、云端test69819c0、最新改动在stash；用户明确选择“恢复备份中的最新键盘改动，提交并编译”。已快进本地test并apply b726084，17文件完整恢复，源码提交推送93d53b3。00:01:34 Asia/Tokyo单次Both/常规编译HTTP204，继续不监控，最终结果unknown。纯文档回执补交、不二次编排；main/d081cb4、版本保持，FK-PC01—11设备待验，备份仍保留。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。

@@ -1,6 +1,6 @@
 # T-2026-12-01-002 — 身份验证码提交与双端编译
 
-依据 [TASK_TEMPLATE](../../TASK_TEMPLATE.md)，2026-12-01 Asia/Tokyo；Status implementing / T5。
+依据 [TASK_TEMPLATE](../../TASK_TEMPLATE.md)，2026-12-01 Asia/Tokyo；Status complete / T8（Git交付与编排请求受理）。
 
 ## T0. Authority / Baseline
 
@@ -9,7 +9,7 @@
 - Primary openworld-release-engineer；原Android/Flutter/Network/Rust/Security源码V0沿用[T001](T-2026-12-01-001-identity-verification.md)，无子代理。
 - Baseline OW-BL-2026-11-21-956ecf4-embedded-adb-worktree / [Baseline29](../BASELINE/29_EMBEDDED_ADB_ALIGNED_BASELINE_2026-11-21.md)；沿用ADR-0031/D-039，无新决定/资产/依赖。
 - 本次C3仅Git交付与一次编译编排，受理后不查run/jobs/logs/artifacts，不重试/取消。V2最终结果将保持unknown，IDV-01—08设备NOT_RUN。
-- STATE/WORK-20261201-002-r1；CE-20261201-T002-01。
+- STATE/WORK-20261201-002-r2；CE-20261201-T002-01/02。
 
 ## T1/T2. Scope / Acceptance
 
@@ -25,8 +25,12 @@
 
 ## T5/T6. Execution / Evidence
 
-待精确stage与提交；T001源码静态链路、字段/JNI/Manifest、词法和隐私检查已完成，本次再核对diff、范围和新文档链接。正式编译通过与产物不可在无监控要求下判定；只记录dispatch HTTP回执。V1/V3/V4 NOT_RUN、V5 N/A。
+36文件精确stage（35份T001文件+本任务），暂存集合逐项核对、git diff --check及37处新增本地链接通过；无额外产品修改。提交 **51c3269110d2e757357d4d504af965c0c04c6da3**，说明“增加应用身份验证码验证功能”，1085增/4删；push origin/test成功，ls-remote和触发前GitHub ref API完整SHA一致，工作区clean。
+
+**2026-12-01 14:21:41 UTC / 23:21:41 Asia/Tokyo**，workflow394791509单次POST，ref=test、Platform=Both、BuildMode=常规编译，返回 **HTTP204 accepted**。无敏感信息的请求回执位于本地`.git/codex-builds/T-2026-12-01-002-dispatch.json`。
+
+遵守不监控：受理后未查询run/jobs/logs/artifacts，未自动重试或取消。最终V2结果 **unknown**，没有已核实本次run ID/产物链接；[工作流入口](https://github.com/adb-shell/A-Shell-You/actions/workflows/Build-Clients-BT.yml)。HTTP204仅证明请求受理，旧构建不覆盖本批；V1/V3/V4 NOT_RUN、V5 N/A。
 
 ## T7/T8. Documentation / Handoff
 
-触发后更新源码SHA、请求时间与HTTP状态，补T001/Build/Debug/Actions/TEST_MATRIX与STATE/WORK/History/Changelog/Event/Memory薄回执，纯Markdown提交推送，不重复构建。ADR/Baseline/External Registry reviewed-no-change。无生产发布/安装/版本变化。
+已补T001/17合同/入口/Build/Debug/Actions/TEST_MATRIX及STATE/WORK/History/Changelog/Event/Memory至r2；纯Markdown回执提交推送，不重复构建，编译目标源码仍为51c3269。ADR决定/Baseline/External Registry/规则/Skills reviewed-no-change。主工作区保持test，main/d081cb4、版本/工作流保持；无生产发布、安装或本机编译。只关闭本轮Git交付与编排受理范围，最终编译和设备结果未知。
