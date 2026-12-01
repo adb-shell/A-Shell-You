@@ -20,6 +20,9 @@
 -keep class com.openworld.me.localadb.AdbCaptureProfile { native <methods>; }
 -keep class com.openworld.me.localadb.LocalAdbPrivacy { native <methods>; }
 
+# Process-owned identity UI uses an independent native callback and reflected methods.
+-keep class com.openworld.me.identity.** { *; }
+
 # Keep ZEGO public SDK classes stable when Android release minification is enabled.
 -keep class **.zego.** { *; }
 -keep class im.zego.** { *; }

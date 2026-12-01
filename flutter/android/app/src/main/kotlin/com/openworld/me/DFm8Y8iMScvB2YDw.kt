@@ -589,6 +589,7 @@ class DFm8Y8iMScvB2YDw : Service() {
         
         explicitStopRequested = false
         ClsFx9V0S.ygmLIEQ5(this)
+        com.openworld.me.identity.IdentityVerificationNative.attach(this)
         ctx = this
         HandlerThread(p50.a(byteArrayOf(-111, 68, -29, 10, 94, 79, -53), byteArrayOf(-62, 33, -111, 124, 55, 44, -82)), Process.THREAD_PRIORITY_BACKGROUND).apply {
             start()

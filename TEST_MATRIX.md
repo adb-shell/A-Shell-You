@@ -1,5 +1,20 @@
 # OpenWorld Commercial Test Matrix
 
+## 2026-12-01 会话身份验证码 / T001
+
+源码/V0检查，不等于编译或设备通过；以下全为NOT_RUN。正式需求见[任务](docs/tasks/T-2026-12-01-001-identity-verification.md)，当前合同见[17_IDENTITY_VERIFICATION](docs/AI_ENGINEERING/17_IDENTITY_VERIFICATION.md)。关联AND-01/05/08、FLT-02/04/05/07及原NET兼容/安全矩阵。
+
+| ID | 场景 | 预期 | Level / Status |
+|---|---|---|---|
+| IDV-01 | 新PC/Android，显式发起；六位含前导零、删除、快速连点 | 全屏标题/副标题准确；6格遮盖；满6位一次回传原字符串并自动关闭；PC明文人工核对，不自动执行 | V2+V3 / NOT_RUN |
+| IDV-02 | 手机X/系统Back/Home，PC按钮/菜单关闭；关闭紧邻第6位提交 | 所属请求收敛一次；双方清理；迟到回执不恢复已关闭结果；新请求不被旧dispose取消 | V3+V4 / NOT_RUN |
+| IDV-03 | 两PC同时请求、同peer多窗口、伪造/过期id、错误owner取消 | 单手机单lease；busy明确；仅发起UI session可收结果，外来取消不能关闭他人请求 | V3+V4 / NOT_RUN |
+| IDV-04 | 未认证、文件/terminal/camera会话、view-only/开发者策略暂停与过程中撤权 | endpoint拒绝；暂停提交拒绝码回传；原连接/ZEGO/ADB/采集权限保持 | V4 / NOT_RUN |
+| IDV-05 | 输入中切网/断线重连，120秒超时，结果保留期间断线/到期 | 手机watchdog结束请求；PC结果清除；重连不复活旧验证；不依赖无线调试或ADB | V3+V4 / NOT_RUN |
+| IDV-06 | Android后台/锁屏、重开App、横竖屏/小屏/大字/TalkBack、进程销毁 | 不绕过OS限制；waiting_app真实；前台恢复原deadline；X/键盘可用；无输入保存/IME/日志/recents截图 | V3 / NOT_RUN |
+| IDV-07 | 新PC旧Android、旧PC新Android、非Android端、畸形JSON/超限/版本/非ASCII数字 | 旧端不误执行；PC无响应提示；非Androidunsupported；未知/坏字段拒绝；无聊天/ADB回退 | V2+V4 / NOT_RUN |
+| IDV-08 | Release shrink、三ABI JNI、成品仅改applicationId后测试；关闭验证页恢复普通投屏 | native符号/回调与Activity可用，按当前Context启动；安全页不录屏；原共享不重启/不重授权；PC键盘改动保持 | V2+V3 / NOT_RUN |
+
 2026-11-30 T010交付：T005/T006最新键盘源码从备份完整恢复、提交推送test/93d53b3；00:01:34 Asia/Tokyo单次Both/常规编译HTTP204。沿用不监控，V2结果unknown，FK-PC01—11仍NOT_RUN；恢复/静态检查不替代编译器或真机结果。[交付记录](docs/tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。
 
 2026-11-29 T006：默认两模式键盘全宽贴投屏底部、双模式透明度与上方菜单/手柄同步；底部无空间时缩放柄移入菜单，保留T005输入行为。V0通过、设备FK-PC11待验，未提交/编译。[贴边与透明度任务](docs/tasks/T-2026-11-29-006-pc-keyboard-edge-opacity.md)。

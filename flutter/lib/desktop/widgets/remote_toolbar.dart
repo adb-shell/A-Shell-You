@@ -27,6 +27,7 @@ import './kb_layout_type_chooser.dart';
 import '../adb/remote_adb_menu.dart';
 import '../adb/remote_adb_session_state.dart';
 import 'remote_keyboard.dart';
+import 'identity_verification_dialog.dart';
 
 class ToolbarState {
   late RxBool _pin;
@@ -517,6 +518,24 @@ class _RemoteToolbarState extends State<RemoteToolbar> {
         )));
     }
     toolbarItems.add(_ChatMenu(id: widget.id, ffi: widget.ffi));
+    if (!isWeb && widget.ffi.connType == ConnType.defaultConn && widget.ffi.ffiModel.isPeerAndroid) {
+      toolbarItems.add(_IconSubmenuButton(
+        key: ValueKey('identity-${widget.ffi.sessionId}'),
+        tooltip: '验证身份',
+        icon: const SizedBox(width: 32, height: 32,
+            child: Icon(Icons.verified_user_outlined, color: Colors.white, size: 23)),
+        ffi: widget.ffi,
+        color: _ToolbarTheme.blueColor,
+        hoverColor: _ToolbarTheme.hoverBlueColor,
+        menuChildrenGetter: () => [
+          MenuButton(ffi: widget.ffi, child: const Text('一键验证身份'),
+              onPressed: widget.ffi.ffiModel.viewOnly ? null
+                  : () => showIdentityVerification(context, widget.ffi.sessionId)),
+          MenuButton(ffi: widget.ffi, child: const Text('关闭身份验证'),
+              onPressed: () => closeIdentityVerification(widget.ffi.sessionId)),
+        ],
+      ));
+    }
     if (!isWeb && widget.ffi.connType == ConnType.defaultConn) {
       toolbarItems.add(Consumer<RemoteAdbSessionState?>(builder: (context, adbState, _) => _IconSubmenuButton(
         key: ValueKey('adb-${widget.ffi.sessionId}'),

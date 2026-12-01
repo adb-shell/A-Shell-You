@@ -1,5 +1,7 @@
 # AGENTS.md — 开放世界 / OpenWorld v2.0.26
 
+2026-12-01 T001：test/fc1e930工作区实现PC菜单“验证身份”与App应用内全屏六位数字页，满位一次回传并关闭，PC人工核对；独立Misc43/JNI/Activity、请求隔离/取消/超时/断线清理，不依赖ADB、不自动授权。源码/V0，未提交/编译/监控/设备，最新键盘保持，main/版本不变。见[会话验证码](docs/AI_ENGINEERING/17_IDENTITY_VERIFICATION.md)与[任务](docs/tasks/T-2026-12-01-001-identity-verification.md)。以下为历史时点。
+
 2026-11-28 T001：test的ADB包名/取消竞态修复已完整合入main，合并提交3c520c7，说明“修复ADB的包名问题”。main/test已原子推送并对齐，首轮同SHA/0-0；回执纯文档补交两支保持同步，主工作区test等待工作。版本不变，不编译/监控，设备待验。见[合并任务](docs/tasks/T-2026-11-28-001-adb-package-main-merge.md)。以下为历史时点。
 
 2026-11-27 T002：T001改包/切网取消修复已提交推送test/e1526fa；23:21:49 Asia/Tokyo单次Both/常规编译HTTP204，按要求不监控，最终结果unknown。回执仅文档补交，不二次编排；main/版本不变，真机待验。见[交付任务](docs/tasks/T-2026-11-27-002-adb-package-build.md)。以下为历史观察时点。

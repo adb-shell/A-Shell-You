@@ -1,5 +1,7 @@
 # OpenWorld 网络与协议 / Network Protocol
 
+2026-12-01 T001：新增Misc43/string identity_verification，JSON v1/1024bytes；已认证普通可控会话才能start，owner/id取消与响应隔离，120秒lease；码仅供PC人工核对、不改变权限。旧端忽略43，新PC无回执超时提示。完整协议/兼容见[会话验证码](17_IDENTITY_VERIFICATION.md)，源码/V0，双端待验。
+
 2026-11-12 T002续接复查：ID获取仅用当前profile，移除文件名/旧后台地址和默认数组回退；显式server必须匹配配置。接收端RequestRelay校验本端relay，不接受跨配置目的地址；PC与对应Android需使用一致的relay地址形式。IPv6在线查询及WebSocket单次profile快照见[15_SERVER_PROFILES](15_SERVER_PROFILES.md)；V0，协议字段不变，兼容/运行待验证。
 
 ## 2026-11-12：PC服务器配置

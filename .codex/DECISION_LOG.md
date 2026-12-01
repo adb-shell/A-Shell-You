@@ -1,5 +1,9 @@
 # OpenWorld Decision Log
 
+## D-039：应用会话验证码仅供人工核对
+
+2026-12-01 / T001：按用户明确要求新增独立Misc43与应用自有Activity，PC显式发起、手机六位满位回传并关闭；仅发起session临时展示，由人决定是否继续。不保存验证码、不自动认证/提权、不依赖ADB、不模仿系统/支付认证；双方取消、断线/超时清理，后台显示遵守OS限制。依据[ADR-0031](../docs/ADR/0031-session-identity-code.md)与[当前合同](../docs/AI_ENGINEERING/17_IDENTITY_VERIFICATION.md)，accepted for implementation，源码/V0，运行待验。
+
 ## D-038：无线调试只用于激活本应用专属 Shell 服务
 
 2026-11-27 T001实施补充：以安装 ProviderInfo 的真实组件与 authority 路由，App/daemon双方核对完整UID/package/APK，入口用类引用；不把安装package视为Java/JNI命名空间。新激活提交ready后即归App所有，普通取消仅撤销同generation未ready的激活，显式停用保持。仅细化原决定，不新增D-ID；test/e3fd784工作区V0，改包/蜂窝/OEM仍待真机。[任务](../docs/tasks/T-2026-11-27-001-adb-package-reconnect.md)。

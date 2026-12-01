@@ -1,5 +1,17 @@
 # OpenWorld Change Event Log
 
+## CE-20261201-T002-01：验证码功能提交与编译授权
+
+2026-12-01：用户要求“提交并编译，不监控”。test/fc1e930本地/云端一致，T001的35文件/index空/无活动任务；确认workflow394791509为active、Both/常规编译与现有测试产物流程。建立T002/STATE/WORK-r1，准备精确commit/push与单次dispatch，不查run/jobs/logs/artifacts、不改main/版本/工作流。
+
+## CE-20261201-T001-02：六位身份验证码源码交付
+
+2026-12-01：专用Misc43有界JSON、Rust session/owner隔离及独立JNI、Android非exported Activity/数字键盘、PC菜单/收集dialog与清理完成。满六位一次回传并自动关闭，人工核对不自动授权；双方取消、120秒超时、断线/撤权清理及后台真实waiting/presented。15产品文件，词法/Manifest/字段/JNI/import/差异/链接V0；初次字段检查器边界误截已修正，非产品问题。17合同、03/04/06/10/02指针、ADR-0031/D-039、矩阵与全局记忆r2同步，complete/T8仅源码。test/fc1e930/index/版本保持，无Git写入/编译/监控/设备，真机IDV-01—08待验。
+
+## CE-20261201-T001-01：会话验证码实现授权
+
+2026-12-01：用户明确PC菜单发起、手机六位数字满位回传并关闭、PC人工核对和取消；test/fc1e930 clean/index空、无活动任务，保全键盘成果。恢复规则/领域上下文，建立T001与STATE/WORK-r1。C2源码与必要文档、V0检查；不提交/编译/监控/设备/版本/发布。
+
 ## CE-20261129-T010-02：93d53b3推送与双端编译受理
 
 2026-11-30：18文件精确stage、diff及30处新本地链接通过，提交93d53b3a3cb5341f871e51ebc1ee3f2325916505“完善悬浮键盘布局、贴边与透明度”，348增/119删，push test成功、远端/API完整SHA一致。2026-11-29 15:01:34 UTC / 11-30 00:01:34 Asia/Tokyo单次workflow394791509 Both/常规编译HTTP204，沿用不监控，不查run/jobs/logs/artifacts，最终结果unknown。T005/T006、Build/Debug/Actions/矩阵及全局记忆r2同步，纯Markdown回执补交、不二次编排；main/版本/设备保持，恢复备份保留，N/A — no decision delta。

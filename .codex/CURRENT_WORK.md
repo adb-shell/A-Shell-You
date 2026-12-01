@@ -1,15 +1,15 @@
 # OpenWorld Current Work Registry
 
 Schema Version：`1.0`
-Registry Revision：`WORK-20261129-010-r2`
-Last Updated：2026-11-30
-Active Task Count：0
+Registry Revision：`WORK-20261201-002-r1`
+Last Updated：2026-12-01
+Active Task Count：1
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-无活动任务。T-2026-11-29-010恢复、提交推送及单次编译请求完成；源码test/93d53b3，沿用不监控，最终构建结果unknown。
+T-2026-12-01-002 / active T5：按用户“提交并编译，不监控”交付T001，精确提交推送test并单次Both/常规编译；受理后停止查询，无版本/main/配置变化。STATE-r1 / CE-20261201-T002-01，[任务](../docs/tasks/T-2026-12-01-002-identity-verification-build.md)。
 
 ## 2. Concurrent Session Rules
 
@@ -24,6 +24,8 @@ Active Task Count：0
 `active / awaiting-confirmation / blocked / paused / handoff / stale-review-required / conflict / complete / cancelled / none`
 
 ## 4. Last Closed Task
+
+2026-12-01 / T-2026-12-01-001 / complete T8（源码/V0）：PC显式发起、手机应用内六位数字满位回传并关闭、PC人工核对；专用Misc43/JNI/Activity，owner/id/sender隔离、双方取消/超时/断线清理。15产品文件及必要文档，V0通过，IDV-01—08 NOT_RUN；未提交/编译/监控，test/fc1e930/index/版本不变，键盘成果保留。STATE/WORK-r2 / CE-01/02 / ADR-0031/D-039，[任务](../docs/tasks/T-2026-12-01-001-identity-verification.md)。
 
 2026-11-30 / T-2026-11-29-010 / complete T8（Git与编排）：用户明确选定恢复备份中的最新键盘；17文件完整恢复，18文件提交推送test/93d53b3a3cb5341f871e51ebc1ee3f2325916505。00:01:34 Asia/Tokyo单次Both/常规编译HTTP204，沿用不监控、未查运行/产物，最终结果unknown。回执纯Markdown补交、不二次编排；main/d081cb4/版本保持，设备FK-PC01—11 NOT_RUN。STATE/WORK-r2 / CE-20261129-T010-01/02 / N/A — no decision delta，[任务](../docs/tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。
 

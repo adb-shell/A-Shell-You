@@ -1,5 +1,7 @@
 # OpenWorld Project Memory
 
+2026-12-01 T001：新增应用会话验证码，PC菜单发起→手机全屏六位输入→满位自动回传关闭→PC人工核对；并非登录/支付认证，不自动提权，不依赖ADB。独立Misc43/JNI/Activity与会话隔离/取消/断线清码，源码/V0交付在test/fc1e930工作区；未提交/编译/监控/设备，配套双端待验。见[合同](../docs/AI_ENGINEERING/17_IDENTITY_VERIFICATION.md)与[任务](../docs/tasks/T-2026-12-01-001-identity-verification.md)，D-039 / STATE/WORK-r2。
+
 2026-11-30 T010：回退/撤销后本地d081cb4、云端test69819c0、最新改动在stash；用户明确选择“恢复备份中的最新键盘改动，提交并编译”。已快进本地test并apply b726084，17文件完整恢复，源码提交推送93d53b3。00:01:34 Asia/Tokyo单次Both/常规编译HTTP204，继续不监控，最终结果unknown。纯文档回执补交、不二次编排；main/d081cb4、版本保持，FK-PC01—11设备待验，备份仍保留。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。
 
 2026-11-29 T006：用户要求默认键盘左右贴投屏边缘、底部贴齐，随后明确上方菜单同步透明度。实现两模式首次/复位全宽贴底（高30%），手动布局保留；30/55/80/100%不透明度同作用键帽/菜单/手柄，默认55%。底部不足24px时缩放柄在菜单内，不遮确认/虚拟穿透，手势中不切挂载。仅1Dart增量，T005输入/其他产品保持，V0通过，未提交/编译/设备；test/69819c0/版本保持，不监控T004。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-11-29-006-pc-keyboard-edge-opacity.md)。

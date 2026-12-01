@@ -851,6 +851,7 @@ message Misc {
     // Independent scrcpy media/control; never enters the original VideoFrame path.
     RemoteAdbVideo remote_adb_video = 41;
     ScreenAccess screen_access = 42;
+    string identity_verification = 43; // Versioned, bounded app-owned session code; never log.
   }
 }
 

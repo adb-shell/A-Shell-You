@@ -40,6 +40,13 @@
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true">
 
+        <activity
+            android:name="com.openworld.me.identity.IdentityVerificationActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+
         <!-- Only shell/root can hand off a Binder; all other callers are rejected in call(). -->
         <provider
             android:name="com.openworld.me.localadb.PrivilegedProvider"

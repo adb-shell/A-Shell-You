@@ -1,5 +1,7 @@
 # OpenWorld AI Changelog
 
+2026-12-01 T001：PC菜单“验证身份”及独立验证码收集窗口、Android全屏六格/数字键盘，满六位自动回传并关闭、PC人工核对。新增Misc43/独立Rust-JNI，owner/id/sender隔离、双方取消/超时/断线清码；不依赖ADB、不自动授权。15产品源码与必要文档，V0通过，未提交/编译/监控/设备；test/fc1e930工作区、index/main/版本保持，键盘成果保留。STATE/WORK-r2 / CE-01/02 / D-039/ADR-0031，[任务](../docs/tasks/T-2026-12-01-001-identity-verification.md)。
+
 2026-11-30 T010：恢复T005/T006最新键盘备份并提交推送test/93d53b3，含跨画面拖动/底行布局/ADB语言键/默认贴边与菜单同步透明度。00:01:34 Asia/Tokyo单次Both/常规编译HTTP204，沿用不监控，结果unknown；无运行/产物查询。回执纯Markdown补交、不二次编排；main/版本/设备保持。STATE/WORK-r2 / CE-01/02 / complete T8仅Git与编排，[任务](../docs/tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。
 
 2026-11-29 T006：remote_keyboard.dart默认100%宽/30%高贴底，首次/复位与手动布局区分；实体/虚拟统一4档透明度，同步键帽/菜单/手柄。缩放柄在底部空间不足时进入菜单且手势中不换位置；输入gate/send/生命周期及T005其他产品保持。V0词法/import/diff通过，未提交/编译/设备，STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-11-29-006-pc-keyboard-edge-opacity.md)。

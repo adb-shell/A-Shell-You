@@ -1,5 +1,7 @@
 # OpenWorld 调试与验证体系 / Debug System
 
+2026-12-01 T001会话验证码：当前仅V0（词法、字段唯一性、Manifest/JNI、局部import、完整链路/owner/期限/清理、差异/链接），无编译或设备执行。正式Linux根目录`./build.sh 1`与Windows根目录`build.cmd`需配套验证proto43/Release JNI/Activity及PC收集窗口；IDV-01—08均NOT_RUN，勿把旧CI作为本批证据。查看[任务及编译验证需求](../tasks/T-2026-12-01-001-identity-verification.md)，诊断仅记录状态/时序，不输出实际验证码。
+
 2026-11-30 T010：test/93d53b3最新键盘布局/贴边/透明度源码已推送，00:01:34 Asia/Tokyo单次Both/常规编译HTTP204；沿用不监控，不查运行/日志/产物，V2结果unknown。恢复17文件与备份精确一致、diff/本地链接V0通过；FK-PC01—11仍NOT_RUN，旧构建不覆盖本批。[交付任务](../tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。
 
 2026-11-29 T004：test/92d28a4键盘重设计与纯数字布局已推送，单次Both/常规编译HTTP204；不监控、不查运行日志或产物，V2结果unknown。FK-PC01—09仍NOT_RUN，T002旧成功不能证明本批编译或UI通过。[交付任务](../tasks/T-2026-11-29-004-pc-keyboard-redesign-build.md)。

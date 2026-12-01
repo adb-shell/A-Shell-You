@@ -1,5 +1,7 @@
 # OpenWorld 模块设计 / Module Design
 
+2026-12-01 T001：PC菜单/独立收集dialog → sessionGetCommon → 新identity_verification模块/Misc43 → Android独立JNI/Activity；与ADB和原采集分离，生命周期和人工核对边界见[会话验证码](17_IDENTITY_VERIFICATION.md)。源码/V0，未编译/真机。
+
 2026-11-15 T002：main/d75a950整合test/609aec9，保留2.0.26 / 2.0.26+59及既有ADB本应用无障碍控制；本轮只做本地合并。见[任务](../tasks/T-2026-11-15-002-accessibility-main-merge.md)。
 
 2026-11-15：PC主窗口`OnlineStatusWidget`底栏不再显示右侧“识别码”/UUID及双击复制入口，移除该展示专用异步读取与加载/错误占位。左侧状态、服务器切换与启动服务保持；账号`user_model.dart`和Rust `main_get_uuid`仍使用原设备标识。仅改`connection_page.dart`展示层，Android/协议/配置无变化；V0通过、窗口视觉与构建结果待证，见[任务](../tasks/T-2026-11-15-001-hide-desktop-udid.md)。

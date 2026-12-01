@@ -2705,6 +2705,9 @@ pub fn session_get_common_sync(
 }
 
 pub fn session_get_common(session_id: SessionID, key: String, param: String) -> Option<String> {
+    if key == "identity_verification" {
+        return crate::identity_verification::pc::controller(session_id, &param);
+    }
     #[cfg(not(any(target_os = "android", target_os = "ios")))]
     if key == "adb_video" {
         return crate::remote_adb_video::pc::controller(session_id, &param);

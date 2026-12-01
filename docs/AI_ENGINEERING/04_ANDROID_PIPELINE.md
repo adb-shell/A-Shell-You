@@ -1,5 +1,7 @@
 # OpenWorld Android 完整链路 / Android Pipeline
 
+2026-12-01 T001：新增非exported IdentityVerificationActivity、进程manager和独立JNI；MainService/FlutterActivity注册，主线程UI/120秒lease，当前Context+类定位。六位满位回传并关闭，后台限制/取消/FLAG_SECURE详见[会话验证码](17_IDENTITY_VERIFICATION.md)。不改ADB或录屏授权；源码/V0，设备待验。
+
 2026-11-29 T005：PC悬浮键盘中英键使用现有Map/chr204（KEYCODE_LANGUAGE_SWITCH）经ADB完整按键注入，字母/空格由手机IME处理，是否支持需设备验证。仅无障碍不具备通用手机IME切换能力，PC禁用该实体键并提示点选手机语言键；nZW99cdXQ0COhB2o.onKeyEvent在解析后显式忽略Map语言键，防止ADB掉线后的事件落入编辑器或旧节点模拟。其余无障碍文字/编辑路径保持；无新权限/JNI/协议字段/输入缓存，本批源码/V0，需配套新PC/Android核验FK-PC10。[任务](../tasks/T-2026-11-29-005-pc-keyboard-layout.md)。
 
 2026-11-29 T001：PC浮层复用原KeyEvent/seq，不新增Android悬浮窗口、权限或JNI。`nZW99cdXQ0COhB2o.sendFocusedEditingKey` 将无Ctrl/Alt/Meta的删除/回车限定到当前输入连接或 `FOCUS_INPUT` 可编辑节点；不遍历其他候选节点。33+优先当前AccessibilityInputConnection；节点fallback只在DOWN计算一次，30+回车在节点提供时使用 `ACTION_IME_ENTER`，其他情况沿用编辑模拟。`trySendKeyEvent` 在finally清空临时EditText，已有seq选区替换路径保持。旧系统/自绘编辑器可能拒绝编辑或无法执行IME确认，需FK-PC02/03真机；本轮V0、未构建。[任务](../tasks/T-2026-11-29-001-pc-floating-keyboard.md)。

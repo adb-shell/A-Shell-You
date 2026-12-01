@@ -18,6 +18,7 @@ mod server_profile;
 mod screen_policy;
 mod remote_adb;
 mod remote_adb_video;
+mod identity_verification;
 mod lan;
 #[cfg(not(any(target_os = "ios")))]
 mod rendezvous_mediator;

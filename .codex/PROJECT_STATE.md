@@ -1,5 +1,11 @@
 # OpenWorld Project State
 
+2026-12-01 / STATE-20261201-002-r1：T002 active/T5。用户要求提交并编译、不监控；test/fc1e930与远端一致，35文件均为T001，index空。精确提交push test后单次Both/常规编译，HTTP受理后不查运行/日志/产物；main/版本/工作流保持。WORK-r1 / CE-20261201-T002-01，[任务](../docs/tasks/T-2026-12-01-002-identity-verification-build.md)。
+
+2026-12-01 / STATE-20261201-001-r2：T001 complete/T8（源码/V0）；15份产品文件实现PC菜单发起、手机应用内六位码满位回传自动关闭、PC人工核对；独立Misc43/JNI/Activity，不依赖ADB。owner/id/sender隔离与取消/超时/断线清码，V0通过；IDV-01—08/正式编译待验。源码留test/fc1e930工作区，index/main/版本不变、最新键盘保留，无Git写入/编译/监控/设备。WORK-r2 / CE-01/02 / D-039/ADR-0031，[任务](../docs/tasks/T-2026-12-01-001-identity-verification.md)。
+
+2026-12-01 / STATE-20261201-001-r1：T001 active/T5；test/fc1e930 clean，保留最新键盘。用户授权PC发起、手机输入双方约定六位码、自动回传关闭与PC人工核对；独立消息/Activity、不依赖ADB，C2/V0。WORK-r1 / CE-20261201-T001-01，[任务](../docs/tasks/T-2026-12-01-001-identity-verification.md)。本轮不提交/编译/监控。
+
 2026-11-30 / STATE-20261129-010-r2：T010 complete/T8（Git交付与编排受理）。用户明确恢复备份最新键盘，17文件逐一校验，18文件提交推送test/93d53b3a3cb5341f871e51ebc1ee3f2325916505。00:01:34 Asia/Tokyo单次Both/常规编译HTTP204，沿用不监控，最终结果unknown；未查本次run/jobs/logs/artifacts，不二次dispatch。回执纯文档补交test，main/d081cb4/版本保持，设备FK-PC01—11 NOT_RUN，备份保留。WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。
 
 2026-11-29 / STATE-20261129-010-r1：T010 active/T5。用户要求提交编译并明确选择恢复备份最新键盘；本地test已从d081cb4快进69819c0，再apply b726084，17文件与备份精确一致，index空。准备提交推送test与单次Both/常规编译，沿用不监控；main/d081cb4/版本保持。WORK-r1 / CE-20261129-T010-01，[任务](../docs/tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。

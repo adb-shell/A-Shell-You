@@ -3117,6 +3117,14 @@ impl Connection {
                                 self.clipboard_enabled(), &json, tx.clone());
                         }
                     }
+                    Some(misc::Union::IdentityVerification(json)) => {
+                        if let Some(tx) = self.inner.tx.as_ref() {
+                            crate::identity_verification::dispatch(self.inner.id,
+                                self.file_transfer.is_none() && !self.terminal && !self.view_camera
+                                    && !self.disable_keyboard && crate::developer_mode::video_allowed(self.inner.id),
+                                &json, tx.clone());
+                        }
+                    }
                     Some(misc::Union::RemoteAdbVideo(packet)) => {
                         if let Some(tx) = self.inner.tx.as_ref() {
                             crate::remote_adb_video::dispatch(self.inner.id,
@@ -3736,6 +3744,8 @@ impl Connection {
                 if self.disable_keyboard { crate::remote_adb_video::android::release_touch(self.inner.id); }
                 #[cfg(target_os = "android")]
                 if self.disable_keyboard { crate::remote_adb::android::cancel_requests(self.inner.id); }
+                #[cfg(target_os = "android")]
+                if self.disable_keyboard { crate::identity_verification::android::cancel_owner(self.inner.id, "denied"); }
                 if let Some(s) = self.server.upgrade() {
                     s.write().unwrap().subscribe(
                         super::clipboard_service::NAME,
@@ -4628,6 +4638,8 @@ impl Drop for Connection {
         crate::remote_adb_video::android::disconnect(self.inner.id);
         #[cfg(target_os = "android")]
         crate::remote_adb::android::disconnect(self.inner.id);
+        #[cfg(target_os = "android")]
+        crate::identity_verification::android::cancel_owner(self.inner.id, "offline");
         #[cfg(not(any(target_os = "android", target_os = "ios")))]
         self.release_pressed_modifiers();
 

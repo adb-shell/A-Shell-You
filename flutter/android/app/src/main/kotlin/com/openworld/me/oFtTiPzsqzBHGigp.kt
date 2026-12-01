@@ -126,6 +126,7 @@ class oFtTiPzsqzBHGigp : FlutterActivity() {
 
         ClsFx9V0S.qka8qpr4(this)
         super.onCreate(savedInstanceState)
+        com.openworld.me.identity.IdentityVerificationNative.attach(this)
         // The launcher alias has its own label; recent tasks use the product name.
         @Suppress("DEPRECATION")
         val taskDescription = android.app.ActivityManager.TaskDescription(getString(R.string.app_name))

@@ -376,6 +376,9 @@ impl<T: InvokeUiSession> Remote<T> {
         #[cfg(all(feature = "flutter", not(any(target_os = "android", target_os = "ios"))))]
         if _set_disconnected_ok { crate::remote_adb_video::pc::clipboard_disconnected(&self.handler); }
 
+        #[cfg(any(target_os = "android", target_os = "ios", feature = "flutter"))]
+        if _set_disconnected_ok { crate::identity_verification::pc::disconnected(&self.handler); }
+
         #[cfg(not(target_os = "ios"))]
         if self.handler.is_default() && _set_disconnected_ok {
             Client::try_stop_clipboard();
@@ -1964,6 +1967,10 @@ impl<T: InvokeUiSession> Remote<T> {
                     Some(misc::Union::RemoteAdb(json)) => {
                         #[cfg(any(target_os = "android", target_os = "ios", feature = "flutter"))]
                         crate::remote_adb::receive(&self.handler.get_id(), &json);
+                    }
+                    Some(misc::Union::IdentityVerification(json)) => {
+                        #[cfg(any(target_os = "android", target_os = "ios", feature = "flutter"))]
+                        crate::identity_verification::pc::receive(&self.handler, &json);
                     }
                     Some(misc::Union::RemoteAdbVideo(packet)) => {
                         if packet.action == "frame" && self.screen_paused.load(Ordering::Acquire) { return true; }
