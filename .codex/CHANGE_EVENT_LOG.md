@@ -1,5 +1,9 @@
 # OpenWorld Change Event Log
 
+## CE-20261202-T009-01：恢复基线与合并对齐授权
+
+2026-12-02：用户明确回退f777f7e、test合main/push并对齐返回test，不编译/监控。main/d081cb4、test/7729b6c本地远端同源，两工作区clean、index空/无并行任务；0/17。计划正常逆向7729b6c三处文案，非Markdown tree恢复目标，保全1239e05回执；main快进、两支原子推送、回执补交仍对齐，不强推/重写历史或变版本。STATE/WORK-r1，[任务](../docs/tasks/T-2026-12-02-009-identity-main-merge.md)。
+
 ## CE-20261202-T008-02：五分钟验证推送与双端编译受理
 
 2026-12-02：18文件精确stage，暂存集合/产品差异/diff/24处新链接通过；提交f777f7e6014923347ef82369288387b28d5b9d50（153增/13删）并push test。触发前GitHub ref同源、clean，workflow394791509 path/active核验；01:25:46 Asia/Tokyo / 2026-12-01 16:25:46 UTC单次Both/常规编译HTTP204。不监控，未查run/jobs/logs/artifacts、不重试/取消，最终unknown。STATE/WORK-r2和回执同步，纯Markdown补交不二次编排；main/版本保持，D-039/ADR/资产无本轮新变化。[任务](../docs/tasks/T-2026-12-02-008-identity-timeout-build.md)。

@@ -1,15 +1,15 @@
 # OpenWorld Current Work Registry
 
 Schema Version：`1.0`
-Registry Revision：`WORK-20261202-008-r2`
+Registry Revision：`WORK-20261202-009-r1`
 Last Updated：2026-12-02
-Active Task Count：0
+Active Task Count：1
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-None。T-2026-12-02-008已完成PC说明/五分钟期限Git交付与双端编译请求受理；按要求不监控，最终构建/设备结果未知。
+T-2026-12-02-009 / active T5 / Master + Release：用户授权恢复f777f7e产品基线、test合main并推送对齐；计划逆向提交7729b6c、main快进并原子推送，两工作区clean/远端同源。保全回执文档，不编译/监控，版本保持。STATE-r1 / CE-20261202-T009-01，[任务](../docs/tasks/T-2026-12-02-009-identity-main-merge.md)。
 
 ## 2. Concurrent Session Rules
 
