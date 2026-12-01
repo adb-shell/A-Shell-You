@@ -11,11 +11,13 @@ import 'remote_adb_mirror.dart';
 
 /// ADB navigation has its own position, controller and command path.
 class RemoteAdbSidebar extends StatefulWidget {
-  const RemoteAdbSidebar({super.key, required this.ffi, required this.state, required this.mirror});
+  const RemoteAdbSidebar({super.key, required this.ffi, required this.state, required this.mirror,
+      required this.onIdentityPressed});
 
   final FFI ffi;
   final RemoteAdbSessionState state;
   final RemoteAdbMirror mirror;
+  final VoidCallback onIdentityPressed;
 
   @override
   State<RemoteAdbSidebar> createState() => _RemoteAdbSidebarState();
@@ -167,9 +169,9 @@ class _RemoteAdbSidebarState extends State<RemoteAdbSidebar> {
           final availableHeight = math.max(45.0,
               screen.height - kDesktopRemoteTabBarHeight - screen.height * 0.1);
           final scale = math.min(math.max(widget.ffi.canvasModel.scale * 2.0, 0.85),
-              availableHeight / (45 * 12));
+              availableHeight / (45 * 13));
           final width = 70.0 * scale;
-          final height = 45.0 * 12 * scale;
+          final height = 45.0 * 13 * scale;
           Offset clamp(Offset value) => Offset(
               value.dx.clamp(0.0, math.max(0.0, constraints.maxWidth - width)).toDouble(),
               value.dy.clamp(0.0, math.max(0.0, constraints.maxHeight - height)).toDouble());
@@ -209,6 +211,7 @@ class _RemoteAdbSidebarState extends State<RemoteAdbSidebar> {
                               child: Text('Shell栏', style: TextStyle(
                                   color: Colors.white, fontSize: 12 * scale))),
                           ),
+                          _modeButton(scale, '开验证', Colors.blue, true, widget.onIdentityPressed),
                           button(Icons.arrow_back, 'ADB 返回', 4),
                           button(Icons.home, 'ADB 主页', 3),
                           button(Icons.more_horiz, 'ADB 多任务', 187),

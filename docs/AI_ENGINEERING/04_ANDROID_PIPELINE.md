@@ -1,5 +1,7 @@
 # OpenWorld Android 完整链路 / Android Pipeline
 
+2026-12-02 T001：验证manager接入normal / 运行中的AccessibilityService / 已激活Binder执行固定am start本应用入口；当前ActivityInfo/package/UID/user核验，主Activity只消费当前adb lease token并在resume后显示私有页。命令8秒取消，非普通模式10秒无onResume则失败；锁屏拒绝、取消不重开，不启用权限/不配对。原白色六格页保持，详见[会话验证码](17_IDENTITY_VERIFICATION.md)，源码/V0，设备NOT_RUN。
+
 2026-12-01 T001：新增非exported IdentityVerificationActivity、进程manager和独立JNI；MainService/FlutterActivity注册，主线程UI/120秒lease，当前Context+类定位。六位满位回传并关闭，后台限制/取消/FLAG_SECURE详见[会话验证码](17_IDENTITY_VERIFICATION.md)。不改ADB或录屏授权；源码/V0，设备待验。
 
 2026-11-29 T005：PC悬浮键盘中英键使用现有Map/chr204（KEYCODE_LANGUAGE_SWITCH）经ADB完整按键注入，字母/空格由手机IME处理，是否支持需设备验证。仅无障碍不具备通用手机IME切换能力，PC禁用该实体键并提示点选手机语言键；nZW99cdXQ0COhB2o.onKeyEvent在解析后显式忽略Map语言键，防止ADB掉线后的事件落入编辑器或旧节点模拟。其余无障碍文字/编辑路径保持；无新权限/JNI/协议字段/输入缓存，本批源码/V0，需配套新PC/Android核验FK-PC10。[任务](../tasks/T-2026-11-29-005-pc-keyboard-layout.md)。

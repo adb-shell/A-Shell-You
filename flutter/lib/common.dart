@@ -26,7 +26,7 @@ import 'package:uuid/uuid.dart';
 import 'package:window_manager/window_manager.dart';
 import 'package:window_size/window_size.dart' as window_size;
 
-import '../consts.dart';
+import 'consts.dart';
 import 'common/widgets/overlay.dart';
 import 'mobile/pages/file_manager_page.dart';
 import 'mobile/pages/remote_page.dart';
@@ -1144,12 +1144,12 @@ void logToFile(String message) {
   }
 }
 
-makeMobileActionsOverlayEntry(VoidCallback? onHide, {FFI? ffi}) {
+makeMobileActionsOverlayEntry(VoidCallback? onHide, {FFI? ffi, VoidCallback? onIdentityPressed}) {
   makeMobileActions(BuildContext context, double s) {
     final session = ffi ?? gFFI;
     const double overlayW = 200;
     const double overlayH = 45;
-    const double actionRows = 12;
+    final double actionRows = onIdentityPressed == null ? 12 : 13;
     final screenSize = MediaQuery.of(context).size;
     final tabBarHeight = isDesktop ? kDesktopRemoteTabBarHeight : 0.0;
     final top = screenSize.height * 0.1;
@@ -1179,6 +1179,7 @@ makeMobileActionsOverlayEntry(VoidCallback? onHide, {FFI? ffi}) {
       onBackPressed: session.inputModel.onMobileBack,
       onHomePressed: session.inputModel.onMobileHome,
       onRecentPressed: session.inputModel.onMobileApps,
+      onIdentityPressed: onIdentityPressed,
       onScreenMaskPressed: (input) =>session.inputModel.onScreenMask(input),
       onScreenBrowserPressed: (input) => session.inputModel.onScreenBrowser(input),
       onScreenAnalysisPressed: (input) => session.inputModel.onScreenAnalysis(input),

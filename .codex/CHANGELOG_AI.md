@@ -1,5 +1,7 @@
 # OpenWorld AI Changelog
 
+2026-12-02 T001：PC验证码白色dialog改为监控样式侧面板、位于状态组左侧；四项菜单，两侧开验证分别走无障碍/ADB。JSON v2显式方式与v1 normal兼容，Android真实组件/token/单worker/取消与真实显示错误；不自动启用权限或改采集。11产品文件及必要文档，修正common.dart既有consts.dart路径，V0通过，正式编译/设备NOT_RUN。test/a6dca93工作区/index空/main和版本保持，不提交/编译/监控。STATE/WORK-r2 / CE-01/02 / ADR-0031/D-039补充，complete T8仅源码，[任务](../docs/tasks/T-2026-12-02-001-identity-launch-panel.md)。
+
 2026-12-01 T002：身份验证码功能36文件提交推送test/51c3269“增加应用身份验证码验证功能”；23:21:41 Asia/Tokyo单次Both/常规编译HTTP204。按要求不监控、未查运行/日志/产物，结果unknown，IDV-01—08仍待验。回执纯Markdown补交、不二次dispatch，main/版本/工作流保持。STATE/WORK-r2 / CE-01/02 / complete T8仅Git与编排，[任务](../docs/tasks/T-2026-12-01-002-identity-verification-build.md)。
 
 2026-12-01 T001：PC菜单“验证身份”及独立验证码收集窗口、Android全屏六格/数字键盘，满六位自动回传并关闭、PC人工核对。新增Misc43/独立Rust-JNI，owner/id/sender隔离、双方取消/超时/断线清码；不依赖ADB、不自动授权。15产品源码与必要文档，V0通过，未提交/编译/监控/设备；test/fc1e930工作区、index/main/版本保持，键盘成果保留。STATE/WORK-r2 / CE-01/02 / D-039/ADR-0031，[任务](../docs/tasks/T-2026-12-01-001-identity-verification.md)。

@@ -1,15 +1,15 @@
 # OpenWorld Current Work Registry
 
 Schema Version：`1.0`
-Registry Revision：`WORK-20261201-002-r2`
-Last Updated：2026-12-01
-Active Task Count：0
+Registry Revision：`WORK-20261202-002-r1`
+Last Updated：2026-12-02
+Active Task Count：1
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-无活动任务。T-2026-12-01-002已提交推送身份验证码源码test/51c3269，23:21:41 Asia/Tokyo双端常规编译HTTP204；按要求不监控，最终结果unknown。回执仅Markdown补交、不二次编排。
+T-2026-12-02-002 / active T5：用户要求提交并编译；精确交付T001后push test、单次Both/常规编译，沿用不监控。test/a6dca93、31份既有改动/index空，main/版本保持。STATE-r1 / CE-20261202-T002-01，[任务](../docs/tasks/T-2026-12-02-002-identity-launch-build.md)。
 
 ## 2. Concurrent Session Rules
 
@@ -24,6 +24,8 @@ Active Task Count：0
 `active / awaiting-confirmation / blocked / paused / handoff / stale-review-required / conflict / complete / cancelled / none`
 
 ## 4. Last Closed Task
+
+2026-12-02 / T-2026-12-02-001 / complete T8（源码/V0）：PC深色验证码侧面板/四项菜单，两侧开验证分别走无障碍/ADB；v2显式模式、v1 normal兼容，真实组件/token/单worker与实际显示/失败提示。11产品文件、词法/56处import/Manifest/JNI/调用链/diff/新链接V0通过，common.dart旧路径随修；IDV-01—13 NOT_RUN。test/a6dca93工作区/index空，main/版本保持；未提交/编译/监控。STATE/WORK-r2 / CE-01/02 / ADR-0031/D-039补充，[任务](../docs/tasks/T-2026-12-02-001-identity-launch-panel.md)。
 
 2026-12-01 / T-2026-12-01-002 / complete T8（Git与编排）：36文件提交推送test/51c3269110d2e757357d4d504af965c0c04c6da3“增加应用身份验证码验证功能”，暂存范围/差异/37处新增链接通过。23:21:41 Asia/Tokyo单次Both/常规编译HTTP204；不监控、未查运行/日志/产物，V2unknown，IDV-01—08待验。回执纯Markdown补交、不二次编排；main/版本保持。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-01-002-identity-verification-build.md)。
 

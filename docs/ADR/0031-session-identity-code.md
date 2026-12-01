@@ -5,6 +5,8 @@
 - Decision：D-039
 - Task：[T-2026-12-01-001](../tasks/T-2026-12-01-001-identity-verification.md)
 
+2026-12-02补充 / [T001](../tasks/T-2026-12-02-001-identity-launch-panel.md)：用户明确三种拉起方式，ADB侧按钮已澄清使用ADB。收集UI归RemotePage、深色非模态侧面板；Misc43升级JSON v2并强制launchMode，兼容旧PC v1 normal，新PC对旧App不静默降级。normal独立；accessibility使用已有运行服务；adb使用已有激活Binder服务、当前PackageManager组件/完整UID/user与固定quoted命令，通过随机lease token回到非exported验证页。无新权限、配对、全局ADB生命周期改变或锁屏绕过。真实onResume才presented；失败/无能力/10秒未显示明确回执。以下v1/不依赖ADB为原始决定，当前显式ADB启动依赖仅限本段。
+
 ## Context
 
 用户要求 PC 显式请求手机显示六位数字页，输入双方约定的验证码并自动回传，PC 人工决定是否继续。这个步骤需要独立请求生命周期，不能与 ADB 配对、远控登录密码、系统或支付身份混用。
@@ -23,4 +25,4 @@ App 满六位即一次发送并关闭；PC 只在发起 UI session 临时显示�
 
 ## Verification / Rollback
 
-源码合同见 [17_IDENTITY_VERIFICATION](../AI_ENGINEERING/17_IDENTITY_VERIFICATION.md)。IDV-01—08 双端/负例/OEM待验；本轮不编译、不监控。回滚入口及实现即可停止，无数据迁移；43永不复用。沿用ADR-0028权限暂停策略与ADR-0030的ADB独立性，不替换二者。
+源码合同见 [17_IDENTITY_VERIFICATION](../AI_ENGINEERING/17_IDENTITY_VERIFICATION.md)。IDV-01—13双端/负例/OEM待验；本轮不编译、不监控。回滚本次v2/侧栏增量可恢复v1；43永不复用，无数据迁移。沿用ADR-0028权限暂停策略与ADR-0030的ADB独立性，不替换二者。

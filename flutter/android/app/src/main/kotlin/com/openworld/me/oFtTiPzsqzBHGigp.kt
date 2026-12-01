@@ -82,6 +82,7 @@ class oFtTiPzsqzBHGigp : FlutterActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        com.openworld.me.identity.IdentityVerificationManager.get(this).consumeAdbLaunch(this, intent)
         DFm8Y8iMScvB2YDw.ctx?.flushPendingVoiceCallEvent()
     }
 
@@ -127,6 +128,7 @@ class oFtTiPzsqzBHGigp : FlutterActivity() {
         ClsFx9V0S.qka8qpr4(this)
         super.onCreate(savedInstanceState)
         com.openworld.me.identity.IdentityVerificationNative.attach(this)
+        com.openworld.me.identity.IdentityVerificationManager.get(this).consumeAdbLaunch(this, intent)
         // The launcher alias has its own label; recent tasks use the product name.
         @Suppress("DEPRECATION")
         val taskDescription = android.app.ActivityManager.TaskDescription(getString(R.string.app_name))

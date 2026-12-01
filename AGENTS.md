@@ -1,5 +1,7 @@
 # AGENTS.md — 开放世界 / OpenWorld v2.0.26
 
+2026-12-02 T001：验证码收集改为PC状态组左侧深色面板，菜单普通/无障碍/ADB/关闭，两侧开验证分别走无障碍/ADB。Misc43 v2显式模式/v1 normal兼容、真实组件/UID/user/token与实际presented，取消/错误明确。test/a6dca93工作区11产品文件/V0，未提交/编译/监控，main/版本保持，IDV-01—13待验。见[当前合同](docs/AI_ENGINEERING/17_IDENTITY_VERIFICATION.md)与[任务](docs/tasks/T-2026-12-02-001-identity-launch-panel.md)。以下为历史时点。
+
 2026-12-01 T002：身份验证码功能已提交推送test/51c3269；23:21:41 Asia/Tokyo单次Both/常规编译HTTP204，用户要求不监控，最终结果unknown。回执纯Markdown补交、不二次编排，main/版本保持，IDV-01—08待验。见[交付任务](docs/tasks/T-2026-12-01-002-identity-verification-build.md)。以下为历史时点。
 
 2026-12-01 T001：test/fc1e930工作区实现PC菜单“验证身份”与App应用内全屏六位数字页，满位一次回传并关闭，PC人工核对；独立Misc43/JNI/Activity、请求隔离/取消/超时/断线清理，不依赖ADB、不自动授权。源码/V0，未提交/编译/监控/设备，最新键盘保持，main/版本不变。见[会话验证码](docs/AI_ENGINEERING/17_IDENTITY_VERIFICATION.md)与[任务](docs/tasks/T-2026-12-01-001-identity-verification.md)。以下为历史时点。

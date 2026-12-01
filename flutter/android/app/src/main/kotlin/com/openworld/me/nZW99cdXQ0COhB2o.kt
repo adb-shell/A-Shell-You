@@ -130,6 +130,13 @@ class nZW99cdXQ0COhB2o : AccessibilityService() {
         val isOpen: Boolean
             get() = ctx != null
 
+        @JvmStatic
+        fun launchIdentityVerification(intent: Intent): Boolean {
+            val service = ctx ?: return false
+            service.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            return true
+        }
+
         val isTouchBlockOn: Boolean
             get() = ctx?.touchBlockEnabled ?: false
 

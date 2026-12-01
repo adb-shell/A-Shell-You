@@ -334,6 +334,7 @@ class DraggableMobileActions extends StatelessWidget {
     this.onScreenKitschPressed,
     this.onScreenStartPressed,
     this.onScreenTouchBlockPressed,
+    this.onIdentityPressed,
     required this.position,
     required this.width,
     required this.height,
@@ -348,6 +349,7 @@ class DraggableMobileActions extends StatelessWidget {
   final VoidCallback? onHomePressed;
   final VoidCallback? onRecentPressed;
   final VoidCallback? onHidePressed;
+  final VoidCallback? onIdentityPressed;
   // final VoidCallback? onScreenMaskPressed;
   final void Function(String)? onScreenMaskPressed;
   final void Function(String)? onScreenBrowserPressed;
@@ -371,7 +373,7 @@ class DraggableMobileActions extends StatelessWidget {
     return Draggable(
       position: position,
       width: 70.0 * scale,
-      height:  scale * height * 12,
+      height: scale * height * (onIdentityPressed == null ? 12 : 13),
       builder: (_, onPanUpdate) {
         return GestureDetector(
           onPanUpdate: onPanUpdate,
@@ -422,6 +424,14 @@ class DraggableMobileActions extends StatelessWidget {
                     color: Colors.white54,
                   ),
 
+                  if (onIdentityPressed != null)
+                    AntiShakeButton(
+                      text: "开验证",
+                      scale: scale,
+                      enabledBackgroundColor: Colors.blue,
+                      disabledBackgroundColor: Colors.black26,
+                      onPressed: onIdentityPressed!,
+                    ),
                   AntiShakeButton(
                     text: "开共享",
                     scale: scale,
@@ -1821,8 +1831,9 @@ class RemoteStatusMonitors extends StatelessWidget {
   final QualityMonitorModel qualityMonitorModel;
   final OpenWorldStatusModel openworldStatusModel;
   final AdbMonitorStatus? adbStatus;
+  final Widget? leadingStatus;
   RemoteStatusMonitors(this.qualityMonitorModel, this.openworldStatusModel,
-      {this.adbStatus});
+      {this.adbStatus, this.leadingStatus});
 
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
@@ -1831,11 +1842,14 @@ class RemoteStatusMonitors extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (qualityMonitorModel.show) QualityMonitor(qualityMonitorModel),
-            if (qualityMonitorModel.show && openworldStatusModel.show)
+            if (qualityMonitorModel.show) IgnorePointer(child: QualityMonitor(qualityMonitorModel)),
+            if (qualityMonitorModel.show && (openworldStatusModel.show || leadingStatus != null))
               const SizedBox(height: 6),
-            if (openworldStatusModel.show)
-              OpenWorldStatusMonitor(openworldStatusModel, adbStatus: adbStatus),
+            Wrap(alignment: WrapAlignment.end, spacing: 8, runSpacing: 6, children: [
+              if (leadingStatus != null) leadingStatus!,
+              if (openworldStatusModel.show)
+                IgnorePointer(child: OpenWorldStatusMonitor(openworldStatusModel, adbStatus: adbStatus)),
+            ]),
           ],
         ),
       );

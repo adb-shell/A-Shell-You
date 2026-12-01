@@ -2,12 +2,17 @@ package com.openworld.me.identity;
 
 import android.app.Activity;
 import android.app.Application;
+import android.app.KeyguardManager;
 import android.content.Context;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
+
+import com.openworld.me.localadb.LocalAdbIdentityLauncher;
+import com.openworld.me.nZW99cdXQ0COhB2o;
 
 import java.lang.ref.WeakReference;
 
@@ -16,10 +21,15 @@ public final class IdentityVerificationManager implements Application.ActivityLi
     private static IdentityVerificationManager instance;
     private final Context context;
     private final Handler main = new Handler(Looper.getMainLooper());
+    private final LocalAdbIdentityLauncher adbLauncher;
     private WeakReference<Activity> foreground = new WeakReference<>(null);
     private WeakReference<IdentityVerificationActivity> screen = new WeakReference<>(null);
     private String token;
+    private String mode;
     private boolean launching;
+    private boolean visible;
+    private WeakReference<Activity> adbEntry = new WeakReference<>(null);
+    private long launchDeadline;
 
     public static synchronized IdentityVerificationManager get(Context context) {
         if (instance == null) instance = new IdentityVerificationManager(context.getApplicationContext());
@@ -28,17 +38,24 @@ public final class IdentityVerificationManager implements Application.ActivityLi
 
     private IdentityVerificationManager(Context context) {
         this.context = context;
+        adbLauncher = new LocalAdbIdentityLauncher(context);
         ((Application) context).registerActivityLifecycleCallbacks(this);
     }
 
     // Rust invokes these methods on an attached worker thread. Always enqueue, never
     // synchronously call back into Rust while its bridge lock is held.
-    public void startRemote(String requestToken) {
+    public void startRemote(String requestToken, String launchMode) {
         main.post(() -> {
             if (!active(requestToken)) return;
             dismiss();
             token = requestToken;
+            mode = launchMode;
+            if (!"normal".equals(mode) && !"accessibility".equals(mode) && !"adb".equals(mode)) {
+                fail("unavailable"); return;
+            }
+            if (locked()) { fail("device_locked"); return; }
             report("waiting_app", "");
+            launchDeadline = SystemClock.elapsedRealtime() + 10000;
             launch();
             main.postDelayed(watchdog, 1000);
         });
@@ -66,6 +83,9 @@ public final class IdentityVerificationManager implements Application.ActivityLi
             if (!active(token)) {
                 report("timeout", "");
                 dismiss();
+            } else if (!visible && !"normal".equals(mode)
+                    && SystemClock.elapsedRealtime() >= launchDeadline) {
+                fail("launch_blocked");
             } else {
                 main.postDelayed(this, 1000);
             }
@@ -74,27 +94,65 @@ public final class IdentityVerificationManager implements Application.ActivityLi
 
     private void launch() {
         if (token == null || launching || screen.get() != null || !active(token)) return;
+        if (locked()) { fail("device_locked"); return; }
         launching = true;
         // Current app context + actual class, never a hardcoded installed package.
         Intent intent = new Intent(context, IdentityVerificationActivity.class);
         intent.putExtra(IdentityVerificationActivity.EXTRA_TOKEN, token);
         Activity activity = foreground.get();
+        String requestToken = token;
         try {
-            if (activity != null && !activity.isFinishing()) {
+            if ("adb".equals(mode)) {
+                adbLauncher.launch(requestToken, () -> active(requestToken), failure -> {
+                    if (requestToken.equals(token) && !visible && !failure.isEmpty()) fail(failure);
+                });
+            } else if ("accessibility".equals(mode)) {
+                if (!nZW99cdXQ0COhB2o.launchIdentityVerification(intent)) fail("accessibility_unavailable");
+            } else if (activity != null && !activity.isFinishing()) {
                 activity.startActivity(intent);
             } else {
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 context.startActivity(intent);
             }
         } catch (ActivityNotFoundException ignored) {
-            report("unavailable", "");
-            dismiss();
+            fail("launch_failed");
         } catch (RuntimeException ignored) {
-            // A denied background launch is not success. Keep waiting for the user
-            // to foreground this app; no overlays, pending-intent tricks or lock bypass.
-            report("waiting_app", "");
+            if ("normal".equals(mode)) report("waiting_app", "");
+            else fail("launch_blocked");
         }
-        main.postDelayed(() -> launching = false, 1000);
+        main.postDelayed(() -> {
+            if (requestToken.equals(token) && "normal".equals(mode)) launching = false;
+        }, 1000);
+    }
+
+    private boolean locked() {
+        KeyguardManager keyguard = (KeyguardManager) context.getSystemService(Context.KEYGUARD_SERVICE);
+        return keyguard != null && keyguard.isKeyguardLocked();
+    }
+
+    private void fail(String state) { report(state, ""); dismiss(); }
+
+    /** Called only by the existing exported app entry. Foreign/stale intents cannot open the prompt. */
+    public void consumeAdbLaunch(Activity activity, Intent intent) {
+        if (intent == null) return;
+        final String requestToken;
+        try { requestToken = intent.getStringExtra(LocalAdbIdentityLauncher.EXTRA_REQUEST); }
+        catch (RuntimeException ignored) { return; }
+        intent.removeExtra(LocalAdbIdentityLauncher.EXTRA_REQUEST);
+        if (requestToken == null || !requestToken.equals(token) || !"adb".equals(mode) || !active(token)) return;
+        adbEntry = new WeakReference<>(activity);
+        main.post(() -> launchFromAdbEntry(activity));
+    }
+
+    private void launchFromAdbEntry(Activity activity) {
+        if (adbEntry.get() != activity || foreground.get() != activity || activity.isFinishing()
+                || !"adb".equals(mode) || !active(token) || screen.get() != null) return;
+        if (locked()) { fail("device_locked"); return; }
+        adbEntry.clear();
+        try {
+            activity.startActivity(new Intent(activity, IdentityVerificationActivity.class)
+                    .putExtra(IdentityVerificationActivity.EXTRA_TOKEN, token));
+        } catch (RuntimeException ignored) { fail("launch_failed"); }
     }
 
     boolean bind(IdentityVerificationActivity activity, String requestToken) {
@@ -107,7 +165,9 @@ public final class IdentityVerificationManager implements Application.ActivityLi
     }
 
     void presented(IdentityVerificationActivity activity) {
-        if (screen.get() == activity && !report("presented", "")) dismiss();
+        if (screen.get() != activity) return;
+        visible = true;
+        if (!report("presented", "")) dismiss();
     }
 
     void submit(IdentityVerificationActivity activity, String code) {
@@ -129,7 +189,11 @@ public final class IdentityVerificationManager implements Application.ActivityLi
 
     private void dismiss() {
         token = null;
+        mode = null;
         launching = false;
+        visible = false;
+        adbEntry.clear();
+        adbLauncher.cancel();
         main.removeCallbacks(watchdog);
         IdentityVerificationActivity activity = screen.get();
         screen.clear();
@@ -139,10 +203,15 @@ public final class IdentityVerificationManager implements Application.ActivityLi
     @Override public void onActivityResumed(Activity activity) {
         if (activity instanceof IdentityVerificationActivity) return;
         foreground = new WeakReference<>(activity);
+        if ("adb".equals(mode)) {
+            main.post(() -> launchFromAdbEntry(activity));
+            return;
+        }
+        if (!"normal".equals(mode)) return;
         // The OS may silently reject a background start. A real app resume is the
         // only retry trigger, with the original lease deadline and token intact.
         main.postDelayed(() -> {
-            if (foreground.get() == activity) launch();
+            if (foreground.get() == activity && "normal".equals(mode)) launch();
         }, launching ? 1100 : 0);
     }
     @Override public void onActivityPaused(Activity activity) {

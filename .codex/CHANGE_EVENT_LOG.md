@@ -1,5 +1,17 @@
 # OpenWorld Change Event Log
 
+## CE-20261202-T002-01：验证码侧面板双端交付授权
+
+2026-12-02：用户“提交并编译”；本地/云端test/a6dca93一致，31份T001改动、index空。建立T002与STATE/WORK-r1，精确commit/push后单次Build-Clients-BT Both/常规编译，沿用不监控。工作流仅测试产物/临时签名，main/版本/配置不变，生产发布不在范围。
+
+## CE-20261202-T001-02：三模式启动与深色侧面板源码交付
+
+2026-12-02：11产品文件完成PC会话controller/深色panel、四菜单和两侧按钮；JSON v2模式枚举、v1 normal兼容、JNI双String；Android普通/无障碍/已激活ADB独立启动，真实组件/UID/user/token隔离、单有界worker/8秒中止/10秒显示确认、锁屏拒绝。V0修正common.dart既有consts.dart路径，词法/56处import/Manifest/JNI/状态与授权/取消/diff/新链接通过；非编译或OEM证据。17合同与领域/ADR-0031/D-039/矩阵/全局记忆r2同步；源码留test/a6dca93，index/main/版本不变，不提交/编译/设备/监控，旧CI unknown。T8仅源码，[任务](../docs/tasks/T-2026-12-02-001-identity-launch-panel.md)。
+
+## CE-20261202-T001-01：验证面板与三种启动方式授权
+
+2026-12-02：用户五项请求，并澄清ADB侧按钮使用ADB。test/a6dca93 clean/index空/无并行任务，建立T001和STATE/WORK-r1；明确普通/无障碍/ADB分离、当前组件与token验证、真实presented和OS限制边界。C2/V0，不提交/编译/监控，不改变旧CI unknown结论。
+
 ## CE-20261201-T002-02：51c3269推送与双端编译受理
 
 2026-12-01：36文件精确stage、暂存范围/diff及37处新本地链接通过，提交51c3269110d2e757357d4d504af965c0c04c6da3“增加应用身份验证码验证功能”（1085增/4删），push test成功，远端/API完整SHA一致。14:21:41 UTC / 23:21:41 Asia/Tokyo单次workflow394791509 Both/常规编译HTTP204；用户要求不监控，未查run/jobs/logs/artifacts、不重试或取消，最终结果unknown。T001/T002/17合同/Build/Debug/Actions/矩阵/入口及全局记忆r2同步，纯Markdown回执补交不二次编排；main/版本/设备保持，沿用D-039，无决定变化。

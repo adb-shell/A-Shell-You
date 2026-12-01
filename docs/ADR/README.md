@@ -1,5 +1,7 @@
 # OpenWorld Architecture Decision Records
 
+2026-12-02：[ADR-0031补充](0031-session-identity-code.md)，D-039；PC深色侧面板、v2显式normal/accessibility/adb、v1 normal兼容；已激活ADB仅作本应用启动，不自动授权或改变服务生命周期。源码/V0，正式双端/OEM待验。
+
 2026-12-01：[ADR-0031：会话验证码与人工核对](0031-session-identity-code.md)，D-039；PC显式发起、App内六位码自动回传，仅人工比较，无自动授权。test/fc1e930工作区源码/V0，正式双端/真机待验。
 
 2026-11-21新增 [ADR-0030：App-private Privileged Service](0030-app-private-privileged-service.md)，accepted for implementation / D-038；替代0018/0025中常态adbd依赖和自动无线恢复部分。T001实现febf7f0已推送且双编译通过；T002在test/e137d44上继续完善保活/恢复，仅V0、未提交构建，旧run44883517881不覆盖；设备与安全验收仍待证。

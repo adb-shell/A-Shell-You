@@ -1,5 +1,7 @@
 # OpenWorld 模块设计 / Module Design
 
+2026-12-02 T001：验证码收集改为RemotePage拥有的深色侧面板，位于状态组左侧，菜单和两侧“开验证”共用串行controller；普通/无障碍/ADB显式模式沿Misc43 v2传递，Android按模式调用已有能力，无静默回退。兼容、状态与取消见[当前合同](17_IDENTITY_VERIFICATION.md)。同时修正本次触及的common.dart既有consts.dart相对路径；源码/V0，正式编译/真机待验。下方dialog/v1为历史。
+
 2026-12-01 T001：PC菜单/独立收集dialog → sessionGetCommon → 新identity_verification模块/Misc43 → Android独立JNI/Activity；与ADB和原采集分离，生命周期和人工核对边界见[会话验证码](17_IDENTITY_VERIFICATION.md)。源码/V0，未编译/真机。
 
 2026-11-15 T002：main/d75a950整合test/609aec9，保留2.0.26 / 2.0.26+59及既有ADB本应用无障碍控制；本轮只做本地合并。见[任务](../tasks/T-2026-11-15-002-accessibility-main-merge.md)。

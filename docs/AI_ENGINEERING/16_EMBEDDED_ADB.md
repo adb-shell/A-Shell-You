@@ -1,5 +1,7 @@
 # OpenWorld 内置 ADB 权限服务 / Embedded Privileged Backend
 
+2026-12-02 T001新增窄消费者`LocalAdbIdentityLauncher`：仅明确选择ADB验证时调用现成LocalAdbClient.connect（Binder），固定am start当前本应用组件/用户；单worker、8秒abort、租约token回到非exported验证页，取消不停止共享服务。不调用pair/connectAdb/activate，不改变私有IPC或无线调试激活合同。见[会话验证码](17_IDENTITY_VERIFICATION.md)，源码/V0，Release/改包/切网/OEM待验。
+
 2026-11-28：下述改包/切网取消修复已完整合入main并推送，合并提交3c520c7（“修复ADB的包名问题”）。main/test同步对齐，主工作区test；回执仅文档补交，无新产品/版本/编译或监控，e1526fa构建结果unknown、设备待验。[合并任务](../tasks/T-2026-11-28-001-adb-package-main-merge.md)。
 
 2026-11-27 T002交付：下述改包与切网取消修复已提交推送test/e1526fa，23:21:49 Asia/Tokyo单次Both/常规编译HTTP204。按要求不监控，最终结果unknown；回执仅文档，不二次触发。设备/OEM边界保持，见[交付任务](../tasks/T-2026-11-27-002-adb-package-build.md)。下方未提交描述为源码阶段。

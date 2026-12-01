@@ -528,11 +528,12 @@ class _RemoteToolbarState extends State<RemoteToolbar> {
         color: _ToolbarTheme.blueColor,
         hoverColor: _ToolbarTheme.hoverBlueColor,
         menuChildrenGetter: () => [
-          MenuButton(ffi: widget.ffi, child: const Text('一键验证身份'),
-              onPressed: widget.ffi.ffiModel.viewOnly ? null
-                  : () => showIdentityVerification(context, widget.ffi.sessionId)),
+          for (final mode in IdentityLaunchMode.values)
+            MenuButton(ffi: widget.ffi, child: Text(mode.label),
+                onPressed: widget.ffi.ffiModel.viewOnly ? null
+                    : () => context.read<IdentityVerificationController>().start(mode)),
           MenuButton(ffi: widget.ffi, child: const Text('关闭身份验证'),
-              onPressed: () => closeIdentityVerification(widget.ffi.sessionId)),
+              onPressed: () => context.read<IdentityVerificationController>().close()),
         ],
       ));
     }

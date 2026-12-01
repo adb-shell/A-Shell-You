@@ -2,6 +2,18 @@
 
 2026-12-01 T002交付：验证码源码test/51c3269已提交推送，23:21:41 Asia/Tokyo单次Both/常规编译HTTP204；按要求不监控，V2结果unknown，IDV-01—08仍NOT_RUN。受理不等于编译/设备通过；[交付回执](docs/tasks/T-2026-12-01-002-identity-verification-build.md)。
 
+## 2026-12-02 三种启动方式与侧面板 / T001
+
+源码/V0；下列运行用例全部NOT_RUN，不以旧51c3269的编译受理代替本批证据。继续关联IDV-01—08、AND-01/05/08、FLT-02/04/05/07；[任务](docs/tasks/T-2026-12-02-001-identity-launch-panel.md)。
+
+| ID | 场景 | 验收 | 层级 / 结果 |
+|---|---|---|---|
+| IDV-09 | PC四项菜单、无障碍/ADB侧栏按钮、监控开关、窄/短窗口、多窗口 | 深色面板位于状态组左侧；隐藏监控仍可操作；按钮通道正确；关闭清码、原远控/键盘命中保持 | V2+V3 / NOT_RUN |
+| IDV-10 | 三种模式分别在App前台/后台/桌面/其他App；无无障碍/ADB/锁屏/OEM后台禁止 | 不跨模式回退；无能力明确报错；真实onResume才presented；非普通10秒无显示终止；不解锁/不自动授权 | V3+V4 / NOT_RUN |
+| IDV-11 | 新PC/旧v1 App，旧PC/新App，v2缺失/未知launchMode、v1携非normal | 新PC无响应提示更新；旧PCnormal完整及错误终态兼容；坏模式拒绝，43/其他协议保持 | V2+V4 / NOT_RUN |
+| IDV-12 | 连续切换方式、close紧邻start/第6位、ADB命令迟到、断网/撤权/多PC抢占 | 串行close/start及epoch/id防串码；取消后迟到Intent不再显示验证页；单worker不累积；当前请求隔离 | V3+V4 / NOT_RUN |
+| IDV-13 | APK仅改包、工作资料/多用户、ADB激活后关无线调试/Wi-Fi切蜂窝、命令超时 | 实际package/component/完整UID与user；Binder启动不重新配对；仅取消自有FD，不停止其他Shell/投屏；真实失败可见 | V2+V3+V4 / NOT_RUN |
+
 ## 2026-12-01 会话身份验证码 / T001
 
 源码/V0检查，不等于编译或设备通过；以下全为NOT_RUN。正式需求见[任务](docs/tasks/T-2026-12-01-001-identity-verification.md)，当前合同见[17_IDENTITY_VERIFICATION](docs/AI_ENGINEERING/17_IDENTITY_VERIFICATION.md)。关联AND-01/05/08、FLT-02/04/05/07及原NET兼容/安全矩阵。

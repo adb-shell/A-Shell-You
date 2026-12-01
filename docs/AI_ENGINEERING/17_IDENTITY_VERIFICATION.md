@@ -1,10 +1,12 @@
 # 会话身份验证码 / Identity Verification
 
-2026-12-01 / T-2026-12-01-001，源码已随[T002](../tasks/T-2026-12-01-002-identity-verification-build.md)提交推送test/51c3269；23:21:41 Asia/Tokyo单次Both/常规编译HTTP204，按要求不监控、结果unknown。`verified`仅指源码链路；正式编译、界面与设备行为`verification-required`。依据[ADR-0031](../ADR/0031-session-identity-code.md)，不等于登录认证或系统身份凭证。
+2026-12-02 / [T001](../tasks/T-2026-12-02-001-identity-launch-panel.md)：test/a6dca93工作区改为PC深色侧面板与normal/accessibility/adb三种显式拉起。源码/V0，未提交/编译/设备/监控；正式运行`verification-required`。上一批[T002](../tasks/T-2026-12-01-002-identity-verification-build.md)的51c3269仅有Both/常规编译HTTP204，结果unknown，不能覆盖本批。依据[ADR-0031](../ADR/0031-session-identity-code.md)，不等于登录认证或系统身份凭证。
 
 ## 1. 产品行为
 
-PC 普通 Android 远控会话菜单“验证身份 → 一键验证身份”打开“验证码收集 · 验证身份”，并请求手机显示应用内全屏页面。标题为“验证身份”，副标题为“请输入验证码，以验证身份。”；X、六个浅灰格、底部 0—9/删除键按用户参考图实现，另有“开放世界 · 应用身份验证”和发送给协助者的说明。
+PC普通Android远控会话菜单“验证身份”有“普通一键验证 / 无障碍身份验证 / ADB身份验证 / 关闭身份验证”。收集界面使用右侧监控相同的深色半透明背景/浅色文字，放在无障碍/ADB状态组左侧；不再使用白色模态框。窄窗口可换行、短窗口可滚动；状态组隐藏时收集面板仍可操作。无障碍栏“开共享”上方的“开验证”走accessibility；ADB栏顶部“开验证”走adb。
+
+手机仍显示应用内全屏白色页面。标题“验证身份”，副标题“请输入验证码，以验证身份。”；X、六个浅灰格、底部0—9/删除键保持，另有“开放世界 · 应用身份验证”和发送给协助者的说明。
 
 手机输入双方提前约定的本次六位 ASCII 数字，保留前导零；六格显示圆点，满六位只发送一次并关闭清空。PC 展示六位明文供人工核对，不自动比较、不改变任何权限或发起后续动作。双方都能取消；PC 菜单和收集窗口均提供“关闭身份验证”。关闭窗口会取消尚未完成的请求并销毁本地结果。
 
@@ -12,25 +14,26 @@ PC 普通 Android 远控会话菜单“验证身份 → 一键验证身份”打
 
 ## 2. 调用链与所有权
 
-`remote_toolbar.dart` → `identity_verification_dialog.dart` → 既有 FRB `sessionGetCommon(key=identity_verification)` → `src/identity_verification.rs::pc::controller` → `Misc.identity_verification` → `server/connection.rs` 已认证 dispatcher → `android::dispatch` → `IdentityVerificationNative` / `IdentityVerificationManager` → `IdentityVerificationActivity` → JNI `report` → 原连接 `Sender` → `client/io_loop.rs` → 对应 PC dialog poll。
+`remote_toolbar.dart` / 无障碍与ADB侧栏 → `RemotePage`持有的`IdentityVerificationController`（沿用`identity_verification_dialog.dart`文件路径）→ 既有FRB `sessionGetCommon(key=identity_verification)` → `src/identity_verification.rs::pc::controller` → `Misc.identity_verification` → 已认证`server/connection.rs` dispatcher → `android::dispatch` → 独立JNI `startRemote(token, mode)` → `IdentityVerificationManager`选择启动路径 → `IdentityVerificationActivity` → JNI `report` → 原连接Sender → `client/io_loop.rs` → 发起会话controller poll/面板。
 
-- 本模块与 ADB 激活、无线调试、Shell、MediaProjection、账号和键盘实现分离；不改变它们的授权或生命周期。
+- 普通路径不调用无障碍或ADB。明确选择ADB时只使用已经激活的Binder服务启动本应用；不配对/激活/开无线调试，不改变共享Shell、MediaProjection、账号和键盘授权/生命周期。
 - Rust 持有 Application manager 的进程期 `GlobalRef`，从 Java 自己的 ClassLoader 注册。工作线程 attach JNI 后仅 enqueue 主 Looper，退出 local frame 清理局部引用；不把 Activity、JNIEnv 或借用字符串保存到线程外。
 - Android manager 的 token、弱 Activity 引用、watchdog 只在主线程访问。每台手机全局一个 lease；Activity 非 exported、Intent 用当前 Context+类引用，不拼安装包名。JNI namespace 仍是构建类名，不能把任意改 Java/JNI 类名工具视为自动兼容。
 - `pkg2230.rs` 生效 / `ffi.rs` compatibility 均已核对：不增加 capture/service 命令；独立桥与原 ADB 桥一样位于 root native library。
-- PC 表按 UI `SessionID` 存储，回执同时匹配随机 id 和 `Arc::ptr_eq(session.sender)`，不按 peer 文本广播。第二个窗口不能接管既有 entry。dialog 自有 timer，与工具栏自动隐藏无关。
+- PC表按UI `SessionID`存储，回执同时匹配随机id和`Arc::ptr_eq(session.sender)`，不按peer文本广播。第二个窗口不能接管既有entry。controller生命周期归RemotePage，退出时清码/取消；start/close串行，epoch+id丢弃过期异步结果，切换方式先关闭旧请求。toolbar自动隐藏或面板重建不重启请求。
 
-## 3. Wire v1
+## 3. Wire v2 / v1 compatibility
 
 新增 `Misc` oneof **43 / string identity_verification**；1—42 不变，43 永不复用。JSON 最大 UTF-8 1024 bytes，未知 version/action、无效 UUID、非六位 ASCII code 均拒绝。
 
 | 方向 | 字段 | 语义 |
 |---|---|---|
-| PC → Android | `v=1, kind=request, id=<UUID>, action=start/cancel` | 显式请求或关闭；不发送预期验证码 |
-| Android → PC | `v=1, kind=reply, id, state` | 真实进展或终态 |
+| 新PC → Android | `v=2, kind=request, id=<UUID>, action=start/cancel, launchMode=normal/accessibility/adb` | 方式必填且严格枚举；不发送预期验证码 |
+| 旧PC → 新Android | `v=1, kind=request, id, action` | 仅normal；显式非normal模式拒绝 |
+| Android → PC | `v=<请求版本>, kind=reply, id, state` | lease保存版本，真实进展/终态；v1不认识的新启动错误折为unavailable |
 | Android → PC | `state=submitted, code=<6位数字字符串>` | 只在提交时携带结果；不转数字，保留前导零 |
 
-状态：`waiting_app`（等待手机前台/实际弹出）、`presented`（Activity onResume）、`submitted`、`cancelled`、`timeout`、`denied`、`busy`、`unavailable`、`unsupported`、`closed`、`offline`。PC 本地初态 `requesting`。
+状态：`waiting_app`（等待实际弹出）、`presented`（Activity onResume）、`submitted`、`cancelled`、`timeout`、`denied`、`busy`、`unavailable`、`unsupported`、`closed`、`offline`。v2增加`accessibility_unavailable`、`adb_unavailable`、`launch_failed`、`launch_blocked`、`device_locked`，PC给出启用无障碍/激活ADB/打开App/本人解锁等明确提示。PC本地初态`requesting`；不能将命令返回成功当成presented。
 
 已认证普通会话且非 view-only、未被开发者画面策略暂停，才可 start；不依赖 Android 无障碍 keyboard availability。cancel 允许已丧失控制权的请求所有者关闭自己的匹配 id，不影响其他 PC。撤销 view-only 控制权时立即撤销 lease，连接 Drop 清理；开发者暂停通过每秒 lease 检查及提交前复核关闭/拒绝。
 
@@ -40,17 +43,27 @@ PC 普通 Android 远控会话菜单“验证身份 → 一键验证身份”打
 
 使用独立常规 Activity；`FLAG_SECURE` 限制系统截图/录屏，最近任务不保存此页面；输入不进入 savedInstanceState、IME、自动填充或可编辑节点。小屏/横屏解释区可滚动，X 与键盘固定。Home/切离导致 onStop 时取消，旋转 configChanges 保留当前页面而不重复提交；异常 Activity 销毁取消，进程死亡由连接断开/超时收敛。
 
-先按平台规则尝试 `startActivity`，绝不以后台 service 成功返回代替 `presented`。系统拒绝后台弹出时维持 waiting_app，并仅在本应用真正 resumed 时重试，沿用原 deadline；PC 提示“请在手机打开开放世界”。不新增 overlay、锁屏绕过或权限请求，不借用系统/支付页面。组件缺失返回 unavailable。
+| 方式 | 启动路径与条件 | 未显示时处理 |
+|---|---|---|
+| normal | 前台Activity或应用Context的startActivity；不借用其他能力 | 等待用户打开App，仅真实resume触发同方式重试，原120秒期限不延长 |
+| accessibility | `nZW99cdXQ0COhB2o.launchIdentityVerification`使用已运行AccessibilityService实例startActivity | 服务不存在明确失败；10秒无真实presented终止，提示系统后台限制 |
+| adb | `LocalAdbIdentityLauncher`使用已验证Binder/独立LocalAdbClient执行固定本应用am start | 未激活立即提示；独立命令8秒中止，页面10秒无presented结束；不改用其他方式 |
+
+ADB目标由当前Context、`oFtTiPzsqzBHGigp.class`和PackageManager的ActivityInfo共同解析并校验package/完整UID/enabled/exported；使用当前UID对应user，不硬编码安装包或用户0。命令组件与本地随机lease token逐项shell quote，peer不能提供命令/组件。现有exported主Activity在onCreate/onNewIntent消费extra，只有匹配当前有效adb lease且真实resumed后才打开非exported验证Activity；验证Activity不新增exported入口。
+
+独立ADB启动最多一个worker，取消仅abort本job的client/FD，不关闭全局服务；slot等worker真正结束再释放。旧token、取消/超时/断线后的Intent不能重开验证页。已经交给系统的am start无法撤回，极短竞态可能仅把主App带前台，但不会显示已取消的验证页。不打印或转发shell输出/token。
+
+三种路径都拒绝锁屏，不自动解锁或开启权限、不新增跨应用overlay。无障碍/ADB提升合法后台启动可达性，但App在线/存活不是任意ROM/锁屏/企业策略必定允许弹出的证明；必须以真实页面回执为准。
 
 官方平台依据：[后台 Activity 限制](https://developer.android.com/guide/components/activities/secure-bal)、[FLAG_SECURE](https://developer.android.com/reference/android/view/WindowManager.LayoutParams#FLAG_SECURE)。这不是 OEM 实测证据。安全页期间投屏可能变黑，关闭后由原采集链继续；不重建录屏权限。
 
 ## 5. 兼容、验证与回滚
 
 - 新 PC / 新 Android：完整流程需配套正式构建验证。
-- 新 PC / 旧 Android：旧 protobuf 忽略43；12秒无响应显示 unsupported，不触发聊天/ADB/输入 fallback。
-- 旧 PC / 新 Android：未发送43则完全不显示；非 Android 新端显式 unsupported。
+- 新PC / 旧Android：不支持43的旧端忽略字段；只支持v1的端忽略v2。12秒无响应显示unsupported，不把ADB/无障碍请求静默降为普通方式。
+- 旧PC / 新Android：v1仍走normal并回v1；未发送43则不显示。非Android新端显式unsupported。
 - Package-only APK 改名：Intent 由当前 Context 绑定真实安装包、Activity class 来源于编译类；需要成品改包工具真机验证，重写类/JNI namespace 非保证范围。
 - 无新依赖、外部服务、资源下载、数据迁移或版本修改；protobuf 在正式 `libs/hbb_common/build.rs` 生成，FRB 签名不变。
 - 回滚本批源码入口/新增模块/Manifest/keep 可停用；不能把43给其他功能。没有服务器迁移或凭据操作。
 
-V0：差异、词法配对、Manifest/XML、独立字段、JNI双向声明、局部import、owner/权限/期限及数据去向审查。V1—V4 NOT_RUN；[TEST_MATRIX IDV-01—08](../../TEST_MATRIX.md) 覆盖真实运行。正式验证需求见 [任务](../tasks/T-2026-12-01-001-identity-verification.md)。
+V0：差异、词法配对、Manifest/XML、JNI新签名、局部import、v1/v2、owner/权限/期限、异步取消和数据去向审查。V1—V4 NOT_RUN；[TEST_MATRIX IDV-01—13](../../TEST_MATRIX.md)覆盖真实运行。正式验证需求见[当前任务](../tasks/T-2026-12-02-001-identity-launch-panel.md)。

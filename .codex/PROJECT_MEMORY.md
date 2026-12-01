@@ -1,5 +1,7 @@
 # OpenWorld Project Memory
 
+2026-12-02 T001：验证码PC端现在为状态组左侧深色非模态面板，菜单normal/accessibility/adb/关闭；无障碍栏开共享上方开验证走无障碍，ADB栏顶部走ADB。两端需本批配套版本，v2不静默改模式；旧PC v1仍normal。后台真实onResume才显示成功、无能力或锁屏明确失败，在线不等于OS允许弹窗。test/a6dca93工作区11产品文件/V0，未提交/编译/监控，main/版本保持；[当前合同](../docs/AI_ENGINEERING/17_IDENTITY_VERIFICATION.md)、[任务](../docs/tasks/T-2026-12-02-001-identity-launch-panel.md)。以下为历史。
+
 2026-12-01 T002：会话验证码功能已提交推送test/51c3269；23:21:41 Asia/Tokyo单次Both/常规编译获HTTP204。用户明确不监控，未查运行、日志、产物，最终结果unknown；旧构建不能证明本批功能。回执仅Markdown补交、不二次编排；main/版本保持、设备待验。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-01-002-identity-verification-build.md)。
 
 2026-12-01 T001：新增应用会话验证码，PC菜单发起→手机全屏六位输入→满位自动回传关闭→PC人工核对；并非登录/支付认证，不自动提权，不依赖ADB。独立Misc43/JNI/Activity与会话隔离/取消/断线清码，源码/V0交付在test/fc1e930工作区；未提交/编译/监控/设备，配套双端待验。见[合同](../docs/AI_ENGINEERING/17_IDENTITY_VERIFICATION.md)与[任务](../docs/tasks/T-2026-12-01-001-identity-verification.md)，D-039 / STATE/WORK-r2。
