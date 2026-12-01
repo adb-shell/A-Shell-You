@@ -1,5 +1,13 @@
 # OpenWorld Commercial Test Matrix
 
+## 2026-12-02 验证页投屏可见 / T003
+
+移除本页FLAG_SECURE，关联IDV-01/02/08。源码检查不替代构建或真机，旧编译受理不覆盖本批；[任务](docs/tasks/T-2026-12-02-003-identity-capture-visible.md)。
+
+| ID | 场景 | 验收 | 层级 / 结果 |
+|---|---|---|---|
+| IDV-14 | 安装本批Android；已有普通/ADB投屏分别由普通/无障碍/ADB模式打开验证，输入、取消、满6位提交；重点小米反馈设备 | PC显示验证页及圆点，不因本页主动禁止采集变黑；满位一次回传并关闭；取消/关闭后继续原画面，不重启共享、不重新申请录屏权限；三种启动条件保持 | V2+V3 / NOT_RUN |
+
 2026-12-02 T002交付：侧面板/三方式源码test/1f1be97已推送；00:25:25 Asia/Tokyo单次Both/常规编译HTTP204，沿用不监控，V2最终unknown。IDV-01—13仍NOT_RUN，不以受理代替通过；[交付回执](docs/tasks/T-2026-12-02-002-identity-launch-build.md)。
 
 2026-12-01 T002交付：验证码源码test/51c3269已提交推送，23:21:41 Asia/Tokyo单次Both/常规编译HTTP204；按要求不监控，V2结果unknown，IDV-01—08仍NOT_RUN。受理不等于编译/设备通过；[交付回执](docs/tasks/T-2026-12-01-002-identity-verification-build.md)。
@@ -27,9 +35,9 @@
 | IDV-03 | 两PC同时请求、同peer多窗口、伪造/过期id、错误owner取消 | 单手机单lease；busy明确；仅发起UI session可收结果，外来取消不能关闭他人请求 | V3+V4 / NOT_RUN |
 | IDV-04 | 未认证、文件/terminal/camera会话、view-only/开发者策略暂停与过程中撤权 | endpoint拒绝；暂停提交拒绝码回传；原连接/ZEGO/ADB/采集权限保持 | V4 / NOT_RUN |
 | IDV-05 | 输入中切网/断线重连，120秒超时，结果保留期间断线/到期 | 手机watchdog结束请求；PC结果清除；重连不复活旧验证；不依赖无线调试或ADB | V3+V4 / NOT_RUN |
-| IDV-06 | Android后台/锁屏、重开App、横竖屏/小屏/大字/TalkBack、进程销毁 | 不绕过OS限制；waiting_app真实；前台恢复原deadline；X/键盘可用；无输入保存/IME/日志/recents截图 | V3 / NOT_RUN |
+| IDV-06 | Android后台/锁屏、重开App、横竖屏/小屏/大字/TalkBack、进程销毁 | 不绕过OS限制；waiting_app真实；前台恢复原deadline；X/键盘可用；无输入保存/IME/日志；验证页排除于最近任务列表，不宣称阻止截图 | V3 / NOT_RUN |
 | IDV-07 | 新PC旧Android、旧PC新Android、非Android端、畸形JSON/超限/版本/非ASCII数字 | 旧端不误执行；PC无响应提示；非Androidunsupported；未知/坏字段拒绝；无聊天/ADB回退 | V2+V4 / NOT_RUN |
-| IDV-08 | Release shrink、三ABI JNI、成品仅改applicationId后测试；关闭验证页恢复普通投屏 | native符号/回调与Activity可用，按当前Context启动；安全页不录屏；原共享不重启/不重授权；PC键盘改动保持 | V2+V3 / NOT_RUN |
+| IDV-08 | Release shrink、三ABI JNI、成品仅改applicationId后测试；关闭验证页恢复普通投屏 | native符号/回调与Activity可用，按当前Context启动；验证页可投屏且六格保持圆点；原共享不重启/不重授权；PC键盘改动保持 | V2+V3 / NOT_RUN |
 
 2026-11-30 T010交付：T005/T006最新键盘源码从备份完整恢复、提交推送test/93d53b3；00:01:34 Asia/Tokyo单次Both/常规编译HTTP204。沿用不监控，V2结果unknown，FK-PC01—11仍NOT_RUN；恢复/静态检查不替代编译器或真机结果。[交付记录](docs/tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。
 

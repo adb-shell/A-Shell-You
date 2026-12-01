@@ -1,5 +1,7 @@
 # ADR-0031：应用自有的会话验证码与人工核对
 
+2026-12-02补充 / [T003](../tasks/T-2026-12-02-003-identity-capture-visible.md)：按用户明确要求，本应用验证页不再设置FLAG_SECURE，以便已有投屏显示验证页面。圆点遮盖、非exported、请求隔离、临时内存与手动核对保持；页面可截图/录屏、点击位置可被观察，不作为抗旁观或强身份认证。仅窗口标志变更，无协议/数据迁移，设备效果需IDV-14核验。
+
 - Date：2026-12-01 Asia/Tokyo
 - Status：accepted for implementation；源码/V0，运行验证待证
 - Decision：D-039

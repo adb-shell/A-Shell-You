@@ -1,15 +1,15 @@
 # OpenWorld Current Work Registry
 
 Schema Version：`1.0`
-Registry Revision：`WORK-20261202-002-r2`
+Registry Revision：`WORK-20261202-004-r1`
 Last Updated：2026-12-02
-Active Task Count：0
+Active Task Count：1
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-None。T-2026-12-02-002已完成Git交付与双端编译请求受理；沿用不监控，最终构建/设备结果未知。
+T-2026-12-02-004 / active T5 / Release：用户明确授权黑屏修复提交推送test与单次Android/PC双编译，不监控。起点test/0a92a66，14份T003改动/index空；精确Git与Both/常规编译，main/版本/工作流保持。STATE-r1 / CE-20261202-T004-01，[任务](../docs/tasks/T-2026-12-02-004-identity-capture-build.md)。
 
 ## 2. Concurrent Session Rules
 
@@ -24,6 +24,8 @@ None。T-2026-12-02-002已完成Git交付与双端编译请求受理；沿用不
 `active / awaiting-confirmation / blocked / paused / handoff / stale-review-required / conflict / complete / cancelled / none`
 
 ## 4. Last Closed Task
+
+2026-12-02 / T-2026-12-02-003 / complete T8（源码/V0）：移除本应用验证页FLAG_SECURE与唯一导入，三种拉起共用页允许已有投屏显示；六格掩码/满位回传/关闭清理逐字保留。与HEAD精确两行差异、identity范围检查、diff/新链接V0通过；IDV-14/01/02/08运行NOT_RUN。14文件（1Java+13Markdown）在test/0a92a66工作区/index空，main/版本保持；未提交/推送/编译/设备/监控。STATE/WORK-r2 / CE-01/02 / ADR-0031、D-039，[任务](../docs/tasks/T-2026-12-02-003-identity-capture-visible.md)。
 
 2026-12-02 / T-2026-12-02-002 / complete T8（Git与编排）：32文件提交推送test/1f1be9715e2b8f06195407bb8640243662b0c895“完善身份验证侧面板及三种拉起方式”，暂存范围/diff/35处新链接通过。00:25:25 Asia/Tokyo单次Both/常规编译HTTP204，触发前ref同源码；不监控，未查运行/日志/产物，V2unknown，IDV-01—13待验。纯Markdown回执补交、不二次编排，main/版本/工作流保持。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-002-identity-launch-build.md)。
 

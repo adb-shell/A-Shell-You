@@ -1,5 +1,7 @@
 # OpenWorld 安全模型 / Security Model
 
+2026-12-02 T003：用户要求验证输入时PC不黑屏，移除本应用验证页FLAG_SECURE；当前页可截图/录屏，六格仍遮盖，但不保证键盘点击不可被观察。下方2026-12-01的FLAG_SECURE仅为历史实现。应用标识/发送说明、non-exported、owner/lease、无输入持久化/日志及取消清理保持；不改系统/其他App保护或授权，人工码仍非强身份认证。[任务](../tasks/T-2026-12-02-003-identity-capture-visible.md)，源码自审，IDV-14设备待验。
+
 2026-12-02 T001：显式ADB启动仅使用已验证服务与PackageManager核验的本应用入口，固定命令逐参数quote，不接受peer组件/命令；当前owner lease随机token隔离迟到/外来Intent，验证Activity仍非exported。单worker独立FD取消不销毁共享ADB；码不进入shell/日志。PC串行start/close及epoch/id清理防串码。锁屏拒绝、真实presented；普通方式不用无障碍/ADB。V0自审，新增IDV-09—13负例/OEM仍NOT_RUN，详见[当前合同](17_IDENTITY_VERIFICATION.md)。
 
 2026-12-01 T001：新增应用自有会话验证码，仅双方约定六位数字并人工核对，不能作为抗伪造身份认证/自动提权。手机明确标识和发送说明，非exported Activity/FLAG_SECURE，owner+请求UUID与PC sender身份匹配；不记录码，关闭/断线清除，后台尊重OS。威胁/数据期限见[会话验证码](17_IDENTITY_VERIFICATION.md)及[ADR-0031](../ADR/0031-session-identity-code.md)，V0自审；V3/V4负例待验。

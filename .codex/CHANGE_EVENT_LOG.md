@@ -1,5 +1,17 @@
 # OpenWorld Change Event Log
 
+## CE-20261202-T004-01：黑屏修复提交推送与双端编译授权
+
+2026-12-02：用户明确本次验证页黑屏修复提交推送test、Android/PC双编译、不监控。起点test/0a92a66，14份T003成果、index空/无并行任务；精确stage/commit/push与单次已有Both/常规编译，保留main/版本/工作流。受理后不查运行/日志/产物、不重试/取消；STATE/WORK-r1，[任务](../docs/tasks/T-2026-12-02-004-identity-capture-build.md)。
+
+## CE-20261202-T003-02：验证页采集限制移除与V0
+
+2026-12-02：IdentityVerificationActivity仅删除FLAG_SECURE及WindowManager导入；全文与HEAD减两行严格一致，掩码/回传/清理保持。identity Java范围、git diff --check/新增本地链接与14文件范围核对通过；运行IDV-14/01/02/08 NOT_RUN。17/04/10、ADR-0031/D-039、矩阵与全局记忆同步，STATE/WORK-r2 complete/T8源码范围。test/0a92a66工作区/index空，main/版本保持；无Git写入/构建/设备/监控。[任务](../docs/tasks/T-2026-12-02-003-identity-capture-visible.md)。
+
+## CE-20261202-T003-01：移除验证页黑屏限制授权
+
+2026-12-02：用户明确要求移除打开验证输入时的PC黑屏限制。test/0a92a66 clean/index空/无活动任务；源码确认本页FLAG_SECURE。仅C2本页窗口标志与C1配套合同，保留六位掩码和回传；无Git写入/编译/设备/版本/监控。STATE/WORK-20261202-003-r1，[任务](../docs/tasks/T-2026-12-02-003-identity-capture-visible.md)。
+
 ## CE-20261202-T002-02：1f1be97推送与双端编译受理
 
 2026-12-02：32文件精确stage，暂存集合/diff及35处新本地链接通过；提交1f1be9715e2b8f06195407bb8640243662b0c895（657增/205删）并push test。触发前GitHub ref完整SHA同源、工作区clean、workflow394791509 path/active已核对。00:25:25 Asia/Tokyo / 2026-12-01 15:25:25 UTC单次Both/常规编译POST HTTP204；沿用不监控，不查run/jobs/logs/artifacts、不重试/取消，最终unknown。T001/T002/当前合同/Build/Debug/Actions/矩阵/入口及全局记忆r2同步，纯Markdown回执补交不二次编排；main/版本保持，D-039/ADR/Baseline/资产reviewed-no-change。[任务](../docs/tasks/T-2026-12-02-002-identity-launch-build.md)。

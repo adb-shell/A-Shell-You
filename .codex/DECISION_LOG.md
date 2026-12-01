@@ -2,6 +2,8 @@
 
 ## D-039：应用会话验证码仅供人工核对
 
+2026-12-02补充 / T003：按用户移除黑屏限制的明确请求，验证页移除FLAG_SECURE，允许已有授权投屏显示；保留圆点与原临时数据/请求生命周期，不宣称本页防截图、防点击观察或强认证。ADR-0031同步，IDV-14待设备验证；[任务](../docs/tasks/T-2026-12-02-003-identity-capture-visible.md)。
+
 2026-12-02补充 / T001：PC侧面板与三种显式启动方式；JSON v2 launchMode防止旧端静默改模式，新App兼容v1 normal。normal不用无障碍/ADB，accessibility要求活服务，adb只用已激活Binder与真实本应用组件，经当前lease token回到非exported页；单有界worker、取消不停止共享ADB，无锁屏绕过。仍只人工核对，不自动授权/保存码。ADR-0031补充，源码/V0，IDV-09—13待验；[任务](../docs/tasks/T-2026-12-02-001-identity-launch-panel.md)。
 
 2026-12-01 / T001：按用户明确要求新增独立Misc43与应用自有Activity，PC显式发起、手机六位满位回传并关闭；仅发起session临时展示，由人决定是否继续。不保存验证码、不自动认证/提权、不依赖ADB、不模仿系统/支付认证；双方取消、断线/超时清理，后台显示遵守OS限制。依据[ADR-0031](../docs/ADR/0031-session-identity-code.md)与[当前合同](../docs/AI_ENGINEERING/17_IDENTITY_VERIFICATION.md)，accepted for implementation，源码/V0，运行待验。

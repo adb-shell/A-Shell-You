@@ -9,7 +9,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
-import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -25,7 +24,6 @@ public final class IdentityVerificationActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(null); // Never restore input from a saved instance or recent task.
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         getWindow().setStatusBarColor(Color.WHITE);
         getWindow().setNavigationBarColor(Build.VERSION.SDK_INT >= 26 ? Color.WHITE : Color.BLACK);
         int flags = 0;

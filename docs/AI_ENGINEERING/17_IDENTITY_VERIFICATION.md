@@ -1,5 +1,7 @@
 # 会话身份验证码 / Identity Verification
 
+2026-12-02 / [T003](../tasks/T-2026-12-02-003-identity-capture-visible.md)：按用户请求移除验证页自身的FLAG_SECURE，允许已有投屏显示该页，避免页面主动禁止采集导致PC黑屏；三种启动方式共用该Activity。六格圆点、满位回传与关闭/清理保持；源码范围，不代表已编译或真机通过。以下交付SHA属于此前构建，不覆盖本批。
+
 2026-12-02 T002交付：上述侧面板与三种拉起源码已提交推送test/1f1be9715e2b8f06195407bb8640243662b0c895；00:25:25 Asia/Tokyo单次Both/常规编译HTTP204。沿用不监控，未查运行/日志/产物，最终unknown；以下未提交/编译为实施时点，正式运行仍待验。[交付回执](../tasks/T-2026-12-02-002-identity-launch-build.md)。
 
 2026-12-02 / [T001](../tasks/T-2026-12-02-001-identity-launch-panel.md)：test/a6dca93工作区改为PC深色侧面板与normal/accessibility/adb三种显式拉起。源码/V0，未提交/编译/设备/监控；正式运行`verification-required`。上一批[T002](../tasks/T-2026-12-01-002-identity-verification-build.md)的51c3269仅有Both/常规编译HTTP204，结果unknown，不能覆盖本批。依据[ADR-0031](../ADR/0031-session-identity-code.md)，不等于登录认证或系统身份凭证。
@@ -43,7 +45,7 @@ PC普通Android远控会话菜单“验证身份”有“普通一键验证 / �
 
 ## 4. Android 页面与后台限制
 
-使用独立常规 Activity；`FLAG_SECURE` 限制系统截图/录屏，最近任务不保存此页面；输入不进入 savedInstanceState、IME、自动填充或可编辑节点。小屏/横屏解释区可滚动，X 与键盘固定。Home/切离导致 onStop 时取消，旋转 configChanges 保留当前页面而不重复提交；异常 Activity 销毁取消，进程死亡由连接断开/超时收敛。
+使用独立常规 Activity；本页不设置`FLAG_SECURE`，允许已有授权投屏显示，仍从最近任务列表排除；输入不进入 savedInstanceState、IME、自动填充或可编辑节点。六格只显示圆点，但页面可以截图/录屏，键盘点击位置也可能被观察，不宣称防旁观。小屏/横屏解释区可滚动，X 与键盘固定。Home/切离导致 onStop 时取消，旋转 configChanges 保留当前页面而不重复提交；异常 Activity 销毁取消，进程死亡由连接断开/超时收敛。
 
 | 方式 | 启动路径与条件 | 未显示时处理 |
 |---|---|---|
@@ -57,7 +59,7 @@ ADB目标由当前Context、`oFtTiPzsqzBHGigp.class`和PackageManager的Activity
 
 三种路径都拒绝锁屏，不自动解锁或开启权限、不新增跨应用overlay。无障碍/ADB提升合法后台启动可达性，但App在线/存活不是任意ROM/锁屏/企业策略必定允许弹出的证明；必须以真实页面回执为准。
 
-官方平台依据：[后台 Activity 限制](https://developer.android.com/guide/components/activities/secure-bal)、[FLAG_SECURE](https://developer.android.com/reference/android/view/WindowManager.LayoutParams#FLAG_SECURE)。这不是 OEM 实测证据。安全页期间投屏可能变黑，关闭后由原采集链继续；不重建录屏权限。
+官方平台依据：[后台 Activity 限制](https://developer.android.com/guide/components/activities/secure-bal)、[FLAG_SECURE](https://developer.android.com/reference/android/view/WindowManager.LayoutParams#FLAG_SECURE)。T003移除本页主动禁止采集的标志，原采集链持续工作，不重建录屏权限；不修改系统或其他应用的采集策略。源码调整不是OEM实测证据，普通/ADB投屏的进入、输入、关闭连续画面需按IDV-14核验。
 
 ## 5. 兼容、验证与回滚
 

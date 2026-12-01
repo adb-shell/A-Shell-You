@@ -1,5 +1,11 @@
 # OpenWorld Project State
 
+2026-12-02 / STATE-20261202-004-r1：T004 active/T5，用户明确授权验证页黑屏修复commit/push test及一次Both/常规编译，不监控。起点test/0a92a66、14份T003成果/index空、无活动任务；仅Git交付/编排，main/d081cb4与版本/工作流保持。WORK-r1 / CE-20261202-T004-01，[任务](../docs/tasks/T-2026-12-02-004-identity-capture-build.md)。
+
+2026-12-02 / STATE-20261202-003-r2：T003 complete/T8（源码/V0）。验证页FLAG_SECURE及唯一导入删除，三种启动共用页可参与已有投屏；圆点/满位提交/关闭清理与原文一致。HEAD精确差异、identity范围、diff/新链接V0通过；IDV-14及01/02/08设备待验。14文件（1Java+13Markdown）保留test/0a92a66工作区、index空；main/d081cb4与版本保持，无提交/编译/设备/监控。WORK-r2 / CE-01/02 / ADR-0031、D-039，[任务](../docs/tasks/T-2026-12-02-003-identity-capture-visible.md)。下方r1为实施前观察。
+
+2026-12-02 / STATE-20261202-003-r1：T003 active/T5。用户报告验证码页触发PC黑屏并要求移除；源码定位IdentityVerificationActivity主动设置FLAG_SECURE，计划仅移除本页标志与导入，保留掩码/请求生命周期。test/0a92a66 clean/index空，无并行任务；C2/V0，main/版本保持，不提交/编译/设备/监控。WORK-r1 / CE-20261202-T003-01 / D-039，[任务](../docs/tasks/T-2026-12-02-003-identity-capture-visible.md)。
+
 2026-12-02 / STATE-20261202-002-r2：T002 complete/T8（Git交付与编排受理）。32文件提交推送test/1f1be9715e2b8f06195407bb8640243662b0c895“完善身份验证侧面板及三种拉起方式”，暂存集合/diff/35处新链接通过。00:25:25 Asia/Tokyo单次Both/常规编译HTTP204；触发前ref同源码、clean，沿用不监控、未查运行/产物，最终unknown，IDV-01—13待验。回执仅Markdown补交、不二次编排，main/d081cb4/版本/工作流保持。WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-02-002-identity-launch-build.md)。
 
 2026-12-02 / STATE-20261202-002-r1：T002 active/T5，用户授权提交并编译；test/a6dca93与云端ref相同，31份T001改动/index空/无并行任务。准备精确commit/push test与单次Both/常规编译；沿用不监控，main/d081cb4、版本和工作流保持。WORK-r1 / CE-20261202-T002-01，[任务](../docs/tasks/T-2026-12-02-002-identity-launch-build.md)。

@@ -1,5 +1,7 @@
 # OpenWorld Project Memory
 
+2026-12-02 T003：用户要求验证页显示期间PC不黑屏，已从IdentityVerificationActivity移除FLAG_SECURE及唯一导入；允许本页参与已有投屏，不再宣称防截图/录屏。六格圆点与满位回传/清理原逻辑保持；产品仅两行删除，V0通过，正式构建/设备NOT_RUN。test/0a92a66工作区未提交，main/版本保持，不监控旧构建。当前合同[17_IDENTITY_VERIFICATION](../docs/AI_ENGINEERING/17_IDENTITY_VERIFICATION.md)、[任务](../docs/tasks/T-2026-12-02-003-identity-capture-visible.md)；STATE/WORK-r2 / CE-01/02 / D-039、ADR-0031。以下为历史。
+
 2026-12-02 T002：PC深色验证码侧面板、普通/无障碍/ADB菜单与两侧按钮已提交推送test/1f1be97；00:25:25 Asia/Tokyo单次Both/常规编译HTTP204，沿用不监控、最终unknown。设备IDV-01—13待验，需双端配套；main/版本保持，回执仅Markdown补交不二次编排。[交付任务](../docs/tasks/T-2026-12-02-002-identity-launch-build.md)。下方未提交为历史。
 
 2026-12-02 T001：验证码PC端现在为状态组左侧深色非模态面板，菜单normal/accessibility/adb/关闭；无障碍栏开共享上方开验证走无障碍，ADB栏顶部走ADB。两端需本批配套版本，v2不静默改模式；旧PC v1仍normal。后台真实onResume才显示成功、无能力或锁屏明确失败，在线不等于OS允许弹窗。test/a6dca93工作区11产品文件/V0，未提交/编译/监控，main/版本保持；[当前合同](../docs/AI_ENGINEERING/17_IDENTITY_VERIFICATION.md)、[任务](../docs/tasks/T-2026-12-02-001-identity-launch-panel.md)。以下为历史。
