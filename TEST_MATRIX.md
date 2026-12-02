@@ -1,5 +1,16 @@
 # OpenWorld Commercial Test Matrix
 
+## 2026-12-02 Windows被控连接提示 / T010
+
+当前仅源码/V0；以下运行用例均`NOT_RUN`，关联FLT-02/04、WIN-01/02。只更新Windows被控客户端即可生效，其他平台原行为保持。[任务与编译验证需求](docs/tasks/T-2026-12-02-010-windows-cm-hidden.md)。
+
+| ID | Preconditions / Action | Expected Oracle | Level / Status |
+|---|---|---|---|
+| WIN-CM-01 | Windows 10/11；installed/portable；CM尚未运行；Windows控制Windows首次连接，观察至少10秒 | 无连接提示/右上角CM闪现、无抢焦点；控制端正常首帧和键鼠 | V3 / NOT_RUN |
+| WIN-CM-02 | 已连接；断线重连、第二控制端加入、快速接入/离开、最后连接断开 | 定时同步/新tab/早到事件不自动置顶；CM后台与清理正常；剪贴板/文件正常 | V3 / NOT_RUN |
+| WIN-CM-03 | 隐藏CM期间主动发送聊天、发起语音；拒绝/接听/挂断；本地停止服务；触发UAC | 聊天/语音窗口可见，原人工处理保持；系统提示不被隐藏；停止服务仍有效 | V3 / NOT_RUN |
+| WIN-CM-04 | 对照旧/新Windows控制端；Android/macOS/Linux被控端；原hide_cm配置开/关 | Windows隐藏策略由被控端决定，无协议依赖；其他平台行为保持 | V3 / NOT_RUN |
+
 2026-12-02 T008交付：PC说明/五分钟期限test/f777f7e已推送；01:25:46 Asia/Tokyo单次Both/常规编译HTTP204，不监控、V2unknown。IDV-01/02/05/16仍NOT_RUN，受理不等于编译或真机通过。[回执](docs/tasks/T-2026-12-02-008-identity-timeout-build.md)。
 
 ## 2026-12-02 PC验证码说明与五分钟期限 / T007

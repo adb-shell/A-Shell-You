@@ -292,7 +292,10 @@ void runConnectionManagerScreen() async {
     const DesktopServerPage(),
     MyTheme.currentThemeMode(),
   );
-  final hide = await bind.cmGetConfig(name: "hide_cm") == 'true';
+  // Windows never opens the CM merely because a remote session connects.
+  // Other platforms retain the existing native configuration policy.
+  final hide =
+      isWindows || (await bind.cmGetConfig(name: "hide_cm") == 'true');
   gFFI.serverModel.hideCm = hide;
   if (hide) {
     await hideCmWindow(isStartup: true);
@@ -340,7 +343,11 @@ hideCmWindow({bool isStartup = false}) async {
     windowManager.setOpacity(0);
     await windowManager.waitUntilReadyToShow(windowOptions, null);
     bind.mainHideDock();
-    await windowManager.minimize();
+    // Keep the hidden Windows CM out of startup minimize/show transitions.
+    // Explicit chat/voice interactions can still reveal the window.
+    if (!isWindows) {
+      await windowManager.minimize();
+    }
     await windowManager.hide();
     _isCmReadyToShow = true;
   } else if (_isCmReadyToShow) {

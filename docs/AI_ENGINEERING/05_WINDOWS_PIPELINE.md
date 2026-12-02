@@ -1,5 +1,13 @@
 # OpenWorld Windows 完整链路 / Windows Pipeline
 
+## 2026-12-02：被控连接管理窗口默认隐藏 / T010
+
+当前Flutter Windows客户端的`--cm`窗口不因首次连接、重连或新增连接自动弹出右上角信息。`ServerModel.hideCm`从构造时即取`isWindows`，`runConnectionManagerScreen`在Windows直接使用隐藏启动；现有定时同步、`updateClientState`、`addConnection`及`_addTab`均遵守hideCm，避免初始化期间早到事件置顶。Windows runner原生创建窗口不带`WS_VISIBLE`；`hideCmWindow`的Windows启动分支跳过minimize，保持隐藏。
+
+CM进程和IPC继续运行，认证、采集、输入、剪贴板、文件及断线清理未变。主动聊天仍走`showCmWindow`；Windows CM收到语音邀请先恢复opacity再置顶，保留人工处理。托盘/主窗停止服务与Windows系统权限提示保持。该策略按被控端Windows判断，无需对端升级，不改变Android/macOS/Linux的原hide_cm配置逻辑；旧Sciter路径不在本次Flutter产品范围。
+
+源码/V0；Windows 10/11 installed/portable窗口效果仍待WIN-CM-01—04验证，未编译或运行。见[任务与编译验证需求](../tasks/T-2026-12-02-010-windows-cm-hidden.md)。下文为原有平台合同。
+
 2026-11-07当前身份：开放世界 / OpenWorld / openworld / com.openworld.me。原功能合同保持，ADB及构建引用同步；实施起点为main/7361d39，已交付test；准确源码SHA、编译run与验收结果以本次迁移回执为准。见[本次迁移](OPENWORLD_IDENTITY_MIGRATION_2026-11-07.md)。下文旧日期记录为功能沿革，产品术语/路径按当前名称映射；冻结原文以对应Task/Baseline为准。
 
 基线：2026-07-12，`HEAD 77062b4`

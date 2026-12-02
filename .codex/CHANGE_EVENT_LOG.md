@@ -1,5 +1,17 @@
 # OpenWorld Change Event Log
 
+## CE-20261202-T011-01：Windows提交编译授权与登记
+
+2026-12-02：当前用户授权提交并仅编译Windows，原T010成果11文件完整保全；test/main/远端test为de1fff5、index空，无活动任务。登记`docs/tasks/T-2026-12-02-011-windows-cm-build.md`、`.codex/CURRENT_WORK.md`、`.codex/PROJECT_STATE.md`及本日志；精确stage/commit/push test后单次Windows/常规编译，main/版本/Android/工作流保持。STATE/WORK-r1，N/A — no decision delta。
+
+## CE-20261202-T010-02：语音可见性保留与Windows提示静态交付
+
+2026-12-02：补齐Windows CM语音邀请先恢复opacity再置顶，聊天沿用原显式显示入口；2个产品文件共4处局部改动，非Windows分支、认证/审批、协议及native代码保持。V0已核对启动/5处被动窗口gate/2处交互入口/native隐藏创建/托盘停止服务；git diff --check通过，首轮8路径范围与4处新增本地链接通过，最终文档链接复核在交付前完成。同步`docs/AI_ENGINEERING/05_WINDOWS_PIPELINE.md`、`docs/AI_ENGINEERING/10_SECURITY_MODEL.md`、`TEST_MATRIX.md`、`docs/tasks/T-2026-12-02-010-windows-cm-hidden.md`、`.codex/PROJECT_STATE.md`、`.codex/CURRENT_WORK.md`、`.codex/TASK_HISTORY.md`、`.codex/CHANGELOG_AI.md`及本日志；源码文件为`flutter/lib/main.dart`、`flutter/lib/models/server_model.dart`，总计11文件。STATE/WORK-20261202-010-r2；N/A — no decision delta，ADR/Baseline/外部资产无变化。test/main仍de1fff5、index空；源码未提交，无编译/设备/监控/版本/发布，WIN-CM-01—04 NOT_RUN。[任务](../docs/tasks/T-2026-12-02-010-windows-cm-hidden.md)。
+
+## CE-20261202-T010-01：Windows被控状态窗口默认隐藏
+
+2026-12-02：用户明确要求仅修改Windows客户端，使Windows被控时不自动弹出连接提示和右上角信息。test/de1fff5与main同SHA、clean/index空、无活动任务；C2。`flutter/lib/models/server_model.dart`在构造时以isWindows初始化hideCm，`flutter/lib/main.dart`在CM启动选择Windows隐藏并跳过隐藏窗口的启动minimize；保留聊天/语音交互、原认证和其他平台配置行为。登记`.codex/CURRENT_WORK.md`及`docs/tasks/T-2026-12-02-010-windows-cm-hidden.md`；STATE待关闭同步，V0待完成。不提交/编译/设备/监控，版本保持。
+
 ## CE-20261202-T009-02：恢复产品基线并合并推送对齐
 
 2026-12-02：git revert --no-commit 7729b6c成功，仅恢复2产品文件3处文案；934条非Markdown索引与f777f7e完全一致。加入4份登记文档后6文件暂存集合/diff/6处新链接通过，提交8de8784bb40ac00feff8273514090da1f2ad13c8。现有main工作区快进test，无冲突；git push --atomic origin main test成功，ls-remote两支同8de8784，本地0/0、两工作区clean、主工作区test。STATE/WORK-r2与任务/入口/合同/全局记忆同步，回执仅Markdown补交并继续快进对齐原子推送；版本保持，无编译/监控/设备。N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-009-identity-main-merge.md)。

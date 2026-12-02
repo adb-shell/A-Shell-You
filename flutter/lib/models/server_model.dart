@@ -54,7 +54,9 @@ class ServerModel with ChangeNotifier {
   bool _fileOk = false;
   bool _clipboardOk = false;
   bool _showElevation = false;
-  bool hideCm = false;
+  // Windows keeps passive connection status hidden, including early events
+  // received before runConnectionManagerScreen finishes initialization.
+  bool hideCm = isWindows;
   int _connectStatus = 0; // Rendezvous Server status
   String _verificationMethod = "";
   String _temporaryPasswordLength = "";
@@ -1137,6 +1139,10 @@ class ServerModel with ChangeNotifier {
           showVoiceCallDialog(_clients[index]);
         } else {
           // Has incoming phone call, let's set the window on top.
+          if (isWindows && desktopType == DesktopType.cm) {
+            // Restore opacity before presenting the explicit voice request.
+            await showCmWindow();
+          }
           Future.delayed(Duration.zero, () {
             windowOnTop(null);
           });

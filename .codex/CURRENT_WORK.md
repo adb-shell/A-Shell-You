@@ -1,15 +1,15 @@
 # OpenWorld Current Work Registry
 
 Schema Version：`1.0`
-Registry Revision：`WORK-20261202-009-r2`
+Registry Revision：`WORK-20261202-011-r1`
 Last Updated：2026-12-02
-Active Task Count：0
+Active Task Count：1
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-None。T-2026-12-02-009已完成产品基线恢复、main合并推送与main/test同步；主工作区test等待工作，不编译/监控。
+T-2026-12-02-011 / active T5：用户授权提交并仅编译Windows；起点test/de1fff5、11份T010成果、index空，无其他活动任务。精确commit/push test与单次Windows/常规编译；main/版本/Android保持。Owner Codex / openworld-release-engineer，CE-20261202-T011-01，[任务](../docs/tasks/T-2026-12-02-011-windows-cm-build.md)。
 
 ## 2. Concurrent Session Rules
 
@@ -24,6 +24,8 @@ None。T-2026-12-02-009已完成产品基线恢复、main合并推送与main/tes
 `active / awaiting-confirmation / blocked / paused / handoff / stale-review-required / conflict / complete / cancelled / none`
 
 ## 4. Last Closed Task
+
+2026-12-02 / T-2026-12-02-010 / complete T8（源码/V0）：仅Windows被控CM默认隐藏，覆盖启动/早到事件/连接/定时/tab置顶，并跳过隐藏启动minimize；主动聊天/语音人工处理/系统权限/托盘停止服务保持。2Dart+9Markdown共11文件留test/de1fff5工作区，main同SHA/index空/版本保持。diff/调用链/范围/新增链接V0通过；正式构建及WIN-CM-01—04 NOT_RUN，无Git写入/编译/设备/监控/发布。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-010-windows-cm-hidden.md)。
 
 2026-12-02 / T-2026-12-02-009 / complete T8：正常逆向7729b6c，以8de8784恢复f777f7e产品基线；934条非Markdown索引完全一致、6文件暂存/diff/6处新链接通过。main从d081cb4快进并原子push两支，远端同8de8784、本地0/0、两工作区clean。回执仅Markdown补交且同步main/test，主工作区test等待；历史和版本保持，不编译/监控/设备。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-009-identity-main-merge.md)。
 

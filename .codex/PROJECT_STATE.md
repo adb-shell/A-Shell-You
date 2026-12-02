@@ -1,5 +1,9 @@
 # OpenWorld Project State
 
+2026-12-02 / STATE-20261202-011-r1：T011 active/T5，用户要求提交且仅Windows编译。起点test/de1fff5，main/远端test同SHA；11份T010成果/index空、无活动任务。准备精确commit/push test与单次Windows/常规编译，main/版本/工作流保持，不构建Android。WORK-r1 / CE-20261202-T011-01，[任务](../docs/tasks/T-2026-12-02-011-windows-cm-build.md)。
+
+2026-12-02 / STATE-20261202-010-r2：T010 complete/T8（源码/V0），Windows被控CM在构造/启动阶段默认隐藏，沿用5处被动窗口gate；启动跳过minimize，语音邀请恢复opacity后展示，聊天/系统权限/托盘停止服务保持。2Dart+9Markdown共11文件未提交留test/de1fff5、index空，main同SHA、无并行任务。V0调用链/diff/范围/新增链接通过；WIN-CM-01—04与Windows正式编译NOT_RUN，运行效果verification-required；旧构建不覆盖。版本保持，无Git写入/编译/设备/监控/发布。WORK-20261202-010-r2 / CE-20261202-T010-01/02，N/A — no decision delta；ADR/Baseline/外部资产无变化。[任务](../docs/tasks/T-2026-12-02-010-windows-cm-hidden.md)。
+
 2026-12-02 / STATE-20261202-009-r2：T009 complete/T8（恢复/合并/对齐）。正常逆向7729b6c，提交8de8784bb40ac00feff8273514090da1f2ad13c8；934条非Markdown索引与f777f7e完全一致，6文件精确暂存/diff/6处新链接通过，保全既有文档历史。main从d081cb4快进，原子push main/test后远端同8de8784、本地0/0，两工作区clean，主工作区test。回执纯Markdown补交，两支继续同源；版本不变，不编译/监控/设备。WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-009-identity-main-merge.md)。
 
 2026-12-02 / STATE-20261202-009-r1：T009 active/T5，用户明确恢复f777f7e、test合main/push并同步对齐后保留test，不编译/监控。输入test/7729b6c、main/d081cb4，两工作区clean、fetch后本地远端一致、0/17；仅7729b6c三处产品文案需逆向恢复，1239e05回执保全。计划正常恢复提交、main快进与原子push，两支最终同源；版本/工作流保持。WORK-r1 / CE-20261202-T009-01，[任务](../docs/tasks/T-2026-12-02-009-identity-main-merge.md)。
