@@ -1,5 +1,7 @@
 # OpenWorld Commercial Test Matrix
 
+2026-12-02 T011：Windows提示修改源码test/b2088a3的Windows/常规编译run46882286211最终SUCCESS，Android两job均skipped；V2 PASS，产物/source/哈希与测试签名核验。WIN-CM-01—04及FLT-02/04、WIN-01/02实际运行仍NOT_RUN；编译不替代设备验收。[回执](docs/tasks/T-2026-12-02-011-windows-cm-build.md)。
+
 ## 2026-12-02 Windows被控连接提示 / T010
 
 当前仅源码/V0；以下运行用例均`NOT_RUN`，关联FLT-02/04、WIN-01/02。只更新Windows被控客户端即可生效，其他平台原行为保持。[任务与编译验证需求](docs/tasks/T-2026-12-02-010-windows-cm-hidden.md)。

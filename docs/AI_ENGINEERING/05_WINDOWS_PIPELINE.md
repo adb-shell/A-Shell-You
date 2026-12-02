@@ -1,5 +1,7 @@
 # OpenWorld Windows 完整链路 / Windows Pipeline
 
+2026-12-02 T011交付：Windows被控CM调整已提交推送test/b2088a3，单次Windows/常规编译run46882286211于21:50:00 Asia/Tokyo成功；Android两job均skipped。EXE/ZIP/build-info已上传、source与哈希证据核验，V2 PASS；WIN-CM-01—04设备效果仍NOT_RUN。见[构建回执与下载](../tasks/T-2026-12-02-011-windows-cm-build.md)，下方未编译为实施时点。
+
 ## 2026-12-02：被控连接管理窗口默认隐藏 / T010
 
 当前Flutter Windows客户端的`--cm`窗口不因首次连接、重连或新增连接自动弹出右上角信息。`ServerModel.hideCm`从构造时即取`isWindows`，`runConnectionManagerScreen`在Windows直接使用隐藏启动；现有定时同步、`updateClientState`、`addConnection`及`_addTab`均遵守hideCm，避免初始化期间早到事件置顶。Windows runner原生创建窗口不带`WS_VISIBLE`；`hideCmWindow`的Windows启动分支跳过minimize，保持隐藏。

@@ -1,5 +1,7 @@
 # OpenWorld Project State
 
+2026-12-02 / STATE-20261202-011-r2：T011 complete/T8（Git与Windows V2），12文件提交推送test/b2088a3“隐藏Windows被控连接提示窗口”。21:33:26 Asia/Tokyo单次Windows/常规编译，run46882286211精确source；21:50:00 Windows SUCCESS，Android两job均skipped。EXE/ZIP/build-info已上传，source/run/mode/哈希与临时测试签名核验，V2 PASS；WIN-CM-01—04设备待验。回执纯Markdown补交推送，非Markdown产品与b2088a3保持同源，不二次编排。main/de1fff5/版本/工作流保持，无设备执行/生产发布。WORK-r2 / CE-20261202-T011-01/02/03，N/A — no decision delta，[任务与下载](../docs/tasks/T-2026-12-02-011-windows-cm-build.md)。
+
 2026-12-02 / STATE-20261202-011-r1：T011 active/T5，用户要求提交且仅Windows编译。起点test/de1fff5，main/远端test同SHA；11份T010成果/index空、无活动任务。准备精确commit/push test与单次Windows/常规编译，main/版本/工作流保持，不构建Android。WORK-r1 / CE-20261202-T011-01，[任务](../docs/tasks/T-2026-12-02-011-windows-cm-build.md)。
 
 2026-12-02 / STATE-20261202-010-r2：T010 complete/T8（源码/V0），Windows被控CM在构造/启动阶段默认隐藏，沿用5处被动窗口gate；启动跳过minimize，语音邀请恢复opacity后展示，聊天/系统权限/托盘停止服务保持。2Dart+9Markdown共11文件未提交留test/de1fff5、index空，main同SHA、无并行任务。V0调用链/diff/范围/新增链接通过；WIN-CM-01—04与Windows正式编译NOT_RUN，运行效果verification-required；旧构建不覆盖。版本保持，无Git写入/编译/设备/监控/发布。WORK-20261202-010-r2 / CE-20261202-T010-01/02，N/A — no decision delta；ADR/Baseline/外部资产无变化。[任务](../docs/tasks/T-2026-12-02-010-windows-cm-hidden.md)。

@@ -1,5 +1,13 @@
 # OpenWorld Change Event Log
 
+## CE-20261202-T011-03：Windows构建成功与产物回执
+
+2026-12-02：run46882286211精确source b2088a3，Windows EXE job143464226828于21:50:00 Asia/Tokyo SUCCESS，整体SUCCESS；Android Native/APK均skipped。EXE15604073407、ZIP15604763850、build-info15603858692上传成功；读取build-info archive，source/run/mode/工具链、EXE/ZIP哈希及4份Valid临时测试签名核验。V2 PASS，WIN-CM-01—04仍NOT_RUN。同步`docs/tasks/T-2026-12-02-011-windows-cm-build.md`、`docs/AI_ENGINEERING/05_WINDOWS_PIPELINE.md`、`docs/AI_ENGINEERING/08_BUILD_SYSTEM.md`、`docs/AI_ENGINEERING/09_DEBUG_SYSTEM.md`、`docs/BUILD_CLIENTS_ACTIONS.md`、`TEST_MATRIX.md`及`.codex/PROJECT_STATE.md`、`.codex/CURRENT_WORK.md`、`.codex/TASK_HISTORY.md`、`.codex/CHANGELOG_AI.md`、本日志；纯Markdown回执补交推送test，无产品追加或二次编排。STATE/WORK-r2，N/A — no decision delta；main/de1fff5、版本/工作流保持，无设备执行或发布。[下载与证据](../docs/tasks/T-2026-12-02-011-windows-cm-build.md)。
+
+## CE-20261202-T011-02：提交推送与单次Windows编排
+
+2026-12-02：12文件精确stage，产品差异、暂存diff及13处新增链接通过；提交b2088a33e80fa86825d2cb4bfe5fec5f8f0350b3“隐藏Windows被控连接提示窗口”并push origin/test。触发前clean/远端ref同SHA/workflow394791509 active及path一致；21:33:26 Asia/Tokyo单次Windows/常规编译HTTP204，run46882286211精确源码、Windows job143464226828运行中，Android两job均skipped。更新`.codex/CURRENT_WORK.md`、`docs/tasks/T-2026-12-02-011-windows-cm-build.md`及本日志；无产品/版本/工作流追加变化，main/de1fff5保持，V2待结果。
+
 ## CE-20261202-T011-01：Windows提交编译授权与登记
 
 2026-12-02：当前用户授权提交并仅编译Windows，原T010成果11文件完整保全；test/main/远端test为de1fff5、index空，无活动任务。登记`docs/tasks/T-2026-12-02-011-windows-cm-build.md`、`.codex/CURRENT_WORK.md`、`.codex/PROJECT_STATE.md`及本日志；精确stage/commit/push test后单次Windows/常规编译，main/版本/Android/工作流保持。STATE/WORK-r1，N/A — no decision delta。

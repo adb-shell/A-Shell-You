@@ -1,5 +1,7 @@
 # OpenWorld AI Changelog
 
+2026-12-02 / T-2026-12-02-011：Windows被控提示12文件已提交推送test/b2088a3，21:33:26 Asia/Tokyo单次Windows/常规编译run46882286211精确source；21:50:00 Windows SUCCESS，Android两job均skipped。EXE/ZIP/build-info及source/哈希/临时测试签名核验，V2 PASS，设备WIN-CM-01—04待验。回执纯Markdown补交推送，不二次编排，main/de1fff5与版本/工作流保持。STATE/WORK-r2 / CE-01/02/03，N/A — no decision delta，[交付及下载](../docs/tasks/T-2026-12-02-011-windows-cm-build.md)。
+
 2026-12-02 / T-2026-12-02-010：Windows被控CM默认隐藏，覆盖初始化早到事件、连接/重连、定时同步与tab置顶；隐藏启动不minimize。保留主动聊天、语音人工处理、托盘停止服务及系统提示，仅2Dart的Windows行为变化。V0调用链/diff/范围/链接通过，正式构建与WIN-CM-01—04 NOT_RUN；11文件未提交留test/de1fff5，main/index/版本保持，无编译/监控/设备。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-010-windows-cm-hidden.md)。
 
 2026-12-02 / T-2026-12-02-009：按用户要求正常逆向7729b6c，以8de8784恢复全部非Markdown产品tree至f777f7e，保留文档与历史；main快进合入、原子push两支，远端同8de8784、本地0/0、两工作区clean。回执纯文档补交，main/test继续对齐，主工作区test；版本保持，不编译/监控/设备。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-009-identity-main-merge.md)。

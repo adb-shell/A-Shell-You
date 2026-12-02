@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-02 / T-2026-12-02-011 / complete T8（Git与Windows V2）：按用户仅Windows要求，12文件精确提交推送test/b2088a3“隐藏Windows被控连接提示窗口”，暂存/diff/13处链接通过；21:33:26 Asia/Tokyo单次Windows/常规编译，run46882286211精确source，Windows于21:50:00 SUCCESS，Android两job均skipped。EXE/ZIP/build-info上传且source/哈希/临时测试签名核验，V2 PASS；WIN-CM-01—04待验。纯Markdown回执补交不二次编排，main/de1fff5/版本/工作流保持，无设备或发布。STATE/WORK-r2 / CE-01/02/03，N/A — no decision delta，[证据与下载](../docs/tasks/T-2026-12-02-011-windows-cm-build.md)。
+
 2026-12-02 / T-2026-12-02-010 / complete T8（源码/V0）：用户明确仅Windows被控端不弹连接提示/右上角信息；ServerModel构造即hideCm=isWindows，CM启动Windows直接隐藏并跳过minimize，既有定时/连接/加tab被动显示gate统一生效。语音显式恢复opacity、聊天/托盘停止服务/系统提示保持；认证/审批和其他平台不变。2Dart+9Markdown留test/de1fff5工作区/index空、main同SHA、版本保持；diff/调用链/范围/新增链接V0通过，WIN-CM-01—04及正式构建NOT_RUN。无Git写入/编译/设备/监控/发布。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务与编译验证需求](../docs/tasks/T-2026-12-02-010-windows-cm-hidden.md)。
 
 2026-12-02 / T-2026-12-02-009 / complete T8：用户授权恢复f777f7e并合main/push对齐、保留test、不编译监控；恢复提交8de8784，934条非Markdown索引匹配目标，main从d081cb4快进、原子push两支，远端同8de8784/本地0-0/两工作区clean。回执纯Markdown补交并同步两支，保留全部历史与版本，主工作区test等待。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-009-identity-main-merge.md)。

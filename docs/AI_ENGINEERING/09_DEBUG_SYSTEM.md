@@ -1,5 +1,7 @@
 # OpenWorld 调试与验证体系 / Debug System
 
+2026-12-02 T011：Windows被控提示修改源码b2088a3已通过单次Windows/常规编译run46882286211，Android两job均skipped。Windows编译/打包/测试签名/上传成功，V2 PASS；EXE/ZIP/source及build-info哈希已核对。WIN-CM-01—04仍NOT_RUN，编译成功不证明CM无闪现、焦点、重连、多连接或聊天/语音交互；需Windows10/11 installed/portable回归。[证据与下载](../tasks/T-2026-12-02-011-windows-cm-build.md)。
+
 2026-12-02 T008：PC说明/五分钟期限test/f777f7e已推送；01:25:46 Asia/Tokyo单次Both/常规编译HTTP204，不监控、V2unknown。T007源码计时/清理V0与本轮暂存/diff/新链接通过，IDV-01/02/05/16仍NOT_RUN；不得以受理或旧构建替代实际边界计时验证。[回执](../tasks/T-2026-12-02-008-identity-timeout-build.md)。
 
 2026-12-02 T006：验证页布局test/1d9c29f已推送；01:16:51 Asia/Tokyo单次Both/常规编译HTTP204，不监控、V2unknown。源码精确差异/暂存/diff/新链接V0通过，IDV-01/02/06/14/15仍NOT_RUN；不以受理或旧构建代替设备显示证据。[回执](../tasks/T-2026-12-02-006-identity-spacing-build.md)。
