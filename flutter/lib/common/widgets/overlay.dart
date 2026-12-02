@@ -1832,8 +1832,12 @@ class RemoteStatusMonitors extends StatelessWidget {
   final OpenWorldStatusModel openworldStatusModel;
   final AdbMonitorStatus? adbStatus;
   final Widget? leadingStatus;
+  final bool showOpenWorldStatus;
   RemoteStatusMonitors(this.qualityMonitorModel, this.openworldStatusModel,
-      {this.adbStatus, this.leadingStatus});
+      {this.adbStatus, this.leadingStatus, this.showOpenWorldStatus = true});
+
+  bool get _showOpenWorldStatus =>
+      showOpenWorldStatus && openworldStatusModel.show;
 
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
@@ -1843,11 +1847,11 @@ class RemoteStatusMonitors extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (qualityMonitorModel.show) IgnorePointer(child: QualityMonitor(qualityMonitorModel)),
-            if (qualityMonitorModel.show && (openworldStatusModel.show || leadingStatus != null))
+            if (qualityMonitorModel.show && (_showOpenWorldStatus || leadingStatus != null))
               const SizedBox(height: 6),
             Wrap(alignment: WrapAlignment.end, spacing: 8, runSpacing: 6, children: [
               if (leadingStatus != null) leadingStatus!,
-              if (openworldStatusModel.show)
+              if (_showOpenWorldStatus)
                 IgnorePointer(child: OpenWorldStatusMonitor(openworldStatusModel, adbStatus: adbStatus)),
             ]),
           ],

@@ -1,5 +1,15 @@
 # OpenWorld Commercial Test Matrix
 
+## 2026-12-02 Windows控PC的Android状态组 / T012
+
+源码/V0；WIN-STATUS-01—03运行均NOT_RUN，关联FLT-02/07。T011旧Windows构建不覆盖本批。[任务与编译验证需求](docs/tasks/T-2026-12-02-012-pc-peer-status.md)。
+
+| ID | Action | Expected Oracle | Level / Status |
+|---|---|---|---|
+| WIN-STATUS-01 | Windows控制Windows/macOS/Linux，初连与重连；画质显示开/关 | 右上角无Android状态组，无多余6px间距；通用QualityMonitor遵守原开关 | V3 / NOT_RUN |
+| WIN-STATUS-02 | Windows控制Android，状态显示开/关；启动验证码面板 | Android状态及ADB状态正常更新；画质、验证码面板独立；隐藏状态开关不改变真实数据 | V3 / NOT_RUN |
+| WIN-STATUS-03 | 初始未知后收到peer_info；切换PC/Android会话、重连、多窗口；其他本机平台及camera入口对照 | 平台变化触发正确重建，会话不串状态；其他平台/入口沿原行为，无新timer/listener | V3 / NOT_RUN |
+
 2026-12-02 T011：Windows提示修改源码test/b2088a3的Windows/常规编译run46882286211最终SUCCESS，Android两job均skipped；V2 PASS，产物/source/哈希与测试签名核验。WIN-CM-01—04及FLT-02/04、WIN-01/02实际运行仍NOT_RUN；编译不替代设备验收。[回执](docs/tasks/T-2026-12-02-011-windows-cm-build.md)。
 
 ## 2026-12-02 Windows被控连接提示 / T010

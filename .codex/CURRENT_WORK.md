@@ -1,15 +1,15 @@
 # OpenWorld Current Work Registry
 
 Schema Version：`1.0`
-Registry Revision：`WORK-20261202-011-r2`
+Registry Revision：`WORK-20261202-013-r1`
 Last Updated：2026-12-02
-Active Task Count：0
+Active Task Count：1
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-None。T-2026-12-02-011已完成test/b2088a3提交推送与仅Windows构建，run46882286211 SUCCESS、Android两job skipped；纯Markdown回执补交推送，不二次编排。main/de1fff5、版本保持，WIN-CM-01—04设备待验。
+T-2026-12-02-013 / active T5：用户要求提交并双端编译，起点test/5c4da48、11份T012成果/index空。精确commit/push test后单次Both/常规编译并核对结果；main/版本/工作流保持。Owner Codex / openworld-release-engineer，CE-20261202-T013-01，[任务](../docs/tasks/T-2026-12-02-013-pc-peer-status-build.md)。
 
 ## 2. Concurrent Session Rules
 
@@ -24,6 +24,8 @@ None。T-2026-12-02-011已完成test/b2088a3提交推送与仅Windows构建，ru
 `active / awaiting-confirmation / blocked / paused / handoff / stale-review-required / conflict / complete / cancelled / none`
 
 ## 4. Last Closed Task
+
+2026-12-02 / T-2026-12-02-012 / complete T8（源码/V0）：Windows普通远控页按isPeerAndroid隐藏不适用PC的Android状态组，共享参数默认true、与model.show相与，间距同门；QualityMonitor/验证码保留，其他平台/入口保持。全部调用/平台通知/diff/范围/新增链接V0通过；11文件留test/5c4da48/index空，main/de1fff5/版本保持，无提交/编译/设备/监控，旧构建不覆盖，WIN-STATUS-01—03待验。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-012-pc-peer-status.md)。
 
 2026-12-02 / T-2026-12-02-011 / complete T8（Git与Windows V2）：12文件提交推送test/b2088a3，单次Windows/常规编译run46882286211精确source；Windows于21:50:00 Asia/Tokyo SUCCESS、Android两job均skipped。EXE/ZIP/build-info上传，source/哈希/临时测试签名核验，V2 PASS；WIN-CM-01—04设备待验。回执纯Markdown补交，无二次编排，main/de1fff5/版本/工作流保持。STATE/WORK-r2 / CE-01/02/03，N/A — no decision delta，[任务与下载](../docs/tasks/T-2026-12-02-011-windows-cm-build.md)。
 

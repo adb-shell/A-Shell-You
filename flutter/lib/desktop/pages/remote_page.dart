@@ -535,6 +535,8 @@ class _RemotePageState extends State<RemotePage>
                   privacyPhase == 'starting' || privacyPhase == 'stopping'
               ? null : privacyPhase == 'on';
           return RemoteStatusMonitors(_ffi.qualityMonitorModel, _ffi.openworldStatusModel,
+              // Show Android-specific rows only for Android peers on Windows.
+              showOpenWorldStatus: !isWindows || _ffi.ffiModel.isPeerAndroid,
               leadingStatus: _identityVerification.visible
                   ? IdentityVerificationPanel(controller: _identityVerification) : null,
               adbStatus: showAdb ? (

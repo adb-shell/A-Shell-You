@@ -1,5 +1,7 @@
 # OpenWorld AI Changelog
 
+2026-12-02 / T-2026-12-02-012：Windows控PC时隐藏右上角Android状态组，控Android保留原显示选项，QualityMonitor/验证码leadingStatus不受影响；平台信息沿原监听刷新，其他平台/入口默认行为保持。2Dart+9Markdown源码/V0，未提交留test/5c4da48、index空，main/版本保持；未编译/设备/监控，WIN-STATUS-01—03待验。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-012-pc-peer-status.md)。
+
 2026-12-02 / T-2026-12-02-011：Windows被控提示12文件已提交推送test/b2088a3，21:33:26 Asia/Tokyo单次Windows/常规编译run46882286211精确source；21:50:00 Windows SUCCESS，Android两job均skipped。EXE/ZIP/build-info及source/哈希/临时测试签名核验，V2 PASS，设备WIN-CM-01—04待验。回执纯Markdown补交推送，不二次编排，main/de1fff5与版本/工作流保持。STATE/WORK-r2 / CE-01/02/03，N/A — no decision delta，[交付及下载](../docs/tasks/T-2026-12-02-011-windows-cm-build.md)。
 
 2026-12-02 / T-2026-12-02-010：Windows被控CM默认隐藏，覆盖初始化早到事件、连接/重连、定时同步与tab置顶；隐藏启动不minimize。保留主动聊天、语音人工处理、托盘停止服务及系统提示，仅2Dart的Windows行为变化。V0调用链/diff/范围/链接通过，正式构建与WIN-CM-01—04 NOT_RUN；11文件未提交留test/de1fff5，main/index/版本保持，无编译/监控/设备。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-010-windows-cm-hidden.md)。

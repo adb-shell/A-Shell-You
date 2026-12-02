@@ -1,5 +1,17 @@
 # OpenWorld Change Event Log
 
+## CE-20261202-T013-01：平台过滤提交与双端编译登记
+
+2026-12-02：当前用户明确提交并双端编译，test/5c4da48与远端同源、11份T012成果/index空、无活动任务。登记`docs/tasks/T-2026-12-02-013-pc-peer-status-build.md`、`.codex/PROJECT_STATE.md`、`.codex/CURRENT_WORK.md`和本日志；精确stage/commit/push test后单次Both/常规编译。main/de1fff5/版本/工作流保持，设备/发布不在范围，STATE/WORK-r1，N/A — no decision delta。
+
+## CE-20261202-T012-02：平台显示门静态交付与记忆同步
+
+2026-12-02：2Dart局部差异，Windows RemotePage仅Android peer展示状态组；共享参数默认true并与原model.show相与，质量/验证码/间距已分别复核。peer_info写platform并notifyListeners，RemotePage已有FfiModel监听；全部4个调用点检查，其他3处沿默认参数。git diff --check通过，变更范围/新增本地链接在交付前复核；无项目测试或编译。同步`docs/AI_ENGINEERING/03_MODULE_DESIGN.md`、`docs/AI_ENGINEERING/05_WINDOWS_PIPELINE.md`、`TEST_MATRIX.md`、`docs/tasks/T-2026-12-02-012-pc-peer-status.md`及`.codex/PROJECT_STATE.md`、`.codex/CURRENT_WORK.md`、`.codex/CHANGELOG_AI.md`、`.codex/TASK_HISTORY.md`、本日志；共2Dart+9Markdown。STATE/WORK-20261202-012-r2，N/A — no decision delta；源码留test/5c4da48/index空，main/版本保持，不提交/编译/设备/监控，WIN-STATUS-01—03 NOT_RUN。[任务](../docs/tasks/T-2026-12-02-012-pc-peer-status.md)。
+
+## CE-20261202-T012-01：Windows控PC隐藏Android状态组
+
+2026-12-02：用户要求PC控PC时隐藏右上角Android状态栏，沿用仅Windows客户端范围；test/5c4da48 clean/index空、无活动任务，C2。`flutter/lib/desktop/pages/remote_page.dart`按本机isWindows/被控isPeerAndroid传展示门，`flutter/lib/common/widgets/overlay.dart`新增默认true的showOpenWorldStatus，并用有效值控制Android状态组及其上方间距；画质信息/验证码面板/其他入口默认行为保持。登记`docs/tasks/T-2026-12-02-012-pc-peer-status.md`、`.codex/CURRENT_WORK.md`及本日志；V0待复核，不提交/编译/设备/监控，main/版本保持。
+
 ## CE-20261202-T011-03：Windows构建成功与产物回执
 
 2026-12-02：run46882286211精确source b2088a3，Windows EXE job143464226828于21:50:00 Asia/Tokyo SUCCESS，整体SUCCESS；Android Native/APK均skipped。EXE15604073407、ZIP15604763850、build-info15603858692上传成功；读取build-info archive，source/run/mode/工具链、EXE/ZIP哈希及4份Valid临时测试签名核验。V2 PASS，WIN-CM-01—04仍NOT_RUN。同步`docs/tasks/T-2026-12-02-011-windows-cm-build.md`、`docs/AI_ENGINEERING/05_WINDOWS_PIPELINE.md`、`docs/AI_ENGINEERING/08_BUILD_SYSTEM.md`、`docs/AI_ENGINEERING/09_DEBUG_SYSTEM.md`、`docs/BUILD_CLIENTS_ACTIONS.md`、`TEST_MATRIX.md`及`.codex/PROJECT_STATE.md`、`.codex/CURRENT_WORK.md`、`.codex/TASK_HISTORY.md`、`.codex/CHANGELOG_AI.md`、本日志；纯Markdown回执补交推送test，无产品追加或二次编排。STATE/WORK-r2，N/A — no decision delta；main/de1fff5、版本/工作流保持，无设备执行或发布。[下载与证据](../docs/tasks/T-2026-12-02-011-windows-cm-build.md)。

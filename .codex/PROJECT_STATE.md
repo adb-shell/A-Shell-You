@@ -1,5 +1,9 @@
 # OpenWorld Project State
 
+2026-12-02 / STATE-20261202-013-r1：T013 active/T5，用户要求提交并双端编译；test/5c4da48与远端同源、11份T012成果/index空、无活动任务。精确commit/push test与单次Both/常规编译，main/de1fff5、版本/工作流保持。WORK-r1 / CE-20261202-T013-01，[任务](../docs/tasks/T-2026-12-02-013-pc-peer-status-build.md)。
+
+2026-12-02 / STATE-20261202-012-r2：T012 complete/T8（源码/V0）。Windows RemotePage在非Android/初始未知peer时隐藏右上角Android状态组；默认true共享展示参数与model.show相与，状态组及间距同门，画质/验证码独立保留，其他本机平台/入口保持。调用链/通知监听/diff/范围/新增链接V0通过；2Dart+9Markdown共11文件未提交留test/5c4da48、index空，main/de1fff5/版本保持。无提交/编译/设备/监控，旧T011成功构建不覆盖，WIN-STATUS-01—03待验。WORK-r2 / CE-20261202-T012-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-012-pc-peer-status.md)。
+
 2026-12-02 / STATE-20261202-011-r2：T011 complete/T8（Git与Windows V2），12文件提交推送test/b2088a3“隐藏Windows被控连接提示窗口”。21:33:26 Asia/Tokyo单次Windows/常规编译，run46882286211精确source；21:50:00 Windows SUCCESS，Android两job均skipped。EXE/ZIP/build-info已上传，source/run/mode/哈希与临时测试签名核验，V2 PASS；WIN-CM-01—04设备待验。回执纯Markdown补交推送，非Markdown产品与b2088a3保持同源，不二次编排。main/de1fff5/版本/工作流保持，无设备执行/生产发布。WORK-r2 / CE-20261202-T011-01/02/03，N/A — no decision delta，[任务与下载](../docs/tasks/T-2026-12-02-011-windows-cm-build.md)。
 
 2026-12-02 / STATE-20261202-011-r1：T011 active/T5，用户要求提交且仅Windows编译。起点test/de1fff5，main/远端test同SHA；11份T010成果/index空、无活动任务。准备精确commit/push test与单次Windows/常规编译，main/版本/工作流保持，不构建Android。WORK-r1 / CE-20261202-T011-01，[任务](../docs/tasks/T-2026-12-02-011-windows-cm-build.md)。
