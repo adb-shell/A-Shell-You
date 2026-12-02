@@ -1,5 +1,7 @@
 # OpenWorld Windows 完整链路 / Windows Pipeline
 
+2026-12-02 T017：959cd1e回退基线已快进合入main并推送，两支同步；主工作区最新test等待修改。当前Windows包含T010的被控CM默认隐藏与T012的非Android状态组过滤；T014/T015的默认完整权限、托盘驻留/退出与自启动修改已由T016撤回，不在当前源码。T013旧双端run46889421395最终unknown、不监控，WIN-CM-01—04与WIN-STATUS-01—03待验；本次仅Git/纯Markdown回执，无编译/设备变化。[合并任务](../tasks/T-2026-12-02-017-windows-main-merge.md)。
+
 2026-12-02 T012当前工作区：Windows控制端普通远控页在被控端非Android时隐藏右上角共享/无视/黑屏/穿透/加密等Android状态，Android会话继续遵守原显示选项。只改RemotePage展示参数及共享状态widget，画质信息/验证码面板独立保留；前次Windows被控CM隐藏行为不变。源码/V0、未提交编译，T011旧产物不含本次修改，WIN-STATUS-01—03待验。[任务](../tasks/T-2026-12-02-012-pc-peer-status.md)。
 
 2026-12-02 T011交付：Windows被控CM调整已提交推送test/b2088a3，单次Windows/常规编译run46882286211于21:50:00 Asia/Tokyo成功；Android两job均skipped。EXE/ZIP/build-info已上传、source与哈希证据核验，V2 PASS；WIN-CM-01—04设备效果仍NOT_RUN。见[构建回执与下载](../tasks/T-2026-12-02-011-windows-cm-build.md)，下方未编译为实施时点。

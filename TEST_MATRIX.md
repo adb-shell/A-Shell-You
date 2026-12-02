@@ -1,5 +1,7 @@
 # OpenWorld Commercial Test Matrix
 
+2026-12-02 T017：959cd1e回退基线快进合main并同步test，本轮仅Git/Markdown V0，无新编译或设备验证。WIN-CM-01—04、WIN-STATUS-01—03仍NOT_RUN；T013旧run46889421395最终unknown、不监控，T015已回退源码构建不计当前通过证据。权限/托盘/自启动修改不在当前源码。[任务](docs/tasks/T-2026-12-02-017-windows-main-merge.md)。
+
 ## 2026-12-02 Windows控PC的Android状态组 / T012
 
 源码/V0；WIN-STATUS-01—03运行均NOT_RUN，关联FLT-02/07。T011旧Windows构建不覆盖本批。[任务与编译验证需求](docs/tasks/T-2026-12-02-012-pc-peer-status.md)。

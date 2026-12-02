@@ -1,5 +1,7 @@
 # OpenWorld 构建系统 / Build System
 
+2026-12-02 T017合并回执：959cd1e源码基线已合入main并与test同步，补充仅Markdown记录；本次不触发/监控/取消编译，版本/工作流保持。T013曾于22:14:43 Asia/Tokyo单次Both/常规编译HTTP204、run46889421395精确源码，后按用户要求停止监控，最终unknown。T015的6caa1d3旧编译不覆盖当前已回退源码；没有本次新的构建或产物结论。[任务](../tasks/T-2026-12-02-017-windows-main-merge.md)。
+
 2026-12-02 T011：源码test/b2088a3已推送，21:33:26 Asia/Tokyo单次Build-Clients-BT / Windows / 常规编译；run46882286211精确HEAD、Windows EXE于21:50:00成功，Android Native/APK均skipped。EXE/ZIP/build-info上传成功，source/run/哈希与临时测试签名记录核验，V2 PASS；设备WIN-CM-01—04待验。版本/工作流/main保持，回执纯Markdown补交不二次编排。[交付与下载](../tasks/T-2026-12-02-011-windows-cm-build.md)。
 
 2026-12-02 T008：PC说明/五分钟期限test/f777f7e6014923347ef82369288387b28d5b9d50已推送；01:25:46 Asia/Tokyo单次Build-Clients-BT / Both / 常规编译HTTP204，触发前ref同源。按要求不监控，未查运行/日志/产物，最终unknown；回执纯Markdown补交不二次编排，main/版本/工作流保持。[交付任务](../tasks/T-2026-12-02-008-identity-timeout-build.md)。

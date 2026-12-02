@@ -1,5 +1,9 @@
 # OpenWorld Task History
 
+2026-12-02 / T-2026-12-02-017：用户要求回退后的test合main并同步test后等待。main从de1fff5快进至959cd1e，首次原子push两支同SHA/0-0；回执纯Markdown补交并继续两支对齐，主工作区最新test。产品与959cd1e一致，不恢复T014/T015源码；T013实际已完成、不监控/最终unknown，旧active记录已纠正。无新编译/监控/设备/版本变化；STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-02-017-windows-main-merge.md)。
+
+2026-12-02 / T-2026-12-02-016（历史恢复摘要）：按用户明确指令，本地/远端test由27486d1精确回退至959cd1e，使用带旧SHA的force-with-lease与clean工作区reset；main当时保持de1fff5，最终test0/0/clean。备份codex/backup-before-959cd1e-20261202-231053保全27486d1；执行回执在主工作区.git/codex-rollbacks，未触发/监控或取消编译。本摘要在T017补记，不重复回退。
+
 2026-12-02 / T-2026-12-02-012 / complete T8（源码/V0）：用户要求PC控PC隐藏右上角Android状态，沿用仅Windows客户端；RemotePage传平台展示门，共享widget默认true与model.show相与，状态组/间距共用门，质量监控/验证码独立保留。全部调用/peer_info通知链/差异/范围/新增链接V0通过，WIN-STATUS-01—03待验；2Dart+9Markdown留test/5c4da48工作区/index空，main/版本保持。未提交/编译/设备/监控，不继承T011执行授权，旧构建不覆盖本批。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-012-pc-peer-status.md)。
 
 2026-12-02 / T-2026-12-02-011 / complete T8（Git与Windows V2）：按用户仅Windows要求，12文件精确提交推送test/b2088a3“隐藏Windows被控连接提示窗口”，暂存/diff/13处链接通过；21:33:26 Asia/Tokyo单次Windows/常规编译，run46882286211精确source，Windows于21:50:00 SUCCESS，Android两job均skipped。EXE/ZIP/build-info上传且source/哈希/临时测试签名核验，V2 PASS；WIN-CM-01—04待验。纯Markdown回执补交不二次编排，main/de1fff5/版本/工作流保持，无设备或发布。STATE/WORK-r2 / CE-01/02/03，N/A — no decision delta，[证据与下载](../docs/tasks/T-2026-12-02-011-windows-cm-build.md)。

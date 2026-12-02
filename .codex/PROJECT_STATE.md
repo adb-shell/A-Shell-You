@@ -1,5 +1,9 @@
 # OpenWorld Project State
 
+2026-12-02 / STATE-20261202-017-r2：T017 complete/T8。main/de1fff5已快进合入test/959cd1e并原子推送，首次live remote两支均959cd1e、0/0；本批回执仅Markdown补交，两支继续同步、主工作区最新test等待。非Markdown产品与959cd1e一致，保留Windows被控CM隐藏及PC控非Android时隐藏Android状态组；已回退的权限/托盘/自启动不纳入。T013历史active已纠正，旧run46889421395最终unknown，本轮不编译/监控/设备/版本变化。WORK-r2 / CE-20261202-T017-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-017-windows-main-merge.md)。
+
+2026-12-02 / STATE-20261202-017-r1：T017 active/T5。用户要求回退后的test合main/push并同步test、最终停留test等待。起点main/de1fff5、test/959cd1e，本地远端一致、两工作区clean、main...test=0/3；产品差异4份Dart，保留959cd1e基线。T016已精确回退本地远端test，T013旧active状态属于历史，实际已交付且不监控/最终unknown。计划快进与原子push、纯Markdown状态修正；不编译/监控/设备/版本变更。WORK-r1 / CE-20261202-T017-01，[任务](../docs/tasks/T-2026-12-02-017-windows-main-merge.md)。
+
 2026-12-02 / STATE-20261202-013-r1：T013 active/T5，用户要求提交并双端编译；test/5c4da48与远端同源、11份T012成果/index空、无活动任务。精确commit/push test与单次Both/常规编译，main/de1fff5、版本/工作流保持。WORK-r1 / CE-20261202-T013-01，[任务](../docs/tasks/T-2026-12-02-013-pc-peer-status-build.md)。
 
 2026-12-02 / STATE-20261202-012-r2：T012 complete/T8（源码/V0）。Windows RemotePage在非Android/初始未知peer时隐藏右上角Android状态组；默认true共享展示参数与model.show相与，状态组及间距同门，画质/验证码独立保留，其他本机平台/入口保持。调用链/通知监听/diff/范围/新增链接V0通过；2Dart+9Markdown共11文件未提交留test/5c4da48、index空，main/de1fff5/版本保持。无提交/编译/设备/监控，旧T011成功构建不覆盖，WIN-STATUS-01—03待验。WORK-r2 / CE-20261202-T012-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-012-pc-peer-status.md)。

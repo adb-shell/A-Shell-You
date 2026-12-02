@@ -1,5 +1,7 @@
 # OpenWorld 调试与验证体系 / Debug System
 
+2026-12-02 T017验证：main快进到959cd1e并与test原子推送/同步；仅Git和Markdown V0，不运行编译/设备或查询CI。T013已交付，旧run46889421395按要求停止监控、最终unknown；回退带回的active记录已纠正，不能据此恢复监控或重触发。WIN-CM-01—04、WIN-STATUS-01—03仍待验，T011旧成功不能覆盖959cd1e。[任务](../tasks/T-2026-12-02-017-windows-main-merge.md)。
+
 2026-12-02 T011：Windows被控提示修改源码b2088a3已通过单次Windows/常规编译run46882286211，Android两job均skipped。Windows编译/打包/测试签名/上传成功，V2 PASS；EXE/ZIP/source及build-info哈希已核对。WIN-CM-01—04仍NOT_RUN，编译成功不证明CM无闪现、焦点、重连、多连接或聊天/语音交互；需Windows10/11 installed/portable回归。[证据与下载](../tasks/T-2026-12-02-011-windows-cm-build.md)。
 
 2026-12-02 T008：PC说明/五分钟期限test/f777f7e已推送；01:25:46 Asia/Tokyo单次Both/常规编译HTTP204，不监控、V2unknown。T007源码计时/清理V0与本轮暂存/diff/新链接通过，IDV-01/02/05/16仍NOT_RUN；不得以受理或旧构建替代实际边界计时验证。[回执](../tasks/T-2026-12-02-008-identity-timeout-build.md)。

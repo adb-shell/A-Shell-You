@@ -1,5 +1,7 @@
 # OpenWorld AI Changelog
 
+2026-12-02 / T-2026-12-02-017：回退后的959cd1e已快进合入main并原子推送，首次两支同SHA/0-0；纯Markdown回执补交并继续同步，主工作区最新test等待。产品基线保持，T013旧active已改为历史complete，不监控、构建最终unknown；不恢复T014/T015功能，不编译/设备/改版本。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-02-017-windows-main-merge.md)。
+
 2026-12-02 / T-2026-12-02-012：Windows控PC时隐藏右上角Android状态组，控Android保留原显示选项，QualityMonitor/验证码leadingStatus不受影响；平台信息沿原监听刷新，其他平台/入口默认行为保持。2Dart+9Markdown源码/V0，未提交留test/5c4da48、index空，main/版本保持；未编译/设备/监控，WIN-STATUS-01—03待验。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-012-pc-peer-status.md)。
 
 2026-12-02 / T-2026-12-02-011：Windows被控提示12文件已提交推送test/b2088a3，21:33:26 Asia/Tokyo单次Windows/常规编译run46882286211精确source；21:50:00 Windows SUCCESS，Android两job均skipped。EXE/ZIP/build-info及source/哈希/临时测试签名核验，V2 PASS，设备WIN-CM-01—04待验。回执纯Markdown补交推送，不二次编排，main/de1fff5与版本/工作流保持。STATE/WORK-r2 / CE-01/02/03，N/A — no decision delta，[交付及下载](../docs/tasks/T-2026-12-02-011-windows-cm-build.md)。

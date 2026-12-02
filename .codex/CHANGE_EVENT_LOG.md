@@ -1,5 +1,13 @@
 # OpenWorld Change Event Log
 
+## CE-20261202-T017-02：快进合并与原子推送回执
+
+2026-12-02：main工作区merge --ff-only test成功，de1fff5→959cd1e，产品差异为4Dart；首次push --atomic origin main test成功，live remote两支同959cd1e、main...test=0/0，main工作区clean。主工作区仅本任务Markdown修正：关闭T013回退带回的旧active指针、恢复已知旧构建unknown/不监控回执，更新当前合并与待验边界；STATE/WORK-r2，任务T8。本批记录纯Markdown补交后两支继续快进对齐/原子推送、主工作区最新test等待；无新产品、版本、构建或CI查询。[任务](../docs/tasks/T-2026-12-02-017-windows-main-merge.md)。
+
+## CE-20261202-T017-01：回退基线合main与test同步授权
+
+2026-12-02：用户明确test合main、test同步最新后停留test等待。T016本地/远端test已精确回到959cd1e，main仍de1fff5；两工作区clean、各自远端一致、0/3，可快进。恢复点分支保全27486d1，回退带回的T013 active为历史，不恢复监控授权。登记STATE/WORK-20261202-017-r1，实施正常快进/原子push和必要Markdown记忆修正；无新产品/版本/构建/设备变化。[任务](../docs/tasks/T-2026-12-02-017-windows-main-merge.md)。
+
 ## CE-20261202-T013-01：平台过滤提交与双端编译登记
 
 2026-12-02：当前用户明确提交并双端编译，test/5c4da48与远端同源、11份T012成果/index空、无活动任务。登记`docs/tasks/T-2026-12-02-013-pc-peer-status-build.md`、`.codex/PROJECT_STATE.md`、`.codex/CURRENT_WORK.md`和本日志；精确stage/commit/push test后单次Both/常规编译。main/de1fff5/版本/工作流保持，设备/发布不在范围，STATE/WORK-r1，N/A — no decision delta。

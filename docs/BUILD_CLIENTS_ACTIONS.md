@@ -1,5 +1,7 @@
 # GitHub Actions 客户端编译
 
+2026-12-02 T017：959cd1e回退基线已合main并同步test，当前仅Git与纯Markdown交付；不触发/监控/取消编译。959cd1e对应的T013曾于22:14:43 Asia/Tokyo单次Both/常规编译HTTP204，旧run46889421395后按用户要求停止监控、最终unknown；未补查结果。T015的6caa1d3构建对应已回退源码，不能作为当前产物。[合并任务](tasks/T-2026-12-02-017-windows-main-merge.md)。
+
 2026-12-02 T011：提交推送test/b2088a3，21:33:26 Asia/Tokyo单次ref=test、Platform=Windows、BuildMode=常规编译，HTTP204；[run46882286211](https://github.com/adb-shell/A-Shell-You/actions/runs/46882286211)精确source，Windows EXE于21:50:00 SUCCESS，Android两job均skipped。EXE/ZIP/build-info上传并核对source/哈希/临时测试签名，V2 PASS；设备行为待验。回执纯Markdown补交，不二次编排，main/版本/工作流保持。[回执与下载](tasks/T-2026-12-02-011-windows-cm-build.md)。
 
 2026-12-02 T008：PC说明/五分钟期限test/f777f7e6014923347ef82369288387b28d5b9d50已推送；01:25:46 Asia/Tokyo / 2026-12-01 16:25:46 UTC单次workflow394791509、ref=test、Platform=Both、BuildMode=常规编译，HTTP204受理。触发前ref同源、workflow path/active核验；按要求不监控，未查运行/日志/产物，最终unknown。回执纯Markdown补交不二次编排，main/版本/工作流保持。[交付任务](tasks/T-2026-12-02-008-identity-timeout-build.md)。

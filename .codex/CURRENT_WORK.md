@@ -1,15 +1,15 @@
 # OpenWorld Current Work Registry
 
 Schema Version：`1.0`
-Registry Revision：`WORK-20261202-013-r1`
+Registry Revision：`WORK-20261202-017-r2`
 Last Updated：2026-12-02
-Active Task Count：1
+Active Task Count：0
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-T-2026-12-02-013 / active T5：用户要求提交并双端编译，起点test/5c4da48、11份T012成果/index空。精确commit/push test后单次Both/常规编译并核对结果；main/版本/工作流保持。Owner Codex / openworld-release-engineer，CE-20261202-T013-01，[任务](../docs/tasks/T-2026-12-02-013-pc-peer-status-build.md)。
+None。T017已将959cd1e源码基线快进合入main并原子推送，两支首次同959cd1e；本批回执仅Markdown补交，main/test继续同步，主工作区停留最新test等待修改。T013旧active状态已恢复为历史complete，不监控、旧构建最终unknown。无新编译/设备/版本变化；[合并任务](../docs/tasks/T-2026-12-02-017-windows-main-merge.md)。
 
 ## 2. Concurrent Session Rules
 
@@ -24,6 +24,8 @@ T-2026-12-02-013 / active T5：用户要求提交并双端编译，起点test/5c
 `active / awaiting-confirmation / blocked / paused / handoff / stale-review-required / conflict / complete / cancelled / none`
 
 ## 4. Last Closed Task
+
+2026-12-02 / T-2026-12-02-017 / complete T8：main从de1fff5快进纳入test/959cd1e三笔提交并原子push，两支首次同959cd1e/0-0；回执纯Markdown补交并保持两支同源，主工作区最新test等待。产品与959cd1e一致，不含已回退的权限/托盘/自启动修改；不编译/监控，旧run46889421395最终unknown。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-02-017-windows-main-merge.md)。
 
 2026-12-02 / T-2026-12-02-012 / complete T8（源码/V0）：Windows普通远控页按isPeerAndroid隐藏不适用PC的Android状态组，共享参数默认true、与model.show相与，间距同门；QualityMonitor/验证码保留，其他平台/入口保持。全部调用/平台通知/diff/范围/新增链接V0通过；11文件留test/5c4da48/index空，main/de1fff5/版本保持，无提交/编译/设备/监控，旧构建不覆盖，WIN-STATUS-01—03待验。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-012-pc-peer-status.md)。
 

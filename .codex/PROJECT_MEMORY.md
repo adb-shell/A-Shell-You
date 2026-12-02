@@ -1,5 +1,7 @@
 # OpenWorld Project Memory
 
+2026-12-02 T017：T016已按用户要求精确回退本地/远端test至959cd1e；本次将其快进合入main并原子推送，首次两支同959cd1e/0-0。纯Markdown回执补交后两支继续同步，主工作区保留最新test等待；产品与959cd1e一致，权限/托盘/自启动改动已撤回，27486d1由本地备份分支保全。T013实际已交付且不监控、最终unknown，旧active指针已修正。无本次编译/监控/设备/版本变化；[任务](../docs/tasks/T-2026-12-02-017-windows-main-merge.md)。以下为历史时点。
+
 2026-12-02 T009：用户要求恢复f777f7e产品基线后合main/push对齐，已正常逆向7729b6c并提交8de8784；934条非Markdown索引与目标一致，保全回执和历史。main快进、两支原子推送后同8de8784、0/0，两工作区clean，主工作区test。回执仅文档补交并继续两支对齐；版本保持，不编译/监控/设备，f777f7e旧编译最终unknown。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-02-009-identity-main-merge.md)。以下为历史观察。
 
 2026-12-02 T008：PC说明精简/五分钟输入期已提交推送test/f777f7e；01:25:46 Asia/Tokyo单次Both/常规编译HTTP204。按要求不监控、最终unknown，IDV-01/02/05/16待验；完整期限需两端更新。回执纯Markdown补交不二次编排，main/版本保持。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-02-008-identity-timeout-build.md)。以下未提交为历史观察。
