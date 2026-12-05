@@ -1,5 +1,7 @@
 # 产品账号设备认证与在线限制
 
+2026-12-06 脚本入库：客户端路径为 [scripts/openworld-api-https.sh](../../scripts/openworld-api-https.sh)，API 仓库保留 scripts/OpenWorld-HTTPS/ 脚本、使用说明及校验清单。两份均为 v5、SHA256 为 9056cca0890824108ec014c109091edb974042672986a5babc5c96f7426dc4d9；仅入库与分支同步，未重新执行部署或修改认证行为。见 [合并任务](../tasks/T-2026-12-06-001-https-main-sync.md)。
+
 2026-12-06 T006交付：首次免激活码自动绑定已推送三仓test（client af73f91、API4a6abac、WEB59440f0）。Windows run47533918817与API run47533925151最终SUCCESS；Go认证并发回归、WEB构建、CI 14项真实密钥检查及EXE/ZIP/build-info来源/摘要通过。最终AOT已移除激活表单文本；Docker latest摘要00bd1dfc831564e256e6e01f66c0193316b03aba5d314a440007b2108adbceb3与实际镜像检查一致。先升级API再换Windows，生产未部署；main/版本/既有删除保持。STATE/WORK-20261205-006-r2 / CE-20261205-T006-02，complete/T8；仅Markdown回执，不二次构建。[任务/下载/摘要](../tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。
 
 2026-12-06 T006当前合同：首次免激活码，密码和设备证明通过后自动绑定；保留现有指纹与并发/心跳/限额。下方历史任务中的激活流程不再代表当前行为。[任务](../tasks/T-2026-12-05-006-password-device-enrollment.md)。
