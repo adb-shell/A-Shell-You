@@ -1,17 +1,17 @@
 # OpenWorld Current Work Registry
 
-2026-12-05 T002 / CE-20261205-T002-01：test 实施 TPM 设备密钥、管理员一次性激活、请求签名、认证心跳/在线封禁及 WEB 管理。API/WEB 本地验证通过，Windows/Docker CI 与 HTTPS 地址待回执；保全既有删除，main/版本不变。STATE/WORK-20261205-002-r1，[当前任务](../docs/tasks/T-2026-12-05-002-account-device-security.md)。
+2026-12-05 T002 / CE-20261205-T002-02：complete/T8（源码、test 推送与 V2 构建发布）。client/f4ae8cd、API/61de7c3、WEB/ec3fa52 已推送；Windows run47521444464 与 API run47521449916 SUCCESS，EXE/ZIP/build-info 与 Docker Hub latest 摘要已核验，登录页无 Logo 检查通过。按用户要求等待 HTTPS 就绪后部署；当前 Windows 仍含 HTTP 配置，须更新地址重编译，TPM 实机验收 NOT_RUN。保全 API/WEB 既有删除，main/版本不变；本批仅 Markdown 回执，不二次编译。STATE/WORK-20261205-002-r2，[当前任务](../docs/tasks/T-2026-12-05-002-account-device-security.md)。
 
 Schema Version：`1.0`
-Registry Revision：`WORK-20261205-002-r1`
+Registry Revision：`WORK-20261205-002-r2`
 Last Updated：2026-12-05
-Active Task Count：1
+Active Task Count：0
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-- T-2026-12-05-002-account-device-security / verifying / T6：三个仓库 test；API/WEB 本地验证通过，准备提交与 Windows/Docker CI；HTTPS 地址与实机验收待用户提供。见 [任务](../docs/tasks/T-2026-12-05-002-account-device-security.md)。
+无。T002 源码与构建发布已交付；生产 HTTPS 配置、客户端地址更新和真实设备验收作为后续部署条件。
 
 ## 2. Concurrent Session Rules
 
@@ -26,6 +26,8 @@ Active Task Count：1
 `active / awaiting-confirmation / blocked / paused / handoff / stale-review-required / conflict / complete / cancelled / none`
 
 ## 4. Last Closed Task
+
+2026-12-05 / T-2026-12-05-002 / complete T8：三个 test 仓库源码已推送，Windows 与 API 构建成功，Docker Hub latest 已发布；产物来源/摘要与测试签名核验。仅完成源码与构建，生产部署按用户决定延后；STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-05-002-account-device-security.md)。
 
 2026-12-05 / T-2026-12-05-001 / complete T8：用户ZIP旧6caa1d3在tray.rs:52因错误PrivacyModeState类型路径失败；当前产品等于959cd1e，无该错误函数，无新产品修改。4份诊断Markdown推送test/9c31c03，21:10:15 Asia/Tokyo单次Windows/常规编译HTTP204、不监控、最终unknown。纯Markdown回执补交，不二次编排，main/版本保持，设备待验。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-05-001-windows-build-log-fix.md)。
 

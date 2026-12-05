@@ -1,6 +1,6 @@
 # OpenWorld External Asset Registry
 
-2026-12-05 T002 / CE-20261205-T002-01：test 实施 TPM 设备密钥、管理员一次性激活、请求签名、认证心跳/在线封禁及 WEB 管理。API/WEB 本地验证通过，Windows/Docker CI 与 HTTPS 地址待回执；保全既有删除，main/版本不变。STATE/WORK-20261205-002-r1，[当前任务](docs/tasks/T-2026-12-05-002-account-device-security.md)。
+2026-12-05 T002 / CE-20261205-T002-02：complete/T8（源码、test 推送与 V2 构建发布）。client/f4ae8cd、API/61de7c3、WEB/ec3fa52 已推送；Windows run47521444464 与 API run47521449916 SUCCESS，EXE/ZIP/build-info 与 Docker Hub latest 摘要已核验，登录页无 Logo 检查通过。按用户要求等待 HTTPS 就绪后部署；当前 Windows 仍含 HTTP 配置，须更新地址重编译，TPM 实机验收 NOT_RUN。保全 API/WEB 既有删除，main/版本不变；本批仅 Markdown 回执，不二次编译。STATE/WORK-20261205-002-r2，[当前任务](docs/tasks/T-2026-12-05-002-account-device-security.md)。
 
 2026-11-21 / `EXT-REF-SHIZUKU-001`：SOURCE-ADAPTED / RikkaApps Shizuku，固定revision `b844bc491f1790c72328e1a8e5b2349f8978f0ea`，Apache-2.0。使用BinderSender/ShizukuService/IContentProviderUtils的递送/UID观察机制及starter.cpp的会话脱离思路，改写为本应用专属Java服务；不是引入上游APK、Maven库、native starter或第三方App授权。上游owner Shizuku contributors，集成owner OpenWorld维护者；修改说明和原许可位于`flutter/android/app/src/main/assets/adb-privileged/NOTICE.md`及`LICENSE.Shizuku`，源码`PrivilegedSystem`/`OpenWorldPrivilegedService`。完整[来源](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea)和[执行合同](docs/AI_ENGINEERING/16_EMBEDDED_ADB.md)。许可/provenance源码核对，Release打包/SBOM/真机待证；既有EXT-LIB-ADB-004—007与EXT-BIN-SCRCPY-001保持，无新外部服务或下载二进制。
 

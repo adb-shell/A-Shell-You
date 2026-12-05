@@ -1,6 +1,6 @@
 # OpenWorld 构建系统 / Build System
 
-2026-12-05 T002 / CE-20261205-T002-01：test 实施 TPM 设备密钥、管理员一次性激活、请求签名、认证心跳/在线封禁及 WEB 管理。API/WEB 本地验证通过，Windows/Docker CI 与 HTTPS 地址待回执；保全既有删除，main/版本不变。STATE/WORK-20261205-002-r1，[当前任务](../tasks/T-2026-12-05-002-account-device-security.md)。
+2026-12-05 T002 / CE-20261205-T002-02：complete/T8（源码、test 推送与 V2 构建发布）。client/f4ae8cd、API/61de7c3、WEB/ec3fa52 已推送；Windows run47521444464 与 API run47521449916 SUCCESS，EXE/ZIP/build-info 与 Docker Hub latest 摘要已核验，登录页无 Logo 检查通过。按用户要求等待 HTTPS 就绪后部署；当前 Windows 仍含 HTTP 配置，须更新地址重编译，TPM 实机验收 NOT_RUN。保全 API/WEB 既有删除，main/版本不变；本批仅 Markdown 回执，不二次编译。STATE/WORK-20261205-002-r2，[当前任务](../tasks/T-2026-12-05-002-account-device-security.md)。
 
 2026-12-05 T001：用户ZIP对应旧6caa1d3，Windows Rust因tray.rs错误PrivacyModeState路径失败；当前959cd1e产品已移除该代码。诊断提交推送test/9c31c039e296fd144eb0ff7d4683a7c809d471bf，21:10:15 Asia/Tokyo单次Build-Clients-BT / Windows / 常规编译HTTP204。触发前ref同源/clean；不监控，最终unknown，未核实新run/产物。回执仅Markdown补交，不二次编排，main/版本/工作流保持。[任务](../tasks/T-2026-12-05-001-windows-build-log-fix.md)。
 

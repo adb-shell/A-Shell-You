@@ -8,7 +8,7 @@
 | AUTH-DEVICE-02 | 相同UUID/IP不同密钥、窃取令牌 | service tests PASS；两台TPM PC待验 |
 | AUTH-DEVICE-03 | 签名body/token/URI绑定、挑战重放 | crypto tests PASS |
 | AUTH-DEVICE-04 | 超额自动封禁、手动解禁及历史 | service tests PASS；后台生产构建PASS |
-| AUTH-DEVICE-05 | native60秒租约、401关窗口、睡眠恢复 | Windows CI待完成；实机NOT_RUN |
+| AUTH-DEVICE-05 | native60秒租约、401关窗口、睡眠恢复 | Windows CI PASS（run47521444464）；实机NOT_RUN |
 | AUTH-DEVICE-06 | 旧数据库、激活迁移、密码变更和授权到期 | SQLite tests PASS；MySQL/PostgreSQL实测NOT_RUN |
 
 
