@@ -1,5 +1,7 @@
 # OpenWorld Project State
 
+2026-12-05 / STATE-20261205-001-r1：T001 active/T5。用户提供旧Windows日志并授权排查、修复提交与Windows单编译。日志source6caa1d3因tray.rs:52错误PrivacyModeState路径失败；当前main/test同7f96e74、clean，产品934条非Markdown与959cd1e完全一致，错误tray函数已被回退移除。保留回退基线，准备提交诊断记录并单次Windows/常规编译，不监控；无新产品、版本或main修改。WORK-r1 / CE-20261205-T001-01，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-05-001-windows-build-log-fix.md)。
+
 2026-12-02 / STATE-20261202-017-r2：T017 complete/T8。main/de1fff5已快进合入test/959cd1e并原子推送，首次live remote两支均959cd1e、0/0；本批回执仅Markdown补交，两支继续同步、主工作区最新test等待。非Markdown产品与959cd1e一致，保留Windows被控CM隐藏及PC控非Android时隐藏Android状态组；已回退的权限/托盘/自启动不纳入。T013历史active已纠正，旧run46889421395最终unknown，本轮不编译/监控/设备/版本变化。WORK-r2 / CE-20261202-T017-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-017-windows-main-merge.md)。
 
 2026-12-02 / STATE-20261202-017-r1：T017 active/T5。用户要求回退后的test合main/push并同步test、最终停留test等待。起点main/de1fff5、test/959cd1e，本地远端一致、两工作区clean、main...test=0/3；产品差异4份Dart，保留959cd1e基线。T016已精确回退本地远端test，T013旧active状态属于历史，实际已交付且不监控/最终unknown。计划快进与原子push、纯Markdown状态修正；不编译/监控/设备/版本变更。WORK-r1 / CE-20261202-T017-01，[任务](../docs/tasks/T-2026-12-02-017-windows-main-merge.md)。

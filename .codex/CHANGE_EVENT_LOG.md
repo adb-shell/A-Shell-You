@@ -1,5 +1,9 @@
 # OpenWorld Change Event Log
 
+## CE-20261205-T001-01：Windows旧日志诊断与单端编译授权
+
+2026-12-05：用户提供ZIP并明确排查修复、提交及Windows单编译。只读日志核对6caa1d3的唯一Rust E0433，旧tray.rs:52误用message_proto根路径，本地privacy_mode枚举才是调用参数类型；当前test/main同7f96e74且产品与959cd1e一致，故不恢复已回退旧功能。登记`docs/tasks/T-2026-12-05-001-windows-build-log-fix.md`、`.codex/CURRENT_WORK.md`、`.codex/PROJECT_STATE.md`及本日志，STATE/WORK-r1；C3仅提交推送test、单次Windows/常规编译与Markdown回执，不监控/设备/发布，不改main/版本。N/A — no decision delta。
+
 ## CE-20261202-T017-02：快进合并与原子推送回执
 
 2026-12-02：main工作区merge --ff-only test成功，de1fff5→959cd1e，产品差异为4Dart；首次push --atomic origin main test成功，live remote两支同959cd1e、main...test=0/0，main工作区clean。主工作区仅本任务Markdown修正：关闭T013回退带回的旧active指针、恢复已知旧构建unknown/不监控回执，更新当前合并与待验边界；STATE/WORK-r2，任务T8。本批记录纯Markdown补交后两支继续快进对齐/原子推送、主工作区最新test等待；无新产品、版本、构建或CI查询。[任务](../docs/tasks/T-2026-12-02-017-windows-main-merge.md)。

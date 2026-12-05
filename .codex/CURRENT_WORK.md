@@ -1,15 +1,15 @@
 # OpenWorld Current Work Registry
 
 Schema Version：`1.0`
-Registry Revision：`WORK-20261202-017-r2`
-Last Updated：2026-12-02
-Active Task Count：0
+Registry Revision：`WORK-20261205-001-r1`
+Last Updated：2026-12-05
+Active Task Count：1
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-None。T017已将959cd1e源码基线快进合入main并原子推送，两支首次同959cd1e；本批回执仅Markdown补交，main/test继续同步，主工作区停留最新test等待修改。T013旧active状态已恢复为历史complete，不监控、旧构建最终unknown。无新编译/设备/版本变化；[合并任务](../docs/tasks/T-2026-12-02-017-windows-main-merge.md)。
+T-2026-12-05-001 / active / T5：用户ZIP证实回退前6caa1d3的Windows因tray.rs错误PrivacyModeState类型路径失败；当前test/7f96e74产品等于959cd1e，错误代码已随回退移除，无需恢复旧功能。提交诊断记录后单次Windows/常规编译，沿用不监控；main/版本保持。STATE/WORK-r1 / CE-20261205-T001-01，[任务](../docs/tasks/T-2026-12-05-001-windows-build-log-fix.md)。
 
 ## 2. Concurrent Session Rules
 
