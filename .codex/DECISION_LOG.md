@@ -2,6 +2,8 @@
 
 ## D-040：产品账号以管理员批准的设备密钥认证
 
+2026-12-05 / T005补充：用户批准无TPM兼容，新身份默认Windows软件KSP RSA2048且禁止私钥导出；旧TPM密钥复用，provider/指纹固定后失败不换身份。保留现有账户/绑定、管理员激活、HTTPS签名、60秒租约及服务器限额；不承诺抵抗完整系统克隆。此决定替代T002的TPM必需条件，详见[ADR-0032](../docs/ADR/0032-account-device-keys.md)与[T005](../docs/tasks/T-2026-12-05-005-windows-key-compatibility.md)。
+
 2026-12-05 / T002：TPM RSA-2048、HTTPS、一次性请求挑战和数据库会话校验；UUID/IP 仅辅助标识，不作为设备凭证。旧绑定保留并要求管理员激活，不允许抢先自动登记。90秒认证在线统计超过配额自动封禁，客户端60秒有限租约；普通拒绝不封禁。无 TPM attestation / 签名代理 / hbbs 强制授权承诺。见 [认证合同](../docs/AI_ENGINEERING/18_ACCOUNT_DEVICE_SECURITY.md) 与 [任务](../docs/tasks/T-2026-12-05-002-account-device-security.md)。
 
 ## D-039：应用会话验证码仅供人工核对

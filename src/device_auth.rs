@@ -1,12 +1,18 @@
-//! Product API device identity. Private keys remain in the Windows TPM KSP.
+//! Product API device identity. Private keys remain in the Windows CNG KSP.
+mod policy;
 use hbb_common::{
     anyhow::anyhow,
     base64::{engine::general_purpose::URL_SAFE_NO_PAD, Engine as _},
     ResultType,
 };
+use policy::Provider;
 use sha2::{Digest, Sha256};
 use std::{
     ffi::{c_char, c_void, CStr, CString},
+    fs::{self, File, OpenOptions},
+    io::Write,
+    os::windows::fs::OpenOptionsExt,
+    path::Path,
     ptr,
     sync::Mutex,
 };
@@ -145,7 +151,7 @@ fn wide(value: &str) -> Vec<u16> {
 fn check(status: i32) -> ResultType<()> {
     if status != 0 {
         return Err(anyhow!(
-            "Windows TPM device key unavailable ({:08x})",
+            "Windows device key unavailable ({:08x})",
             status as u32
         ));
     }
@@ -153,6 +159,137 @@ fn check(status: i32) -> ResultType<()> {
 }
 fn hex_hash(value: &[u8]) -> String {
     format!("{:x}", Sha256::digest(value))
+}
+
+#[derive(serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+struct KeyPin {
+    version: u32,
+    provider: String,
+    fingerprint: String,
+}
+
+// share_mode(0) is enforced across processes and Windows sessions for this user.
+// Keep the file handle alive through selection, CNG creation and durable pinning.
+fn lock_identity(path: &Path) -> ResultType<File> {
+    for _ in 0..300 {
+        match OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create(true)
+            .share_mode(0)
+            .open(path)
+        {
+            Ok(file) => return Ok(file),
+            Err(err) if matches!(err.raw_os_error(), Some(32) | Some(33)) => {
+                std::thread::sleep(std::time::Duration::from_millis(50));
+            }
+            Err(_) => return Err(anyhow!("DEVICE_KEY_STORAGE_UNAVAILABLE")),
+        }
+    }
+    Err(anyhow!("DEVICE_KEY_BUSY"))
+}
+
+fn open_provider(kind: Provider) -> ResultType<Handle> {
+    let mut provider = Handle(0);
+    unsafe {
+        check(NCryptOpenStorageProvider(
+            &mut provider.0,
+            wide(kind.name()).as_ptr(),
+            0,
+        ))?;
+    }
+    Ok(provider)
+}
+
+fn existing_key(provider: &Handle, name: &[u16]) -> ResultType<Option<Handle>> {
+    let mut key = Handle(0);
+    let status = unsafe { NCryptOpenKey(provider.0, &mut key.0, name.as_ptr(), 0, SILENT) };
+    if status as u32 == 0x80090016 {
+        return Ok(None);
+    }
+    check(status)?;
+    Ok(Some(key))
+}
+
+fn legacy_key(name: &[u16]) -> ResultType<Option<(Handle, Handle)>> {
+    let mut provider = Handle(0);
+    let status = unsafe {
+        NCryptOpenStorageProvider(&mut provider.0, wide(Provider::Platform.name()).as_ptr(), 0)
+    };
+    if policy::legacy_unavailable(status as u32) {
+        return Ok(None);
+    }
+    check(status)?;
+    let mut key = Handle(0);
+    let status = unsafe { NCryptOpenKey(provider.0, &mut key.0, name.as_ptr(), 0, SILENT) };
+    if status as u32 == 0x80090016 || policy::legacy_unavailable(status as u32) {
+        return Ok(None);
+    }
+    check(status)?;
+    Ok(Some((provider, key)))
+}
+
+fn create_software_key(provider: &Handle, name: &[u16]) -> ResultType<Handle> {
+    let mut key = Handle(0);
+    unsafe {
+        let status = NCryptCreatePersistedKey(
+            provider.0,
+            &mut key.0,
+            wide("RSA").as_ptr(),
+            name.as_ptr(),
+            0,
+            0,
+        );
+        if status as u32 == 0x8009000f {
+            // Never overwrite an existing key, including an outside-process race.
+            return existing_key(provider, name)?.ok_or_else(|| anyhow!("DEVICE_KEY_MISSING"));
+        }
+        check(status)?;
+        check(NCryptSetProperty(
+            key.0,
+            wide("Length").as_ptr(),
+            2048u32.to_le_bytes().as_ptr(),
+            4,
+            0,
+        ))?;
+        check(NCryptSetProperty(
+            key.0,
+            wide("Export Policy").as_ptr(),
+            0u32.to_le_bytes().as_ptr(),
+            4,
+            0,
+        ))?;
+        check(NCryptFinalizeKey(key.0, SILENT))?;
+    }
+    Ok(key)
+}
+
+fn save_pin(path: &Path, pin: &KeyPin) -> ResultType<()> {
+    let nonce = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)?
+        .as_nanos();
+    let temporary = path.with_extension(format!("{}.{}.tmp", std::process::id(), nonce));
+    let result = (|| -> ResultType<()> {
+        let mut file = OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(&temporary)?;
+        file.write_all(&serde_json::to_vec(pin)?)?;
+        file.sync_all()?;
+        drop(file);
+        // The identity lock guarantees absence; never intentionally replace a pin.
+        if path.exists() {
+            return Err(anyhow!("Device pin already exists"));
+        }
+        fs::rename(&temporary, path)?;
+        Ok(())
+    })();
+    if result.is_err() {
+        let _ = fs::remove_file(&temporary);
+        return Err(anyhow!("DEVICE_KEY_STORAGE_UNAVAILABLE"));
+    }
+    Ok(())
 }
 
 fn open_key(server: &str) -> ResultType<(Handle, Handle)> {
@@ -163,52 +300,58 @@ fn open_key(server: &str) -> ResultType<(Handle, Handle)> {
     if url.host_str().is_none() {
         return Err(anyhow!("Invalid API URL"));
     }
-    let name = wide(&format!(
-        "OpenWorld.ApiDevice.v1.{}",
-        hex_hash(url.origin().ascii_serialization().as_bytes())
-    ));
-    let mut provider = Handle(0);
-    let mut key = Handle(0);
-    unsafe {
-        check(NCryptOpenStorageProvider(
-            &mut provider.0,
-            wide("Microsoft Platform Crypto Provider").as_ptr(),
-            0,
-        ))?;
-        let status = NCryptOpenKey(provider.0, &mut key.0, name.as_ptr(), 0, SILENT);
-        if status as u32 == 0x80090016 {
-            let created = NCryptCreatePersistedKey(
-                provider.0,
-                &mut key.0,
-                wide("RSA").as_ptr(),
-                name.as_ptr(),
-                0,
-                0,
-            );
-            if created as u32 == 0x8009000f {
-                check(NCryptOpenKey(
-                    provider.0,
-                    &mut key.0,
-                    name.as_ptr(),
-                    0,
-                    SILENT,
-                ))?;
-            } else {
-                check(created)?;
-                check(NCryptSetProperty(
-                    key.0,
-                    wide("Length").as_ptr(),
-                    2048u32.to_le_bytes().as_ptr(),
-                    4,
-                    0,
-                ))?;
-                // No export policy flags are granted. The platform KSP owns the private key.
-                check(NCryptFinalizeKey(key.0, SILENT))?;
-            }
-        } else {
-            check(status)?;
-        }
+    let origin_hash = hex_hash(url.origin().ascii_serialization().as_bytes());
+    let name = wide(&format!("OpenWorld.ApiDevice.v1.{}", origin_hash));
+    let directory = hbb_common::config::Config::path("device-keys");
+    if !directory.is_absolute() {
+        return Err(anyhow!("DEVICE_KEY_STORAGE_UNAVAILABLE"));
     }
+    fs::create_dir_all(&directory).map_err(|_| anyhow!("DEVICE_KEY_STORAGE_UNAVAILABLE"))?;
+    let _lock = lock_identity(&directory.join(format!("{}.lock", origin_hash)))?;
+    let path = directory.join(format!("{}.json", origin_hash));
+    match fs::read(&path) {
+        Ok(bytes) => {
+            let pin: KeyPin =
+                serde_json::from_slice(&bytes).map_err(|_| anyhow!("DEVICE_KEY_PIN_INVALID"))?;
+            let kind = Provider::from_name(&pin.provider)
+                .ok_or_else(|| anyhow!("DEVICE_KEY_PIN_INVALID"))?;
+            if pin.version != 1
+                || pin.fingerprint.len() != 64
+                || !pin.fingerprint.bytes().all(|b| b.is_ascii_hexdigit())
+            {
+                return Err(anyhow!("DEVICE_KEY_PIN_INVALID"));
+            }
+            let provider = open_provider(policy::select(Some(kind), false))?;
+            let key =
+                existing_key(&provider, &name)?.ok_or_else(|| anyhow!("DEVICE_KEY_MISSING"))?;
+            if hex_hash(&public_blob(&key)?) != pin.fingerprint {
+                return Err(anyhow!("DEVICE_KEY_CHANGED"));
+            }
+            return Ok((provider, key));
+        }
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => {}
+        Err(_) => return Err(anyhow!("DEVICE_KEY_STORAGE_UNAVAILABLE")),
+    }
+    let legacy = legacy_key(&name)?;
+    let kind = policy::select(None, legacy.is_some());
+    let (provider, key) = if let Some(handles) = legacy {
+        handles
+    } else {
+        let provider = open_provider(kind)?;
+        let key = match existing_key(&provider, &name)? {
+            Some(key) => key,
+            None => create_software_key(&provider, &name)?,
+        };
+        (provider, key)
+    };
+    save_pin(
+        &path,
+        &KeyPin {
+            version: 1,
+            provider: kind.name().to_owned(),
+            fingerprint: hex_hash(&public_blob(&key)?),
+        },
+    )?;
     Ok((provider, key))
 }
 
@@ -228,7 +371,7 @@ fn public_blob(key: &Handle) -> ResultType<Vec<u8>> {
         ))?;
     }
     if written != 283 {
-        return Err(anyhow!("Unsupported TPM public key"));
+        return Err(anyhow!("Unsupported device public key"));
     }
     blob.truncate(written as usize);
     Ok(blob)

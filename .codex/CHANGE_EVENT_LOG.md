@@ -1,5 +1,7 @@
 # OpenWorld Change Event Log
 
+2026-12-05 / CE-20261205-T005-01：登记用户明确要求的无TPM Windows设备认证兼容，test Git交付与Windows构建；起点64c8658 clean，无并行任务。STATE/WORK-r1，T5；ADR-0032/D-040待同步兼容决定。[任务](../docs/tasks/T-2026-12-05-005-windows-key-compatibility.md)。
+
 2026-12-05 T004：HTTPS 配置已推送 test/214e91b，Both/常规编译 run47526048067 全部 SUCCESS。最终 APK/Windows DLL 的新 HTTPS 地址及旧 HTTP 地址缺失、来源和摘要已核验；临时测试签名，生产 HTTPS 与设备仍待验。main/版本保持，回执仅 Markdown，不二次编译。STATE/WORK-20261205-004-r2 / CE-20261205-T004-02。CE-20261205-T004-02：本批同步任务、配置/认证、Build/Debug/Actions、矩阵与全局记忆；N/A — no decision delta。[任务/下载/摘要](../docs/tasks/T-2026-12-05-004-https-client-build.md)。下方为历史时点。
 
 2026-12-05 / CE-20261205-T004-01：登记 HTTPS 配置提交和 Windows/Android 双端构建任务；用户当前明确授权 test Git 写入与 Both/常规编译及结果核验。T003 全部修改保留纳入；无新增产品改动/长期决定/资产。STATE/WORK-20261205-004-r1，T5，[任务](../docs/tasks/T-2026-12-05-004-https-client-build.md)。

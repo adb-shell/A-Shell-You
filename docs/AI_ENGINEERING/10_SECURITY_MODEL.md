@@ -1,5 +1,7 @@
 # OpenWorld 安全模型 / Security Model
 
+2026-12-05 T005：按用户无TPM兼容要求，新Windows身份改为软件KSP RSA2048且禁止正常CNG私钥导出；旧TPM身份复用，provider/指纹固定、并发创建锁、缺失/损坏拒绝。UUID/IP不成为凭证，激活/请求签名/心跳/限额保持；无法承诺防完整系统克隆或受控OS签名代理。ADR-0032/D-040更新，真实TPM和生产端到端仍待验，详见[认证合同](18_ACCOUNT_DEVICE_SECURITY.md)。
+
 2026-12-05 T002 / CE-20261205-T002-02：complete/T8（源码、test 推送与 V2 构建发布）。client/f4ae8cd、API/61de7c3、WEB/ec3fa52 已推送；Windows run47521444464 与 API run47521449916 SUCCESS，EXE/ZIP/build-info 与 Docker Hub latest 摘要已核验，登录页无 Logo 检查通过。按用户要求等待 HTTPS 就绪后部署；当前 Windows 仍含 HTTP 配置，须更新地址重编译，TPM 实机验收 NOT_RUN。保全 API/WEB 既有删除，main/版本不变；本批仅 Markdown 回执，不二次编译。STATE/WORK-20261205-002-r2，[当前任务](../tasks/T-2026-12-05-002-account-device-security.md)。
 
 2026-12-02 T010：Windows CM默认不自动弹出连接提示/右上角信息，仅改变Flutter显示策略，不能视为认证、授权或隐私防护。Rust端认证/permission及既有`ServerModel.addConnection`审批分支未改，不新增自动接受/口令绕过；CM后台IPC、托盘/主窗停止服务、聊天、语音人工处理和系统权限提示保留。Windows语音邀请先恢复隐藏窗口opacity再置顶；其他平台不变。失去自动前台会话提示是本次预期可见性变化，原安全风险未由此修复。源码自审/V0，正式运行待WIN-CM-01—04，[任务](../tasks/T-2026-12-02-010-windows-cm-hidden.md)。

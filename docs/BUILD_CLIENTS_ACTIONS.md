@@ -1,5 +1,7 @@
 # GitHub Actions 客户端编译
 
+2026-12-05 T005：Windows编译前运行src/device_auth/policy.rs独立单测，编译后运行scripts/ci/test_windows_device_key.py实际DLL认证检查；失败阻止签名/打包，成功证据device-key-tests.json收入build-info。测试仅生成随机.invalid本地测试密钥，缺失负例仅删除该测试命名空间的密钥。无新CI secret、工具链或依赖。[任务](tasks/T-2026-12-05-005-windows-key-compatibility.md)。
+
 2026-12-05 T004：HTTPS 配置已推送 test/214e91b，Both/常规编译 run47526048067 全部 SUCCESS。最终 APK/Windows DLL 的新 HTTPS 地址及旧 HTTP 地址缺失、来源和摘要已核验；临时测试签名，生产 HTTPS 与设备仍待验。main/版本保持，回执仅 Markdown，不二次编译。STATE/WORK-20261205-004-r2 / CE-20261205-T004-02。APK/EXE/ZIP与build-info保留至2026-12-19。[任务/下载/摘要](tasks/T-2026-12-05-004-https-client-build.md)。下方为历史时点。
 
 2026-12-05 T001：test/9c31c039e296fd144eb0ff7d4683a7c809d471bf已推送，仅记录旧Windows日志根因，产品仍为959cd1e。21:10:15 Asia/Tokyo（12:10:15 UTC）单次workflow394791509、ref=test、Platform=Windows、BuildMode=常规编译HTTP204受理；Windows选择按workflow排除Android jobs。未查询新run/jobs/logs/artifacts，最终unknown、无本次已核实run/产物链接；回执仅Markdown补交不二次编排。附件旧6caa1d3的Windows失败已证实，与当前编排分开记录。[任务](tasks/T-2026-12-05-001-windows-build-log-fix.md)。

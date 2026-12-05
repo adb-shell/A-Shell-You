@@ -610,11 +610,24 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw 'flutter pub get failed' }
           } finally { Pop-Location }
 
+      - name: Verify device provider selection policy
+        run: |
+          rustc --edition=2021 --test src/device_auth/policy.rs -o "$env:RUNNER_TEMP/device-key-policy.exe"
+          if ($LASTEXITCODE -ne 0) { throw 'Device key policy test compilation failed' }
+          & "$env:RUNNER_TEMP/device-key-policy.exe"
+          if ($LASTEXITCODE -ne 0) { throw 'Device key policy tests failed' }
+
       - name: Compile Windows client
         timeout-minutes: 120
         run: |
           python build.py --portable --hwcodec --flutter --vram --skip-portable-pack
           if ($LASTEXITCODE -ne 0) { throw 'Windows client build failed' }
+
+      - name: Verify compiled Windows device keys
+        timeout-minutes: 5
+        run: |
+          python scripts/ci/test_windows_device_key.py --dll flutter/build/windows/x64/runner/Release/openworld.dll --output artifacts/windows/device-key-tests.json
+          if ($LASTEXITCODE -ne 0) { throw 'Compiled Windows device key tests failed' }
 
       - name: Save Cargo source downloads
         if: steps.cargo-downloads.outputs.cache-hit != 'true'

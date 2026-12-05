@@ -52,8 +52,23 @@ Map<String, dynamic> _callDeviceKey(Map<String, String> request) {
     final data = jsonDecode(result.toDartString()) as Map<String, dynamic>;
     if (data['error'] == 'HTTPS_API_REQUIRED')
       throw StateError('请先配置 HTTPS API 地址，再激活此电脑');
-    if (data['error'] != null)
-      throw StateError('Windows TPM 设备密钥不可用，请检查 TPM 是否启用');
+    final error = data['error'];
+    if (error != null) {
+      if (error == 'DEVICE_KEY_BUSY') {
+        throw StateError('另一进程正在准备设备密钥，请稍后重试');
+      }
+      if (error == 'DEVICE_KEY_STORAGE_UNAVAILABLE') {
+        throw StateError('无法保存设备身份，请检查当前 Windows 用户配置目录权限');
+      }
+      if (error == 'DEVICE_KEY_MISSING' ||
+          error == 'DEVICE_KEY_CHANGED' ||
+          error == 'DEVICE_KEY_PIN_INVALID') {
+        throw StateError('原设备密钥或身份记录不可用，请恢复原 Windows 用户环境，或联系管理员重新激活');
+      }
+      final code = RegExp(r'\([0-9a-fA-F]{8}\)').firstMatch('$error')?.group(0);
+      throw StateError(
+          'Windows 设备密钥操作失败${code == null ? '' : ' $code'}，请检查当前用户密钥存储；原 TPM 密钥需保持 TPM 可用');
+    }
     return data;
   } finally {
     if (result != nullptr) free(result);

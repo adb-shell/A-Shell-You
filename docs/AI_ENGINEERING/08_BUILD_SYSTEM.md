@@ -1,5 +1,7 @@
 # OpenWorld 构建系统 / Build System
 
+2026-12-05 T005：Build-Clients-BT的Windows任务增加编译前独立Rust provider策略测试、编译后真实openworld.dll软件密钥回归；只使用随机.invalid本地身份，不访问生产API，成功后device-key-tests.json进入build-info和SHA256SUMS。版本/工具链/签名策略保持，本轮Windows构建待回执。[任务](../tasks/T-2026-12-05-005-windows-key-compatibility.md)。
+
 2026-12-05 T004：HTTPS 配置已推送 test/214e91b，Both/常规编译 run47526048067 全部 SUCCESS。最终 APK/Windows DLL 的新 HTTPS 地址及旧 HTTP 地址缺失、来源和摘要已核验；临时测试签名，生产 HTTPS 与设备仍待验。main/版本保持，回执仅 Markdown，不二次编译。STATE/WORK-20261205-004-r2 / CE-20261205-T004-02。Rust1.75.0/Flutter3.24.5，Android arm64、Windows x64。[任务/下载/摘要](../tasks/T-2026-12-05-004-https-client-build.md)。下方为历史时点。
 
 2026-12-05 T002 / CE-20261205-T002-02：complete/T8（源码、test 推送与 V2 构建发布）。client/f4ae8cd、API/61de7c3、WEB/ec3fa52 已推送；Windows run47521444464 与 API run47521449916 SUCCESS，EXE/ZIP/build-info 与 Docker Hub latest 摘要已核验，登录页无 Logo 检查通过。按用户要求等待 HTTPS 就绪后部署；当前 Windows 仍含 HTTP 配置，须更新地址重编译，TPM 实机验收 NOT_RUN。保全 API/WEB 既有删除，main/版本不变；本批仅 Markdown 回执，不二次编译。STATE/WORK-20261205-002-r2，[当前任务](../tasks/T-2026-12-05-002-account-device-security.md)。

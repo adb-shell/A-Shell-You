@@ -1,5 +1,7 @@
 # OpenWorld Commercial Test Matrix
 
+2026-12-05 T005：新增AUTH-DEVICE-07（真实DLL软件KSP、签名、私钥导出拒绝）、08（4进程并发/重启稳定、provider固定、缺失与损坏不换钥）、09（HTTPS和无效证明拒绝、原心跳/配额不变）；CI测试待本轮Windows回执。真实TPM迁移与服务器端到端NOT_RUN，不能以策略单测替代硬件验收。[任务](docs/tasks/T-2026-12-05-005-windows-key-compatibility.md)。
+
 2026-12-05 T004：HTTPS 配置已推送 test/214e91b，Both/常规编译 run47526048067 全部 SUCCESS。最终 APK/Windows DLL 的新 HTTPS 地址及旧 HTTP 地址缺失、来源和摘要已核验；临时测试签名，生产 HTTPS 与设备仍待验。main/版本保持，回执仅 Markdown，不二次编译。STATE/WORK-20261205-004-r2 / CE-20261205-T004-02。AUTH-DEVICE-05仍仅覆盖构建与地址前置条件，TPM/睡眠/多窗口/Android被控/生产TLS实测NOT_RUN；独立脚本v4 Bash语法及10项模拟就绪/失败场景PASS，不代替宝塔实测。[任务/下载/摘要](docs/tasks/T-2026-12-05-004-https-client-build.md)。下方为历史时点。
 
 ## 2026-12-05 T002 设备认证

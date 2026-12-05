@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-05 / T005 / active T6：无TPM Windows认证兼容已实施，保留激活/账号绑定/认证心跳和限额；增加策略与真实DLL回归。完成后提交推送test并Windows单编译，当前构建待证，main/版本/后端保持。[任务](../docs/tasks/T-2026-12-05-005-windows-key-compatibility.md)。
+
 2026-12-05 T004：HTTPS 配置已推送 test/214e91b，Both/常规编译 run47526048067 全部 SUCCESS。最终 APK/Windows DLL 的新 HTTPS 地址及旧 HTTP 地址缺失、来源和摘要已核验；临时测试签名，生产 HTTPS 与设备仍待验。main/版本保持，回执仅 Markdown，不二次编译。STATE/WORK-20261205-004-r2 / CE-20261205-T004-02。T-2026-12-05-004 / complete T8。[任务/下载/摘要](../docs/tasks/T-2026-12-05-004-https-client-build.md)。下方为历史时点。
 
 2026-12-05 / T-2026-12-05-003 / complete T8（源码/V0）：用户要求修复两类配置错误，删除 PC_2/name 多余 s，ANDROID/PC_1 HTTPS 去内部端口改用默认443；PC_2 的用户 scheme 编辑保全。Rust1.75 解析/精确源码断言通过；test/78b5445 工作区成果，未提交/推送/编译/部署，main/版本保持。服务器真实 TLS、PC_2 实际地址和重编译仍待后续。STATE/WORK-r1 / CE-20261205-T003-01，[任务](../docs/tasks/T-2026-12-05-003-https-profile-fix.md)。

@@ -1,12 +1,16 @@
 # 产品账号设备认证与在线限制
 
+2026-12-05 T005当前源码：Windows新身份不依赖TPM，使用软件KSP；旧TPM身份保留。签名协议/激活/心跳/数据库不变；本轮Windows构建与隔离真实DLL验证待回执，见[T005](../tasks/T-2026-12-05-005-windows-key-compatibility.md)。下面旧构建结论不覆盖本次修改。
+
 2026-12-05 T004：HTTPS 配置已推送 test/214e91b，Both/常规编译 run47526048067 全部 SUCCESS。最终 APK/Windows DLL 的新 HTTPS 地址及旧 HTTP 地址缺失、来源和摘要已核验；临时测试签名，生产 HTTPS 与设备仍待验。main/版本保持，回执仅 Markdown，不二次编译。STATE/WORK-20261205-004-r2 / CE-20261205-T004-02。Windows密钥/租约仅Windows启用；Android匿名heartbeat/sysinfo不占认证账号在线名额，Android账号登录未适配新签名合同。[任务/下载/摘要](../tasks/T-2026-12-05-004-https-client-build.md)。下方为历史时点。
 
 2026-12-05 / T002；实现分别位于 A-Shell-You、A-Shell-You-API、A-Shell-You-API-WEB 的 test 分支。
 
 ## 认证合同
 
-Windows 使用 Microsoft Platform Crypto Provider 创建 RSA-2048 持久设备密钥，私钥不导出，不降级为软件密钥。每个 API origin 独立身份。管理员在用户管理输入 PC 登录窗口的 64 位 SHA-256 指纹，生成仅适用于该账号和指纹的 10 分钟一次性激活码。首次升级、解绑后重新绑定均需激活；已有账号、绑定 ID、UUID 和首次登录时间保留。已绑定不同密钥即使 UUID/IP 相同也拒绝登录。
+Windows新设备使用Microsoft Software Key Storage Provider创建用户范围RSA-2048持久密钥，明确Export Policy=0；正常CNG接口不允许导出私钥。升级先查找同名Microsoft Platform Crypto Provider旧密钥，存在则保留；新设备不创建TPM密钥。每个API origin独立身份，密钥名OpenWorld.ApiDevice.v1.<origin SHA256>保持。配置目录device-keys保存provider/公钥指纹，不保存私钥；跨进程独占文件锁覆盖创建和原子pin提交。pin存在后只打开原provider，缺失/损坏/指纹改变均拒绝，不自动换钥、解绑或回退。无pin迁移时仅已知硬件不可用和不存在可进入软件路径，权限/未知错误拒绝。
+
+管理员在用户管理输入PC登录窗口的64位SHA-256指纹，生成仅适用于该账号和指纹的10分钟一次性激活码。首次升级、解绑后重新绑定均需激活；已有账号、绑定ID、UUID和首次登录时间保留。已绑定不同密钥即使UUID/IP相同也拒绝登录。Windows用户/系统重装不能视为旧设备自动恢复；原密钥不可读须恢复原用户/硬件环境或由管理员明确重激活。既有可用TPM绑定升级无需重绑，无法恢复的旧私钥不能凭UUID迁移。
 
 GET /api/session/challenge 返回 60 秒一次性随机挑战。设备登录、OIDC 和全部设备认证 API 请求带 X-OpenWorld-Proof，内容为 base64url(JSON{challenge,public_key,signature})。public_key 为 BCRYPT_RSAPUBLIC_BLOB；签名为 RSA PKCS#1 v1.5 / SHA-256，输入六行：OpenWorld-Device-v1、challenge、HTTP METHOD、含查询串的 request URI、原始 body SHA-256 hex、原始 bearer token SHA-256 hex。无结尾换行；摘要小写十六进制；base64url 无 padding。挑战由数据库原子消费，跨实例不重放。
 
@@ -26,11 +30,11 @@ Windows 用 native Instant 维护 60 秒认证租约；1 秒看门狗关闭失�
 
 ## 部署与安全边界
 
-必须先具备受信任证书的 HTTPS API、启用 TPM 的 Windows PC，再协同升级客户端/API/WEB。Windows 设备认证拒绝明文 HTTP。[T003](../tasks/T-2026-12-05-003-https-profile-fix.md) 已在工作区将 ANDROID/PC_1 API 配置为 HTTPS 默认443；PC_2 真实地址仍待配置。后台也应通过 HTTPS 管理激活码。此前编译产物仍包含旧地址，必须验证真实 TLS 并重新编译；不能据源码地址推断生产已部署。
+必须具备受信任证书的HTTPS API、受支持Windows及可用的用户CNG/配置存储；新设备不要求TPM。已有TPM密钥仍需原硬件可用。客户端/API/WEB需遵守同一设备认证合同。Windows拒绝明文HTTP；ANDROID/PC_1已配置HTTPS默认443，PC_2真实地址仍待配置。后台也应通过HTTPS管理激活码。T004已完成HTTPS双端构建，T005只重编译Windows；不能据源码地址推断生产已部署。
 
 发布前备份数据库及配置，停旧 API 容器后使用原有数据/配置卷启动新镜像。迁移增加字段/表，不清空账号绑定。回滚需恢复一致数据库备份并使用旧镜像 digest；旧代码不理解新增安全状态，不保证继续执行封禁。
 
-TPM 密钥保护不等于远程硬件证明：API 验证管理员批准的公钥，当前不验证 TPM attestation。管理员必须从指定电脑可信取得指纹。被完全控制的 OS、定制客户端、远程签名代理及直接修改 hbbs/peer 客户端不属于此 HTTP API 能单独彻底阻止的攻击。修改后的客户端可以绕过本机 UI；若要强制任何客户端都必须具有产品账号，还需 hbbs/hbbr/被控端执行服务器签发的会话授权，此次未改变该协议。
+设备密钥保护不等于远程硬件证明：API验证管理员批准的公钥，不验证TPM attestation。软件KSP禁止正常接口导出私钥，但不抵抗完整用户环境/系统克隆、受控OS或签名代理。管理员必须从指定电脑可信取得指纹。定制客户端和直接修改hbbs/peer客户端不属于此HTTP API能单独彻底阻止的攻击；全链路强制账号还需hbbs/hbbr/被控端执行服务器签发的会话授权，本次不改变该协议。
 
 ## 验证
 

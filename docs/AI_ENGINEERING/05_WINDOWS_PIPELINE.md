@@ -1,5 +1,7 @@
 # OpenWorld Windows 完整链路 / Windows Pipeline
 
+2026-12-05 T005：Windows设备认证新身份采用用户软件KSP RSA2048（Export Policy=0），不要求TPM；旧TPM密钥保持，provider/指纹固定后不自动换钥。保留原C ABI、HTTPS签名/租约和API合同，无FRB重生成或依赖升级。本轮Windows构建待回执，详见[认证合同](18_ACCOUNT_DEVICE_SECURITY.md)与[T005](../tasks/T-2026-12-05-005-windows-key-compatibility.md)。
+
 2026-12-05 T001诊断：用户日志证实已撤回的6caa1d3在tray.rs:52因E0433失败，turn_off_privacy所需是crate::privacy_mode::PrivacyModeState，误用了不存在的message_proto根枚举。当前959cd1e基线已没有该tray函数，无新产品修改；诊断提交test/9c31c03后单次Windows/常规编译HTTP204，不监控、最终unknown。旧错误不归因于当前基线，不恢复已撤回功能。[任务与证据](../tasks/T-2026-12-05-001-windows-build-log-fix.md)。
 
 2026-12-02 T017：959cd1e回退基线已快进合入main并推送，两支同步；主工作区最新test等待修改。当前Windows包含T010的被控CM默认隐藏与T012的非Android状态组过滤；T014/T015的默认完整权限、托盘驻留/退出与自启动修改已由T016撤回，不在当前源码。T013旧双端run46889421395最终unknown、不监控，WIN-CM-01—04与WIN-STATUS-01—03待验；本次仅Git/纯Markdown回执，无编译/设备变化。[合并任务](../tasks/T-2026-12-02-017-windows-main-merge.md)。
