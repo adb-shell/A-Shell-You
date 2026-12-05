@@ -1,6 +1,6 @@
 # T-2026-12-06-001：HTTPS 脚本入库、客户端与 API 合入 main 并同步 test
 
-依据 [TASK_TEMPLATE](../../TASK_TEMPLATE.md)；2026-12-06 Asia/Tokyo；implementing / T5。
+依据 [TASK_TEMPLATE](../../TASK_TEMPLATE.md)；2026-12-06 Asia/Tokyo；complete / T8（Git 合并同步；无新构建部署）。
 
 ## T0. Authority / Baseline
 
@@ -35,8 +35,8 @@
 |---|---|---|
 | 起点 SHA、远端一致、dirty scope、workflow 触发条件 | V0 | PASS |
 | 脚本两份 SHA256 与现有清单一致 | V0 | PASS |
-| 合并历史、源码树、脚本内容、diff、冲突标记 | V0 | API PASS；脚本 Bash -n / LF / SHA256 PASS；客户端待最终核对 |
-| 两仓四分支远端 SHA、ahead/behind 与未提交删除保全 | V0 | API PASS（413e3b3 / 0-0）；客户端待推送核对 |
+| 合并历史、源码树、脚本内容、diff、冲突标记 | V0 | PASS；脚本 Bash -n / LF / SHA256 PASS；客户端除脚本及回执外与 b7aafb9 相同，API 除脚本及属性外与 4a6abac 相同 |
+| 两仓四分支远端 SHA、ahead/behind 与未提交删除保全 | V0 | PASS；首轮客户端 main/test=98ff421，API main/test=413e3b3，各自远端一致；11 个既有删除保全 |
 | build/test/device/deploy | V1—V5 | NOT_RUN：本次仅 Git 同步；原 T006 构建证据不升级为本次新构建 |
 
 ## T7. Documentation / Security / Release
@@ -48,4 +48,8 @@
 
 ## T8. Handoff
 
-待完成合并、推送和最终状态检查后记录回执；源码和构建/生产状态分开记录。
+客户端脚本及初始回执提交 98ff421a86e9a7886399c19f31b62b6a66bf755b，main 从 7f96e74 快进到该提交；main/test 已原子推送且 live remote 两支同 SHA。API 普通合并及 LF 属性提交后，两支已原子推送至 413e3b309a0f1da41f31838f6b21d0e68fd236fb；两个起点均为最终 main 的祖先。
+
+本批仅 Markdown 补交完成回执，客户端 main/test 继续快进对齐并原子推送；最终 SHA、远端与 dirty state 核验保存在主工作区 .git/codex-merges/T-2026-12-06-001-receipt.json。STATE/WORK-20261206-001-r2 / CE-20261206-T001-01/02；活动任务 0，主工作区均在 test。客户端和两处 main 工作区 clean，API test 仅保留原 11 个删除；WEB 未操作。
+
+无新 build/test/analyze/codegen、生产部署、镜像发布、版本或签名变更；T006 已有构建证据仍对应原构建 SHA，不能称为本次重新构建。ADR/Decision/External Registry 无新增决定或资产。后续新构建/部署按用户新请求执行。

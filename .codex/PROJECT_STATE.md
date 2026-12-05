@@ -1,6 +1,6 @@
 # OpenWorld Project State
 
-2026-12-06 T001 active/T5：用户要求客户端与 API 提交合入 main、同步 test 并推送；脚本按用户布局入库，API 11 个既有删除保留。客户端可快进，API 分叉需普通合并；仅 Git/V0、不构建部署。STATE/WORK-20261206-001-r1 / CE-20261206-T001-01，[任务](../docs/tasks/T-2026-12-06-001-https-main-sync.md)。下方为历史时点。
+2026-12-06 T001 complete/T8：客户端与 API 已合入 main 并同步推送 test；首轮客户端两支同 98ff421，API 两支同 413e3b3，远端一致。客户端直接保存 scripts/openworld-api-https.sh，API 保留 scripts/OpenWorld-HTTPS/；脚本 SHA256 一致，API 产品树与 4a6abac 相同，11 个既有删除保全。仅 Markdown 回执补交并继续对齐两支；无新构建/部署，WEB 未操作，主工作区均保留 test。STATE/WORK-20261206-001-r2 / CE-20261206-T001-01/02，[任务](../docs/tasks/T-2026-12-06-001-https-main-sync.md)。下方为历史时点。
 
 2026-12-06 T006交付：首次免激活码自动绑定已推送三仓test（client af73f91、API4a6abac、WEB59440f0）。Windows run47533918817与API run47533925151最终SUCCESS；Go认证并发回归、WEB构建、CI 14项真实密钥检查及EXE/ZIP/build-info来源/摘要通过。最终AOT已移除激活表单文本；Docker latest摘要00bd1dfc831564e256e6e01f66c0193316b03aba5d314a440007b2108adbceb3与实际镜像检查一致。先升级API再换Windows，生产未部署；main/版本/既有删除保持。STATE/WORK-20261205-006-r2 / CE-20261205-T006-02，complete/T8；仅Markdown回执，不二次构建。[任务/下载/摘要](../docs/tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。
 
