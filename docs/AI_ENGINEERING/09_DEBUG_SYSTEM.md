@@ -1,5 +1,7 @@
 # OpenWorld 调试与验证体系 / Debug System
 
+2026-12-05 T004：HTTPS 配置已推送 test/214e91b，Both/常规编译 run47526048067 全部 SUCCESS。最终 APK/Windows DLL 的新 HTTPS 地址及旧 HTTP 地址缺失、来源和摘要已核验；临时测试签名，生产 HTTPS 与设备仍待验。main/版本保持，回执仅 Markdown，不二次编译。STATE/WORK-20261205-004-r2 / CE-20261205-T004-02。用户部署404发生在正式申请证书前的本机HTTP文件检查；回滚后的nginx -t成功不表示部署成功。独立脚本v4增加有限重试/诊断，真实服务器原因仍待确认。[任务/下载/摘要](../tasks/T-2026-12-05-004-https-client-build.md)。下方为历史时点。
+
 2026-12-05 T001：离线读取用户ZIP，确认checkout6caa1d3及唯一Rust E0433（tray.rs:52），历史调用需crate::privacy_mode本地枚举；当前产品934条非Markdown与959cd1e一致，错误已随回退移除。V0日志来源/函数签名/差异/链接检查通过；test/9c31c03单次Windows/常规编译HTTP204，不监控、新V2unknown，设备用例NOT_RUN。旧失败只覆盖6caa1d3，不代表当前失败或通过。[诊断与边界](../tasks/T-2026-12-05-001-windows-build-log-fix.md)。
 
 2026-12-02 T017验证：main快进到959cd1e并与test原子推送/同步；仅Git和Markdown V0，不运行编译/设备或查询CI。T013已交付，旧run46889421395按要求停止监控、最终unknown；回退带回的active记录已纠正，不能据此恢复监控或重触发。WIN-CM-01—04、WIN-STATUS-01—03仍待验，T011旧成功不能覆盖959cd1e。[任务](../tasks/T-2026-12-02-017-windows-main-merge.md)。

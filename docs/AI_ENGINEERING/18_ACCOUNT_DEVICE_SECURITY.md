@@ -1,5 +1,7 @@
 # 产品账号设备认证与在线限制
 
+2026-12-05 T004：HTTPS 配置已推送 test/214e91b，Both/常规编译 run47526048067 全部 SUCCESS。最终 APK/Windows DLL 的新 HTTPS 地址及旧 HTTP 地址缺失、来源和摘要已核验；临时测试签名，生产 HTTPS 与设备仍待验。main/版本保持，回执仅 Markdown，不二次编译。STATE/WORK-20261205-004-r2 / CE-20261205-T004-02。Windows密钥/租约仅Windows启用；Android匿名heartbeat/sysinfo不占认证账号在线名额，Android账号登录未适配新签名合同。[任务/下载/摘要](../tasks/T-2026-12-05-004-https-client-build.md)。下方为历史时点。
+
 2026-12-05 / T002；实现分别位于 A-Shell-You、A-Shell-You-API、A-Shell-You-API-WEB 的 test 分支。
 
 ## 认证合同

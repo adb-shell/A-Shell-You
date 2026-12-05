@@ -1,5 +1,7 @@
 # OpenWorld Project Memory
 
+2026-12-05 T004：HTTPS 配置已推送 test/214e91b，Both/常规编译 run47526048067 全部 SUCCESS。最终 APK/Windows DLL 的新 HTTPS 地址及旧 HTTP 地址缺失、来源和摘要已核验；临时测试签名，生产 HTTPS 与设备仍待验。main/版本保持，回执仅 Markdown，不二次编译。STATE/WORK-20261205-004-r2 / CE-20261205-T004-02。Android被控不要求账号登录，PC_2用户占位地址保留；独立脚本v4不保证所有宝塔版本已实测。[任务/下载/摘要](../docs/tasks/T-2026-12-05-004-https-client-build.md)。下方为历史时点。
+
 2026-12-05 T003：用户已将 API scheme 改为 HTTPS；本次修正 ANDROID/PC_1 的端口为默认443并消除 PC_2/name 语法错误。PC_2 真实地址仍待配置，既有 Windows 构建不包含本轮工作区地址，需重新编译后才生效；无生产访问或部署。[任务](../docs/tasks/T-2026-12-05-003-https-profile-fix.md)。
 
 2026-12-05 T002：账号设备密钥升级已在三个 test 仓库提交推送；Windows run47521444464、API run47521449916 均 SUCCESS，Docker Hub latest 已发布。用户选择 HTTPS 配置后部署；当前 Windows 内置 HTTP 地址需更新后重编译，TPM 实机仍待验。完整合同见 [18_ACCOUNT_DEVICE_SECURITY](../docs/AI_ENGINEERING/18_ACCOUNT_DEVICE_SECURITY.md) 与 [任务](../docs/tasks/T-2026-12-05-002-account-device-security.md)。

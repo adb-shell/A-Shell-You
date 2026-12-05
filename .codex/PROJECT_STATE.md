@@ -1,5 +1,7 @@
 # OpenWorld Project State
 
+2026-12-05 T004：HTTPS 配置已推送 test/214e91b，Both/常规编译 run47526048067 全部 SUCCESS。最终 APK/Windows DLL 的新 HTTPS 地址及旧 HTTP 地址缺失、来源和摘要已核验；临时测试签名，生产 HTTPS 与设备仍待验。main/版本保持，回执仅 Markdown，不二次编译。STATE/WORK-20261205-004-r2 / CE-20261205-T004-02。complete/T8；main 保持7f96e74。[任务/下载/摘要](../docs/tasks/T-2026-12-05-004-https-client-build.md)。下方为历史时点。
+
 2026-12-05 / STATE-20261205-004-r1：T004 active/T5，起点 test/78b5445 与远端一致，用户授权提交 T003 HTTPS 配置并双端常规编译。ANDROID/PC_1 使用 HTTPS 默认443，PC_2 占位配置保留；集中配置优先于旧磁盘地址。main/7f96e74、版本、API/WEB 和生产保持。WORK-r1 / CE-20261205-T004-01，[任务](../docs/tasks/T-2026-12-05-004-https-client-build.md)。下方为历史时点。
 
 2026-12-05 / STATE-20261205-003-r1：T003 complete/T8，test/78b5445 工作区修复 PC_2/name 语法以及 ANDROID/PC_1 的 HTTPS 默认443地址；保全用户 PC_2 scheme 编辑。Rust 解析、精确差异 V0 通过，未提交/编译/部署；main/版本保持，服务器和 TPM 运行待验。WORK-r1 / CE-20261205-T003-01，[任务](../docs/tasks/T-2026-12-05-003-https-profile-fix.md)。下方为历史交付时点。

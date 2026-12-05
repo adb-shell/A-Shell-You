@@ -1,5 +1,7 @@
 # 集中服务器配置 / Server Profiles
 
+2026-12-05 T004：HTTPS 配置已推送 test/214e91b，Both/常规编译 run47526048067 全部 SUCCESS。最终 APK/Windows DLL 的新 HTTPS 地址及旧 HTTP 地址缺失、来源和摘要已核验；临时测试签名，生产 HTTPS 与设备仍待验。main/版本保持，回执仅 Markdown，不二次编译。STATE/WORK-20261205-004-r2 / CE-20261205-T004-02。Config集中选项优先于旧磁盘配置，Android固定ANDROID、Windows默认PC_1，PC_2保留用户占位配置。[任务/下载/摘要](../tasks/T-2026-12-05-004-https-client-build.md)。下方为历史时点。
+
 2026-12-05 T003：test 工作区 ANDROID/PC_1 的 api_server 已采用 HTTPS 默认443，与宝塔反代入口对应；PC_2/name 多余字符修复，用户对 PC_2 API scheme 的修改保留，真实服务器2仍待配置。ID/中继、公钥、语音与配置切换机制不变。V0 解析通过，未编译/部署，旧构建不含本批地址。[任务](../tasks/T-2026-12-05-003-https-profile-fix.md)。下方按历史时点保留。
 
 2026-11-15 T002：用户明确选择main合并时使用test/609aec9的完整server_profiles.rs；三套四项均已填写，Android与PC1当前相同、PC2独立，服务器可用性未验证。仅本地合并，未推送/构建/部署；见[任务](../tasks/T-2026-11-15-002-accessibility-main-merge.md)。下方旧记录按原时点保留。
