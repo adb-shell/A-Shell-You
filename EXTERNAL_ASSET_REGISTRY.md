@@ -1,5 +1,7 @@
 # OpenWorld External Asset Registry
 
+2026-12-06 T006交付：首次免激活码自动绑定已推送三仓test（client af73f91、API4a6abac、WEB59440f0）。Windows run47533918817与API run47533925151最终SUCCESS；Go认证并发回归、WEB构建、CI 14项真实密钥检查及EXE/ZIP/build-info来源/摘要通过。最终AOT已移除激活表单文本；Docker latest摘要00bd1dfc831564e256e6e01f66c0193316b03aba5d314a440007b2108adbceb3与实际镜像检查一致。先升级API再换Windows，生产未部署；main/版本/既有删除保持。STATE/WORK-20261205-006-r2 / CE-20261205-T006-02，complete/T8；仅Markdown回执，不二次构建。[任务/下载/摘要](docs/tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。
+
 2026-12-06 T006实施：用户选择首次免激活码，账号密码和设备证明通过后在账号锁内自动绑定，已绑定指纹不覆盖；客户端及后台撤下激活码入口。原账户/绑定/密钥/心跳/限额/封禁保持；旧无密钥绑定由首次成功登录补齐，存在密码持有人抢先占空名额的已确认取舍。隔离Go service/cmd/http回归与WEB生产构建PASS，Windows/API正式构建待证；保全API/WEB既有删除，main/版本保持。[任务](docs/tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。
 
 2026-12-05 T005资产差异：无新增第三方包、下载二进制或云凭据。使用Windows内置Microsoft Software Key Storage Provider替代新身份的TPM硬件前提；既有平台KSP兼容保留。软件用户范围密钥与provider/指纹记录归本机用户，私钥不进入产物。CI隔离测试只操作随机.invalid身份；main/API/WEB/生产未改变。详见[认证合同](docs/AI_ENGINEERING/18_ACCOUNT_DEVICE_SECURITY.md)。

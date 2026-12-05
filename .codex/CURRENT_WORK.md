@@ -1,5 +1,7 @@
 # OpenWorld Current Work Registry
 
+2026-12-06 T006交付：首次免激活码自动绑定已推送三仓test（client af73f91、API4a6abac、WEB59440f0）。Windows run47533918817与API run47533925151最终SUCCESS；Go认证并发回归、WEB构建、CI 14项真实密钥检查及EXE/ZIP/build-info来源/摘要通过。最终AOT已移除激活表单文本；Docker latest摘要00bd1dfc831564e256e6e01f66c0193316b03aba5d314a440007b2108adbceb3与实际镜像检查一致。先升级API再换Windows，生产未部署；main/版本/既有删除保持。STATE/WORK-20261205-006-r2 / CE-20261205-T006-02，complete/T8；仅Markdown回执，不二次构建。[任务/下载/摘要](../docs/tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。
+
 2026-12-05 T006 / active T5：用户选择首次免激活码、账号密码通过后自动绑定；保留原设备密钥/心跳/限额，test三仓交付、Windows和API镜像构建。STATE/WORK-r1 / CE-20261205-T006-01，[任务](../docs/tasks/T-2026-12-05-006-password-device-enrollment.md)。
 
 2026-12-05 T005交付：无TPM Windows设备认证已推送test/b1655fb，Windows/常规编译run47529951629最终SUCCESS。CI及本机无TPM Windows Server2022真实DLL各14项密钥检查PASS；4项策略单测、EXE/ZIP/build-info来源/摘要与测试签名记录已核验。旧可用TPM身份与账号/绑定/签名/心跳/限额保持；物理TPM迁移及生产账号端到端仍NOT_RUN。main/版本/API/WEB保持，回执仅Markdown、不二次编译。STATE/WORK-20261205-005-r2 / CE-20261205-T005-02。complete/T8，活动任务0；[任务/下载/摘要](../docs/tasks/T-2026-12-05-005-windows-key-compatibility.md)。下方为历史时点。
@@ -15,15 +17,15 @@
 2026-12-05 T002 / CE-20261205-T002-02：complete/T8（源码、test 推送与 V2 构建发布）。client/f4ae8cd、API/61de7c3、WEB/ec3fa52 已推送；Windows run47521444464 与 API run47521449916 SUCCESS，EXE/ZIP/build-info 与 Docker Hub latest 摘要已核验，登录页无 Logo 检查通过。按用户要求等待 HTTPS 就绪后部署；当前 Windows 仍含 HTTP 配置，须更新地址重编译，TPM 实机验收 NOT_RUN。保全 API/WEB 既有删除，main/版本不变；本批仅 Markdown 回执，不二次编译。STATE/WORK-20261205-002-r2，[当前任务](../docs/tasks/T-2026-12-05-002-account-device-security.md)。
 
 Schema Version：`1.0`
-Registry Revision：`WORK-20261205-006-r1`
-Last Updated：2026-12-05
-Active Task Count：1
+Registry Revision：`WORK-20261205-006-r2`
+Last Updated：2026-12-06
+Active Task Count：0
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-T-2026-12-05-006 / Codex / active T5：API自动设备登记、Windows账号密码UI、WEB移除旧激活入口与必要回归；三仓test提交、Windows/API镜像构建。API/WEB既有删除保全，不操作main/版本/生产。
+无。最近关闭T-2026-12-05-006 / complete T8：client af73f91、API4a6abac、WEB59440f0已推送test；Windows47533918817和API47533925151 SUCCESS，Docker latest摘要00bd1dfc…已核验。首次免激活码自动绑定，原密钥/配额/心跳保持；回执仅Markdown，未部署生产，既有删除保全。
 
 ## 2. Concurrent Session Rules
 
