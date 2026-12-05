@@ -1,5 +1,7 @@
 # 产品账号设备认证与在线限制
 
+2026-12-05 T005交付：无TPM Windows设备认证已推送test/b1655fb，Windows/常规编译run47529951629最终SUCCESS。CI及本机无TPM Windows Server2022真实DLL各14项密钥检查PASS；4项策略单测、EXE/ZIP/build-info来源/摘要与测试签名记录已核验。旧可用TPM身份与账号/绑定/签名/心跳/限额保持；物理TPM迁移及生产账号端到端仍NOT_RUN。main/版本/API/WEB保持，回执仅Markdown、不二次编译。STATE/WORK-20261205-005-r2 / CE-20261205-T005-02。新设备无TPM实测通过；[任务/下载/摘要](../tasks/T-2026-12-05-005-windows-key-compatibility.md)。下方为历史时点。
+
 2026-12-05 T005当前源码：Windows新身份不依赖TPM，使用软件KSP；旧TPM身份保留。签名协议/激活/心跳/数据库不变；本轮Windows构建与隔离真实DLL验证待回执，见[T005](../tasks/T-2026-12-05-005-windows-key-compatibility.md)。下面旧构建结论不覆盖本次修改。
 
 2026-12-05 T004：HTTPS 配置已推送 test/214e91b，Both/常规编译 run47526048067 全部 SUCCESS。最终 APK/Windows DLL 的新 HTTPS 地址及旧 HTTP 地址缺失、来源和摘要已核验；临时测试签名，生产 HTTPS 与设备仍待验。main/版本保持，回执仅 Markdown，不二次编译。STATE/WORK-20261205-004-r2 / CE-20261205-T004-02。Windows密钥/租约仅Windows启用；Android匿名heartbeat/sysinfo不占认证账号在线名额，Android账号登录未适配新签名合同。[任务/下载/摘要](../tasks/T-2026-12-05-004-https-client-build.md)。下方为历史时点。

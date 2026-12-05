@@ -1,6 +1,6 @@
 # T-2026-12-05-005：Windows 无 TPM 设备认证兼容
 
-依据 [TASK_TEMPLATE](../../TASK_TEMPLATE.md)，2026-12-05 Asia/Tokyo，active/T5。用户为Requester；Codex按openworld-master协调Rust/Flutter实现、Security与Release自审，无子agent。风险medium；要求V2 Windows构建与隔离CNG实际签名验证。
+依据 [TASK_TEMPLATE](../../TASK_TEMPLATE.md)，2026-12-05 Asia/Tokyo，complete/T8（源码、test Git交付、Windows V2构建与隔离实机密钥验证）。用户为Requester；Codex按openworld-master协调Rust/Flutter实现、Security与Release自审，无子agent。风险medium；真实TPM迁移及生产账号端到端仍NOT_RUN。
 
 ## T0/T1 授权、基线与要求
 
@@ -36,4 +36,18 @@ AUTH-DEVICE-07：新软件身份持久性、私钥禁止导出、真实RSA签名
 
 Security自审：原账户租约/激活与signed_request未改；CNG句柄由Drop释放，密钥从不覆写，pin错误路径不创建新身份，持久化失败不返回身份。测试只删除随机保留.invalid命名空间的合成密钥，不访问生产API/账户。新软件身份缺少硬件隔离，完整系统复制风险明确记录。真实旧TPM硬件迁移与API登录端到端NOT_RUN。
 
-实施中；后续同步认证/Windows/安全/构建文档、ADR/决定、矩阵与全局记忆；构建结果仅Markdown补交，不重复编译。
+产品提交b1655fbe9ec6ef1cb1ecdeb70aeccc97bc7834a6已推送test；2026-12-05 23:20:18 Asia/Tokyo单次Windows/常规编译HTTP204，[run47529951629 / #36 attempt1](https://github.com/adb-shell/A-Shell-You/actions/runs/47529951629)最终SUCCESS，Windows job145704678892 SUCCESS。Android两任务均SKIPPED；main/7f96e74、版本/API/WEB保持。构建、产品验证、打包和后置缓存全部通过；本回执只改Markdown，不二次编译。STATE/WORK-20261205-005-r2 / CE-20261205-T005-02，活动任务关闭。
+
+AUTH-DEVICE-07/08/09：4项Rust策略单测PASS；CI真实DLL的14项回归PASS，platform provider返回0x80090030仍成功生成软件身份。最终ZIP已下载核对GitHub SHA256和来源test/b1655fb；签名后的openworld.dll在本地Windows Server 2022 Standard 10.0.20348、TpmPresent/TpmReady/TpmEnabled均false环境再次执行同样14项回归PASS。包括4进程首次创建一致、进程重启复用、origin隔离、正常私钥导出拒绝、真实RSA签名与消息篡改拒绝、HTTP和无效证明拒绝、损坏pin/指纹变化/固定provider拒绝、pin提交前中断恢复、已固定密钥丢失不重建。仅合成随机.invalid身份，无生产API访问；不等同实际账号端到端、物理TPM迁移、整机重启或全Windows版本测试。
+
+build-info/commit/run、Rust1.75.0/Flutter3.24.5、SHA256SUMS及4个Valid测试签名记录均核验。CI测试的未签名DLL摘要e2ac6e46d38ecfff1b63e18693e2a8930d98a661995a708c86d44143cd09d5ea；本地复测对象是已签名DLL，摘要33dc85ef90959a1721aee4b7886e313b24dae95b18f6cb520113db020a88d773，与signatures.json一致。新软件provider字符串和HTTPS API存在，旧HTTP:10054字符串缺失。CI临时自签名只用于测试，未安装该信任根到本机。
+
+| 产物 | GitHub artifact / SHA256 |
+|---|---|
+| [Windows EXE](https://github.com/adb-shell/A-Shell-You/actions/runs/47529951629/artifacts/15937178472) | 15937178472 / 5a23022ed0477618bbcdc9c6fdf34c9ee57b4af90ae33ffac379ac0fc1841057 |
+| [Windows ZIP](https://github.com/adb-shell/A-Shell-You/actions/runs/47529951629/artifacts/15938116158) | 15938116158 / bbbb20cbfa0c765a4f1b267f2f496fd67581f3e38daac4de28615a2fde83b5ac |
+| [Build info](https://github.com/adb-shell/A-Shell-You/actions/runs/47529951629/artifacts/15937807148) | 15937807148 / 00a805ad8cac1dfbef6a1846f99a342055f7e1042bfdff19268aef98a7f6c584 |
+
+EXE已保存C:\Users\Administrator\Downloads\OpenWorld-Windows-NoTPM\b1655fb\openworld.exe。其他校验材料在本机Temp/openworld-key-compat-20261205；正式可追溯证据以GitHub build-info与上述摘要为准。产物保留至2026-12-19 UTC对应到期时间，需及时保存。
+
+使用：退出旧Windows客户端后运行新EXE；现有可用TPM身份保持，无需批量解绑。无TPM的新身份显示指纹后仍按原管理员激活流程使用；已绑定账户/设备记录不清空。软件密钥存储归Windows用户，用户/系统重装和不可恢复的旧密钥需要管理员处理，不能只复制EXE或改UUID接管绑定。API/WEB无需因T005更新，保留现有镜像和数据。

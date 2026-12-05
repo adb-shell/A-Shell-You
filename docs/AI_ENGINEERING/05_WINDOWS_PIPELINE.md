@@ -1,5 +1,7 @@
 # OpenWorld Windows 完整链路 / Windows Pipeline
 
+2026-12-05 T005交付：无TPM Windows设备认证已推送test/b1655fb，Windows/常规编译run47529951629最终SUCCESS。CI及本机无TPM Windows Server2022真实DLL各14项密钥检查PASS；4项策略单测、EXE/ZIP/build-info来源/摘要与测试签名记录已核验。旧可用TPM身份与账号/绑定/签名/心跳/限额保持；物理TPM迁移及生产账号端到端仍NOT_RUN。main/版本/API/WEB保持，回执仅Markdown、不二次编译。STATE/WORK-20261205-005-r2 / CE-20261205-T005-02。测试签名包；[任务/下载/摘要](../tasks/T-2026-12-05-005-windows-key-compatibility.md)。下方为历史时点。
+
 2026-12-05 T005：Windows设备认证新身份采用用户软件KSP RSA2048（Export Policy=0），不要求TPM；旧TPM密钥保持，provider/指纹固定后不自动换钥。保留原C ABI、HTTPS签名/租约和API合同，无FRB重生成或依赖升级。本轮Windows构建待回执，详见[认证合同](18_ACCOUNT_DEVICE_SECURITY.md)与[T005](../tasks/T-2026-12-05-005-windows-key-compatibility.md)。
 
 2026-12-05 T001诊断：用户日志证实已撤回的6caa1d3在tray.rs:52因E0433失败，turn_off_privacy所需是crate::privacy_mode::PrivacyModeState，误用了不存在的message_proto根枚举。当前959cd1e基线已没有该tray函数，无新产品修改；诊断提交test/9c31c03后单次Windows/常规编译HTTP204，不监控、最终unknown。旧错误不归因于当前基线，不恢复已撤回功能。[任务与证据](../tasks/T-2026-12-05-001-windows-build-log-fix.md)。

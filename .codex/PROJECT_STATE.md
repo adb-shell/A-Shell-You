@@ -1,5 +1,7 @@
 # OpenWorld Project State
 
+2026-12-05 T005交付：无TPM Windows设备认证已推送test/b1655fb，Windows/常规编译run47529951629最终SUCCESS。CI及本机无TPM Windows Server2022真实DLL各14项密钥检查PASS；4项策略单测、EXE/ZIP/build-info来源/摘要与测试签名记录已核验。旧可用TPM身份与账号/绑定/签名/心跳/限额保持；物理TPM迁移及生产账号端到端仍NOT_RUN。main/版本/API/WEB保持，回执仅Markdown、不二次编译。STATE/WORK-20261205-005-r2 / CE-20261205-T005-02。complete/T8，STATE-r2；[任务/下载/摘要](../docs/tasks/T-2026-12-05-005-windows-key-compatibility.md)。下方为历史时点。
+
 2026-12-05 / STATE-20261205-005-r1：T005 active/T5，test/64c8658 clean，用户确认无TPM服务器需运行客户端并授权兼容方案及Windows编译。新设备改Windows软件KSP，旧TPM身份保留、签名/激活/心跳/限额保持；尚未实施完成。main/7f96e74/版本/API/WEB保持，WORK-r1 / CE-20261205-T005-01，[任务](../docs/tasks/T-2026-12-05-005-windows-key-compatibility.md)。
 
 2026-12-05 T004：HTTPS 配置已推送 test/214e91b，Both/常规编译 run47526048067 全部 SUCCESS。最终 APK/Windows DLL 的新 HTTPS 地址及旧 HTTP 地址缺失、来源和摘要已核验；临时测试签名，生产 HTTPS 与设备仍待验。main/版本保持，回执仅 Markdown，不二次编译。STATE/WORK-20261205-004-r2 / CE-20261205-T004-02。complete/T8；main 保持7f96e74。[任务/下载/摘要](../docs/tasks/T-2026-12-05-004-https-client-build.md)。下方为历史时点。

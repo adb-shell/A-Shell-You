@@ -1,5 +1,7 @@
 # OpenWorld Change Event Log
 
+2026-12-05 T005交付：无TPM Windows设备认证已推送test/b1655fb，Windows/常规编译run47529951629最终SUCCESS。CI及本机无TPM Windows Server2022真实DLL各14项密钥检查PASS；4项策略单测、EXE/ZIP/build-info来源/摘要与测试签名记录已核验。旧可用TPM身份与账号/绑定/签名/心跳/限额保持；物理TPM迁移及生产账号端到端仍NOT_RUN。main/版本/API/WEB保持，回执仅Markdown、不二次编译。STATE/WORK-20261205-005-r2 / CE-20261205-T005-02。CE-20261205-T005-02；D-040/ADR-0032兼容决定已落地；[任务/下载/摘要](../docs/tasks/T-2026-12-05-005-windows-key-compatibility.md)。下方为历史时点。
+
 2026-12-05 / CE-20261205-T005-01：登记用户明确要求的无TPM Windows设备认证兼容，test Git交付与Windows构建；起点64c8658 clean，无并行任务。STATE/WORK-r1，T5；ADR-0032/D-040待同步兼容决定。[任务](../docs/tasks/T-2026-12-05-005-windows-key-compatibility.md)。
 
 2026-12-05 T004：HTTPS 配置已推送 test/214e91b，Both/常规编译 run47526048067 全部 SUCCESS。最终 APK/Windows DLL 的新 HTTPS 地址及旧 HTTP 地址缺失、来源和摘要已核验；临时测试签名，生产 HTTPS 与设备仍待验。main/版本保持，回执仅 Markdown，不二次编译。STATE/WORK-20261205-004-r2 / CE-20261205-T004-02。CE-20261205-T004-02：本批同步任务、配置/认证、Build/Debug/Actions、矩阵与全局记忆；N/A — no decision delta。[任务/下载/摘要](../docs/tasks/T-2026-12-05-004-https-client-build.md)。下方为历史时点。
