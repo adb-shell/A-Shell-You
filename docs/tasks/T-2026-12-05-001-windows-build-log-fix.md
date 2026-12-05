@@ -1,6 +1,6 @@
 # T-2026-12-05-001：Windows旧编译失败定位与当前基线单端编译
 
-依据[TASK_TEMPLATE](../../TASK_TEMPLATE.md)；2026-12-05 Asia/Tokyo；implementing / T5（诊断已完成，待提交与单次Windows编排）。
+依据[TASK_TEMPLATE](../../TASK_TEMPLATE.md)；2026-12-05 Asia/Tokyo；complete / T8（诊断、Git与单次Windows编排受理；构建最终unknown）。
 
 ## T0. Authority / Baseline
 
@@ -25,7 +25,8 @@ ZIP中`2_Windows EXE.txt`第117—118行明确checkout源码为`6caa1d37b2b70818
 - 用户ZIP长度113270字节，SHA256 `715f8cfea17ac1d0c836be723da962043af3bdadae86b206d88f07190b38fbf0`；仅读取Windows日志，不提交原始日志或附件。
 - V0 PASS：源码SHA与T015本地脱敏编排回执一致；日志恰有1个Rust error[E...]；核对历史tray调用、当前privacy_mode枚举与函数签名、proto嵌套枚举，确认类型归属。
 - V0 PASS：当前错误路径/已回退tray函数均不存在；HEAD与959cd1e共934条非Markdown条目完全一致。本地/远端main、test均7f96e74，现有备份分支保全27486d1；未修改备份或当前产品。
-- 待执行：本批Markdown diff/范围/新增链接检查、提交推送test与一次Windows dispatch。工作流仅workflow_dispatch，Windows输入排除两个Android job；Rust1.75.0、Flutter3.24.5、windows-2022环境，现有脚本未变。
+- V0 PASS：首批4份Markdown精确暂存、diff检查和4处新增本地链接通过，提交`9c31c039e296fd144eb0ff7d4683a7c809d471bf`“记录Windows旧构建失败原因与当前回退基线验证”并推送test；触发前工作区clean、本地/远端test同SHA，main仍7f96e74。工作流仅workflow_dispatch，Windows输入排除两个Android job；Rust1.75.0、Flutter3.24.5、windows-2022环境，现有脚本未变。
+- 2026-12-05 21:10:15 Asia/Tokyo（12:10:15 UTC）单次dispatch workflow394791509，ref=test、Platform=Windows、BuildMode=常规编译，HTTP204受理。来源为9c31c03；调用前验证workflow active/path与远端ref；脱敏回执`.git/codex-builds/T-2026-12-05-001-dispatch.json`。未查新run/jobs/logs/artifacts，无已核实run ID或产物；仅补交本批Markdown回执，不二次编排。
 - 不运行本地Cargo/Flutter/Gradle/build/test/analyze/codegen或设备；新CI结果unknown，不能用V0或HTTP204声称编译通过。WIN-CM-01—04、WIN-STATUS-01—03仍NOT_RUN。旧T013 run46889421395继续unknown，不补查。
 
 ### 编译验证需求
@@ -34,4 +35,6 @@ ZIP中`2_Windows EXE.txt`第117—118行明确checkout源码为`6caa1d37b2b70818
 
 ## T7/T8. Documentation / Handoff
 
-待Git与编排回执后关闭。同步CURRENT_WORK、PROJECT_STATE、CHANGE_EVENT_LOG、CHANGELOG_AI、TASK_HISTORY、PROJECT_MEMORY，以及Windows/Build/Debug/Actions和TEST_MATRIX的证据边界。DECISION_LOG / ADR / BASELINE / External Registry / Security / Roadmap / 入口与Skill均reviewed-no-change；N/A — no decision delta。无需新架构或产品基线，不制造源码修复提交。
+诊断与Windows单次编排请求已完成；T8不代表新构建通过。同步CURRENT_WORK、PROJECT_STATE、CHANGE_EVENT_LOG、CHANGELOG_AI、TASK_HISTORY、PROJECT_MEMORY，以及Windows/Build/Debug/Actions和TEST_MATRIX的证据边界；STATE/WORK-20261205-001-r2 / CE-20261205-T001-01/02。当前产品仍等于959cd1e，提交仅为诊断/回执。DECISION_LOG / ADR / BASELINE / External Registry / Security / Roadmap / 入口与Skill均reviewed-no-change；N/A — no decision delta。无需新架构或产品基线，不制造源码修复提交。
+
+主工作区留test，main与版本保持。旧6caa1d3的Windows失败由用户附件证实；旧T013与新Windows编排结果仍unknown，不能混用。若后续要求恢复旧托盘/权限/自启动功能，应另行按当前基线设计和验证，不直接恢复旧错误提交。

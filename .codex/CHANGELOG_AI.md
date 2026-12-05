@@ -1,5 +1,7 @@
 # OpenWorld AI Changelog
 
+2026-12-05 / T-2026-12-05-001：用户ZIP定位旧6caa1d3的Windows E0433，tray.rs:52误用message_proto路径，调用需要crate::privacy_mode本地枚举。当前959cd1e产品已随回退移除此代码，无新产品修改；诊断提交推送test/9c31c03。21:10:15 Asia/Tokyo单次Windows/常规编译HTTP204，不监控、最终unknown；回执纯Markdown补交，不二次编排，main/版本保持，设备待验。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-05-001-windows-build-log-fix.md)。
+
 2026-12-02 / T-2026-12-02-017：回退后的959cd1e已快进合入main并原子推送，首次两支同SHA/0-0；纯Markdown回执补交并继续同步，主工作区最新test等待。产品基线保持，T013旧active已改为历史complete，不监控、构建最终unknown；不恢复T014/T015功能，不编译/设备/改版本。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-02-017-windows-main-merge.md)。
 
 2026-12-02 / T-2026-12-02-012：Windows控PC时隐藏右上角Android状态组，控Android保留原显示选项，QualityMonitor/验证码leadingStatus不受影响；平台信息沿原监听刷新，其他平台/入口默认行为保持。2Dart+9Markdown源码/V0，未提交留test/5c4da48、index空，main/版本保持；未编译/设备/监控，WIN-STATUS-01—03待验。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-02-012-pc-peer-status.md)。

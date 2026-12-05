@@ -1,5 +1,7 @@
 # OpenWorld Windows 完整链路 / Windows Pipeline
 
+2026-12-05 T001诊断：用户日志证实已撤回的6caa1d3在tray.rs:52因E0433失败，turn_off_privacy所需是crate::privacy_mode::PrivacyModeState，误用了不存在的message_proto根枚举。当前959cd1e基线已没有该tray函数，无新产品修改；诊断提交test/9c31c03后单次Windows/常规编译HTTP204，不监控、最终unknown。旧错误不归因于当前基线，不恢复已撤回功能。[任务与证据](../tasks/T-2026-12-05-001-windows-build-log-fix.md)。
+
 2026-12-02 T017：959cd1e回退基线已快进合入main并推送，两支同步；主工作区最新test等待修改。当前Windows包含T010的被控CM默认隐藏与T012的非Android状态组过滤；T014/T015的默认完整权限、托盘驻留/退出与自启动修改已由T016撤回，不在当前源码。T013旧双端run46889421395最终unknown、不监控，WIN-CM-01—04与WIN-STATUS-01—03待验；本次仅Git/纯Markdown回执，无编译/设备变化。[合并任务](../tasks/T-2026-12-02-017-windows-main-merge.md)。
 
 2026-12-02 T012当前工作区：Windows控制端普通远控页在被控端非Android时隐藏右上角共享/无视/黑屏/穿透/加密等Android状态，Android会话继续遵守原显示选项。只改RemotePage展示参数及共享状态widget，画质信息/验证码面板独立保留；前次Windows被控CM隐藏行为不变。源码/V0、未提交编译，T011旧产物不含本次修改，WIN-STATUS-01—03待验。[任务](../tasks/T-2026-12-02-012-pc-peer-status.md)。

@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-05 / T-2026-12-05-001 / complete T8（诊断、Git与单次编排）：用户要求检查附件Windows失败、修复提交并Windows单编译。ZIP checkout为已回退6caa1d3，唯一Rust E0433来自tray.rs:52错误PrivacyModeState类型路径；当前main/test起点7f96e74产品完全等于959cd1e，错误代码已撤回，故保留基线并仅提交诊断记录。4Markdown检查后推送test/9c31c03，21:10:15 Asia/Tokyo单次Windows/常规编译HTTP204；不监控、最终unknown、无本次run ID/产物结论。回执仅Markdown补交，无二次编排，main/版本/设备保持。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-05-001-windows-build-log-fix.md)。
+
 2026-12-02 / T-2026-12-02-017：用户要求回退后的test合main并同步test后等待。main从de1fff5快进至959cd1e，首次原子push两支同SHA/0-0；回执纯Markdown补交并继续两支对齐，主工作区最新test。产品与959cd1e一致，不恢复T014/T015源码；T013实际已完成、不监控/最终unknown，旧active记录已纠正。无新编译/监控/设备/版本变化；STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-02-017-windows-main-merge.md)。
 
 2026-12-02 / T-2026-12-02-016（历史恢复摘要）：按用户明确指令，本地/远端test由27486d1精确回退至959cd1e，使用带旧SHA的force-with-lease与clean工作区reset；main当时保持de1fff5，最终test0/0/clean。备份codex/backup-before-959cd1e-20261202-231053保全27486d1；执行回执在主工作区.git/codex-rollbacks，未触发/监控或取消编译。本摘要在T017补记，不重复回退。

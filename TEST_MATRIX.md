@@ -1,5 +1,7 @@
 # OpenWorld Commercial Test Matrix
 
+2026-12-05 T001：用户ZIP证实旧6caa1d3的Windows Rust编译E0433失败；当前959cd1e产品已移除错误代码，934条非Markdown一致性与类型/日志来源V0通过。test/9c31c03单次Windows/常规编译HTTP204，不监控、新V2unknown；WIN-CM-01—04和WIN-STATUS-01—03仍NOT_RUN，不能用旧失败、V0或受理状态代替新构建/设备结论。[任务](docs/tasks/T-2026-12-05-001-windows-build-log-fix.md)。
+
 2026-12-02 T017：959cd1e回退基线快进合main并同步test，本轮仅Git/Markdown V0，无新编译或设备验证。WIN-CM-01—04、WIN-STATUS-01—03仍NOT_RUN；T013旧run46889421395最终unknown、不监控，T015已回退源码构建不计当前通过证据。权限/托盘/自启动修改不在当前源码。[任务](docs/tasks/T-2026-12-02-017-windows-main-merge.md)。
 
 ## 2026-12-02 Windows控PC的Android状态组 / T012

@@ -1,5 +1,9 @@
 # OpenWorld Change Event Log
 
+## CE-20261205-T001-02：诊断提交与Windows单次编排回执
+
+2026-12-05：首批4份Markdown经精确暂存/diff/4处新增本地链接检查后提交推送test/9c31c039e296fd144eb0ff7d4683a7c809d471bf；触发前clean、live ref同源、workflow394791509 active/path核验。21:10:15 Asia/Tokyo单次Windows/常规编译HTTP204，未查询run/jobs/logs/artifacts，最终unknown；无需恢复已回退的错误tray代码。本批仅Markdown同步任务、`.codex/PROJECT_STATE.md`、`CURRENT_WORK.md`、`CHANGELOG_AI.md`、`TASK_HISTORY.md`、`PROJECT_MEMORY.md`、本日志及`docs/AI_ENGINEERING/05_WINDOWS_PIPELINE.md`、`08_BUILD_SYSTEM.md`、`09_DEBUG_SYSTEM.md`、`docs/BUILD_CLIENTS_ACTIONS.md`、`TEST_MATRIX.md`；STATE/WORK-r2，T8。补交回执不二次编排，main/版本/产品/工作流保持，设备NOT_RUN；N/A — no decision delta。[任务](../docs/tasks/T-2026-12-05-001-windows-build-log-fix.md)。
+
 ## CE-20261205-T001-01：Windows旧日志诊断与单端编译授权
 
 2026-12-05：用户提供ZIP并明确排查修复、提交及Windows单编译。只读日志核对6caa1d3的唯一Rust E0433，旧tray.rs:52误用message_proto根路径，本地privacy_mode枚举才是调用参数类型；当前test/main同7f96e74且产品与959cd1e一致，故不恢复已回退旧功能。登记`docs/tasks/T-2026-12-05-001-windows-build-log-fix.md`、`.codex/CURRENT_WORK.md`、`.codex/PROJECT_STATE.md`及本日志，STATE/WORK-r1；C3仅提交推送test、单次Windows/常规编译与Markdown回执，不监控/设备/发布，不改main/版本。N/A — no decision delta。

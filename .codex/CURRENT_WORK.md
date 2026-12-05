@@ -1,15 +1,15 @@
 # OpenWorld Current Work Registry
 
 Schema Version：`1.0`
-Registry Revision：`WORK-20261205-001-r1`
+Registry Revision：`WORK-20261205-001-r2`
 Last Updated：2026-12-05
-Active Task Count：1
+Active Task Count：0
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-T-2026-12-05-001 / active / T5：用户ZIP证实回退前6caa1d3的Windows因tray.rs错误PrivacyModeState类型路径失败；当前test/7f96e74产品等于959cd1e，错误代码已随回退移除，无需恢复旧功能。提交诊断记录后单次Windows/常规编译，沿用不监控；main/版本保持。STATE/WORK-r1 / CE-20261205-T001-01，[任务](../docs/tasks/T-2026-12-05-001-windows-build-log-fix.md)。
+None。T-2026-12-05-001已定位旧6caa1d3的Windows错误，当前959cd1e产品已随回退移除该代码。诊断记录推送test/9c31c03，21:10:15 Asia/Tokyo单次Windows/常规编译HTTP204；不监控、最终unknown。回执纯Markdown补交，不二次编排，主工作区test，main/版本保持；STATE/WORK-r2 / CE-20261205-T001-01/02，[任务](../docs/tasks/T-2026-12-05-001-windows-build-log-fix.md)。
 
 ## 2. Concurrent Session Rules
 
@@ -24,6 +24,8 @@ T-2026-12-05-001 / active / T5：用户ZIP证实回退前6caa1d3的Windows因tra
 `active / awaiting-confirmation / blocked / paused / handoff / stale-review-required / conflict / complete / cancelled / none`
 
 ## 4. Last Closed Task
+
+2026-12-05 / T-2026-12-05-001 / complete T8：用户ZIP旧6caa1d3在tray.rs:52因错误PrivacyModeState类型路径失败；当前产品等于959cd1e，无该错误函数，无新产品修改。4份诊断Markdown推送test/9c31c03，21:10:15 Asia/Tokyo单次Windows/常规编译HTTP204、不监控、最终unknown。纯Markdown回执补交，不二次编排，main/版本保持，设备待验。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-05-001-windows-build-log-fix.md)。
 
 2026-12-02 / T-2026-12-02-017 / complete T8：main从de1fff5快进纳入test/959cd1e三笔提交并原子push，两支首次同959cd1e/0-0；回执纯Markdown补交并保持两支同源，主工作区最新test等待。产品与959cd1e一致，不含已回退的权限/托盘/自启动修改；不编译/监控，旧run46889421395最终unknown。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-02-017-windows-main-merge.md)。
 
