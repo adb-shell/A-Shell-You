@@ -1,5 +1,9 @@
 # OpenWorld Project State
 
+2026-12-05 / STATE-20261205-004-r1：T004 active/T5，起点 test/78b5445 与远端一致，用户授权提交 T003 HTTPS 配置并双端常规编译。ANDROID/PC_1 使用 HTTPS 默认443，PC_2 占位配置保留；集中配置优先于旧磁盘地址。main/7f96e74、版本、API/WEB 和生产保持。WORK-r1 / CE-20261205-T004-01，[任务](../docs/tasks/T-2026-12-05-004-https-client-build.md)。下方为历史时点。
+
+2026-12-05 / STATE-20261205-003-r1：T003 complete/T8，test/78b5445 工作区修复 PC_2/name 语法以及 ANDROID/PC_1 的 HTTPS 默认443地址；保全用户 PC_2 scheme 编辑。Rust 解析、精确差异 V0 通过，未提交/编译/部署；main/版本保持，服务器和 TPM 运行待验。WORK-r1 / CE-20261205-T003-01，[任务](../docs/tasks/T-2026-12-05-003-https-profile-fix.md)。下方为历史交付时点。
+
 2026-12-05 T002 / CE-20261205-T002-02：complete/T8（源码、test 推送与 V2 构建发布）。client/f4ae8cd、API/61de7c3、WEB/ec3fa52 已推送；Windows run47521444464 与 API run47521449916 SUCCESS，EXE/ZIP/build-info 与 Docker Hub latest 摘要已核验，登录页无 Logo 检查通过。按用户要求等待 HTTPS 就绪后部署；当前 Windows 仍含 HTTP 配置，须更新地址重编译，TPM 实机验收 NOT_RUN。保全 API/WEB 既有删除，main/版本不变；本批仅 Markdown 回执，不二次编译。STATE/WORK-20261205-002-r2，[当前任务](../docs/tasks/T-2026-12-05-002-account-device-security.md)。
 
 2026-12-05 / STATE-20261205-001-r2：T001 complete/T8（诊断、Git与编排受理）。ZIP证实旧6caa1d3在tray.rs:52因错误PrivacyModeState路径失败；当前产品与959cd1e一致且错误已随回退移除，无新产品修改。4份诊断Markdown已提交推送test/9c31c03，21:10:15 Asia/Tokyo单次Windows/常规编译HTTP204；沿用不监控，最终unknown，设备待验。本批纯Markdown回执补交，不二次编排，main/7f96e74和版本保持。WORK-r2 / CE-20261205-T001-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-05-001-windows-build-log-fix.md)。

@@ -32,7 +32,7 @@ pub const ANDROID: ServerProfile = ServerProfile {
     name: "Android",
     id_server: "216.236.63.58:10056",
     relay_server: "216.236.63.58:10057",
-    api_server: "http://216.236.63.58:10054",
+    api_server: "https://216.236.63.58",
     voice_token_url: "http://216.236.63.58:10053",
 };
 
@@ -42,7 +42,7 @@ pub const PC_1: ServerProfile = ServerProfile {
     name: "服务器 1",
     id_server: "216.236.63.58:10056",
     relay_server: "216.236.63.58:10057",
-    api_server: "http://216.236.63.58:10054",
+    api_server: "https://216.236.63.58",
     voice_token_url: "http://216.236.63.58:10053",
 };
 
@@ -52,7 +52,7 @@ pub const PC_2: ServerProfile = ServerProfile {
     name: "服务器 2",
     id_server: "8.8.8.8:10056",
     relay_server: "8.8.8.8:10057",
-    api_server: "http://8.8.8.8:10054",
+    api_server: "https://8.8.8.8",
     voice_token_url: "http://8.8.8.8:10053",
 };
 

@@ -1,5 +1,7 @@
 # 集中服务器配置 / Server Profiles
 
+2026-12-05 T003：test 工作区 ANDROID/PC_1 的 api_server 已采用 HTTPS 默认443，与宝塔反代入口对应；PC_2/name 多余字符修复，用户对 PC_2 API scheme 的修改保留，真实服务器2仍待配置。ID/中继、公钥、语音与配置切换机制不变。V0 解析通过，未编译/部署，旧构建不含本批地址。[任务](../tasks/T-2026-12-05-003-https-profile-fix.md)。下方按历史时点保留。
+
 2026-11-15 T002：用户明确选择main合并时使用test/609aec9的完整server_profiles.rs；三套四项均已填写，Android与PC1当前相同、PC2独立，服务器可用性未验证。仅本地合并，未推送/构建/部署；见[任务](../tasks/T-2026-11-15-002-accessibility-main-merge.md)。下方旧记录按原时点保留。
 
 2026-11-12 T002：本轮合并输入main/5d2d2e9与test/a8abdd4；三套四项地址均已填写，Android与PC1目前不同，完整保留用户在d3b3f54/a8abdd4的配置修改。主分支版本2.0.26 / 2.0.26+59；只合并推送，不编译或监控。见[合并任务](../tasks/T-2026-11-12-002-unified-config-main-merge.md)。以下旧回执保留原观察时点。

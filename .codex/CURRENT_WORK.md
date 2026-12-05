@@ -1,17 +1,21 @@
 # OpenWorld Current Work Registry
 
+2026-12-05 T004 / active T5：用户明确授权提交 HTTPS 配置到 test 并重新编译 Windows、Android；起点 test/78b5445，T003 工作区纳入，main/版本保持。执行 Both/常规编译并核验源码与产物，生产/设备不操作。STATE/WORK-20261205-004-r1 / CE-20261205-T004-01，[任务](../docs/tasks/T-2026-12-05-004-https-client-build.md)。下方为历史时点。
+
+2026-12-05 T003 / complete T8：按用户要求修复 server_profiles.rs 的 PC_2/name 多余字符及 ANDROID/PC_1 HTTPS 端口；Rust 静态解析/精确源码差异通过。保留 PC_2 用户编辑，源码留 test 工作区，未提交/编译/部署。STATE/WORK-20261205-003-r1 / CE-20261205-T003-01，[任务](../docs/tasks/T-2026-12-05-003-https-profile-fix.md)。下方为历史交付时点。
+
 2026-12-05 T002 / CE-20261205-T002-02：complete/T8（源码、test 推送与 V2 构建发布）。client/f4ae8cd、API/61de7c3、WEB/ec3fa52 已推送；Windows run47521444464 与 API run47521449916 SUCCESS，EXE/ZIP/build-info 与 Docker Hub latest 摘要已核验，登录页无 Logo 检查通过。按用户要求等待 HTTPS 就绪后部署；当前 Windows 仍含 HTTP 配置，须更新地址重编译，TPM 实机验收 NOT_RUN。保全 API/WEB 既有删除，main/版本不变；本批仅 Markdown 回执，不二次编译。STATE/WORK-20261205-002-r2，[当前任务](../docs/tasks/T-2026-12-05-002-account-device-security.md)。
 
 Schema Version：`1.0`
-Registry Revision：`WORK-20261205-002-r2`
+Registry Revision：`WORK-20261205-004-r1`
 Last Updated：2026-12-05
-Active Task Count：0
+Active Task Count：1
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-无。T002 源码与构建发布已交付；生产 HTTPS 配置、客户端地址更新和真实设备验收作为后续部署条件。
+T-2026-12-05-004 / active T5 / Codex / 范围：T003 HTTPS 配置与必要构建记录，test 提交推送、Both 编译及结果核验。无并行任务；不操作 main、API/WEB、生产和设备。
 
 ## 2. Concurrent Session Rules
 
@@ -26,6 +30,8 @@ Active Task Count：0
 `active / awaiting-confirmation / blocked / paused / handoff / stale-review-required / conflict / complete / cancelled / none`
 
 ## 4. Last Closed Task
+
+2026-12-05 / T-2026-12-05-003 / complete T8（源码/V0）：集中配置语法与 HTTPS 端口修复，用户其余编辑保全；未提交/编译/部署。[任务](../docs/tasks/T-2026-12-05-003-https-profile-fix.md)。
 
 2026-12-05 / T-2026-12-05-002 / complete T8：三个 test 仓库源码已推送，Windows 与 API 构建成功，Docker Hub latest 已发布；产物来源/摘要与测试签名核验。仅完成源码与构建，生产部署按用户决定延后；STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-05-002-account-device-security.md)。
 

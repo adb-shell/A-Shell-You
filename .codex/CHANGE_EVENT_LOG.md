@@ -1,5 +1,9 @@
 # OpenWorld Change Event Log
 
+2026-12-05 / CE-20261205-T004-01：登记 HTTPS 配置提交和 Windows/Android 双端构建任务；用户当前明确授权 test Git 写入与 Both/常规编译及结果核验。T003 全部修改保留纳入；无新增产品改动/长期决定/资产。STATE/WORK-20261205-004-r1，T5，[任务](../docs/tasks/T-2026-12-05-004-https-client-build.md)。
+
+2026-12-05 / CE-20261205-T003-01：用户明确要求修复审查出的两类错误；仅修改 server_profiles.rs 三行，去除 PC_2/name 多余 s 和 ANDROID/PC_1 的内部 HTTP 端口。用户 PC_2 API 编辑保留；Rust1.75 静态解析和精确内容断言通过。同步任务、STATE/WORK、CHANGELOG、TASK_HISTORY、PROJECT_MEMORY、服务器配置和认证部署文档；D-040/ADR-0032 与外部资产无新增决定。未提交/编译/部署，STATE/WORK-r1，T8。[任务](../docs/tasks/T-2026-12-05-003-https-profile-fix.md)。
+
 2026-12-05 T002 / CE-20261205-T002-02：complete/T8（源码、test 推送与 V2 构建发布）。client/f4ae8cd、API/61de7c3、WEB/ec3fa52 已推送；Windows run47521444464 与 API run47521449916 SUCCESS，EXE/ZIP/build-info 与 Docker Hub latest 摘要已核验，登录页无 Logo 检查通过。按用户要求等待 HTTPS 就绪后部署；当前 Windows 仍含 HTTP 配置，须更新地址重编译，TPM 实机验收 NOT_RUN。保全 API/WEB 既有删除，main/版本不变；本批仅 Markdown 回执，不二次编译。STATE/WORK-20261205-002-r2，[当前任务](../docs/tasks/T-2026-12-05-002-account-device-security.md)。
 
 ## CE-20261205-T001-02：诊断提交与Windows单次编排回执

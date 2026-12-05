@@ -24,7 +24,7 @@ Windows 用 native Instant 维护 60 秒认证租约；1 秒看门狗关闭失�
 
 ## 部署与安全边界
 
-必须先具备受信任证书的 HTTPS API、启用 TPM 的 Windows PC，再协同升级客户端/API/WEB。Windows 设备认证拒绝明文 HTTP；现有源码中的 HTTP 地址尚待用户提供 HTTPS 地址后替换。后台也应通过 HTTPS 管理激活码。不可把当前编译产物视作现有 HTTP 环境可直接投产的版本。
+必须先具备受信任证书的 HTTPS API、启用 TPM 的 Windows PC，再协同升级客户端/API/WEB。Windows 设备认证拒绝明文 HTTP。[T003](../tasks/T-2026-12-05-003-https-profile-fix.md) 已在工作区将 ANDROID/PC_1 API 配置为 HTTPS 默认443；PC_2 真实地址仍待配置。后台也应通过 HTTPS 管理激活码。此前编译产物仍包含旧地址，必须验证真实 TLS 并重新编译；不能据源码地址推断生产已部署。
 
 发布前备份数据库及配置，停旧 API 容器后使用原有数据/配置卷启动新镜像。迁移增加字段/表，不清空账号绑定。回滚需恢复一致数据库备份并使用旧镜像 digest；旧代码不理解新增安全状态，不保证继续执行封禁。
 

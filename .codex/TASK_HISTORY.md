@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-05 / T-2026-12-05-003 / complete T8（源码/V0）：用户要求修复两类配置错误，删除 PC_2/name 多余 s，ANDROID/PC_1 HTTPS 去内部端口改用默认443；PC_2 的用户 scheme 编辑保全。Rust1.75 解析/精确源码断言通过；test/78b5445 工作区成果，未提交/推送/编译/部署，main/版本保持。服务器真实 TLS、PC_2 实际地址和重编译仍待后续。STATE/WORK-r1 / CE-20261205-T003-01，[任务](../docs/tasks/T-2026-12-05-003-https-profile-fix.md)。
+
 2026-12-05 / T-2026-12-05-002 / complete T8（源码、Git、构建发布）：test 上 client/f4ae8cd、API/61de7c3、WEB/ec3fa52 已推送。并发登录/解绑配额、TPM 请求证明、管理员激活、有限认证租约和封禁菜单已实施；SQLite 回归、WEB 构建与界面 mock、Windows run47521444464、API run47521449916 成功。Docker Hub latest 摘要与发布镜像无 Logo 验证通过；EXE/ZIP/build-info 来源、哈希、测试签名核验。main/版本保持，既有删除未提交；纯 Markdown 回执不二次编译。用户指定 HTTPS 后部署，当前包仍含 HTTP 地址须改配置重编译；TPM 双机与多数据库实测 NOT_RUN。STATE/WORK-r2 / CE-01/02，[交付与下载](../docs/tasks/T-2026-12-05-002-account-device-security.md)。
 
 2026-12-05 / T-2026-12-05-001 / complete T8（诊断、Git与单次编排）：用户要求检查附件Windows失败、修复提交并Windows单编译。ZIP checkout为已回退6caa1d3，唯一Rust E0433来自tray.rs:52错误PrivacyModeState类型路径；当前main/test起点7f96e74产品完全等于959cd1e，错误代码已撤回，故保留基线并仅提交诊断记录。4Markdown检查后推送test/9c31c03，21:10:15 Asia/Tokyo单次Windows/常规编译HTTP204；不监控、最终unknown、无本次run ID/产物结论。回执仅Markdown补交，无二次编排，main/版本/设备保持。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-05-001-windows-build-log-fix.md)。
