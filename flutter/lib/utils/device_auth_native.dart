@@ -51,7 +51,7 @@ Map<String, dynamic> _callDeviceKey(Map<String, String> request) {
     if (result == nullptr) throw StateError('无法读取 Windows 设备密钥');
     final data = jsonDecode(result.toDartString()) as Map<String, dynamic>;
     if (data['error'] == 'HTTPS_API_REQUIRED')
-      throw StateError('请先配置 HTTPS API 地址，再激活此电脑');
+      throw StateError('请先配置 HTTPS API 地址，再登录');
     final error = data['error'];
     if (error != null) {
       if (error == 'DEVICE_KEY_BUSY') {
@@ -63,7 +63,7 @@ Map<String, dynamic> _callDeviceKey(Map<String, String> request) {
       if (error == 'DEVICE_KEY_MISSING' ||
           error == 'DEVICE_KEY_CHANGED' ||
           error == 'DEVICE_KEY_PIN_INVALID') {
-        throw StateError('原设备密钥或身份记录不可用，请恢复原 Windows 用户环境，或联系管理员重新激活');
+        throw StateError('原设备密钥或身份记录不可用，请恢复原 Windows 用户环境，或联系管理员处理设备绑定');
       }
       final code = RegExp(r'\([0-9a-fA-F]{8}\)').firstMatch('$error')?.group(0);
       throw StateError(

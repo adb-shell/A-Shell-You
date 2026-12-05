@@ -1,5 +1,7 @@
 # 产品账号设备认证与在线限制
 
+2026-12-06 T006当前合同：首次免激活码，密码和设备证明通过后自动绑定；保留现有指纹与并发/心跳/限额。下方历史任务中的激活流程不再代表当前行为。[任务](../tasks/T-2026-12-05-006-password-device-enrollment.md)。
+
 2026-12-05 T005交付：无TPM Windows设备认证已推送test/b1655fb，Windows/常规编译run47529951629最终SUCCESS。CI及本机无TPM Windows Server2022真实DLL各14项密钥检查PASS；4项策略单测、EXE/ZIP/build-info来源/摘要与测试签名记录已核验。旧可用TPM身份与账号/绑定/签名/心跳/限额保持；物理TPM迁移及生产账号端到端仍NOT_RUN。main/版本/API/WEB保持，回执仅Markdown、不二次编译。STATE/WORK-20261205-005-r2 / CE-20261205-T005-02。新设备无TPM实测通过；[任务/下载/摘要](../tasks/T-2026-12-05-005-windows-key-compatibility.md)。下方为历史时点。
 
 2026-12-05 T005当前源码：Windows新身份不依赖TPM，使用软件KSP；旧TPM身份保留。签名协议/激活/心跳/数据库不变；本轮Windows构建与隔离真实DLL验证待回执，见[T005](../tasks/T-2026-12-05-005-windows-key-compatibility.md)。下面旧构建结论不覆盖本次修改。
@@ -12,7 +14,9 @@
 
 Windows新设备使用Microsoft Software Key Storage Provider创建用户范围RSA-2048持久密钥，明确Export Policy=0；正常CNG接口不允许导出私钥。升级先查找同名Microsoft Platform Crypto Provider旧密钥，存在则保留；新设备不创建TPM密钥。每个API origin独立身份，密钥名OpenWorld.ApiDevice.v1.<origin SHA256>保持。配置目录device-keys保存provider/公钥指纹，不保存私钥；跨进程独占文件锁覆盖创建和原子pin提交。pin存在后只打开原provider，缺失/损坏/指纹改变均拒绝，不自动换钥、解绑或回退。无pin迁移时仅已知硬件不可用和不存在可进入软件路径，权限/未知错误拒绝。
 
-管理员在用户管理输入PC登录窗口的64位SHA-256指纹，生成仅适用于该账号和指纹的10分钟一次性激活码。首次升级、解绑后重新绑定均需激活；已有账号、绑定ID、UUID和首次登录时间保留。已绑定不同密钥即使UUID/IP相同也拒绝登录。Windows用户/系统重装不能视为旧设备自动恢复；原密钥不可读须恢复原用户/硬件环境或由管理员明确重激活。既有可用TPM绑定升级无需重绑，无法恢复的旧私钥不能凭UUID迁移。
+首次、旧无密钥绑定升级和解绑后重新绑定均无需激活码；HTTP层先校验账号密码与设备证明，服务层在账号事务锁内复核密码版本、状态/授权/配额再自动登记。原绑定ID、UUID、首次登录时间保留，空指纹由首次成功登录补齐；仍在绑定中的非空指纹不能被不同密钥替换，即使UUID/IP相同也拒绝。首个正确密码持有人可先占空名额，这是用户选择的便捷登录取舍；不再声称管理员预先指定原机。
+
+Windows登录页只显示账号密码，密钥与证明自动处理；后台不再提供激活码按钮，旧/account_security/activation返回无需激活码提示。旧activation_code字段兼容接收但不用于授权；旧DeviceActivation表保留，未执行删表/清空绑定迁移。原密钥不可读仍需恢复原Windows用户/硬件环境，或由管理员处理旧绑定后在新环境登录；不能仅凭密码覆盖已有指纹。新客户端遇旧API的DeviceActivationRequired/Invalid明确提示先升级API，旧客户端对新API可留空激活码登录。
 
 GET /api/session/challenge 返回 60 秒一次性随机挑战。设备登录、OIDC 和全部设备认证 API 请求带 X-OpenWorld-Proof，内容为 base64url(JSON{challenge,public_key,signature})。public_key 为 BCRYPT_RSAPUBLIC_BLOB；签名为 RSA PKCS#1 v1.5 / SHA-256，输入六行：OpenWorld-Device-v1、challenge、HTTP METHOD、含查询串的 request URI、原始 body SHA-256 hex、原始 bearer token SHA-256 hex。无结尾换行；摘要小写十六进制；base64url 无 padding。挑战由数据库原子消费，跨实例不重放。
 
@@ -32,14 +36,14 @@ Windows 用 native Instant 维护 60 秒认证租约；1 秒看门狗关闭失�
 
 ## 部署与安全边界
 
-必须具备受信任证书的HTTPS API、受支持Windows及可用的用户CNG/配置存储；新设备不要求TPM。已有TPM密钥仍需原硬件可用。客户端/API/WEB需遵守同一设备认证合同。Windows拒绝明文HTTP；ANDROID/PC_1已配置HTTPS默认443，PC_2真实地址仍待配置。后台也应通过HTTPS管理激活码。T004已完成HTTPS双端构建，T005只重编译Windows；不能据源码地址推断生产已部署。
+必须具备受信任证书的HTTPS API、受支持Windows及可用的用户CNG/配置存储；新设备不要求TPM，已有TPM密钥仍需原硬件可用。Windows拒绝HTTP；ANDROID/PC_1已配置HTTPS默认443，PC_2真实地址仍待配置。T006先升级API/内嵌WEB，再替换Windows；数据库和原配置卷保持。旧Windows可过渡使用新API，新Windows对旧API提示升级。Android被控匿名链路不变。构建成功不等于生产已部署。
 
 发布前备份数据库及配置，停旧 API 容器后使用原有数据/配置卷启动新镜像。迁移增加字段/表，不清空账号绑定。回滚需恢复一致数据库备份并使用旧镜像 digest；旧代码不理解新增安全状态，不保证继续执行封禁。
 
-设备密钥保护不等于远程硬件证明：API验证管理员批准的公钥，不验证TPM attestation。软件KSP禁止正常接口导出私钥，但不抵抗完整用户环境/系统克隆、受控OS或签名代理。管理员必须从指定电脑可信取得指纹。定制客户端和直接修改hbbs/peer客户端不属于此HTTP API能单独彻底阻止的攻击；全链路强制账号还需hbbs/hbbr/被控端执行服务器签发的会话授权，本次不改变该协议。
+设备密钥保护不等于远程硬件证明：API验证账号成功登记的公钥，不验证TPM attestation。软件KSP禁止正常接口导出私钥，但不抵抗完整用户环境/系统克隆、受控OS或签名代理。首次登记不再由管理员预先核准。定制客户端和直接修改hbbs/peer客户端不属于此HTTP API能单独彻底阻止的攻击；全链路强制账号还需hbbs/hbbr/被控端执行服务器签发的会话授权，本次不改变该协议。
 
 ## 验证
 
-API service 回归包含并发最后名额、同 UUID 会话替换、解绑与登录竞态、事务回滚、克隆 UUID/IP 不同密钥、窃取 bearer、一次性激活和签名重放、1/2 上限超额封禁提交、解禁审计、后台身份边界、到期和密码重置。SQLite 执行通过；MySQL/PostgreSQL 真实并发、两台 TPM PC、代理、睡眠恢复和窗口生命周期仍需实机验证。WEB 生产构建通过；Windows/GitHub Docker 构建回执见任务。
+API service 回归包含并发最后名额、同 UUID 会话替换、解绑与登录竞态、事务回滚、克隆 UUID/IP 不同密钥、窃取 bearer、无激活码自动登记、旧行补齐、并发首次登记和签名重放、1/2 上限超额封禁提交、解禁审计、后台身份边界、到期和密码重置。SQLite 执行通过；MySQL/PostgreSQL 真实并发、两台 TPM PC、代理、睡眠恢复和窗口生命周期仍需实机验证。WEB 生产构建通过；Windows/GitHub Docker 构建回执见任务。
 
 参考：[Microsoft TPM 说明](https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/how-windows-uses-the-tpm)、[NCryptSignHash](https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptsignhash)。

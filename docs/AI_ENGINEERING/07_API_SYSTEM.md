@@ -1,5 +1,7 @@
 # OpenWorld API 系统 / API System
 
+2026-12-06 T006实施：用户选择首次免激活码，账号密码和设备证明通过后在账号锁内自动绑定，已绑定指纹不覆盖；客户端及后台撤下激活码入口。原账户/绑定/密钥/心跳/限额/封禁保持；旧无密钥绑定由首次成功登录补齐，存在密码持有人抢先占空名额的已确认取舍。隔离Go service/cmd/http回归与WEB生产构建PASS，Windows/API正式构建待证；保全API/WEB既有删除，main/版本保持。[任务](../tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。
+
 2026-12-05 T002 / CE-20261205-T002-02：complete/T8（源码、test 推送与 V2 构建发布）。client/f4ae8cd、API/61de7c3、WEB/ec3fa52 已推送；Windows run47521444464 与 API run47521449916 SUCCESS，EXE/ZIP/build-info 与 Docker Hub latest 摘要已核验，登录页无 Logo 检查通过。按用户要求等待 HTTPS 就绪后部署；当前 Windows 仍含 HTTP 配置，须更新地址重编译，TPM 实机验收 NOT_RUN。保全 API/WEB 既有删除，main/版本不变；本批仅 Markdown 回执，不二次编译。STATE/WORK-20261205-002-r2，[当前任务](../tasks/T-2026-12-05-002-account-device-security.md)。
 
 2026-11-12 T002续接复查：PC HTTP暂停/超时只作用桌面端，移动端请求及缓存异步调度沿用原流程。ZEGO仍由PC请求双方Token、Android接收callee邀请，不新增Android独立Token请求；签发URL来自当前PC配置，既有鉴权不变。V0 31/31；[详情](15_SERVER_PROFILES.md)。

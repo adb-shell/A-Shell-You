@@ -1,5 +1,7 @@
 # OpenWorld Commercial Test Matrix
 
+2026-12-06 T006实施：用户选择首次免激活码，账号密码和设备证明通过后在账号锁内自动绑定，已绑定指纹不覆盖；客户端及后台撤下激活码入口。原账户/绑定/密钥/心跳/限额/封禁保持；旧无密钥绑定由首次成功登录补齐，存在密码持有人抢先占空名额的已确认取舍。隔离Go service/cmd/http回归与WEB生产构建PASS，Windows/API正式构建待证；保全API/WEB既有删除，main/版本保持。[任务](docs/tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。
+
 2026-12-05 T005交付：无TPM Windows设备认证已推送test/b1655fb，Windows/常规编译run47529951629最终SUCCESS。CI及本机无TPM Windows Server2022真实DLL各14项密钥检查PASS；4项策略单测、EXE/ZIP/build-info来源/摘要与测试签名记录已核验。旧可用TPM身份与账号/绑定/签名/心跳/限额保持；物理TPM迁移及生产账号端到端仍NOT_RUN。main/版本/API/WEB保持，回执仅Markdown、不二次编译。STATE/WORK-20261205-005-r2 / CE-20261205-T005-02。AUTH-DEVICE-07/08密钥场景PASS，09覆盖HTTPS负例及原合同静态不变；心跳/真实账号端到端不追加PASS；[任务/下载/摘要](docs/tasks/T-2026-12-05-005-windows-key-compatibility.md)。下方为历史时点。
 
 2026-12-05 T005：新增AUTH-DEVICE-07（真实DLL软件KSP、签名、私钥导出拒绝）、08（4进程并发/重启稳定、provider固定、缺失与损坏不换钥）、09（HTTPS和无效证明拒绝、原心跳/配额不变）；CI测试待本轮Windows回执。真实TPM迁移与服务器端到端NOT_RUN，不能以策略单测替代硬件验收。[任务](docs/tasks/T-2026-12-05-005-windows-key-compatibility.md)。

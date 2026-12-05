@@ -1,5 +1,7 @@
 # OpenWorld Change Event Log
 
+2026-12-05 / CE-20261205-T006-01：用户明确选择首次免激活码自动绑定，恢复三仓test交付及Windows/API镜像构建范围；已核对初始HEAD/既有删除并登记T006。STATE/WORK-r1，ADR-0032/D040待同步首次登记决定。[任务](../docs/tasks/T-2026-12-05-006-password-device-enrollment.md)。
+
 2026-12-05 T005交付：无TPM Windows设备认证已推送test/b1655fb，Windows/常规编译run47529951629最终SUCCESS。CI及本机无TPM Windows Server2022真实DLL各14项密钥检查PASS；4项策略单测、EXE/ZIP/build-info来源/摘要与测试签名记录已核验。旧可用TPM身份与账号/绑定/签名/心跳/限额保持；物理TPM迁移及生产账号端到端仍NOT_RUN。main/版本/API/WEB保持，回执仅Markdown、不二次编译。STATE/WORK-20261205-005-r2 / CE-20261205-T005-02。CE-20261205-T005-02；D-040/ADR-0032兼容决定已落地；[任务/下载/摘要](../docs/tasks/T-2026-12-05-005-windows-key-compatibility.md)。下方为历史时点。
 
 2026-12-05 / CE-20261205-T005-01：登记用户明确要求的无TPM Windows设备认证兼容，test Git交付与Windows构建；起点64c8658 clean，无并行任务。STATE/WORK-r1，T5；ADR-0032/D-040待同步兼容决定。[任务](../docs/tasks/T-2026-12-05-005-windows-key-compatibility.md)。

@@ -1,5 +1,7 @@
 # OpenWorld Project State
 
+2026-12-05 / STATE-20261205-006-r1：T006 active T5，起点client/test048dc54 clean、API/test61de7c3（既有删除11）、WEB/testec3fa52（既有删除9）；用户选择首次免激活码自动绑定，改变D040首次预授权策略，原密码/签名/绑定/心跳/限额保持。WORK-r1 / CE-20261205-T006-01，[任务](../docs/tasks/T-2026-12-05-006-password-device-enrollment.md)。
+
 2026-12-05 T005交付：无TPM Windows设备认证已推送test/b1655fb，Windows/常规编译run47529951629最终SUCCESS。CI及本机无TPM Windows Server2022真实DLL各14项密钥检查PASS；4项策略单测、EXE/ZIP/build-info来源/摘要与测试签名记录已核验。旧可用TPM身份与账号/绑定/签名/心跳/限额保持；物理TPM迁移及生产账号端到端仍NOT_RUN。main/版本/API/WEB保持，回执仅Markdown、不二次编译。STATE/WORK-20261205-005-r2 / CE-20261205-T005-02。complete/T8，STATE-r2；[任务/下载/摘要](../docs/tasks/T-2026-12-05-005-windows-key-compatibility.md)。下方为历史时点。
 
 2026-12-05 / STATE-20261205-005-r1：T005 active/T5，test/64c8658 clean，用户确认无TPM服务器需运行客户端并授权兼容方案及Windows编译。新设备改Windows软件KSP，旧TPM身份保留、签名/激活/心跳/限额保持；尚未实施完成。main/7f96e74/版本/API/WEB保持，WORK-r1 / CE-20261205-T005-01，[任务](../docs/tasks/T-2026-12-05-005-windows-key-compatibility.md)。
