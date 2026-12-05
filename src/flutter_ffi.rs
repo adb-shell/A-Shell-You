@@ -163,6 +163,8 @@ pub fn session_start(
     session_id: SessionID,
     id: String,
 ) -> ResultType<()> {
+    #[cfg(windows)]
+    if !crate::device_auth::session_authorized() { hbb_common::bail!("Account session expired"); }
     session_start_(&session_id, &id, events2ui)
 }
 
@@ -172,6 +174,8 @@ pub fn session_start_with_displays(
     id: String,
     displays: Vec<i32>,
 ) -> ResultType<()> {
+    #[cfg(windows)]
+    if !crate::device_auth::session_authorized() { hbb_common::bail!("Account session expired"); }
     session_start_(&session_id, &id, events2ui)?;
 
     if let Some(session) = sessions::get_session_by_session_id(&session_id) {
@@ -289,6 +293,8 @@ pub fn session_get_is_recording(session_id: SessionID) -> SyncReturn<bool> {
 }
 
 pub fn session_reconnect(session_id: SessionID, force_relay: bool) {
+    #[cfg(windows)]
+    if !crate::device_auth::session_authorized() { return; }
     if let Some(session) = sessions::get_session_by_session_id(&session_id) {
         session.reconnect(force_relay);
     }

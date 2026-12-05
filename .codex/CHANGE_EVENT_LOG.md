@@ -1,5 +1,7 @@
 # OpenWorld Change Event Log
 
+2026-12-05 T002 / CE-20261205-T002-01：test 实施 TPM 设备密钥、管理员一次性激活、请求签名、认证心跳/在线封禁及 WEB 管理。API/WEB 本地验证通过，Windows/Docker CI 与 HTTPS 地址待回执；保全既有删除，main/版本不变。STATE/WORK-20261205-002-r1，[当前任务](../docs/tasks/T-2026-12-05-002-account-device-security.md)。
+
 ## CE-20261205-T001-02：诊断提交与Windows单次编排回执
 
 2026-12-05：首批4份Markdown经精确暂存/diff/4处新增本地链接检查后提交推送test/9c31c039e296fd144eb0ff7d4683a7c809d471bf；触发前clean、live ref同源、workflow394791509 active/path核验。21:10:15 Asia/Tokyo单次Windows/常规编译HTTP204，未查询run/jobs/logs/artifacts，最终unknown；无需恢复已回退的错误tray代码。本批仅Markdown同步任务、`.codex/PROJECT_STATE.md`、`CURRENT_WORK.md`、`CHANGELOG_AI.md`、`TASK_HISTORY.md`、`PROJECT_MEMORY.md`、本日志及`docs/AI_ENGINEERING/05_WINDOWS_PIPELINE.md`、`08_BUILD_SYSTEM.md`、`09_DEBUG_SYSTEM.md`、`docs/BUILD_CLIENTS_ACTIONS.md`、`TEST_MATRIX.md`；STATE/WORK-r2，T8。补交回执不二次编排，main/版本/产品/工作流保持，设备NOT_RUN；N/A — no decision delta。[任务](../docs/tasks/T-2026-12-05-001-windows-build-log-fix.md)。

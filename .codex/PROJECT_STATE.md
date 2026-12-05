@@ -1,5 +1,7 @@
 # OpenWorld Project State
 
+2026-12-05 T002 / CE-20261205-T002-01：test 实施 TPM 设备密钥、管理员一次性激活、请求签名、认证心跳/在线封禁及 WEB 管理。API/WEB 本地验证通过，Windows/Docker CI 与 HTTPS 地址待回执；保全既有删除，main/版本不变。STATE/WORK-20261205-002-r1，[当前任务](../docs/tasks/T-2026-12-05-002-account-device-security.md)。
+
 2026-12-05 / STATE-20261205-001-r2：T001 complete/T8（诊断、Git与编排受理）。ZIP证实旧6caa1d3在tray.rs:52因错误PrivacyModeState路径失败；当前产品与959cd1e一致且错误已随回退移除，无新产品修改。4份诊断Markdown已提交推送test/9c31c03，21:10:15 Asia/Tokyo单次Windows/常规编译HTTP204；沿用不监控，最终unknown，设备待验。本批纯Markdown回执补交，不二次编排，main/7f96e74和版本保持。WORK-r2 / CE-20261205-T001-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-05-001-windows-build-log-fix.md)。
 
 2026-12-05 / STATE-20261205-001-r1：T001 active/T5。用户提供旧Windows日志并授权排查、修复提交与Windows单编译。日志source6caa1d3因tray.rs:52错误PrivacyModeState路径失败；当前main/test同7f96e74、clean，产品934条非Markdown与959cd1e完全一致，错误tray函数已被回退移除。保留回退基线，准备提交诊断记录并单次Windows/常规编译，不监控；无新产品、版本或main修改。WORK-r1 / CE-20261205-T001-01，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-05-001-windows-build-log-fix.md)。

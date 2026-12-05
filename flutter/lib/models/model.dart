@@ -3748,6 +3748,7 @@ class FFI {
 
   /// Close the remote session.
   Future<void> close({bool closeSession = true}) async {
+    userModel.dispose();
     closed = true;
     chatModel.close();
     await zegoVoiceCallModel.leave();

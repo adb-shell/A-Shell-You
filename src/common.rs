@@ -1075,7 +1075,7 @@ pub async fn http_request_sync(
     body: Option<String>,
     header: String,
 ) -> ResultType<String> {
-    let http_client = create_http_client_async();
+    let http_client = crate::hbbs_http::create_api_client_async();
     let mut http_client = match method.as_str() {
         "get" => http_client.get(url),
         "post" => http_client.post(url),
@@ -1083,10 +1083,12 @@ pub async fn http_request_sync(
         "delete" => http_client.delete(url),
         _ => return Err(anyhow!("The HTTP request method is not supported!")),
     };
-    let v = serde_json::from_str(header.as_str())?;
+    let v: Value = serde_json::from_str(header.as_str())?;
+    let encoded_body = v.get("X-OpenWorld-Body-Base64").and_then(|v| v.as_str()) == Some("1");
 
     if let Value::Object(obj) = v {
         for (key, value) in obj.iter() {
+            if key.eq_ignore_ascii_case("X-OpenWorld-Body-Base64") { continue; }
             http_client = http_client.header(key, value.as_str().unwrap_or_default());
         }
     } else {
@@ -1094,7 +1096,10 @@ pub async fn http_request_sync(
     }
 
     if let Some(b) = body {
-        http_client = http_client.body(b);
+        if encoded_body {
+            use hbb_common::base64::{engine::general_purpose::STANDARD, Engine as _};
+            http_client = http_client.body(STANDARD.decode(b)?);
+        } else { http_client = http_client.body(b); }
     }
 
     let response = http_client

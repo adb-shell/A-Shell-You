@@ -10,6 +10,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../common.dart';
+import '../../utils/device_auth.dart';
 import './dialog.dart';
 
 import 'package:bot_toast/bot_toast.dart';
@@ -397,12 +398,23 @@ Future<bool?> loginDialog() async {
   var username =
       TextEditingController(text: UserModel.getLocalUserInfo()?['name'] ?? '');
   var password = TextEditingController();
+  final activation = TextEditingController();
+  String fingerprint = '';
+  String deviceKeyError = '';
+  if (deviceKeyEnabled) {
+    try {
+      final identity = await deviceIdentity(await bind.mainGetApiServer());
+      fingerprint = identity['fingerprint'] as String;
+      setDeviceActivationCode('');
+    } catch (error) { deviceKeyError = error.toString(); }
+  }
   final userFocusNode = FocusNode()..requestFocus();
-  Timer(Duration(milliseconds: 100), () => userFocusNode..requestFocus());
+  final focusTimer = Timer(Duration(milliseconds: 100), () => userFocusNode.requestFocus());
 
   String? usernameMsg;
   String? passwordMsg;
   var isInProgress = false;
+  var cancelled = false;
   final RxString curOP = ''.obs;
 
   final loginOptions = [].obs;
@@ -424,12 +436,14 @@ Future<bool?> loginDialog() async {
     });
 
     onDialogCancel() {
+      cancelled = true;
       isInProgress = false;
       close(false);
     }
 
     handleLoginResponse(LoginResponse resp, bool storeIfAccessToken,
         void Function([dynamic])? close) async {
+      if (cancelled) return;
       switch (resp.type) {
         case HttpType.kAuthResTypeToken:
           if (resp.access_token != null) {
@@ -443,11 +457,15 @@ Future<bool?> loginDialog() async {
                 }
               }
 
+            if (cancelled) return;
             if (storeIfAccessToken) {
               await bind.mainSetLocalOption(
                   key: 'access_token', value: resp.access_token!);
               await bind.mainSetLocalOption(
                   key: 'user_info', value: jsonEncode(resp.user ?? {}));
+              if (deviceKeyEnabled && !await gFFI.userModel.validateSessionLease()) {
+                throw RequestException(0, 'DeviceSessionRejected');
+              }
             }
 
               if (resp.user != null) {
@@ -518,6 +536,7 @@ Future<bool?> loginDialog() async {
     }
 
     onLogin() async {
+      if (isInProgress || cancelled) return;
       // validate
       if (username.text.isEmpty) {
         setState(() => usernameMsg = translate('Username missed'));
@@ -536,7 +555,7 @@ Future<bool?> loginDialog() async {
             id: await bind.mainGetMyId(),
             uuid: await bind.mainGetUuid(),
             autoLogin: true,
-            type: HttpType.kAuthReqTypeAccount));
+            type: HttpType.kAuthReqTypeAccount), activationCode: activation.text);
         await handleLoginResponse(resp, true, close);
 
         if (close != null && resp.user != null) {
@@ -546,6 +565,25 @@ Future<bool?> loginDialog() async {
       } on RequestException catch (err) {
 
           switch (err.cause) {
+            case "DeviceActivationRequired":
+            case "DeviceActivationInvalid":
+              passwordMsg = "请向管理员提供下方设备指纹，填写该账号的一次性激活码";
+              break;
+            case "DeviceKeyMismatch":
+            case "DeviceKeyAlreadyBound":
+              passwordMsg = "设备密钥与绑定不一致，请联系管理员处理设备绑定";
+              break;
+            case "DeviceLimitExceeded":
+            case "SessionLimitExceeded":
+              passwordMsg = "已达到账号设备上限，请联系管理员解绑旧设备";
+              break;
+            case "AccountBanned":
+              passwordMsg = "账号已封禁，请联系管理员";
+              break;
+            case "DeviceProofRequired":
+            case "DeviceSessionRejected":
+              passwordMsg = "设备认证失败，请确认客户端与 API 已升级";
+              break;
             case "account_expired":
               passwordMsg = "账号过期了！";
               break;
@@ -559,10 +597,10 @@ Future<bool?> loginDialog() async {
               passwordMsg = "您输入的账号或密码不匹配！";
           }
         } catch (err) {
-          passwordMsg = "未知错误！";
+          passwordMsg = deviceKeyEnabled ? "设备认证或网络异常，请检查 TPM 与 API 连接" : "未知错误！";
         }
       curOP.value = '';
-      setState(() => isInProgress = false);
+      if (!cancelled) setState(() => isInProgress = false);
     }
 
     thirdAuthWidget() => Obx(() {
@@ -676,6 +714,17 @@ Future<bool?> loginDialog() async {
             onLogin: onLogin,
             userFocusNode: userFocusNode,
           ),
+          if (deviceKeyEnabled) ...[
+            const SizedBox(height: 12),
+            if (deviceKeyError.isNotEmpty)
+              Text(deviceKeyError, style: TextStyle(color: Theme.of(context).colorScheme.error))
+            else ...[
+              const Text('首次激活时，将设备指纹发给管理员'),
+              SelectableText(fingerprint, style: const TextStyle(fontSize: 11)),
+              TextField(controller: activation, onChanged: setDeviceActivationCode, decoration: const InputDecoration(
+                labelText: '一次性激活码', helperText: '首次激活或解绑后填写，已激活设备可留空')),
+            ],
+          ],
           thirdAuthWidget(),
         ],
       ),
@@ -688,6 +737,12 @@ Future<bool?> loginDialog() async {
     await UserModel.updateOtherModels();
   }
 
+  focusTimer.cancel();
+  if (deviceKeyEnabled && deviceKeyError.isEmpty) setDeviceActivationCode('');
+  activation.dispose();
+  username.dispose();
+  password.dispose();
+  userFocusNode.dispose();
   return res;
 }
 

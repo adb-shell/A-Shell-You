@@ -1,15 +1,17 @@
 # OpenWorld Current Work Registry
 
+2026-12-05 T002 / CE-20261205-T002-01：test 实施 TPM 设备密钥、管理员一次性激活、请求签名、认证心跳/在线封禁及 WEB 管理。API/WEB 本地验证通过，Windows/Docker CI 与 HTTPS 地址待回执；保全既有删除，main/版本不变。STATE/WORK-20261205-002-r1，[当前任务](../docs/tasks/T-2026-12-05-002-account-device-security.md)。
+
 Schema Version：`1.0`
-Registry Revision：`WORK-20261205-001-r2`
+Registry Revision：`WORK-20261205-002-r1`
 Last Updated：2026-12-05
-Active Task Count：0
+Active Task Count：1
 
 本文件只维护当前工作指针。已关闭任务保存在 TASK_HISTORY、CHANGELOG_AI 与各任务文件；历史授权不自动续用。
 
 ## 1. Active Tasks
 
-None。T-2026-12-05-001已定位旧6caa1d3的Windows错误，当前959cd1e产品已随回退移除该代码。诊断记录推送test/9c31c03，21:10:15 Asia/Tokyo单次Windows/常规编译HTTP204；不监控、最终unknown。回执纯Markdown补交，不二次编排，主工作区test，main/版本保持；STATE/WORK-r2 / CE-20261205-T001-01/02，[任务](../docs/tasks/T-2026-12-05-001-windows-build-log-fix.md)。
+- T-2026-12-05-002-account-device-security / verifying / T6：三个仓库 test；API/WEB 本地验证通过，准备提交与 Windows/Docker CI；HTTPS 地址与实机验收待用户提供。见 [任务](../docs/tasks/T-2026-12-05-002-account-device-security.md)。
 
 ## 2. Concurrent Session Rules
 

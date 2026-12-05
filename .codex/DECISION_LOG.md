@@ -1,5 +1,9 @@
 # OpenWorld Decision Log
 
+## D-040：产品账号以管理员批准的设备密钥认证
+
+2026-12-05 / T002：TPM RSA-2048、HTTPS、一次性请求挑战和数据库会话校验；UUID/IP 仅辅助标识，不作为设备凭证。旧绑定保留并要求管理员激活，不允许抢先自动登记。90秒认证在线统计超过配额自动封禁，客户端60秒有限租约；普通拒绝不封禁。无 TPM attestation / 签名代理 / hbbs 强制授权承诺。见 [认证合同](../docs/AI_ENGINEERING/18_ACCOUNT_DEVICE_SECURITY.md) 与 [任务](../docs/tasks/T-2026-12-05-002-account-device-security.md)。
+
 ## D-039：应用会话验证码仅供人工核对
 
 2026-12-02补充 / T007：用户明确PC说明精简/2分钟改5分钟，Dart保留短提示，Rust两端共享输入期限300秒；请求since与清理expires_at分离，有效submitted后展示最多300秒，关闭/断线仍清除，无效/重复/迟到不刷新。废弃entry600秒后由后续调用清理，上限32条；协议/权限保持，完整效果需双端更新。ADR-0031同步，[任务](../docs/tasks/T-2026-12-02-007-identity-panel-timeout.md)。

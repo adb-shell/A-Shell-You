@@ -10,6 +10,8 @@ import 'package:get/get.dart';
 import '../common.dart';
 import '../utils/http_service.dart' as http;
 import '../utils/server_profile_state.dart';
+import '../utils/device_auth.dart';
+import '../utils/multi_window_manager.dart';
 import 'model.dart';
 import 'platform_model.dart';
 import 'native_model.dart';
@@ -111,6 +113,52 @@ class ChinaNetworkTimeService {
 }
 
 class UserModel {
+  Timer? _leaseTimer;
+  Future<bool>? _leaseRequest;
+  bool _resetting = false;
+
+  Future<bool> validateSessionLease() {
+    if (!deviceKeyEnabled) return Future.value(userName.isNotEmpty);
+    return _leaseRequest ??= _refreshLease().whenComplete(() => _leaseRequest = null);
+  }
+
+  Future<bool> _refreshLease() async {
+    final token = bind.mainGetLocalOption(key: 'access_token');
+    final revision = ServerProfileState.serverRevision;
+    if (token.isEmpty || ServerProfileState.switching.value || ServerProfileState.requiresReset) return false;
+    try {
+      final api = await bind.mainGetApiServer();
+      final response = await http.post(Uri.parse('$api/api/session/heartbeat'),
+        headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer $token'},
+        body: jsonEncode({'id': await bind.mainGetMyId(), 'uuid': await bind.mainGetUuid()}));
+      if (revision != ServerProfileState.serverRevision ||
+          bind.mainGetLocalOption(key: 'access_token') != token) return false;
+      if (response.statusCode != 200) { await invalidateSession(token); return false; }
+      final result = jsonDecode(response.body);
+      if (result['lease_seconds'] != 90) { await invalidateSession(token); return false; }
+      updateAccountLease(token);
+      return true;
+    } catch (_) {
+      // The native monotonic lease expires even while the UI is blocked.
+      return false;
+    }
+  }
+
+  Future<void> invalidateSession(String token) async {
+    if (_resetting || token != bind.mainGetLocalOption(key: 'access_token')) return;
+    _resetting = true;
+    try {
+      updateAccountLease('');
+      await reset(resetOther: true);
+      if (deviceKeyEnabled && PlatformFFI.isMain) await rustDeskWinManager.closeAllSubWindows();
+      networkError.value = '登录已失效或账号已封禁，请重新登录';
+    } finally { _resetting = false; }
+  }
+
+  void dispose() {
+    _leaseTimer?.cancel();
+    _leaseTimer = null;
+  }
   // final RxString emailName = ''.obs;
   final RxString userName = ''.obs;
   final RxBool isAdmin = false.obs;
@@ -135,6 +183,11 @@ class UserModel {
 
 
   void refreshCurrentUser() async {
+    if (deviceKeyEnabled && PlatformFFI.isMain && _leaseTimer == null) {
+      http.HttpService.onUnauthorized = invalidateSession;
+      _leaseTimer = Timer.periodic(const Duration(seconds: 20), (_) => validateSessionLease());
+      unawaited(validateSessionLease());
+    }
     if (ServerProfileState.switching.value || ServerProfileState.requiresReset) return;
     //  return;
     if (bind.isDisableAccount()) return;
@@ -235,6 +288,7 @@ class UserModel {
   }
 
   Future<void> reset({bool resetOther = false}) async {
+    if (deviceKeyEnabled) updateAccountLease('');
 
     PlatformFFI.instance.setLoginUsername('');
 
@@ -349,10 +403,12 @@ class UserModel {
   }
 
   /// throw [RequestException]
-  Future<LoginResponse> login(LoginRequest loginRequest) async {
+  Future<LoginResponse> login(LoginRequest loginRequest, {String activationCode = ''}) async {
     final url = await bind.mainGetApiServer();
+    final data = loginRequest.toJson();
+    if (activationCode.isNotEmpty) data['activation_code'] = activationCode.trim();
     final resp = await http.post(Uri.parse('$url/api/login'),
-        body: jsonEncode(loginRequest.toJson()));
+        body: jsonEncode(data));
 
     final Map<String, dynamic> body;
     try {
@@ -397,7 +453,7 @@ class UserModel {
 
     final isLogInDone = loginResponse.type == HttpType.kAuthResTypeToken &&
         loginResponse.access_token != null;
-    if (isLogInDone && loginResponse.user != null) {
+    if (!deviceKeyEnabled && isLogInDone && loginResponse.user != null) {
       _parseAndUpdateUser(loginResponse.user!);
     }
 

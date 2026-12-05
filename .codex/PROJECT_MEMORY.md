@@ -1,5 +1,7 @@
 # OpenWorld Project Memory
 
+2026-12-05 T002：账号设备密钥升级在三个 test 仓库实施，API/WEB本地验证通过；Windows/Docker CI待回执，HTTPS与TPM实机待验。完整合同见 [18_ACCOUNT_DEVICE_SECURITY](../docs/AI_ENGINEERING/18_ACCOUNT_DEVICE_SECURITY.md) 与 [任务](../docs/tasks/T-2026-12-05-002-account-device-security.md)。
+
 2026-12-05 T001：用户提供的Windows失败日志对应回退前6caa1d3，tray.rs:52误用message_proto::PrivacyModeState；正确调用类型应为crate::privacy_mode::PrivacyModeState，protobuf同名枚举不能替代。当前产品959cd1e已移除错误代码；仅提交诊断test/9c31c03，21:10:15 Asia/Tokyo单次Windows/常规编译HTTP204。不监控、新结果unknown，回执纯Markdown补交、不二次编排，main/版本保持；不恢复已撤回的权限/托盘/自启动功能。[任务](../docs/tasks/T-2026-12-05-001-windows-build-log-fix.md)。以下为历史时点。
 
 2026-12-02 T017：T016已按用户要求精确回退本地/远端test至959cd1e；本次将其快进合入main并原子推送，首次两支同959cd1e/0-0。纯Markdown回执补交后两支继续同步，主工作区保留最新test等待；产品与959cd1e一致，权限/托盘/自启动改动已撤回，27486d1由本地备份分支保全。T013实际已交付且不监控、最终unknown，旧active指针已修正。无本次编译/监控/设备/版本变化；[任务](../docs/tasks/T-2026-12-02-017-windows-main-merge.md)。以下为历史时点。

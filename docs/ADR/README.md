@@ -1,5 +1,7 @@
 # OpenWorld Architecture Decision Records
 
+2026-12-05新增 [ADR-0032 产品账号设备密钥](0032-account-device-keys.md)，D-040；管理员激活、TPM、HTTPS、认证会话限额，实机边界见合同。
+
 2026-12-02：[ADR-0031补充](0031-session-identity-code.md)，D-039；PC深色侧面板、v2显式normal/accessibility/adb、v1 normal兼容；已激活ADB仅作本应用启动，不自动授权或改变服务生命周期。源码/V0，正式双端/OEM待验。
 
 2026-12-01：[ADR-0031：会话验证码与人工核对](0031-session-identity-code.md)，D-039；PC显式发起、App内六位码自动回传，仅人工比较，无自动授权。test/fc1e930工作区源码/V0，正式双端/真机待验。

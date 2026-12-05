@@ -814,10 +814,12 @@ pub fn change_id(id: String) {
 pub fn http_request(url: String, method: String, body: Option<String>, header: String) {
     // Respond to concurrent requests for resources
     let current_request = ASYNC_HTTP_STATUS.clone();
-    current_request
-        .lock()
-        .unwrap()
-        .insert(url.clone(), " ".to_owned());
+    {
+        let mut requests = current_request.lock().unwrap();
+        if requests.len() >= 256 { requests.retain(|_, value| value == " "); }
+        if requests.len() >= 256 { return; }
+        requests.insert(url.clone(), " ".to_owned());
+    }
     std::thread::spawn(move || {
         let res = match crate::http_request_sync(url.clone(), method, body, header) {
             Err(err) => {
@@ -832,10 +834,10 @@ pub fn http_request(url: String, method: String, body: Option<String>, header: S
 
 #[inline]
 pub fn get_async_http_status(url: String) -> Option<String> {
-    match ASYNC_HTTP_STATUS.lock().unwrap().get(&url) {
-        None => None,
-        Some(_str) => Some(_str.to_string()),
-    }
+    let mut requests = ASYNC_HTTP_STATUS.lock().unwrap();
+    if requests.get(&url).map(|value| value == " ").unwrap_or(false) {
+        Some(" ".to_owned())
+    } else { requests.remove(&url) }
 }
 
 #[inline]

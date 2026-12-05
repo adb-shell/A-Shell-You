@@ -2671,6 +2671,10 @@ connect(BuildContext context, String id,
     return;
   }
   if (id == '') return;
+  if (isWindows && !await gFFI.userModel.validateSessionLease()) {
+    showToast('账号认证失效，请重新登录或检查网络');
+    return;
+  }
   if (!isDesktop || desktopType == DesktopType.main) {
     try {
       if (Get.isRegistered<IDTextEditingController>()) {

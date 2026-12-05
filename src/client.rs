@@ -195,6 +195,10 @@ impl Client {
         (Stream, bool, Option<Vec<u8>>, Option<KcpStream>),
         (i32, String),
     )> {
+        #[cfg(windows)]
+        if !crate::device_auth::session_authorized() {
+            bail!("Account session expired");
+        }
         debug_assert!(peer == interface.get_id());
         interface.update_direct(None);
         interface.update_received(false);

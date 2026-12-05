@@ -1,5 +1,17 @@
 # OpenWorld Commercial Test Matrix
 
+## 2026-12-05 T002 设备认证
+
+| ID | 场景 | 证据 |
+|---|---|---|
+| AUTH-DEVICE-01 | 并发最后名额、解绑/重绑、旧令牌撤销 | SQLite service tests PASS |
+| AUTH-DEVICE-02 | 相同UUID/IP不同密钥、窃取令牌 | service tests PASS；两台TPM PC待验 |
+| AUTH-DEVICE-03 | 签名body/token/URI绑定、挑战重放 | crypto tests PASS |
+| AUTH-DEVICE-04 | 超额自动封禁、手动解禁及历史 | service tests PASS；后台生产构建PASS |
+| AUTH-DEVICE-05 | native60秒租约、401关窗口、睡眠恢复 | Windows CI待完成；实机NOT_RUN |
+| AUTH-DEVICE-06 | 旧数据库、激活迁移、密码变更和授权到期 | SQLite tests PASS；MySQL/PostgreSQL实测NOT_RUN |
+
+
 2026-12-05 T001：用户ZIP证实旧6caa1d3的Windows Rust编译E0433失败；当前959cd1e产品已移除错误代码，934条非Markdown一致性与类型/日志来源V0通过。test/9c31c03单次Windows/常规编译HTTP204，不监控、新V2unknown；WIN-CM-01—04和WIN-STATUS-01—03仍NOT_RUN，不能用旧失败、V0或受理状态代替新构建/设备结论。[任务](docs/tasks/T-2026-12-05-001-windows-build-log-fix.md)。
 
 2026-12-02 T017：959cd1e回退基线快进合main并同步test，本轮仅Git/Markdown V0，无新编译或设备验证。WIN-CM-01—04、WIN-STATUS-01—03仍NOT_RUN；T013旧run46889421395最终unknown、不监控，T015已回退源码构建不计当前通过证据。权限/托盘/自启动修改不在当前源码。[任务](docs/tasks/T-2026-12-02-017-windows-main-merge.md)。

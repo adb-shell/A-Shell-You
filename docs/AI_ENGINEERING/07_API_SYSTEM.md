@@ -1,5 +1,7 @@
 # OpenWorld API 系统 / API System
 
+2026-12-05 T002 / CE-20261205-T002-01：test 实施 TPM 设备密钥、管理员一次性激活、请求签名、认证心跳/在线封禁及 WEB 管理。API/WEB 本地验证通过，Windows/Docker CI 与 HTTPS 地址待回执；保全既有删除，main/版本不变。STATE/WORK-20261205-002-r1，[当前任务](../tasks/T-2026-12-05-002-account-device-security.md)。
+
 2026-11-12 T002续接复查：PC HTTP暂停/超时只作用桌面端，移动端请求及缓存异步调度沿用原流程。ZEGO仍由PC请求双方Token、Android接收callee邀请，不新增Android独立Token请求；签发URL来自当前PC配置，既有鉴权不变。V0 31/31；[详情](15_SERVER_PROFILES.md)。
 
 ## 2026-11-12：API与Token配置

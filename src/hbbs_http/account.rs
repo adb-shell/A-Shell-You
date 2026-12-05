@@ -1,5 +1,5 @@
 use super::HbbHttpResponse;
-use crate::hbbs_http::create_http_client;
+use crate::hbbs_http::create_api_client;
 use hbb_common::{config::LocalConfig, log, ResultType};
 use reqwest::blocking::Client;
 use serde_derive::{Deserialize, Serialize};
@@ -136,7 +136,7 @@ impl OidcSession {
 
     fn new() -> Self {
         Self {
-            client: create_http_client(),
+            client: create_api_client(),
             state_msg: REQUESTING_ACCOUNT_AUTH,
             failed_msg: "".to_owned(),
             code_url: None,
@@ -154,6 +154,16 @@ impl OidcSession {
         id: &str,
         uuid: &str,
     ) -> ResultType<HbbHttpResponse<OidcAuthUrl>> {
+        #[cfg(windows)]
+        {
+            let body = serde_json::json!({"op": op, "id": id, "uuid": uuid,
+                "activation_code": crate::device_auth::take_activation_code(),
+                "deviceInfo": crate::ui_interface::get_login_device_info()}).to_string();
+            return Ok(crate::device_auth::signed_request(&OIDC_SESSION.read().unwrap().client,
+                api_server, "POST", Url::parse(&format!("{}/api/oidc/auth", api_server))?, body)?
+                .send()?.try_into()?);
+        }
+        #[cfg(not(windows))]
         Ok(OIDC_SESSION
             .read()
             .unwrap()
@@ -179,6 +189,10 @@ impl OidcSession {
             &format!("{}/api/oidc/auth-query", api_server),
             &[("code", code), ("id", id), ("uuid", uuid)],
         )?;
+        #[cfg(windows)]
+        return Ok(crate::device_auth::signed_request(&OIDC_SESSION.read().unwrap().client,
+            api_server, "GET", url, String::new())?.send()?.try_into()?);
+        #[cfg(not(windows))]
         Ok(OIDC_SESSION
             .read()
             .unwrap()
