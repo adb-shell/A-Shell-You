@@ -1,5 +1,7 @@
 # OpenWorld AI Changelog
 
+2026-12-07 T003 complete/T8：Windows开发者连接修复及构建回执已从test快进合main，首轮两支本地/远端同7df90c8；最终Markdown回执继续同步两支，原工作区保持test且显式对齐main。产品与成功构建d70d085一致，不二次编译/监控；用户未跟踪清理日志原样保留，不提交删除。[任务](../docs/tasks/T-2026-12-07-003-developer-main-sync.md)。
+
 2026-12-07 T002 complete/T8：源码test/d70d085的Windows常规编译run47664980922最终SUCCESS，Android跳过；真实DLL密钥14项PASS，EXE/ZIP/build-info已上传，来源与元数据摘要核对通过。早期查询网络错误已恢复，最终结果取代unknown；回执仅Markdown，不二次编译，main/版本/生产保持，DEV-AUTH实机NOT_RUN。[任务/下载/校验值](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
 
 2026-12-07 T002：开发者连接修复d70d085已推送test，Windows常规编译run47664980922启动，Android跳过。结果查询受TLS/网络故障阻断，V2/产物unknown；纯Markdown回执不二次编排，main/版本/部署保持，DEV-AUTH实机NOT_RUN。[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。

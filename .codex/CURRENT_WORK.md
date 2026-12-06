@@ -1,5 +1,9 @@
 # OpenWorld Current Work Registry
 
+2026-12-07 T003 complete/T8，活动任务0：本次开发者连接修复已合main并同步推送test，首轮两支本地远端同7df90c8；最终Markdown回执继续同步。原工作区保留test并显式对齐main，tracked/index干净，用户清理日志原样未跟踪，不纳入提交。不编译/监控/部署，等待下一任务。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-07-003-developer-main-sync.md)。
+
+2026-12-07 T003 implementing/T5，活动任务1：用户授权本次开发者修复合main并同步test/推送，最后保留test。输入main/e52e4a9、test/7df90c8，fetch后各0/0且可快进；保护新增未跟踪清理日志，不读取/提交/删除。不编译监控/部署，STATE/WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-07-003-developer-main-sync.md)。
+
 2026-12-07 T002 complete/T8，活动任务0：test/d70d085的Windows常规编译run47664980922 SUCCESS，Android跳过；EXE/ZIP/build-info来源与摘要核对、14项DLL密钥检查通过，DEV-AUTH实机待验。最终Markdown回执同步test，不重复编译；main/e52e4a9、版本/API/WEB/生产保持，无后台监控。STATE/WORK-r3 / CE-03，[任务/下载](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。下方网络故障/unknown为历史时点。
 
 2026-12-07 T002 verifying/T6：GitHub API查询故障后，已通过github.com公开运行/任务页面恢复查询，run47664980922仍对应d70d085，正在Windows编译。继续跟进同一run，不重新触发；下方blocked为先前时点。[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。

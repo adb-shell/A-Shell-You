@@ -1,5 +1,7 @@
 # OpenWorld Project Memory
 
+2026-12-07 T003：本次Windows开发者连接修复和构建回执已完整合main并同步推送test，两支保持一致；产品对应Windows成功构建d70d085/run47664980922，未二次编译/监控。主工作区保持test且显式对齐main，用户新增清理日志保留未跟踪，不提交删除；等待下一任务。[合并回执](../docs/tasks/T-2026-12-07-003-developer-main-sync.md)。
+
 2026-12-07 T002最终：开发者连接认证修复源码test/d70d085，Windows run47664980922 SUCCESS；14项真实DLL密钥检查PASS，EXE/ZIP/build-info上传与来源/摘要核对完成。早期查询网络故障已恢复，不能继续沿用unknown；临时测试签名，DEV-AUTH实机仍待验。回执仅Markdown，不二次编译，保持test/main与版本/部署边界。[任务/产物](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
 
 2026-12-07 T002：T001开发者连接修复源码d70d085已推送test，Windows常规编译run47664980922已启动。监控通道TLS/网络失败，最终结果/产物unknown，不能引用旧CI为本批成功；网络恢复后续查该run，不重复编排。保持test/main原值与版本，API/WEB未操作。[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。

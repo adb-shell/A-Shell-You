@@ -1,5 +1,9 @@
 # OpenWorld Change Event Log
 
+2026-12-07 / CE-20261207-T003-02：main从e52e4a9快进7df90c8成功，test显式对齐、atomic push后远端两支同7df90c8，本地四refs一致。产品相对d70d085只有Markdown差异；用户未跟踪日志哈希保持。最终7份Markdown回执提交并继续快进/原子同步，不二次编译或监控。STATE/WORK-r2，complete/T8；[任务](../docs/tasks/T-2026-12-07-003-developer-main-sync.md)。
+
+2026-12-07 / CE-20261207-T003-01：登记main合并/推送、test同步及返回test授权；fetch核对main/e52e4a9是test/7df90c8祖先，差异仅T001/T002三个提交。初始tracked/index干净，用户清理日志未跟踪且哈希保护，不提交删除。计划快进/atomic push及Markdown回执，不编译/监控/部署；STATE/WORK-r1，[任务](../docs/tasks/T-2026-12-07-003-developer-main-sync.md)。
+
 2026-12-07 / CE-20261207-T002-03：查询通道恢复并确认run47664980922 completed/success，Windows job成功、Android skipped。下载build-info核对d70d085/run/工具链与归档摘要，14项真实DLL密钥检查PASS；EXE/ZIP清单与artifact digest一致，临时测试签名。未执行EXE/实机或生产API，DEV-AUTH运行仍NOT_RUN。最终纯Markdown回执同步test，不二次dispatch，STATE/WORK-r3，complete/T8。[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
 
 2026-12-07 / CE-20261207-T002-02：25文件提交d70d085并推送test成功，dispatch前远端同SHA/clean。00:07:36 Asia/Tokyo单次Windows常规编译HTTP204，定位run47664980922与Windows job146130788476，Android两job skipped；后续连接器/API/TLS多通道失败，无法取得最终结果。补纯Markdown回执，未重触发、取消、下载或运行产物；main/版本/API/WEB/生产保持。STATE/WORK-r2，blocked/T6，[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。

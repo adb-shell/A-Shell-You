@@ -1,5 +1,9 @@
 # OpenWorld Project State
 
+2026-12-07 / STATE-20261207-003-r2：T003 complete/T8；开发者连接修复及构建回执已快进合main并与test同步推送，首轮四refs同7df90c8，最终Markdown回执继续两支对齐。原工作区test、tracked/index干净，用户未跟踪清理日志原样保留。产品与成功Windows构建d70d085一致，本轮不编译监控/改版本/部署；DEV-AUTH实机仍待验。WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-07-003-developer-main-sync.md)。
+
+2026-12-07 / STATE-20261207-003-r1：T003 implementing/T5，main/e52e4a9与test/7df90c8准备快进合并并同步推送；两支fetch后0/0。test仅一份既有未跟踪清理日志，保留原处不纳入提交，main工作区clean；不编译/监控/部署。WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-07-003-developer-main-sync.md)。
+
 2026-12-07 / STATE-20261207-002-r3：T002 complete/T8；test/d70d085对应Windows构建run47664980922 SUCCESS，Android skipped，EXE/ZIP/build-info上传且来源/摘要已核对，DLL密钥14项PASS。网络查询故障恢复，旧unknown由本条替代；DEV-AUTH实机NOT_RUN，临时测试签名，未部署/运行。纯Markdown回执继续test，不二次编译，main/e52e4a9/版本/API/WEB保持。WORK-r3 / CE-03，[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
 
 2026-12-07 / STATE-20261207-002-r2：T002源码d70d085已推送test并启动Windows/常规编译run47664980922（00:07:36 Asia/Tokyo HTTP204）；Windows in_progress、Android skipped后，查询通道TLS/网络失败，blocked/T6，最终V2/产物unknown。无重复编排或后台监控，main仍e52e4a9、版本/API/WEB/部署保持。WORK-r2 / CE-02，[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
