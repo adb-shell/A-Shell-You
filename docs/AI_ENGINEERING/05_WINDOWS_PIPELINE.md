@@ -1,5 +1,7 @@
 # OpenWorld Windows 完整链路 / Windows Pipeline
 
+2026-12-06 T009交付：T005—T008已提交推送win/7d85fa9，14:48:14 Asia/Tokyo单次Windows/常规编译HTTP204受理；不监控，最终结果/产物unknown。回执仅Markdown不二次编排，WIN-LAUNCH-01—03及WIN-SVC-01—21运行仍NOT_RUN；受理不能证明启动/恢复行为实测。[任务](../tasks/T-2026-12-06-009-windows-recovery-build.md)。
+
 2026-12-06 T008：两项服务均补SCM首/次/后续Restart 30秒，复用也设置，读回校验并记录旧策略用于错误回滚。正常Stopped不触发；守护只承担托盘与显式Exit期限，正常Stop/Disabled不被自动重新启用。应用Stop禁用两服务/恢复动作，卸载先撤销再禁用/删除，阻止已排队SCM重启；进程保持可见。[任务](../tasks/T-2026-12-06-008-windows-scm-recovery.md)，WIN-SVC-18—21正式验证待执行。
 
 2026-12-06 T007：源码复核两服务AutoStart、守护仅--tray和手动--portable-managed继续主窗口。修复close_main_window按内部名OpenWorld查找而实际标题为开放世界的遗漏，改用与native runner相同的get_display_app_name；自定义显示名同源，退出消息和进程/会话范围保持。无论托盘是开机还是退出恢复后启动，托盘双击经run_me空参、EXE双击经bootstrap，最终都进入runner已有主窗口复用/显示路径；自动启动本身不打开主界面。T005/T006修正保留，V0不能代替重启/退出/双击实机验收。[任务](../tasks/T-2026-12-06-007-windows-startup-exit-review.md)。

@@ -1,5 +1,7 @@
 # OpenWorld Project State
 
+2026-12-06 / STATE-20261206-009-r2：win/7d85fa9已提交推送T005—T008共22文件（5产品/17Markdown，含T009）；14:48:14 Asia/Tokyo单次Build-Clients-BT Windows/常规编译HTTP204受理。用户要求不监控，run/结果/产物unknown；回执只改Markdown，不二次触发。main/test c1cac5b、版本/工作流不变，保持win，设备/SCM运行待验。WORK-r2 / CE-02，[任务](../docs/tasks/T-2026-12-06-009-windows-recovery-build.md)。
+
 2026-12-06 / STATE-20261206-009-r1：用户授权交付win的T005—T008共21文件，并单次Windows/常规编译，不监控。输入win/26a169e，远端同源，main/test c1cac5b；本轮仅提交推送及编排，不改变产品范围/版本/工作流，不操作设备。WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-009-windows-recovery-build.md)。
 
 2026-12-06 / STATE-20261206-008-r2：T008源码/V0完成，主服务/守护各有SCM Restart/30秒，重复异常终止继续恢复；读回校验/旧策略回滚，进程可见。正常停用/Disabled及卸载有效；应用Stop持续禁用，Exit临时恢复不改启动类型、不创建管理员删除的服务。守护首次可用桌面立即检查托盘，自动无GUI，两种双击保持。累计21未提交文件（5产品/16Markdown），win/26a169e/index空，main/test c1cac5b、版本/依赖/工作流保持；V0差异/引用/权限/入口核对通过，正式运行NOT_RUN，未提交编译/监控/宿主操作。WORK-r2 / CE-01，[任务](../docs/tasks/T-2026-12-06-008-windows-scm-recovery.md)。

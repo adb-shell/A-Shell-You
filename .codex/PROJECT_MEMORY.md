@@ -1,5 +1,7 @@
 # OpenWorld Project Memory
 
+2026-12-06 T009交付：T005—T008已提交推送win/7d85fa9，14:48:14 Asia/Tokyo单次Windows/常规编译HTTP204。用户明确不监控，未查run/job/log/artifact，最终unknown；旧CI不覆盖本批。后续仅Markdown回执，不重复编排；设备需运行新构建才能更新服务恢复配置，尚无本次产物或运行验证结论。main/test/版本不变，保持win。[任务](../docs/tasks/T-2026-12-06-009-windows-recovery-build.md)。
+
 2026-12-06 T008最新规则：两项可见服务依靠Windows SCM处理异常/人为结束进程，首次/第二次/后续Restart均30秒；不隐藏或禁止结束进程。正常SCM Stop/Disabled必须有效，守护不把Stopped一律重启；应用Stop持续禁用两服务及动作，Exit仍是用户约定的30秒临时退出，Disabled/删除优先。卸载撤销并禁用/移除两服务。恢复仅后台/托盘，首轮不叠加30秒，两种双击打开主窗口。取代旧“Stop也恢复、只有卸载停用”规则；源码/V0未提交编译，设备需新版授权配置，实机待验。[任务](../docs/tasks/T-2026-12-06-008-windows-scm-recovery.md)。
 
 2026-12-06 T007确认规则：无论托盘来自开机还是退出后恢复，双击托盘和双击EXE均打开/恢复同一主界面；自动路径本身不显示主界面。主窗口标题必须用get_display_app_name，不能以内部get_app_name查中文窗口；本次已修正退出遗漏。源码/V0未提交编译，重启/计时/双入口实机待验。[任务](../docs/tasks/T-2026-12-06-007-windows-startup-exit-review.md)。

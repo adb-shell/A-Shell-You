@@ -1,5 +1,7 @@
 # OpenWorld 构建系统 / Build System
 
+2026-12-06 T009：win/7d85fa9已提交推送且dispatch前远端精确匹配；14:48:14 Asia/Tokyo单次Build-Clients-BT.yml，ref=win、Platform=Windows、BuildMode=常规编译，HTTP204受理。按要求不监控，run/最终结果/产物unknown；回执纯Markdown，不改变产品树、不二次编排。main/test/版本/工作流保持。[任务](../tasks/T-2026-12-06-009-windows-recovery-build.md)。下方为历史时点。
+
 2026-12-06 T004：win/b5afeb5已提交推送；13:33:41 Asia/Tokyo单次Build-Clients-BT.yml，ref=win、Platform=Windows、BuildMode=常规编译，HTTP204受理。按用户要求不监控，不查询运行/日志/产物；最终结果及产物证据unknown。纯Markdown回执不改变产品树、不二次触发，main/test/版本保持。[任务](../tasks/T-2026-12-06-004-windows-build.md)。下方为历史时点。
 
 2026-12-06 T003工作区：portable `build.rs`嵌入独立`libs/portable/manifest.xml`，`requireAdministrator/uiAccess=false`且不含DPI声明；`build.cmd`与Build-Clients-BT Windows打包阶段只校验此manifest，不再修改/备份/还原共享`res/manifest.xml`。单EXE输出仍为本地`PC-Bulid/openworld.exe`及CI`openworld-windows-x64.exe`，Release ZIP保留。仅增加现有winapi feature，无新crate/版本/签名策略变化；inner runner manifest保持原样。V0配置检查通过，未执行编译/打包/签名或监控，不能继承旧CI成功结论。[任务及编译验证需求](../tasks/T-2026-12-06-003-portable-windows-service.md)。

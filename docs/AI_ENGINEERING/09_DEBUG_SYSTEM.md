@@ -1,5 +1,7 @@
 # OpenWorld 调试与验证体系 / Debug System
 
+2026-12-06 T009：win/7d85fa9的Windows/常规编译14:48:14 Asia/Tokyo单次HTTP204受理；不监控，未读run/job/log/artifact，V2最终unknown。提交前范围/差异/相对引用V0通过，WIN-LAUNCH-01—03和WIN-SVC-01—21运行NOT_RUN；不以受理或旧CI作为成功证明。回执纯Markdown、不二次编排。[任务](../tasks/T-2026-12-06-009-windows-recovery-build.md)。
+
 2026-12-06 T004：win/b5afeb5的Windows/常规编译于13:33:41 Asia/Tokyo单次HTTP204受理；按要求不监控，未读run/job/log/artifact，最终unknown。V0差异及源码复核已完成，受理不等于编译通过；WIN-PERM-01—04、WIN-SVC-01—16运行验收仍NOT_RUN，不继承下方旧CI成功证据。回执纯Markdown、不二次编排。[任务](../tasks/T-2026-12-06-004-windows-build.md)。
 
 2026-12-06 T006交付：首次免激活码自动绑定已推送三仓test（client af73f91、API4a6abac、WEB59440f0）。Windows run47533918817与API run47533925151最终SUCCESS；Go认证并发回归、WEB构建、CI 14项真实密钥检查及EXE/ZIP/build-info来源/摘要通过。最终AOT已移除激活表单文本；Docker latest摘要00bd1dfc831564e256e6e01f66c0193316b03aba5d314a440007b2108adbceb3与实际镜像检查一致。先升级API再换Windows，生产未部署；main/版本/既有删除保持。STATE/WORK-20261205-006-r2 / CE-20261205-T006-02，complete/T8；仅Markdown回执，不二次构建。[任务/下载/摘要](../tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。

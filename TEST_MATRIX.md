@@ -1,5 +1,7 @@
 # OpenWorld Commercial Test Matrix
 
+2026-12-06 T009交付：win/7d85fa9已推送，14:48:14 Asia/Tokyo单次Windows/常规编译HTTP204；不监控，V2最终unknown。WIN-LAUNCH-01—03、WIN-SVC-01—21均未实机执行，不能用受理或旧CI替代；回执纯Markdown不二次编排。[任务](docs/tasks/T-2026-12-06-009-windows-recovery-build.md)。
+
 ## 2026-12-06 手动启动与取消额外Run项 / T005/T006
 
 以下V2/V3待正式环境，源码/V0不证明窗口或系统通知实测。[T005任务](docs/tasks/T-2026-12-06-005-windows-launch-visibility.md)、[T006移除Run](docs/tasks/T-2026-12-06-006-windows-service-only-startup.md)。T004旧构建结果仍unknown，不覆盖本批。

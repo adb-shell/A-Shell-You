@@ -1,5 +1,9 @@
 # OpenWorld Change Event Log
 
+## CE-20261206-T009-01/02：win提交及Windows单端编排受理
+
+2026-12-06：用户授权提交现有修改并Windows单端编译，不监控。CE-01记录输入win/26a169e及T005—T008的21文件；加入任务后22文件V0范围/链接/暂存差异通过，提交推送7d85fa9a3cc1156be43c326dedd52a652e09169d。CE-02记录14:48:14 Asia/Tokyo单次ref=win、Platform=Windows、BuildMode=常规编译HTTP204受理，dispatch前远端精确匹配源码。未查询运行/日志/产物，不重试/取消/二次编排，最终unknown。回执纯Markdown补交，产品树与main/test/版本/工作流保持；无宿主或设备操作，运行矩阵NOT_RUN。STATE/WORK-r2，D-041/ADR及外部资产无新增。[任务](../docs/tasks/T-2026-12-06-009-windows-recovery-build.md)。
+
 ## CE-20261206-T008-01：两项服务标准SCM故障恢复
 
 2026-12-06：用户明确人为结束进程也可恢复，手动禁用/卸载有效。两服务新建/复用设置三次Restart/30秒，non-crash=false并读回；windows-service 0.6.0发布crate摘要与lock一致，API/权限V0核对。RecoveryPolicy错误回滚，Stop/卸载先撤销并Disabled阻止排队恢复；守护不再启动普通Stopped服务，Exit期限不重建Deleted/Disabled。首次托盘检查锁忙/失败重试不消耗首轮，后台恢复不弹主界面。保全T005—T007，累计21文件（5产品/16Markdown），index空，win/26a169e与main/test/版本保持；运行NOT_RUN，未提交编译/监控/宿主SCM或注册表操作。STATE/WORK-r2 / D-041 / ADR-0033，无新增外部资产。[任务](../docs/tasks/T-2026-12-06-008-windows-scm-recovery.md)。

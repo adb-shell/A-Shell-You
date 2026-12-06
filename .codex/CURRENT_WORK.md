@@ -1,5 +1,7 @@
 # OpenWorld Current Work Registry
 
+2026-12-06 T009 complete/T8（提交/编排受理），活动任务0：win/7d85fa9已提交推送，含T005—T008启动/Run清理/退出标题/SCM恢复修改；14:48:14 Asia/Tokyo单次Windows/常规编译HTTP204。不监控，未查运行/日志/产物，最终unknown；回执纯Markdown不二次编排。保持win，main/test c1cac5b、版本/工作流/设备不变，WIN-LAUNCH及WIN-SVC运行待验。STATE/WORK-20261206-009-r2 / CE-02，[任务](../docs/tasks/T-2026-12-06-009-windows-recovery-build.md)。下方active为历史时点。
+
 2026-12-06 T009 implementing/T5，活动任务1：用户授权提交win全部现有修改并执行Windows单端编译，不监控。起点win/26a169e，T005—T008共21文件，index空；准备提交推送后核对SHA，单次Build-Clients-BT Windows/常规编译，受理即停止查询。main/test c1cac5b、版本/工作流/宿主保持。STATE/WORK-20261206-009-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-009-windows-recovery-build.md)。
 
 2026-12-06 T008 complete/T8（源码/V0），活动任务0：两服务新建/复用均配置SCM首/次/后续Restart 30秒并读回校验，异常/人为结束由系统独立恢复。正常Stop/Disabled有效，应用Stop禁用两服务/恢复动作，Exit保留30秒临时恢复且不重建Disabled/删除对象；卸载先撤销再禁用/删除。守护首次恢复托盘不叠加30秒，锁忙重试不消耗首轮；自动仅托盘、双击主界面保持。累计21文件（5产品/16Markdown），保全T005—T007，win/26a169e/index空，main/test/版本不变；未提交编译/监控/宿主操作，WIN-SVC-18—21等运行NOT_RUN。STATE/WORK-20261206-008-r2 / CE-01，[任务](../docs/tasks/T-2026-12-06-008-windows-scm-recovery.md)。下方active为历史时点。
