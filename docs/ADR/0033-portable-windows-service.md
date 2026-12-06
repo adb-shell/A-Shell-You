@@ -1,5 +1,7 @@
 # ADR-0033：Windows便携服务、托盘与显式授权的30秒恢复
 
+2026-12-06 [T010](../tasks/T-2026-12-06-010-windows-tray-menu.md)：仅移除托盘“启动后台服务”“卸载后台服务”，保留其他菜单和设置页服务管理；用户取消独立卸载脚本方案，服务/解压/配置/卸载实现继续以080ed19为准。
+
 2026-12-06 / accepted for implementation / D-041；[任务T003](../tasks/T-2026-12-06-003-portable-windows-service.md)。
 
 2026-12-06 [T008](../tasks/T-2026-12-06-008-windows-scm-recovery.md)最新补充：用户要求任务管理器结束一次或两个进程后仍可恢复，但手动禁用及卸载有效。两服务各自采用SCM故障恢复，首次/第二次/后续均Restart 30秒，正常Stopped不触发。应用Stop为持续停用两服务，Exit仍为此前约定的临时退出；正常SCM Stop/Disabled不由守护对抗恢复。此规则替代历史“Stop也30秒恢复、仅卸载可关闭”的描述。

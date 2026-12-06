@@ -1,5 +1,9 @@
 # OpenWorld Current Work Registry
 
+2026-12-06 T011 implementing/T5：用户授权提交win的T010菜单修改并Windows单端编译，不监控。起点080ed19、12文件/index空，唯一产品src/tray.rs；准备提交推送并核对SHA后单次Windows/常规编译，受理即停止查询。第2项独立卸载仍取消，main/test/版本/工作流保持。STATE/WORK-20261206-011-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-011-windows-tray-build.md)。
+
+2026-12-06 T010 complete/T8（源码/V0）：按用户指定恢复080ed19并确认clean后，仅移除Windows托盘“启动后台服务”“卸载后台服务”及其事件分支；第2项卸载脚本方案撤回，未实现或执行。唯一产品文件src/tray.rs，其余运行逻辑与基准一致；保持win/index空，未提交编译/监控。STATE/WORK-20261206-010-r2 / CE-01，[任务](../docs/tasks/T-2026-12-06-010-windows-tray-menu.md)。
+
 2026-12-06 T009 complete/T8（提交/编排受理），活动任务0：win/7d85fa9已提交推送，含T005—T008启动/Run清理/退出标题/SCM恢复修改；14:48:14 Asia/Tokyo单次Windows/常规编译HTTP204。不监控，未查运行/日志/产物，最终unknown；回执纯Markdown不二次编排。保持win，main/test c1cac5b、版本/工作流/设备不变，WIN-LAUNCH及WIN-SVC运行待验。STATE/WORK-20261206-009-r2 / CE-02，[任务](../docs/tasks/T-2026-12-06-009-windows-recovery-build.md)。下方active为历史时点。
 
 2026-12-06 T009 implementing/T5，活动任务1：用户授权提交win全部现有修改并执行Windows单端编译，不监控。起点win/26a169e，T005—T008共21文件，index空；准备提交推送后核对SHA，单次Build-Clients-BT Windows/常规编译，受理即停止查询。main/test c1cac5b、版本/工作流/宿主保持。STATE/WORK-20261206-009-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-009-windows-recovery-build.md)。

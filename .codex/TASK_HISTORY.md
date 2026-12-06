@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-06 / T-2026-12-06-010 / complete T8（源码/V0）：用户指定先恢复080ed19后仅移除两个Windows托盘菜单；已还原clean，再修改src/tray.rs。独立完整卸载方案撤销，未实现或执行；服务/解压/配置/卸载与基准相同。运行NOT_RUN，保持win，未提交编译/监控。STATE/WORK-r2 / CE-01，[任务](../docs/tasks/T-2026-12-06-010-windows-tray-menu.md)。
+
 2026-12-06 / T-2026-12-06-009 / complete T8（提交及触发受理）：22文件提交推送win/7d85fa9，含启动/Run清理/退出标题/SCM故障恢复；14:48:14 Asia/Tokyo单次Build-Clients-BT Windows/常规编译HTTP204。按要求不监控，run/最终结果/产物unknown；WIN-LAUNCH-01—03、WIN-SVC-01—21运行待验。回执纯Markdown不二次编排，main/test/版本/工作流保持，未操作宿主服务或设备。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-009-windows-recovery-build.md)。
 
 2026-12-06 / T-2026-12-06-008 / complete T8（源码/V0）：两服务标准SCM异常退出恢复，首次/第二次/后续Restart 30秒，配置读回/旧策略回滚；正常Stop/Disabled有效，应用Stop持续禁用，Exit临时恢复，卸载撤销/清理。首轮恢复托盘不叠加30秒且锁忙可重试，自动无GUI/双击主窗口保持。累计21未提交文件（5产品/16Markdown），保全T005—T007，差异/相对引用/API和权限/调用链V0完成；WIN-SVC-18—21等正式运行NOT_RUN。win/26a169e/index空，main/test/版本不变，未提交编译/监控/宿主操作。STATE/WORK-r2 / CE-01 / D-041，[任务](../docs/tasks/T-2026-12-06-008-windows-scm-recovery.md)。

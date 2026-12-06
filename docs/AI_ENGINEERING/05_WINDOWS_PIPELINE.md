@@ -1,5 +1,7 @@
 # OpenWorld Windows 完整链路 / Windows Pipeline
 
+2026-12-06 T010：按用户指定先恢复080ed19，产品仅在src/tray.rs移除“启动后台服务”“卸载后台服务”菜单与事件；Open、Stop service、停止运行并退出程序和双击保持，设置页服务管理保持。独立完整卸载方案取消，解压/配置/临时目录/服务与基准一致。源码/V0、未提交编译或实机验证。[任务](../tasks/T-2026-12-06-010-windows-tray-menu.md)。
+
 2026-12-06 T009交付：T005—T008已提交推送win/7d85fa9，14:48:14 Asia/Tokyo单次Windows/常规编译HTTP204受理；不监控，最终结果/产物unknown。回执仅Markdown不二次编排，WIN-LAUNCH-01—03及WIN-SVC-01—21运行仍NOT_RUN；受理不能证明启动/恢复行为实测。[任务](../tasks/T-2026-12-06-009-windows-recovery-build.md)。
 
 2026-12-06 T008：两项服务均补SCM首/次/后续Restart 30秒，复用也设置，读回校验并记录旧策略用于错误回滚。正常Stopped不触发；守护只承担托盘与显式Exit期限，正常Stop/Disabled不被自动重新启用。应用Stop禁用两服务/恢复动作，卸载先撤销再禁用/删除，阻止已排队SCM重启；进程保持可见。[任务](../tasks/T-2026-12-06-008-windows-scm-recovery.md)，WIN-SVC-18—21正式验证待执行。

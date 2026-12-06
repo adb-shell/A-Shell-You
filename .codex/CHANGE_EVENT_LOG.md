@@ -1,5 +1,9 @@
 # OpenWorld Change Event Log
 
+## CE-20261206-T010-01：回到指定基准后仅移除托盘菜单
+
+2026-12-06：用户取消第2项并指定080ed19418056e1147483088071c5dd2db9e334d。HEAD已在该提交，恢复本轮三份未提交tracked文件、删除新建卸载计划后确认clean；随后仅移除src/tray.rs的两个菜单声明/追加/事件分支。没有生成卸载脚本、清理文件或修改服务/临时目录。V0差异/引用核对，正式运行NOT_RUN，未提交编译/监控；STATE/WORK-r2，D-041/ADR-0033同步菜单，外部资产无变化。[任务](../docs/tasks/T-2026-12-06-010-windows-tray-menu.md)。
+
 ## CE-20261206-T009-01/02：win提交及Windows单端编排受理
 
 2026-12-06：用户授权提交现有修改并Windows单端编译，不监控。CE-01记录输入win/26a169e及T005—T008的21文件；加入任务后22文件V0范围/链接/暂存差异通过，提交推送7d85fa9a3cc1156be43c326dedd52a652e09169d。CE-02记录14:48:14 Asia/Tokyo单次ref=win、Platform=Windows、BuildMode=常规编译HTTP204受理，dispatch前远端精确匹配源码。未查询运行/日志/产物，不重试/取消/二次编排，最终unknown。回执纯Markdown补交，产品树与main/test/版本/工作流保持；无宿主或设备操作，运行矩阵NOT_RUN。STATE/WORK-r2，D-041/ADR及外部资产无新增。[任务](../docs/tasks/T-2026-12-06-009-windows-recovery-build.md)。

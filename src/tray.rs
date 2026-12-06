@@ -80,15 +80,11 @@ fn make_tray() -> hbb_common::ResultType<()> {
     #[cfg(windows)]
     let portable_managed = crate::platform::windows::portable_managed::available();
     #[cfg(windows)]
-    let start_i = MenuItem::new("启动后台服务", true, None);
-    #[cfg(windows)]
-    let uninstall_i = MenuItem::new("卸载后台服务", true, None);
-    #[cfg(windows)]
     let exit_i = MenuItem::new("停止运行并退出程序", true, None);
     tray_menu.append_items(&[&open_i, &quit_i]).ok();
     #[cfg(windows)]
     if portable_managed {
-        tray_menu.append_items(&[&start_i, &uninstall_i, &exit_i]).ok();
+        tray_menu.append_items(&[&exit_i]).ok();
     }
     let tooltip = |count: usize| {
         #[cfg(windows)]
@@ -197,9 +193,7 @@ fn make_tray() -> hbb_common::ResultType<()> {
         if let Ok(event) = menu_channel.try_recv() {
             #[cfg(windows)]
             if portable_managed {
-                let action = if event.id == start_i.id() { Some("start") }
-                    else if event.id == uninstall_i.id() { Some("uninstall") }
-                    else if event.id == quit_i.id() { Some("stop") }
+                let action = if event.id == quit_i.id() { Some("stop") }
                     else if event.id == exit_i.id() { Some("exit") }
                     else { None };
                 if let Some(action) = action {

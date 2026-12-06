@@ -1,5 +1,9 @@
 # OpenWorld Project State
 
+2026-12-06 / STATE-20261206-011-r1：交付win/080ed19上仅移除两个托盘菜单的T010差异，用户授权提交推送及单次Windows/常规编译，不监控。12文件/index空，产品仅src/tray.rs；无独立卸载脚本，main/test c1cac5b、版本/工作流保持。WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-011-windows-tray-build.md)。
+
+2026-12-06 / STATE-20261206-010-r2：用户取消独立卸载方案，指定恢复win/080ed19后只移除两个托盘服务菜单。已先还原至clean，再仅改产品src/tray.rs及文档；解压/服务/配置/卸载实现保持基准。V0，运行NOT_RUN；未提交编译/监控，main/test/版本不变。WORK-r2 / CE-01，[任务](../docs/tasks/T-2026-12-06-010-windows-tray-menu.md)。
+
 2026-12-06 / STATE-20261206-009-r2：win/7d85fa9已提交推送T005—T008共22文件（5产品/17Markdown，含T009）；14:48:14 Asia/Tokyo单次Build-Clients-BT Windows/常规编译HTTP204受理。用户要求不监控，run/结果/产物unknown；回执只改Markdown，不二次触发。main/test c1cac5b、版本/工作流不变，保持win，设备/SCM运行待验。WORK-r2 / CE-02，[任务](../docs/tasks/T-2026-12-06-009-windows-recovery-build.md)。
 
 2026-12-06 / STATE-20261206-009-r1：用户授权交付win的T005—T008共21文件，并单次Windows/常规编译，不监控。输入win/26a169e，远端同源，main/test c1cac5b；本轮仅提交推送及编排，不改变产品范围/版本/工作流，不操作设备。WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-009-windows-recovery-build.md)。
