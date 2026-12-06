@@ -1,5 +1,7 @@
 # OpenWorld Current Work Registry
 
+2026-12-06 T011 complete/T8（提交/编排受理），活动任务0：win/a36cb37已提交推送，仅移除两个托盘菜单；15:07:10 Asia/Tokyo单次Windows/常规编译HTTP204。不监控，run/结果/产物unknown；回执纯Markdown不二次触发。保持win，main/test c1cac5b、版本/工作流不变，第2项独立卸载未纳入，运行待验。STATE/WORK-20261206-011-r2 / CE-02，[任务](../docs/tasks/T-2026-12-06-011-windows-tray-build.md)。下方active为历史时点。
+
 2026-12-06 T011 implementing/T5：用户授权提交win的T010菜单修改并Windows单端编译，不监控。起点080ed19、12文件/index空，唯一产品src/tray.rs；准备提交推送并核对SHA后单次Windows/常规编译，受理即停止查询。第2项独立卸载仍取消，main/test/版本/工作流保持。STATE/WORK-20261206-011-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-011-windows-tray-build.md)。
 
 2026-12-06 T010 complete/T8（源码/V0）：按用户指定恢复080ed19并确认clean后，仅移除Windows托盘“启动后台服务”“卸载后台服务”及其事件分支；第2项卸载脚本方案撤回，未实现或执行。唯一产品文件src/tray.rs，其余运行逻辑与基准一致；保持win/index空，未提交编译/监控。STATE/WORK-20261206-010-r2 / CE-01，[任务](../docs/tasks/T-2026-12-06-010-windows-tray-menu.md)。

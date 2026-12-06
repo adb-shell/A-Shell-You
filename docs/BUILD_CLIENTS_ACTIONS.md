@@ -1,5 +1,7 @@
 # GitHub Actions 客户端编译
 
+2026-12-06 T011：win/a36cb37已提交推送并核对远端；15:07:10 Asia/Tokyo单次POST Build-Clients-BT.yml dispatch，ref=win、Platform=Windows、BuildMode=常规编译，HTTP204。Windows选择排除Android jobs；不监控，run/结果/产物unknown。回执纯Markdown、不二次编排，main/test/版本/工作流保持。[任务及回执](tasks/T-2026-12-06-011-windows-tray-build.md)。
+
 2026-12-06 T009：win/7d85fa9已提交推送并核对远端；14:48:14 Asia/Tokyo单次POST Build-Clients-BT.yml dispatch，ref=win、Platform=Windows、BuildMode=常规编译，HTTP204。本次不监控，run/结果/产物unknown；Windows输入排除Android jobs，回执纯Markdown不二次触发，main/test/版本/工作流保持。[任务及回执](tasks/T-2026-12-06-009-windows-recovery-build.md)。下方为历史时点。
 
 2026-12-06 T004：win/b5afeb5已提交推送并精确核对远端；13:33:41 Asia/Tokyo单次POST Build-Clients-BT.yml dispatch，ref=win、Platform=Windows、BuildMode=常规编译，HTTP204。本次不监控，run/结果/产物unknown；未编排Android，回执纯Markdown不二次触发，main/test/版本保持。[任务及回执](tasks/T-2026-12-06-004-windows-build.md)。下方为历史时点。

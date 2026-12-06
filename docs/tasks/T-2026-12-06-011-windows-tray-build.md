@@ -1,6 +1,6 @@
 # T-2026-12-06-011：提交托盘菜单修改并Windows单端编译
 
-依据[TASK_TEMPLATE](../../TASK_TEMPLATE.md)；2026-12-06 Asia/Tokyo；implementing/T5。
+依据[TASK_TEMPLATE](../../TASK_TEMPLATE.md)；2026-12-06 Asia/Tokyo；complete/T8（提交及编排受理，不含编译结果）。
 
 ## T0—T4. Authority / Baseline / Scope
 
@@ -12,10 +12,14 @@
 
 提交前核对产品差异仅src/tray.rs、两个菜单声明/追加/事件分支删除，剩余Open/Stop/Exit/双击及设置管理保持；diff --check、相对链接及暂存范围核验。工作流仍仅workflow_dispatch且contents:read，Windows输入排除Android两job，沿用windows-2022、Rust1.75.0、Flutter3.24.5及现有临时测试签名/Actions产物，无Release发布。
 
-连接器无dispatch接口且宿主无gh，沿用Git Credential Manager凭据在内存调用GitHub API，不输出凭据。提交推送后核对远端SHA，再单次触发；提交及受理证据待补。
+连接器无dispatch接口且宿主无gh，沿用Git Credential Manager凭据在内存调用GitHub API，不输出凭据。GET workflow确认id394791509、path匹配且active。
+
+13文件（1产品/12 Markdown，含本任务）通过git diff --cached --check后，git commit退出码0，源码提交为[a36cb37ea6ba7874b4d761f0bb936dc106d411ca](https://github.com/adb-shell/A-Shell-You/commit/a36cb37ea6ba7874b4d761f0bb936dc106d411ca)。git push origin win退出码0；dispatch前git ls-remote确认远端win精确等于该提交，工作区clean。
+
+2026-12-06 15:07:10 Asia/Tokyo，单次POST /repos/adb-shell/A-Shell-You/actions/workflows/Build-Clients-BT.yml/dispatches，ref=win、Platform=Windows、BuildMode=常规编译，HTTP204受理，命令退出码0。[工作流入口](https://github.com/adb-shell/A-Shell-You/actions/workflows/Build-Clients-BT.yml?query=branch%3Awin)。未查询run/job/log/artifact，未重试、取消或二次编排；run ID、最终结果及产物/哈希/签名均unknown，受理不等于编译成功。
 
 《编译验证需求》：已获授权的Actions win / Windows / 常规编译；用户指定不监控，因此本任务验收止于触发受理，最终编译/产物unknown；WIN-SVC-05/14及托盘界面实机NOT_RUN，旧T009不查询且不覆盖本次。
 
 ## T7/T8. Documentation / Handoff
 
-STATE/WORK-20261206-011-r1 / CE-20261206-T011-01。完成后同步任务记忆、Windows/Build/Debug/Actions与TEST_MATRIX；回执仅Markdown不改变产品树、不二次编排。保持win，main/test/版本/工作流不变；无新ADR/外部资产。回退需按明确范围正常恢复提交，不改写历史。
+STATE/WORK-20261206-011-r2 / CE-20261206-T011-02。已同步任务记忆、Windows/Build/Debug/Actions与TEST_MATRIX；后续回执提交仅Markdown，不改变产品树、不二次编排。保持win，main/test仍c1cac5b，版本/工作流不变；无新ADR/外部资产，未操作宿主服务或设备。WIN-SVC-05/14及托盘界面运行仍NOT_RUN。回退需按明确范围正常恢复提交，不改写历史。

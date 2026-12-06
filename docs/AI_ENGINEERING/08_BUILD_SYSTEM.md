@@ -1,5 +1,7 @@
 # OpenWorld 构建系统 / Build System
 
+2026-12-06 T011：win/a36cb37已推送且dispatch前精确核对远端；15:07:10 Asia/Tokyo单次Build-Clients-BT.yml，ref=win、Platform=Windows、BuildMode=常规编译，HTTP204。按要求不监控，run/最终结果/产物unknown；回执纯Markdown不二次编排，main/test/版本/工作流保持。[任务](../tasks/T-2026-12-06-011-windows-tray-build.md)。
+
 2026-12-06 T009：win/7d85fa9已提交推送且dispatch前远端精确匹配；14:48:14 Asia/Tokyo单次Build-Clients-BT.yml，ref=win、Platform=Windows、BuildMode=常规编译，HTTP204受理。按要求不监控，run/最终结果/产物unknown；回执纯Markdown，不改变产品树、不二次编排。main/test/版本/工作流保持。[任务](../tasks/T-2026-12-06-009-windows-recovery-build.md)。下方为历史时点。
 
 2026-12-06 T004：win/b5afeb5已提交推送；13:33:41 Asia/Tokyo单次Build-Clients-BT.yml，ref=win、Platform=Windows、BuildMode=常规编译，HTTP204受理。按用户要求不监控，不查询运行/日志/产物；最终结果及产物证据unknown。纯Markdown回执不改变产品树、不二次触发，main/test/版本保持。[任务](../tasks/T-2026-12-06-004-windows-build.md)。下方为历史时点。

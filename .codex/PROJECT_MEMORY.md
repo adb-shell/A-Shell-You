@@ -1,5 +1,7 @@
 # OpenWorld Project Memory
 
+2026-12-06 T011：T010两个托盘菜单移除已提交推送win/a36cb37，15:07:10 Asia/Tokyo单次Windows/常规编译HTTP204。用户指定不监控，run/结果/产物unknown；独立卸载方案仍取消，其他产品代码保持080ed19基准。回执仅Markdown，不重复编排，运行待验。[任务](../docs/tasks/T-2026-12-06-011-windows-tray-build.md)。
+
 2026-12-06 T010最新范围：用户取消独立卸载脚本/全部清理，要求恢复080ed19后仅移除托盘“启动后台服务”“卸载后台服务”。已按此完成源码；其他菜单、设置页服务管理及解压/服务恢复/卸载保持基准。不得继续被取消的第2项。未提交编译，运行待验。[任务](../docs/tasks/T-2026-12-06-010-windows-tray-menu.md)。
 
 2026-12-06 T009交付：T005—T008已提交推送win/7d85fa9，14:48:14 Asia/Tokyo单次Windows/常规编译HTTP204。用户明确不监控，未查run/job/log/artifact，最终unknown；旧CI不覆盖本批。后续仅Markdown回执，不重复编排；设备需运行新构建才能更新服务恢复配置，尚无本次产物或运行验证结论。main/test/版本不变，保持win。[任务](../docs/tasks/T-2026-12-06-009-windows-recovery-build.md)。

@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-06 / T-2026-12-06-011 / complete T8（提交及触发受理）：13文件提交推送win/a36cb37，产品仅src/tray.rs菜单删除；15:07:10 Asia/Tokyo单次Windows/常规编译HTTP204。不监控，run/最终结果/产物unknown；回执纯Markdown不二次编排，WIN-SVC-05/14与界面运行NOT_RUN。main/test/版本/工作流保持，未操作宿主或设备。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-011-windows-tray-build.md)。
+
 2026-12-06 / T-2026-12-06-010 / complete T8（源码/V0）：用户指定先恢复080ed19后仅移除两个Windows托盘菜单；已还原clean，再修改src/tray.rs。独立完整卸载方案撤销，未实现或执行；服务/解压/配置/卸载与基准相同。运行NOT_RUN，保持win，未提交编译/监控。STATE/WORK-r2 / CE-01，[任务](../docs/tasks/T-2026-12-06-010-windows-tray-menu.md)。
 
 2026-12-06 / T-2026-12-06-009 / complete T8（提交及触发受理）：22文件提交推送win/7d85fa9，含启动/Run清理/退出标题/SCM故障恢复；14:48:14 Asia/Tokyo单次Build-Clients-BT Windows/常规编译HTTP204。按要求不监控，run/最终结果/产物unknown；WIN-LAUNCH-01—03、WIN-SVC-01—21运行待验。回执纯Markdown不二次编排，main/test/版本/工作流保持，未操作宿主服务或设备。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-009-windows-recovery-build.md)。

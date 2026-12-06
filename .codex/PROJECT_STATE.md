@@ -1,5 +1,7 @@
 # OpenWorld Project State
 
+2026-12-06 / STATE-20261206-011-r2：win/a36cb37已提交推送13文件（1产品/12Markdown，含T011）；15:07:10 Asia/Tokyo单次Windows/常规编译HTTP204受理。产品仅移除两个托盘菜单，独立卸载未实现；不监控，最终结果/产物unknown。回执仅Markdown、不二次编排，main/test c1cac5b、版本/工作流保持，运行NOT_RUN。WORK-r2 / CE-02，[任务](../docs/tasks/T-2026-12-06-011-windows-tray-build.md)。
+
 2026-12-06 / STATE-20261206-011-r1：交付win/080ed19上仅移除两个托盘菜单的T010差异，用户授权提交推送及单次Windows/常规编译，不监控。12文件/index空，产品仅src/tray.rs；无独立卸载脚本，main/test c1cac5b、版本/工作流保持。WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-011-windows-tray-build.md)。
 
 2026-12-06 / STATE-20261206-010-r2：用户取消独立卸载方案，指定恢复win/080ed19后只移除两个托盘服务菜单。已先还原至clean，再仅改产品src/tray.rs及文档；解压/服务/配置/卸载实现保持基准。V0，运行NOT_RUN；未提交编译/监控，main/test/版本不变。WORK-r2 / CE-01，[任务](../docs/tasks/T-2026-12-06-010-windows-tray-menu.md)。

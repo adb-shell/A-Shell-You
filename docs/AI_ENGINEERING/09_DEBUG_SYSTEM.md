@@ -1,5 +1,7 @@
 # OpenWorld 调试与验证体系 / Debug System
 
+2026-12-06 T011：win/a36cb37的Windows/常规编译于15:07:10 Asia/Tokyo单次HTTP204受理；不监控，未读run/job/log/artifact，V2最终unknown。产品范围/相对引用/暂存差异V0通过，WIN-SVC-05/14与菜单界面NOT_RUN；受理及旧CI均不能证明本批成功。[任务](../tasks/T-2026-12-06-011-windows-tray-build.md)。
+
 2026-12-06 T009：win/7d85fa9的Windows/常规编译14:48:14 Asia/Tokyo单次HTTP204受理；不监控，未读run/job/log/artifact，V2最终unknown。提交前范围/差异/相对引用V0通过，WIN-LAUNCH-01—03和WIN-SVC-01—21运行NOT_RUN；不以受理或旧CI作为成功证明。回执纯Markdown、不二次编排。[任务](../tasks/T-2026-12-06-009-windows-recovery-build.md)。
 
 2026-12-06 T004：win/b5afeb5的Windows/常规编译于13:33:41 Asia/Tokyo单次HTTP204受理；按要求不监控，未读run/job/log/artifact，最终unknown。V0差异及源码复核已完成，受理不等于编译通过；WIN-PERM-01—04、WIN-SVC-01—16运行验收仍NOT_RUN，不继承下方旧CI成功证据。回执纯Markdown、不二次编排。[任务](../tasks/T-2026-12-06-004-windows-build.md)。

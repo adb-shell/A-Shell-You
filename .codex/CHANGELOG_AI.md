@@ -1,5 +1,7 @@
 # OpenWorld AI Changelog
 
+2026-12-06 T011交付：仅移除两个托盘菜单的源码win/a36cb37已推送；15:07:10 Asia/Tokyo单次Windows/常规编译HTTP204。不监控，最终unknown；回执仅Markdown，不二次触发，main/test/版本/工作流保持。STATE/WORK-r2 / CE-02，[任务](../docs/tasks/T-2026-12-06-011-windows-tray-build.md)。
+
 2026-12-06 T010源码/V0：先恢复080ed19并确认clean，再移除Windows托盘“启动后台服务”“卸载后台服务”菜单及分支；第2项卸载脚本方案撤销，无相关产品代码变更。仅src/tray.rs产品改动，未提交编译/监控，运行待验。[任务](../docs/tasks/T-2026-12-06-010-windows-tray-menu.md)。
 
 2026-12-06 T009交付：win/7d85fa9已提交推送启动主界面、清理额外Run、退出窗口标题和SCM故障恢复；14:48:14 Asia/Tokyo单次Windows/常规编译HTTP204。不监控、最终unknown；回执纯Markdown不二次编排，main/test/版本/工作流保持。WIN-LAUNCH/WIN-SVC运行NOT_RUN。STATE/WORK-r2 / CE-02，[任务](../docs/tasks/T-2026-12-06-009-windows-recovery-build.md)。

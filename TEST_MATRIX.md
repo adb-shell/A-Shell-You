@@ -1,5 +1,7 @@
 # OpenWorld Commercial Test Matrix
 
+2026-12-06 T011交付：win/a36cb37仅移除两个托盘菜单已推送，15:07:10 Asia/Tokyo单次Windows/常规编译HTTP204；不监控，V2最终unknown。WIN-SVC-05/14及菜单界面NOT_RUN，不以受理或旧CI替代；回执仅Markdown不二次编排。[任务](docs/tasks/T-2026-12-06-011-windows-tray-build.md)。
+
 2026-12-06 T009交付：win/7d85fa9已推送，14:48:14 Asia/Tokyo单次Windows/常规编译HTTP204；不监控，V2最终unknown。WIN-LAUNCH-01—03、WIN-SVC-01—21均未实机执行，不能用受理或旧CI替代；回执纯Markdown不二次编排。[任务](docs/tasks/T-2026-12-06-009-windows-recovery-build.md)。
 
 ## 2026-12-06 手动启动与取消额外Run项 / T005/T006
