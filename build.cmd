@@ -19,9 +19,7 @@ set "OUTPUT_DIR=%ROOT_FOLDER%\PC-Bulid"
 set "FINAL_EXE=%OUTPUT_DIR%\openworld.exe"
 set "PORTABLE_DIR=%ROOT_FOLDER%\libs\portable"
 set "PACKER_EXE=%ROOT_FOLDER%\target\release\openworld-portable-packer.exe"
-set "MANIFEST_FILE=%ROOT_FOLDER%\res\manifest.xml"
-set "MANIFEST_BACKUP=%ROOT_FOLDER%\res\manifest.pc.bak.xml"
-set "manifest_changed=0"
+set "MANIFEST_FILE=%PORTABLE_DIR%\manifest.xml"
 :: build.py and the packager consume the workspace target/release paths.
 set "CARGO_TARGET_DIR=%ROOT_FOLDER%\target"
 
@@ -208,11 +206,6 @@ if not exist "%MANIFEST_FILE%" (
     echo [ERROR] Missing manifest: "%MANIFEST_FILE%"
     goto fail
 )
-if exist "%MANIFEST_BACKUP%" (
-    echo [ERROR] A previous manifest backup exists: "%MANIFEST_BACKUP%"
-    echo [ERROR] Review and restore the previous interrupted build before continuing.
-    goto fail
-)
 
 echo.
 echo ========== Step: 1. Pin Rust toolchain ==========
@@ -308,15 +301,11 @@ for %%F in (
     )
 )
 
-copy /Y "%MANIFEST_FILE%" "%MANIFEST_BACKUP%" >nul
-if errorlevel 1 goto fail
-set "manifest_changed=1"
-
 echo.
-echo ========== Step: 5. Prepare portable manifest ==========
-powershell -NoProfile -Command "$ErrorActionPreference = 'Stop'; $p = $env:MANIFEST_FILE; $lines = [IO.File]::ReadAllLines($p); $filtered = @($lines | Where-Object { $_ -notmatch 'dpiAware' }); [IO.File]::WriteAllLines($p, [string[]]$filtered, (New-Object System.Text.UTF8Encoding($false)))"
+echo ========== Step: 5. Verify portable UAC manifest ==========
+powershell -NoProfile -Command "$ErrorActionPreference = 'Stop'; [xml]$m = [IO.File]::ReadAllText($env:MANIFEST_FILE); $n = $m.SelectSingleNode('//*[local-name()=''requestedExecutionLevel'']'); if ($null -eq $n -or $n.level -ne 'requireAdministrator' -or $n.uiAccess -ne 'false') { throw 'Portable manifest must require administrator consent' }"
 if errorlevel 1 goto fail
-echo [SUCCESS] 5. Prepare portable manifest
+echo [SUCCESS] 5. Verify portable UAC manifest
 
 echo.
 echo ========== Step: 6. Generate portable self-extract EXE ==========
@@ -333,8 +322,6 @@ if not "!portable_pack_code!"=="0" (
     goto fail
 )
 
-call :restore_manifest
-if errorlevel 1 goto fail
 if not exist "%PACKER_EXE%" (
     echo [ERROR] Missing portable executable: "%PACKER_EXE%"
     goto fail
@@ -363,25 +350,7 @@ echo [INFO] Press Enter to close now, or wait 60 seconds for automatic close.
 powershell -NoProfile -Command "$deadline = (Get-Date).AddSeconds(60); try { while ((Get-Date) -lt $deadline) { if ([Console]::KeyAvailable) { $key = [Console]::ReadKey($true); if ($key.Key -eq [ConsoleKey]::Enter) { exit 0 } }; Start-Sleep -Milliseconds 100 } } catch { Start-Sleep -Seconds 60 }"
 exit /b 0
 
-:restore_manifest
-if "!manifest_changed!"=="0" exit /b 0
-if not exist "%MANIFEST_BACKUP%" (
-    echo [ERROR] Cannot restore manifest; backup is missing.
-    exit /b 1
-)
-copy /Y "%MANIFEST_BACKUP%" "%MANIFEST_FILE%" >nul
-if errorlevel 1 (
-    echo [ERROR] Cannot restore manifest. Backup retained: "%MANIFEST_BACKUP%"
-    exit /b 1
-)
-del /q "%MANIFEST_BACKUP%"
-if errorlevel 1 exit /b 1
-set "manifest_changed=0"
-exit /b 0
-
 :fail
-call :restore_manifest
-if errorlevel 1 echo [ERROR] Manual manifest recovery is required.
 echo.
 echo [FAILED] build.cmd stopped. No new portable result was published.
 echo [INFO] Existing output files may belong to a previous build.

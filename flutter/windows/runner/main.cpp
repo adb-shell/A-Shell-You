@@ -45,7 +45,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
       GetCommandLineArguments();
   // Remove possible trailing whitespace from command line arguments
   for (auto& argument : command_line_arguments) {
-    argument.erase(argument.find_last_not_of(" \n\r\t"));
+    const auto last = argument.find_last_not_of(" \n\r\t");
+    argument.erase(last == std::string::npos ? 0 : last + 1);
   }
 
   int args_len = 0;
@@ -61,6 +62,11 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   }
   std::vector<std::string> rust_args(c_args, c_args + args_len);
   free_c_args(c_args, args_len);
+  // The bootstrap flag is consumed by Rust; it is a normal main-window launch.
+  command_line_arguments.erase(
+      std::remove(command_line_arguments.begin(), command_line_arguments.end(),
+                  "--portable-managed"),
+      command_line_arguments.end());
 
   std::wstring app_name = L"\u4e00\u4e2a\u58f3\u5b50";
   FUNC_OPENWORLD_GET_APP_NAME get_openworld_app_name = (FUNC_OPENWORLD_GET_APP_NAME)GetProcAddress(hInstance, "get_openworld_app_name");

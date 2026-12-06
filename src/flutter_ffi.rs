@@ -2537,6 +2537,22 @@ pub fn main_get_printer_names() -> SyncReturn<String> {
 }
 
 pub fn main_get_common(key: String) -> String {
+    #[cfg(windows)]
+    if key == "close-outgoing-sessions-for-tray" {
+        sessions::close_all_for_tray();
+        return String::new();
+    }
+    #[cfg(windows)]
+    if key == "ensure-windows-tray" {
+        return crate::platform::windows::portable_managed::ensure_tray()
+            .err().map(|error| error.to_string()).unwrap_or_default();
+    }
+    if key == "portable-managed-service" {
+        #[cfg(windows)]
+        return crate::platform::windows::portable_managed::available().to_string();
+        #[cfg(not(windows))]
+        return "false".to_owned();
+    }
     if key == "is-printer-installed" {
         #[cfg(target_os = "windows")]
         {
@@ -2599,6 +2615,15 @@ pub fn main_get_common_sync(key: String) -> SyncReturn<String> {
 }
 
 pub fn main_set_common(_key: String, _value: String) {
+    #[cfg(windows)]
+    if _key == "uninstall-portable-service" {
+        std::thread::spawn(|| {
+            if let Err(error) = crate::platform::windows::portable_managed::request("uninstall") {
+                crate::platform::message_box(&format!("卸载后台服务失败：{error}!"));
+            }
+        });
+        return;
+    }
     #[cfg(target_os = "windows")]
     if _key == "install-printer" && crate::platform::is_win_10_or_greater() {
         std::thread::spawn(move || {

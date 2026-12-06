@@ -787,18 +787,18 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $bundle = Join-Path $env:GITHUB_WORKSPACE 'flutter/build/windows/x64/runner/Release'
-          $manifestPath = Join-Path $env:GITHUB_WORKSPACE 'res/manifest.xml'
-          $originalManifest = [IO.File]::ReadAllBytes($manifestPath)
+          $manifestPath = Join-Path $env:GITHUB_WORKSPACE 'libs/portable/manifest.xml'
+          [xml]$manifest = [IO.File]::ReadAllText($manifestPath)
+          $executionLevel = $manifest.SelectSingleNode('//*[local-name()="requestedExecutionLevel"]')
+          if ($null -eq $executionLevel -or $executionLevel.level -ne 'requireAdministrator' -or $executionLevel.uiAccess -ne 'false') {
+            throw 'Portable manifest must require administrator consent'
+          }
+          Push-Location libs/portable
           try {
-            $lines = [IO.File]::ReadAllLines($manifestPath) | Where-Object { $_ -notmatch 'dpiAware' }
-            [IO.File]::WriteAllLines($manifestPath, [string[]]$lines, [Text.UTF8Encoding]::new($false))
-            Push-Location libs/portable
-            try {
-              Write-Host "[$(Get-Date -Format o)] Compressing the portable bundle at level $env:PORTABLE_COMPRESSION_LEVEL"
-              python -u generate.py -f $bundle -o . -e "$bundle/openworld.exe" --level $env:PORTABLE_COMPRESSION_LEVEL
-              if ($LASTEXITCODE -ne 0) { throw 'Portable packer failed' }
-            } finally { Pop-Location }
-          } finally { [IO.File]::WriteAllBytes($manifestPath, $originalManifest) }
+            Write-Host "[$(Get-Date -Format o)] Compressing the portable bundle at level $env:PORTABLE_COMPRESSION_LEVEL"
+            python -u generate.py -f $bundle -o . -e "$bundle/openworld.exe" --level $env:PORTABLE_COMPRESSION_LEVEL
+            if ($LASTEXITCODE -ne 0) { throw 'Portable packer failed' }
+          } finally { Pop-Location }
           $packer = Get-Item -LiteralPath 'target/release/openworld-portable-packer.exe' -ErrorAction Stop
           if ($packer.Length -eq 0) { throw 'Empty portable executable' }
           Copy-Item -LiteralPath $packer.FullName -Destination 'artifacts/windows/openworld-windows-x64.exe'

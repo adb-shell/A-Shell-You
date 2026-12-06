@@ -1,5 +1,29 @@
 # OpenWorld Change Event Log
 
+## CE-20261206-T004-01：win提交与Windows单编译授权
+
+2026-12-06：用户明确提交win修改并执行Windows单端编译、不监控。核对win/c1cac5b、41个T002/T003文件与空index，远端main/test同基点且win不存在；登记本任务、STATE/WORK。只提交推送win及单次workflow_dispatch Windows/常规编译，受理后不查运行/日志/产物；回执仅Markdown，不重复触发，不合main/test/改版本/部署。见[任务](../docs/tasks/T-2026-12-06-004-windows-build.md)。
+
+## CE-20261206-T003-03：主窗口托盘生命周期与30秒守护
+
+2026-12-06：用户继续追加主窗口×断开全部远程并收托盘、－正常最小化、托盘双击打开、右键停止并退出和30秒守护，明确主动退出也恢复、卸载停用守护，不加菜单说明。完成Rust会话清空/common FFI、Flutter多窗口取消/关闭/登记与主引擎保留、native退出消息、双击检测、独立SCM守护、server延迟恢复及卸载撤销/锁处理；更新最终Task/ADR/领域合同/矩阵及全局记忆。25产品/构建文件、V0差异/配置/链接核对，正式V2/V3未执行；保全T002，win/c1cac5b/index空，main/test/版本不变。STATE/WORK-r4 / D-041，[任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。
+
+## CE-20261206-T003-02：便携服务与托盘源码交付
+
+2026-12-06：实施后用户明确停用/卸载/退出后再次双击恢复，双击和重启登录均托盘，不弹主界面；据此修订生命周期。修改portable manifest/目录/打包、Windows启动/服务模块/配置落盘、FFI/设置/托盘与上述合同；新增ADR-0033/D-041和WIN-SVC-01—12，完成Task/STATE/WORK/CHANGELOG/HISTORY/MEMORY同步。V0差异、配置、PowerShell块与调用链核对；正式Windows编译及运行NOT_RUN，源码留win/c1cac5b/index空，T002保全，main/test/版本保持。未执行宿主SCM/注册表写入或提交/编译/监控。STATE/WORK-r2，[任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。
+
+## CE-20261206-T003-01：便携自启动服务实施授权
+
+2026-12-06：用户明确首次UAC授权、单EXE自解压、系统服务自启动/去重、停止/卸载。win/c1cac5b保全T002全部未提交改动，登记任务、STATE/WORK及本事件。C2仅Windows启动器/服务/管理入口及必要文档，V0；不在宿主安装服务、不提交编译/重启。详见[任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。
+
+## CE-20261206-T002-02：Windows权限默认值与Custom兼容交付
+
+2026-12-06：修改`libs/hbb_common/src/config.rs`、`flutter/lib/common.dart`、`flutter/lib/desktop/pages/desktop_setting_page.dart`：Windows默认full；Custom持久化为custom并正确回显、遵守配置修改单项限制。核对Config覆盖顺序、purify_options、IPC/FRB、Connection::permission及认证未变，非Windows条件保持；同步本任务、`docs/AI_ENGINEERING/03_MODULE_DESIGN.md`、`05_WINDOWS_PIPELINE.md`、`10_SECURITY_MODEL.md`、`TEST_MATRIX.md`与`.codex`的STATE/WORK/CHANGELOG/HISTORY/MEMORY/本事件日志。源码V0，STATE/WORK-r2，WIN-PERM-01—04正式运行NOT_RUN；留win/c1cac5b工作区/index空，无提交/编译/监控/版本/设备动作。N/A — no decision delta。[任务](../docs/tasks/T-2026-12-06-002-windows-default-full-access.md)。
+
+## CE-20261206-T002-01：Windows默认完整权限编辑授权
+
+2026-12-06：用户明确win分支Windows被控默认完整权限，起点c1cac5b/clean/index空，当前无活动冲突。登记任务`docs/tasks/T-2026-12-06-002-windows-default-full-access.md`及CURRENT_WORK、PROJECT_STATE、本日志，STATE/WORK-r1。C2范围为Windows默认access-mode=full和必要Flutter custom保存/回读/配置修改限制；不恢复托盘/自启动、不改变认证/其他平台，不Git写入/编译/设备/版本。N/A — no decision delta。
+
 2026-12-06 / CE-20261206-T001-01/02：01 登记用户授权的双仓 main/test Git 同步及脚本路径；02 完成客户端快进、API 普通合并与 LF 属性修复、两仓各自原子推送及远端校验。首轮 client98ff421 / API413e3b3；回执纯 Markdown 补交、客户端继续同 SHA。无产品新行为、无构建部署，API 11 个既有删除保全。STATE/WORK-20261206-001-r2，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-06-001-https-main-sync.md)。
 
 2026-12-06 T006交付：首次免激活码自动绑定已推送三仓test（client af73f91、API4a6abac、WEB59440f0）。Windows run47533918817与API run47533925151最终SUCCESS；Go认证并发回归、WEB构建、CI 14项真实密钥检查及EXE/ZIP/build-info来源/摘要通过。最终AOT已移除激活表单文本；Docker latest摘要00bd1dfc831564e256e6e01f66c0193316b03aba5d314a440007b2108adbceb3与实际镜像检查一致。先升级API再换Windows，生产未部署；main/版本/既有删除保持。STATE/WORK-20261205-006-r2 / CE-20261205-T006-02，complete/T8；仅Markdown回执，不二次构建。[任务/下载/摘要](../docs/tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。

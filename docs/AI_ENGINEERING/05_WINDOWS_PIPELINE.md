@@ -1,5 +1,17 @@
 # OpenWorld Windows 完整链路 / Windows Pipeline
 
+## 2026-12-06 T003：便携服务与托盘
+
+win工作区最终源码，尚未编译/设备验证。[任务](../tasks/T-2026-12-06-003-portable-windows-service.md)、[ADR-0033](../ADR/0033-portable-windows-service.md)记录用户后续窗口/守护要求。`libs/portable/manifest.xml`只对launcher要求管理员；双击经UAC解压到受保护Program Files/OpenWorldPortable/build-<timestamp>，`--portable-managed`配置服务、启`--tray`后结束，不进入主界面。
+
+`windows_portable_service.rs`创建/复用OpenWorld主服务，AutoStart、固定路径、`--service`。已知旧安装服务复用对象并切至当前payload，不覆盖旧安装文件；陌生同名服务拒绝覆盖。配置锁串行化，失败尝试恢复旧服务路径/状态，旧版本保留；配置交接仅SYSTEM/管理员可读，已有SYSTEM身份/非空配置保留。`windows_portable_watchdog.rs`另有固定名称OpenWorldWatchdog、显示名“开放世界运行守护”的AutoStart服务；不是重复创建主服务。
+
+登录Run:OpenWorldPortableTray仅`--tray`，每登录会话Local mutex去重。守护在服务/已登录桌面托盘缺失约30秒后恢复；用户明确主动停止/退出也恢复，只有卸载停用守护。Stop/Exit记录毫秒截止，服务内server异常退出也延迟30秒；所有恢复只启后台和托盘，无主界面。卸载在配置锁内先发布Removed，再停删守护、主服务和Run/卸载项；守护非阻塞取锁并再次检查撤销，避免卸载后重建。再次双击/Start重新启用，文件/配置保留。
+
+Windows主窗口×确保托盘、明确关闭Rust全部outgoing sessions、销毁所有native子窗口、清理登记后隐藏主窗口并移出任务栏；窗口代次取消晚到创建，失败报告且不假装关闭完成。活动窗口为空也保留主引擎，焦点恢复重新登记。－只最小化，托盘双击按系统时间打开主界面；右键停止运行并退出会关闭当前会话主GUI和托盘，守护独立保留。菜单按用户要求不附加恢复时间说明；卸载入口保持。CM/installer关闭逻辑和非Windows行为保持。WIN-SVC-01—16待正式验证，系统策略/Explorer/SCM时序不由V0保证。
+
+2026-12-06 T002 / win工作区：Windows被控默认Full Access，未设置access-mode的配置按full解释；已有view/custom或强制定制设置优先，原单项值保留、切custom后继续使用。设置页Windows Custom改存非空custom并正确回显，避免删除空值后回落到full；custom仍遵守远程配置修改开关。沿用现有Full Access能力集合与认证、系统权限，未恢复托盘/自启动。3份源码/V0，未提交/编译/设备验证；[任务](../tasks/T-2026-12-06-002-windows-default-full-access.md)，WIN-PERM-01—04待验。下方回退说明为历史时点。
+
 2026-12-06 T006交付：首次免激活码自动绑定已推送三仓test（client af73f91、API4a6abac、WEB59440f0）。Windows run47533918817与API run47533925151最终SUCCESS；Go认证并发回归、WEB构建、CI 14项真实密钥检查及EXE/ZIP/build-info来源/摘要通过。最终AOT已移除激活表单文本；Docker latest摘要00bd1dfc831564e256e6e01f66c0193316b03aba5d314a440007b2108adbceb3与实际镜像检查一致。先升级API再换Windows，生产未部署；main/版本/既有删除保持。STATE/WORK-20261205-006-r2 / CE-20261205-T006-02，complete/T8；仅Markdown回执，不二次构建。[任务/下载/摘要](../tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。
 
 2026-12-06 T006实施：用户选择首次免激活码，账号密码和设备证明通过后在账号锁内自动绑定，已绑定指纹不覆盖；客户端及后台撤下激活码入口。原账户/绑定/密钥/心跳/限额/封禁保持；旧无密钥绑定由首次成功登录补齐，存在密码持有人抢先占空名额的已确认取舍。隔离Go service/cmd/http回归与WEB生产构建PASS，Windows/API正式构建待证；保全API/WEB既有删除，main/版本保持。[任务](../tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。

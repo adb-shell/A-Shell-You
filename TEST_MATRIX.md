@@ -1,5 +1,39 @@
 # OpenWorld Commercial Test Matrix
 
+## 2026-12-06 Windows便携服务与托盘 / T003
+
+以下V2/V3/V4均NOT_RUN；仅源码/配置/差异V0，不继承旧CI。用户最新要求：主动退出也30秒恢复，卸载停用守护；主窗口×断开远程收托盘、－只最小化、托盘双击打开。菜单不添加额外说明。[任务](docs/tasks/T-2026-12-06-003-portable-windows-service.md)。
+
+| ID | Action | Expected Oracle | Level / Status |
+|---|---|---|---|
+| WIN-SVC-01 | 构建单EXE，普通账户双击并取消/同意UAC；管理员已提升启动 | 仅launcher要求提升；取消无配置；允许后运行目录受保护、仅托盘，无Flutter主窗口/解压提示窗 | V2+V3 / NOT_RUN |
+| WIN-SVC-02 | 首次、连续及并发双击 | 主服务OpenWorld与守护OpenWorldWatchdog各一个AutoStart服务；后续复用，当前会话一个托盘，不递归删除旧运行目录 | V3 / NOT_RUN |
+| WIN-SVC-03 | 移动原下载EXE后关机开机/重启，在登录前后观察 | SCM从固定版本目录启动；登录后仅托盘，不出现主窗口/新UAC；检查被控实际可用，不能只看SCM Running | V3 / NOT_RUN |
+| WIN-SVC-04 | 设置或托盘停止，计时；再双击；分别从SCM停止/删除主服务 | Stop暂时停止并移除本任务Run项，守护约30秒后恢复服务/托盘/Run；主动双击可立即恢复，不重复创建 | V3 / NOT_RUN |
+| WIN-SVC-05 | 设置/托盘/应用列表卸载，等待超过30秒并重启；再双击 | 守护和主服务、本任务Run/卸载项删除，不自动重建；文件/配置保留；再次双击创建缺失服务，身份/认证不重置 | V3 / NOT_RUN |
+| WIN-SVC-06 | 托盘停止运行并退出，观察30秒；提前再次双击 | 当前会话主GUI/远程窗口/托盘退出，主服务停止，守护继续；约30秒仅恢复服务/托盘，不弹主界面；双击可提前恢复 | V3 / NOT_RUN |
+| WIN-SVC-07 | 已有普通安装服务、同名异产品服务、SCM查询拒绝/删除pending | 已知服务复用；陌生路径/查询失败拒绝覆盖且显示错误；不把查询失败当成不存在 | V3+V4 / NOT_RUN |
+| WIN-SVC-08 | 新版本EXE升级已有运行服务；故意让新服务启动失败 | 新版本独立目录；成功切换且不重复建服务；失败恢复旧路径/运行状态，双重失败明确报告；旧窗口Start不降级 | V3 / NOT_RUN |
+| WIN-SVC-09 | 路径含空格、非系统盘Program Files、目录/文件重解析、包损坏、磁盘写失败 | 正确引用带空格路径；拒绝重解析/越界/摘要错误并报告，不启动残缺payload、不注册用户可写位置 | V3+V4 / NOT_RUN |
+| WIN-SVC-10 | 首次迁移已有用户配置；SYSTEM已有身份；配置落盘错误 | 保留既有SYSTEM身份/配置，首次交接只管理员可读；失败不假成功，交接后临时配置清除 | V3+V4 / NOT_RUN |
+| WIN-SVC-11 | 重启后普通用户操作托盘管理；拒绝UAC；多用户会话、Explorer重启 | 需要管理员操作时请求UAC、拒绝有效；状态准确，每会话单托盘；启动项/Explorer策略限制如实记录 | V3 / NOT_RUN |
+| WIN-SVC-12 | Android/Linux/macOS配置与启动；Windows远控认证、窗口/升级入口 | 非Windows行为、认证/账号设备限制、版本保持；便携不调用旧完整安装更新，主窗口只显式打开 | V0静态 / V2+V3 NOT_RUN |
+| WIN-SVC-13 | 同时打开远控/文件/摄像头/终端/端口窗口，含最小化/隐藏/多屏与正在创建；主窗口点×或Alt+F4 | 全部outgoing sessions断开、native子窗口消失，主窗口从任务栏消失但主引擎/托盘保留；晚到创建取消；失败明确报告 | V3 / NOT_RUN |
+| WIN-SVC-14 | 托盘单击/双击/右键Open，恢复后主窗口－，再点×、再打开并关闭远程窗口 | 单击不打开；双击或Open恢复主界面及活动登记；－在任务栏且远控不断开；×再次按收托盘规则，CM/installer不受影响 | V3 / NOT_RUN |
+| WIN-SVC-15 | 强制结束tray/主服务/server子进程，保持守护；多用户登录和注销 | 各缺失检测后约30秒恢复，只有已登录Explorer会话启动托盘；不出现主界面/自动UAC/重复实例，错误有日志且不伪造Running | V3 / NOT_RUN |
+| WIN-SVC-16 | 守护恢复临界点同时卸载；升级主服务/守护并制造启动失败；停止守护 | 撤销标记在锁内阻止重建，无互锁；升级失败恢复旧配置或明确报错；守护可被OS管理停止，卸载后无服务/启动项自动恢复 | V3+V4 / NOT_RUN |
+
+## 2026-12-06 Windows默认完整权限 / T002
+
+win工作区源码/V0；以下正式运行均NOT_RUN，旧成功CI不覆盖本批。[任务与编译验证需求](docs/tasks/T-2026-12-06-002-windows-default-full-access.md)。
+
+| ID | Action | Expected Oracle | Level / Status |
+|---|---|---|---|
+| WIN-PERM-01 | Windows干净配置或缺失access-mode启动，读取设置并建立合法连接 | UI为Full Access，既有full能力语义生效；单项原值不删除，无额外认证绕过 | V2+V3 / NOT_RUN |
+| WIN-PERM-02 | full→custom，关闭键鼠/剪贴板及远程修改配置；重启；切view再切full；另加载显式view/custom和强制配置 | custom持久化为非空custom、回显正确、对应单项限制有效；view限制有效；切回full有效；强制/已保存配置优先 | V3 / NOT_RUN |
+| WIN-PERM-03 | Android/macOS/Linux缺省及原Custom/Full/View设置；Windows已保存单项关闭但无模式 | 非Windows与原行为一致；Windows无模式按新full解释，切custom后原单项关闭恢复 | V0静态通过 / V3 NOT_RUN |
+| WIN-PERM-04 | 错误远控凭据/原审批拒绝、账号设备认证失败、需Windows系统权限的操作 | 不因默认Full Access跳过原认证/审批/账号设备限制或OS权限；确认仅沿用现有full模式 | V3+V4 / NOT_RUN |
+
 2026-12-06 T006交付：首次免激活码自动绑定已推送三仓test（client af73f91、API4a6abac、WEB59440f0）。Windows run47533918817与API run47533925151最终SUCCESS；Go认证并发回归、WEB构建、CI 14项真实密钥检查及EXE/ZIP/build-info来源/摘要通过。最终AOT已移除激活表单文本；Docker latest摘要00bd1dfc831564e256e6e01f66c0193316b03aba5d314a440007b2108adbceb3与实际镜像检查一致。先升级API再换Windows，生产未部署；main/版本/既有删除保持。STATE/WORK-20261205-006-r2 / CE-20261205-T006-02，complete/T8；仅Markdown回执，不二次构建。[任务/下载/摘要](docs/tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。
 
 2026-12-06 T006实施：用户选择首次免激活码，账号密码和设备证明通过后在账号锁内自动绑定，已绑定指纹不覆盖；客户端及后台撤下激活码入口。原账户/绑定/密钥/心跳/限额/封禁保持；旧无密钥绑定由首次成功登录补齐，存在密码持有人抢先占空名额的已确认取舍。隔离Go service/cmd/http回归与WEB生产构建PASS，Windows/API正式构建待证；保全API/WEB既有删除，main/版本保持。[任务](docs/tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。

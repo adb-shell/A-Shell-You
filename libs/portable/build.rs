@@ -8,7 +8,9 @@ fn main() {
                 winapi::um::winnt::LANG_ENGLISH,
                 winapi::um::winnt::SUBLANG_ENGLISH_US,
             ))
-            .set_manifest_file("../../res/manifest.xml");
+            .set_manifest_file("manifest.xml");
+        println!("cargo:rerun-if-changed=manifest.xml");
+        println!("cargo:rerun-if-changed=../../res/icon.ico");
         match res.compile() {
             Err(e) => {
                 write!(std::io::stderr(), "{}", e).unwrap();

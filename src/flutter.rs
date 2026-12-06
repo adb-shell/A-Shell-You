@@ -2310,6 +2310,17 @@ pub mod sessions {
         SESSIONS.read().unwrap().values().cloned().collect()
     }
 
+    #[cfg(windows)]
+    pub fn close_all_for_tray() {
+        let sessions: Vec<_> = SESSIONS.write().unwrap().drain().map(|(_, s)| s).collect();
+        for session in sessions {
+            let ids: Vec<_> = session.session_handlers.read().unwrap().keys().copied().collect();
+            for id in ids { session.close_event_stream(id); }
+            session.close();
+        }
+        update_session_count_to_server();
+    }
+
     #[inline]
     #[cfg(not(target_os = "ios"))]
     pub fn has_sessions_running(conn_type: ConnType) -> bool {

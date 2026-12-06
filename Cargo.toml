@@ -119,6 +119,9 @@ winapi = { version = "0.3", features = [
     "cfgmgr32",
     "ioapiset",
     "winspool",
+    "shlobj",
+    "securitybaseapi",
+    "fileapi",
 ] }
 windows = { version = "0.61", features = [
     "Win32",

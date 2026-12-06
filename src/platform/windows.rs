@@ -84,6 +84,9 @@ use windows_service::{
 };
 use winreg::{enums::*, RegKey};
 
+#[path = "windows_portable_service.rs"]
+pub mod portable_managed;
+
 pub const FLUTTER_RUNNER_WIN32_WINDOW_CLASS: &'static str = "FLUTTER_RUNNER_WIN32_WINDOW"; // main window, install window
 pub const EXPLORER_EXE: &'static str = "explorer.exe";
 pub const SET_FOREGROUND_WINDOW: &'static str = "SET_FOREGROUND_WINDOW";
@@ -467,6 +470,13 @@ fn fix_cursor_mask(
 define_windows_service!(ffi_service_main, service_main);
 
 fn service_main(arguments: Vec<OsString>) {
+    if let Err(error) = portable_managed::import_configuration() {
+        log::error!("Portable service configuration import failed: {error}");
+        return;
+    }
+    if portable_managed::available() {
+        Config::set_option("stop-service".into(), "".into());
+    }
     if let Err(e) = run_service(arguments) {
         log::error!("run_service failed: {}", e);
     }
@@ -564,6 +574,8 @@ async fn run_service(_arguments: Vec<OsString>) -> ResultType<()> {
     let mut session_id = unsafe { get_current_session(share_rdp()) };
     log::info!("session id {}", session_id);
     let mut h_process = launch_server(session_id, true).await.unwrap_or(NULL);
+    let managed_runtime = portable_managed::available();
+    let mut server_missing_since: Option<Instant> = None;
     let mut incoming = ipc::new_listener(crate::POSTFIX_SERVICE).await?;
     let mut stored_usid = None;
     loop {
@@ -635,19 +647,29 @@ async fn run_service(_arguments: Vec<OsString>) -> ResultType<()> {
                         }
                     }
                     let mut exit_code: DWORD = 0;
-                    if h_process.is_null()
-                        || (GetExitCodeProcess(h_process, &mut exit_code) == TRUE
-                            && exit_code != STILL_ACTIVE
-                            && CloseHandle(h_process) == TRUE)
-                    {
+                    if !h_process.is_null()
+                        && GetExitCodeProcess(h_process, &mut exit_code) == TRUE
+                        && exit_code != STILL_ACTIVE {
+                        CloseHandle(h_process);
+                        h_process = NULL;
+                    }
+                    if h_process.is_null() {
+                        if managed_runtime {
+                            let since = server_missing_since.get_or_insert_with(Instant::now);
+                            if since.elapsed() < Duration::from_secs(30) { continue; }
+                            *since = Instant::now();
+                        }
                         match launch_server(session_id, !close_sent).await {
                             Ok(ptr) => {
                                 h_process = ptr;
+                                if !ptr.is_null() { server_missing_since = None; }
                             }
                             Err(err) => {
                                 log::error!("Failed to launch server: {}", err);
                             }
                         }
+                    } else {
+                        server_missing_since = None;
                     }
                 }
             }
@@ -759,6 +781,7 @@ pub fn run_exe_in_session(
             io::Error::last_os_error()
         );
     }
+    unsafe { CloseHandle(h); }
     Ok(None)
 }
 
@@ -1171,6 +1194,11 @@ fn get_reg_of_hkcr(subkey: &str, name: &str) -> Option<String> {
 }
 
 pub fn get_install_info() -> (String, String, String, String) {
+    if portable_managed::available() {
+        if let Some(info) = portable_managed::install_info() {
+            return info;
+        }
+    }
     get_install_info_with_subkey(get_valid_subkey())
 }
 
@@ -1736,6 +1764,8 @@ pub fn add_recent_document(path: &str) {
 }
 
 pub fn is_installed() -> bool {
+    // Removing only the managed service retains this protected portable runtime.
+    if portable_managed::available() { return true; }
     let (_, _, _, exe) = get_install_info();
     std::fs::metadata(exe).is_ok()
 }
@@ -2451,6 +2481,12 @@ impl Drop for WakeLock {
 }
 
 pub fn uninstall_service(show_new_window: bool, _: bool) -> bool {
+    if portable_managed::available() {
+        if let Err(error) = portable_managed::request("stop") {
+            message_box(&format!("停止后台服务失败：{error}!"));
+        }
+        return true;
+    }
     let display_name = get_legacy_display_app_name();
     log::info!("Uninstalling service...");
     let filter = format!(" /FI \"PID ne {}\"", get_current_pid());
@@ -2477,6 +2513,12 @@ pub fn uninstall_service(show_new_window: bool, _: bool) -> bool {
 }
 
 pub fn install_service() -> bool {
+    if portable_managed::available() {
+        if let Err(error) = portable_managed::request("start") {
+            message_box(&format!("启动后台服务失败：{error}!"));
+        }
+        return true;
+    }
     let display_name = get_legacy_display_app_name();
     log::info!("Installing service...");
     let _installing = crate::platform::InstallingService::new();
@@ -2511,6 +2553,9 @@ if exist \"{tray_shortcut}\" del /f /q \"{tray_shortcut}\"
 }
 
 pub fn update_me(debug: bool) -> ResultType<()> {
+    if portable_managed::available() {
+        bail!("请下载并运行新版便携EXE以更新后台服务。");
+    }
     let app_name = crate::get_app_name();
     let src_exe = std::env::current_exe()?.to_string_lossy().to_string();
     let (subkey, path, _, exe) = get_install_info();

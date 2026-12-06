@@ -43,6 +43,7 @@ pub fn core_main() -> Option<Vec<String>> {
     let mut _is_quick_support = false;
     let mut _is_flutter_invoke_new_connection = false;
     let mut no_server = false;
+    let mut _portable_managed = false;
     let mut arg_exe = Default::default();
     for arg in std::env::args() {
         if i == 0 {
@@ -61,7 +62,9 @@ pub fn core_main() -> Option<Vec<String>> {
             {
                 _is_flutter_invoke_new_connection = true;
             }
-            if arg == "--elevate" {
+            if cfg!(windows) && arg == "--portable-managed" {
+                _portable_managed = true;
+            } else if arg == "--elevate" {
                 _is_elevate = true;
             } else if arg == "--run-as-system" {
                 _is_run_as_system = true;
@@ -74,6 +77,56 @@ pub fn core_main() -> Option<Vec<String>> {
             }
         }
         i += 1;
+    }
+    #[cfg(windows)]
+    {
+        use crate::platform::windows::portable_managed;
+        if args.as_slice() == ["--portable-watchdog-service"] {
+            hbb_common::init_log(false, "portable-watchdog-service");
+            portable_managed::start_watchdog();
+            return None;
+        }
+        if args.len() == 1 {
+            if let Some(action) = args[0].strip_prefix("--portable-service-") {
+                let code = match portable_managed::request(action) {
+                    Ok(()) => 0,
+                    Err(error) => {
+                        crate::platform::message_box(&format!("后台服务操作失败：{error}!"));
+                        1
+                    }
+                };
+                std::process::exit(code);
+            }
+            if args[0] == "--uninstall" && portable_managed::available() {
+                if let Err(error) = portable_managed::request("uninstall") {
+                    crate::platform::message_box(&format!("卸载后台服务失败：{error}!"));
+                }
+                return None;
+            }
+            if args[0] == "--update" && portable_managed::available() {
+                crate::platform::message_box("请下载并运行新版便携EXE以更新后台服务。");
+                return None;
+            }
+        }
+        if _portable_managed && args.is_empty() && !no_server {
+            match portable_managed::prepare(false) {
+                Ok(()) => {
+                    if let Err(error) = portable_managed::ensure_tray() {
+                        crate::platform::message_box(&format!("无法启动托盘：{error}!"));
+                    }
+                    return None;
+                }
+                Err(error) => {
+                    crate::platform::message_box(&format!("配置后台服务失败：{error}!"));
+                    return None;
+                }
+            }
+        }
+        // The SCM owns this runtime's server, including its stopped state.
+        // Never start a second in-process server while SCM/IPC is still starting.
+        if portable_managed::available() {
+            no_server = true;
+        }
     }
     #[cfg(any(target_os = "linux", target_os = "windows"))]
     if args.is_empty() {
@@ -134,7 +187,8 @@ pub fn core_main() -> Option<Vec<String>> {
     }
     #[cfg(windows)]
     {
-        _is_quick_support |= !crate::platform::is_installed()
+        _is_quick_support |= !crate::platform::windows::portable_managed::available()
+            && !crate::platform::is_installed()
             && args.is_empty()
             && (arg_exe.to_lowercase().contains("-qs-")
                 || config::LocalConfig::get_option("pre-elevate-service") == "Y"
@@ -316,7 +370,11 @@ pub fn core_main() -> Option<Vec<String>> {
                 return None;
             }
         } else if args[0] == "--tray" {
-            if !crate::check_process("--tray", true) {
+            #[cfg(windows)]
+            let managed_tray = crate::platform::windows::portable_managed::available();
+            #[cfg(not(windows))]
+            let managed_tray = false;
+            if managed_tray || !crate::check_process("--tray", true) {
                 crate::tray::start_tray();
             }
             return None;

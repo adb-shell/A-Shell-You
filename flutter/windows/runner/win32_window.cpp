@@ -191,6 +191,11 @@ Win32Window::MessageHandler(HWND hwnd,
                             UINT const message,
                             WPARAM const wparam,
                             LPARAM const lparam) noexcept {
+  static const UINT managed_exit = RegisterWindowMessageW(L"OpenWorld.ManagedExit");
+  if (managed_exit != 0 && message == managed_exit) {
+    DestroyWindow(hwnd);
+    return 0;
+  }
   switch (message) {
     case WM_DESTROY:
       window_handle_ = nullptr;

@@ -1,5 +1,11 @@
 # OpenWorld 安全模型 / Security Model
 
+2026-12-06 T003：便携Windows授权服务新增本地管理员/SCM/登录启动边界。单EXE由系统UAC提升，取消则不运行解压配置；服务使用管理员保护的Program Files目录及固定参数，不把用户可写临时目录注册为SYSTEM服务。解压检查路径、重解析点及包摘要，版本目录隔离，配置交接目录限制SYSTEM/管理员；MD5仅是嵌入包内容一致性检查，不是签名真实性保证。同名服务只复用已识别的产品路径，管理参数白名单、非管理员操作走runas并核对退出状态；不向peer新增服务管理命令。
+
+用户最新明确“主动退出也在30秒后恢复；卸载时停用守护”，并要求菜单不附加说明。据此新增可见SCM守护服务，Stop/Exit暂时停用，守护按30秒截止恢复；卸载先发布受保护Removed标记，再停删守护/主服务/登录项，恢复须在互斥锁下检查撤销，不能卸载后重建。服务/托盘及卸载入口可见，Run/守护仅启--tray，管理员仍可变更服务/ACL/启动策略。主窗口×明确清空本进程outgoing sessions和窗口，不影响被控端认证/账号设备凭据及连接审批。V0不能代替UAC/ACL/SCM/计时/卸载竞态/重启V3；见[ADR-0033](../ADR/0033-portable-windows-service.md)、[任务](../tasks/T-2026-12-06-003-portable-windows-service.md)。
+
+2026-12-06 T002：按用户要求Windows未设置access-mode时默认Full Access，扩大的是既有已认证会话的能力默认集合；无模式的旧配置也采用full，包括此前单项关闭但未保存显式模式的配置。原单项值不删除，选择custom后恢复逐项控制，显式view/custom与强制定制设置仍优先。Windows Custom保存非空值，canBeBlocked识别custom以保持“允许远程修改配置”限制；不修改password/approve-mode、账号设备密钥、授权标记或OS提权。安全自审仅V0，权限切换、拒绝未认证连接和系统权限用例仍待正式验证，不将Full Access等同绕过Windows权限。[任务](../tasks/T-2026-12-06-002-windows-default-full-access.md)。
+
 2026-12-06 T006交付：首次免激活码自动绑定已推送三仓test（client af73f91、API4a6abac、WEB59440f0）。Windows run47533918817与API run47533925151最终SUCCESS；Go认证并发回归、WEB构建、CI 14项真实密钥检查及EXE/ZIP/build-info来源/摘要通过。最终AOT已移除激活表单文本；Docker latest摘要00bd1dfc831564e256e6e01f66c0193316b03aba5d314a440007b2108adbceb3与实际镜像检查一致。先升级API再换Windows，生产未部署；main/版本/既有删除保持。STATE/WORK-20261205-006-r2 / CE-20261205-T006-02，complete/T8；仅Markdown回执，不二次构建。[任务/下载/摘要](../tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。
 
 2026-12-06 T006实施：用户选择首次免激活码，账号密码和设备证明通过后在账号锁内自动绑定，已绑定指纹不覆盖；客户端及后台撤下激活码入口。原账户/绑定/密钥/心跳/限额/封禁保持；旧无密钥绑定由首次成功登录补齐，存在密码持有人抢先占空名额的已确认取舍。隔离Go service/cmd/http回归与WEB生产构建PASS，Windows/API正式构建待证；保全API/WEB既有删除，main/版本保持。[任务](../tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。

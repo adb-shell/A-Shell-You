@@ -469,13 +469,30 @@ class _GeneralState extends State<_General> {
                 serviceBtnEnabled.value = true;
               });
             }();
-          }, enabled: serviceBtnEnabled.value))
+          }, enabled: serviceBtnEnabled.value)),
+      if (isWindows &&
+          bind.mainGetCommonSync(key: 'portable-managed-service') == 'true')
+        _Button('卸载后台服务', () {
+          gFFI.dialogManager.show((setState, close, context) => CustomAlertDialog(
+                title: Text('卸载后台服务'),
+                onCancel: close,
+                content: Text('停止并移除开机自启动服务和托盘启动项，保留客户端和配置。再次双击便携EXE或点击“启动”将重新创建并启用服务。'),
+                actions: [
+                  dialogButton('Cancel', onPressed: () => close()),
+                  dialogButton('OK', onPressed: () {
+                    close();
+                    bind.mainSetCommon(key: 'uninstall-portable-service', value: '');
+                  }),
+                ],
+              ));
+        }),
     ]);
   }
 
   Widget other() {
     final showAutoUpdate =
-        isWindows && bind.mainIsInstalled() && !bind.isCustomClient();
+        isWindows && bind.mainIsInstalled() && !bind.isCustomClient() &&
+        bind.mainGetCommonSync(key: 'portable-managed-service') != 'true';
     final children = <Widget>[
       if (!isWeb && !bind.isIncomingOnly())
         _OptionCheckBox(context, 'Confirm before closing multiple tabs',
@@ -964,7 +981,7 @@ class _SafetyState extends State<_Safety> with AutomaticKeepAliveClientMixin {
       bool? fakeValue;
       switch (mode) {
         case _AccessMode.custom:
-          initialKey = '';
+          initialKey = isWindows ? defaultOptionAccessMode : '';
           fakeValue = null;
           break;
         case _AccessMode.full:

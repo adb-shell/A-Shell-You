@@ -1,5 +1,11 @@
 # OpenWorld AI Changelog
 
+2026-12-06 T003最终源码/V0：追加主窗口×关闭全部远程会话和窗口后收托盘、－仅最小化、双击托盘打开；右键停止运行并退出主GUI/托盘，独立SCM守护按用户确认30秒恢复，卸载同时撤销守护并禁止重建，菜单不加恢复说明。已有服务复用并切换受保护payload，保留单EXE/UAC、认证与T002。25产品/构建文件与合同/ADR/矩阵，V0配置/差异/引用核对；V2/V3全部待验，未提交编译/监控/宿主服务操作。STATE/WORK-r4 / CE-03 / D-041，[任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。下方r2交付为前阶段快照。
+
+2026-12-06 T003 complete/T8（源码/V0）：win便携单EXE新增独立UAC manifest、受保护版本目录、SCM服务复用/自启动、登录托盘、真实状态与停止/卸载入口。用户补充停止/卸载/退出后再次双击恢复，已落实为显式启动行为；双击/登录不进主界面，无后台重建。打包不再临时修改共享manifest，版本/认证/非Windows保持，T002保全。V0配置/差异/调用链核对，正式编译与重启等WIN-SVC用例NOT_RUN；未提交/编译/监控/宿主服务操作。D-041/ADR-0033，STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。
+
+2026-12-06 T002 complete/T8（源码/V0）：win/c1cac5b工作区Windows默认access-mode=full，已保存view/custom/强制配置优先；缺省模式旧配置采用新默认，单项值保留。Dart Windows Custom保存custom、回显与配置修改限制同步修正，其他平台/认证/托盘/版本保持。3产品文件及必要Markdown，V0调用链/diff/范围/链接核对，WIN-PERM-01—04运行待验；未提交/编译/监控/设备。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-06-002-windows-default-full-access.md)。
+
 2026-12-06 T001 complete/T8：客户端/API 的 HTTPS 脚本入库、main 合并与 test 同步已推送。首轮客户端 main/test=98ff421，API=413e3b3；API 普通合并保留双方历史且产品树等于既有 test，11 个未提交删除保全。V0 与脚本语法/摘要通过，不构建部署，WEB 未操作；纯 Markdown 回执继续同步两支。STATE/WORK-20261206-001-r2，[任务](../docs/tasks/T-2026-12-06-001-https-main-sync.md)。
 
 2026-12-06 T006交付：首次免激活码自动绑定已推送三仓test（client af73f91、API4a6abac、WEB59440f0）。Windows run47533918817与API run47533925151最终SUCCESS；Go认证并发回归、WEB构建、CI 14项真实密钥检查及EXE/ZIP/build-info来源/摘要通过。最终AOT已移除激活表单文本；Docker latest摘要00bd1dfc831564e256e6e01f66c0193316b03aba5d314a440007b2108adbceb3与实际镜像检查一致。先升级API再换Windows，生产未部署；main/版本/既有删除保持。STATE/WORK-20261205-006-r2 / CE-20261205-T006-02，complete/T8；仅Markdown回执，不二次构建。[任务/下载/摘要](../docs/tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。

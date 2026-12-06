@@ -11,6 +11,8 @@ use bin_reader::BinaryReader;
 pub mod bin_reader;
 #[cfg(windows)]
 mod ui;
+#[cfg(windows)]
+mod runtime_directory;
 
 #[cfg(windows)]
 const APP_METADATA: &[u8] = include_bytes!("../app_metadata.toml");
@@ -133,6 +135,11 @@ fn execute(path: PathBuf, args: Vec<String>, _ui: bool) {
         .spawn();
 
     #[cfg(windows)]
+    if let Err(error) = &_child {
+        windows::show_error(&format!("无法启动开放世界：{error}"));
+    }
+
+    #[cfg(windows)]
     if _ui {
         match _child {
             Ok(child) => unsafe {
@@ -160,6 +167,18 @@ fn main() {
     let click_setup = args.is_empty() && arg_exe.to_lowercase().ends_with("install.exe");
     let quick_support = args.is_empty() && arg_exe.to_lowercase().ends_with("qs.exe");
 
+    #[cfg(windows)]
+    if !click_setup && !quick_support {
+        if args.is_empty() {
+            args.push("--portable-managed".to_owned());
+        }
+        match setup_runtime() {
+            Ok(exe) => execute(exe, args, false),
+            Err(error) => windows::show_error(&format!("无法准备开放世界运行文件：{error}")),
+        }
+        return;
+    }
+
     let mut ui = false;
     let reader = BinaryReader::default();
     if let Some(exe) = setup(
@@ -179,12 +198,53 @@ fn main() {
 }
 
 #[cfg(windows)]
+fn setup_runtime() -> std::io::Result<PathBuf> {
+    use std::io::{Error, ErrorKind};
+    let _lock = runtime_directory::lock()?;
+    let timestamp = std::str::from_utf8(APP_METADATA).ok()
+        .and_then(|text| text.lines().find_map(|line| line.strip_prefix(META_LINE_PREFIX_TIMESTAMP)))
+        .and_then(|value| value.trim().parse::<u64>().ok())
+        .filter(|value| *value > 0)
+        .ok_or_else(|| Error::new(ErrorKind::InvalidData, "Missing package build identity"))?;
+    let directory = runtime_directory::root()?.join(format!("build-{timestamp}"));
+    runtime_directory::protect_directory(&directory, false)?;
+    for file in BinaryReader::default().files {
+        file.write_runtime_file(&directory)?;
+    }
+    windows::copy_runtime_broker_checked(&directory)?;
+    runtime_directory::validate_exe(&directory.join("openworld.exe"))
+}
+
+#[cfg(windows)]
 mod windows {
     use std::{fs, os::windows::process::CommandExt, path::Path, process::Command};
 
     // Used for privacy mode(magnifier impl).
     pub const RUNTIME_BROKER_EXE: &'static str = "C:\\Windows\\System32\\RuntimeBroker.exe";
     pub const WIN_TOPMOST_INJECTED_PROCESS_EXE: &'static str = "RuntimeBroker_openworld.exe";
+
+    pub(super) fn copy_runtime_broker_checked(directory: &Path) -> std::io::Result<()> {
+        use std::{ffi::OsString, os::windows::{ffi::OsStringExt, fs::MetadataExt}, path::PathBuf};
+        let mut buffer = [0u16; 260];
+        let length = unsafe { winapi::um::sysinfoapi::GetSystemDirectoryW(buffer.as_mut_ptr(), buffer.len() as u32) };
+        if length == 0 || length as usize >= buffer.len() { return Err(std::io::Error::last_os_error()); }
+        let source = PathBuf::from(OsString::from_wide(&buffer[..length as usize])).join("RuntimeBroker.exe");
+        let target = directory.join(WIN_TOPMOST_INJECTED_PROCESS_EXE);
+        let data = fs::read(source)?;
+        if let Ok(metadata) = fs::symlink_metadata(&target) {
+            if !metadata.is_file() || metadata.file_attributes() & 0x400 != 0 {
+                return Err(std::io::Error::new(std::io::ErrorKind::PermissionDenied, "Invalid runtime helper destination"));
+            }
+            if fs::read(&target)? == data { return Ok(()); }
+        }
+        fs::write(target, data)
+    }
+
+    pub(super) fn show_error(message: &str) {
+        let message: Vec<u16> = message.encode_utf16().chain(Some(0)).collect();
+        let title: Vec<u16> = "开放世界".encode_utf16().chain(Some(0)).collect();
+        unsafe { winapi::um::winuser::MessageBoxW(std::ptr::null_mut(), message.as_ptr(), title.as_ptr(), 0x10); }
+    }
 
     pub(super) fn copy_runtime_broker(dir: &Path) {
         let src = RUNTIME_BROKER_EXE;

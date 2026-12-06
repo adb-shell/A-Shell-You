@@ -295,6 +295,7 @@ class _DesktopTabState extends State<DesktopTab>
   final _saveFrameDebounce = Debouncer(delay: Duration(seconds: 1));
   Timer? _macOSCheckRestoreTimer;
   int _macOSCheckRestoreCounter = 0;
+  bool _closingMainToTray = false;
 
   bool get showLogo => widget.showLogo;
   bool get showTitle => widget.showTitle;
@@ -377,6 +378,9 @@ class _DesktopTabState extends State<DesktopTab>
   @override
   void onWindowFocus() {
     stateGlobal.isFocused.value = true;
+    if (isWindows && tabType == DesktopTabType.main && !_closingMainToTray) {
+      rustDeskWinManager.registerActiveWindow(kMainWindowId);
+    }
   }
 
   @override
@@ -427,6 +431,24 @@ class _DesktopTabState extends State<DesktopTab>
 
   @override
   void onWindowClose() async {
+    if (isWindows && tabType == DesktopTabType.main) {
+      if (_closingMainToTray) return;
+      _closingMainToTray = true;
+      try {
+        final trayError = bind.mainGetCommonSync(key: 'ensure-windows-tray');
+        if (trayError.isNotEmpty) throw StateError(trayError);
+        await saveWindowPosition(WindowType.Main);
+        await rustDeskWinManager.closeAllSubWindowsForTray();
+        await rustDeskWinManager.unregisterActiveWindow(kMainWindowId);
+        await windowManager.hide();
+      } catch (error) {
+        debugPrint('Failed to close main window to tray: $error');
+        showToast('无法收起到托盘：$error');
+      } finally {
+        _closingMainToTray = false;
+      }
+      return;
+    }
     mainWindowClose() async => await windowManager.hide();
     notMainWindowClose(WindowController windowController) async {
       if (controller.length != 0) {

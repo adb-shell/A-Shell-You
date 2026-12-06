@@ -1,5 +1,9 @@
 # OpenWorld 模块设计 / Module Design
 
+2026-12-06 T003最终：portable独立UAC manifest/受保护版本目录，`windows_portable_service.rs`负责SCM与配置交接，`windows_portable_watchdog.rs`独立AutoStart守护，主动/意外退出约30秒恢复，卸载撤销后不重建。`core_main`自动路径只托盘；`tray.rs`提供双击打开和简洁的启停/卸载/退出菜单。主窗口×通过`close_all_for_tray`关闭全部outgoing sessions并销毁子窗口，再隐藏到托盘；－保持最小化。共同FFI key复用，无generated变更；Config/Config2.store_result保留原加密语义并传播错误。源码/V0，见[Windows合同](05_WINDOWS_PIPELINE.md)、[任务](../tasks/T-2026-12-06-003-portable-windows-service.md)。
+
+2026-12-06 T002：Windows的`hbb_common::config::DEFAULT_SETTINGS`初始化`access-mode=full`，仍按OVERWRITE_SETTINGS > 已保存options > 默认值取值；非Windows默认map不变。Flutter Windows Custom选项保存现有字符串`custom`，下拉初值一致；`canBeBlocked()`将Windows custom按单项远程配置修改开关处理。Rust Connection::permission仍使用既有full/view/单项逻辑，IPC/FRB接口和认证不变。源码/V0、未提交编译，见[任务](../tasks/T-2026-12-06-002-windows-default-full-access.md)。
+
 2026-12-02 T012：Windows RemotePage按FfiModel.isPeerAndroid控制右上角Android状态组，非Android/初始未知平台隐藏；共享`RemoteStatusMonitors.showOpenWorldStatus`默认true，并与原model.show相与，状态组及其上方间距同门。QualityMonitor与验证码leadingStatus独立保留；peer_info沿既有notifyListeners/AnimatedBuilder刷新，无新timer/listener或配置写入。其他本机平台和未传参入口保持。源码/V0，未提交编译；[任务](../tasks/T-2026-12-02-012-pc-peer-status.md)。
 
 2026-12-02 T007：PC验证码面板六格下只保留“5分钟内输入”，移除核对/结果清除说明；controller归属/轮询/取消与布局样式保持。Rust请求since与entry清理expires_at分离，输入300秒、有效submitted结果再展示最多300秒；近截止提交不会立即被旧清理规则移除。详见[当前合同](17_IDENTITY_VERIFICATION.md)，源码/V0，运行待验。

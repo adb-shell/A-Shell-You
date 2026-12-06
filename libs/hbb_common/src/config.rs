@@ -63,7 +63,19 @@ lazy_static::lazy_static! {
     static ref KEY_PAIR: Mutex<Option<KeyPair>> = Default::default();
     static ref USER_DEFAULT_CONFIG: RwLock<(UserDefaultConfig, Instant)> = RwLock::new((UserDefaultConfig::load(), Instant::now()));
     pub static ref NEW_STORED_PEER_CONFIG: Mutex<HashSet<String>> = Default::default();
-    pub static ref DEFAULT_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
+    pub static ref DEFAULT_SETTINGS: RwLock<HashMap<String, String>> = {
+        #[cfg(windows)]
+        {
+            RwLock::new(HashMap::from([(
+                keys::OPTION_ACCESS_MODE.to_owned(),
+                "full".to_owned(),
+            )]))
+        }
+        #[cfg(not(windows))]
+        {
+            Default::default()
+        }
+    };
     pub static ref OVERWRITE_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
     pub static ref DEFAULT_DISPLAY_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
     pub static ref OVERWRITE_DISPLAY_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
@@ -478,7 +490,7 @@ impl Config2 {
         if let Err(error) = self.store_result() { log::error!("Failed to store configuration: {}", error); }
     }
 
-    fn store_result(&self) -> crate::ResultType<()> {
+    pub fn store_result(&self) -> crate::ResultType<()> {
         let mut config = self.clone();
         if let Some(mut socks) = config.socks {
             socks.password =
@@ -625,12 +637,18 @@ impl Config {
     }
 
     fn store(&self) {
+        if let Err(error) = self.store_result() {
+            log::error!("Failed to store configuration: {}", error);
+        }
+    }
+
+    pub fn store_result(&self) -> crate::ResultType<()> {
         let mut config = self.clone();
         config.password =
             encrypt_str_or_original(&config.password, PASSWORD_ENC_VERSION, ENCRYPT_MAX_LEN);
         config.enc_id = encrypt_str_or_original(&config.id, PASSWORD_ENC_VERSION, ENCRYPT_MAX_LEN);
         config.id = "".to_owned();
-        Config::store_(&config, "");
+        store_path(Self::file(), &config)
     }
 
     pub fn file() -> PathBuf {

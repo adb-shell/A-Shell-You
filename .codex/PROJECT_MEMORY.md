@@ -1,5 +1,11 @@
 # OpenWorld Project Memory
 
+2026-12-06 T003最终规则：用户明确主PC窗口×关闭全部远程会话/子窗口、主界面移出任务栏收托盘，－只最小化，双击托盘打开；右键停止运行并退出。用户选择主动退出也30秒后恢复，仅卸载停用守护，且菜单不添加说明。源码新增OpenWorldWatchdog与主服务各固定名AutoStart，恢复仅后台/托盘；卸载必须先撤销并删除守护与主服务，不能只停止主服务。单EXE/UAC/受保护落地文件保持；当前源码/V0未提交编译，Windows重启、计时和窗口行为待实机。[最终合同](../docs/ADR/0033-portable-windows-service.md) / [任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。下方“不后台恢复”属于被用户追加指令替代的草案。
+
+2026-12-06 T003最新Windows便携合同：单EXE仍自解压，但经UAC将运行文件留在受保护Program Files/OpenWorldPortable/build-<timestamp>并注册SCM AutoStart。用户明确停止/卸载/退出后再次双击恢复；禁止把早期“下次双击不重建”草案当作需求。普通双击只配置服务并启托盘；SCM --service与登录Run --tray分离，不自动打开主界面；保留可见托盘和停止/卸载。停止/卸载即时有效，直到用户再次双击或启动，不后台循环重建。源码/V0、未提交编译，重启/登录实机待验，见[ADR-0033](../docs/ADR/0033-portable-windows-service.md)与[任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。
+
+2026-12-06 T002当前win工作区：Windows默认Full Access，仅缺省access-mode使用；已有view/custom/强制配置优先。Custom必须存非空custom并回显，canBeBlocked同步识别Windows custom以保留远程配置修改限制；空值仍会回落默认full。旧无模式配置采用新默认，单项值保留且切custom后生效。3源码/V0，未提交编译，认证/其他平台/托盘/自启动保持，main/test仍c1cac5b；[任务](../docs/tasks/T-2026-12-06-002-windows-default-full-access.md)。以下为历史。
+
 2026-12-06 T001：客户端与 API 已合入 main 并同步推送 test；首轮 client98ff421 / API413e3b3，后续仅客户端 Markdown 回执并保持两支同步。HTTPS v5 脚本在客户端 scripts/openworld-api-https.sh，API scripts/OpenWorld-HTTPS/ 保留说明/校验，源内容一致；API 产品树仍等于已构建的 4a6abac，原 11 个本地删除不提交。无新构建部署，WEB 不变；主工作区继续 test。STATE/WORK-20261206-001-r2，[任务](../docs/tasks/T-2026-12-06-001-https-main-sync.md)。
 
 2026-12-06 T006交付：首次免激活码自动绑定已推送三仓test（client af73f91、API4a6abac、WEB59440f0）。Windows run47533918817与API run47533925151最终SUCCESS；Go认证并发回归、WEB构建、CI 14项真实密钥检查及EXE/ZIP/build-info来源/摘要通过。最终AOT已移除激活表单文本；Docker latest摘要00bd1dfc831564e256e6e01f66c0193316b03aba5d314a440007b2108adbceb3与实际镜像检查一致。先升级API再换Windows，生产未部署；main/版本/既有删除保持。STATE/WORK-20261205-006-r2 / CE-20261205-T006-02，complete/T8；仅Markdown回执，不二次构建。[任务/下载/摘要](../docs/tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。

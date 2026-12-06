@@ -8,6 +8,7 @@ import 'package:flutter_hbb/consts.dart';
 import 'package:flutter_hbb/common.dart';
 import 'package:flutter_hbb/main.dart';
 import 'package:flutter_hbb/models/input_model.dart';
+import 'package:flutter_hbb/models/platform_model.dart';
 
 /// must keep the order
 // ignore: constant_identifier_names
@@ -65,6 +66,8 @@ class OpenWorldMultiWindowManager {
   final List<int> _viewCameraWindows = List.empty(growable: true);
   final List<int> _portForwardWindows = List.empty(growable: true);
   final List<int> _terminalWindows = List.empty(growable: true);
+  bool _closingForTray = false;
+  int _closeGeneration = 0;
 
   moveTabToNewWindow(int windowId, String peerId, String sessionId,
       WindowType windowType) async {
@@ -151,7 +154,14 @@ class OpenWorldMultiWindowManager {
     List<int> windows,
     bool withScreenRect,
   ) async {
+    if (_closingForTray) throw StateError('Closing remote windows to tray');
+    final generation = _closeGeneration;
     final windowController = await DesktopMultiWindow.createWindow(msg);
+    if (_closingForTray || generation != _closeGeneration) {
+      await windowController.setPreventClose(false);
+      await windowController.close();
+      throw StateError('Remote window cancelled while closing to tray');
+    }
     if (isWindows) {
       windowController.setInitBackgroundColor(Colors.black);
     }
@@ -188,13 +198,20 @@ class OpenWorldMultiWindowManager {
     String msg, {
     Rect? screenRect,
   }) async {
+    if (_closingForTray) throw StateError('Closing remote windows to tray');
+    final generation = _closeGeneration;
     if (openInTabs) {
       if (windows.isEmpty) {
         final windowId = await newSessionWindow(
             type, remoteId, msg, windows, screenRect != null);
         return MultiWindowCallResult(windowId, null);
       } else {
-        return call(type, methodName, msg);
+        final result = await call(type, methodName, msg);
+        if (_closingForTray || generation != _closeGeneration) {
+          bind.mainGetCommonSync(key: 'close-outgoing-sessions-for-tray');
+          throw StateError('Remote tab cancelled while closing to tray');
+        }
+        return result;
       }
     } else {
       if (_inactiveWindows.isNotEmpty) {
@@ -204,7 +221,14 @@ class OpenWorldMultiWindowManager {
               await restoreWindowPosition(type,
                   windowId: windowId, peerId: remoteId);
             }
+            if (_closingForTray || generation != _closeGeneration) {
+              throw StateError('Remote window cancelled while closing to tray');
+            }
             await DesktopMultiWindow.invokeMethod(windowId, methodName, msg);
+            if (_closingForTray || generation != _closeGeneration) {
+              bind.mainGetCommonSync(key: 'close-outgoing-sessions-for-tray');
+              throw StateError('Remote tab cancelled while closing to tray');
+            }
             if (methodName != kWindowEventNewRemoteDesktop) {
               WindowController.fromWindowId(windowId).show();
             }
@@ -231,6 +255,8 @@ class OpenWorldMultiWindowManager {
     bool? isSharedPassword,
     String? connToken,
   }) async {
+    if (_closingForTray) throw StateError('Closing remote windows to tray');
+    final generation = _closeGeneration;
     var params = {
       "type": type.index,
       "id": remoteId,
@@ -256,9 +282,13 @@ class OpenWorldMultiWindowManager {
         mainGetLocalBoolOptionSync(kOptionOpenNewConnInTabs);
 
     if (windows.length > 1 || !openInTabs) {
-      for (final windowId in windows) {
-        if (await DesktopMultiWindow.invokeMethod(
-            windowId, kWindowEventActiveSession, remoteId)) {
+      for (final windowId in List<int>.from(windows)) {
+        final active = await DesktopMultiWindow.invokeMethod(
+            windowId, kWindowEventActiveSession, remoteId);
+        if (_closingForTray || generation != _closeGeneration) {
+          throw StateError('Remote session cancelled while closing to tray');
+        }
+        if (active) {
           return MultiWindowCallResult(windowId, null);
         }
       }
@@ -441,6 +471,39 @@ class OpenWorldMultiWindowManager {
 
   Future<void> closeAllSubWindows() async {
     await Future.wait(WindowType.values.map((e) => _closeWindows(e)));
+  }
+
+  Future<void> closeAllSubWindowsForTray() async {
+    if (_closingForTray) return;
+    _closingForTray = true;
+    _closeGeneration++;
+    try {
+      // Close Rust connections explicitly; destroying an engine alone does not
+      // guarantee that every page's asynchronous dispose has finished.
+      bind.mainGetCommonSync(key: 'close-outgoing-sessions-for-tray');
+      final ids = (await getAllSubWindowIds()).where((id) => id != kMainWindowId).toSet();
+      for (final id in ids) {
+        try {
+          final controller = WindowController.fromWindowId(id);
+          await controller.setPreventClose(false);
+          await controller.close();
+        } catch (error) {
+          debugPrint('Failed to close remote window $id: $error');
+        }
+      }
+      final remaining = (await getAllSubWindowIds()).where((id) => id != kMainWindowId).toSet();
+      for (final id in ids.difference(remaining)) {
+        _activeWindows.remove(id);
+        _inactiveWindows.remove(id);
+        for (final type in WindowType.values) {
+          _findWindowsByType(type).remove(id);
+        }
+      }
+      bind.mainGetCommonSync(key: 'close-outgoing-sessions-for-tray');
+      if (remaining.isNotEmpty) throw StateError('仍有远程窗口未关闭：$remaining');
+    } finally {
+      _closingForTray = false;
+    }
   }
 
   Future<void> _closeWindows(WindowType type) async {

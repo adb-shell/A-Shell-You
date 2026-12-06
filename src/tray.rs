@@ -9,7 +9,22 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 pub fn start_tray() {
-    if crate::ui_interface::get_builtin_option(hbb_common::config::keys::OPTION_HIDE_TRAY) == "Y" {
+    #[cfg(windows)]
+    let portable_managed = crate::platform::windows::portable_managed::available();
+    #[cfg(not(windows))]
+    let portable_managed = false;
+    #[cfg(windows)]
+    let _portable_tray_instance = if portable_managed {
+        match crate::platform::windows::portable_managed::tray_instance() {
+            Ok(Some(instance)) => Some(instance),
+            Ok(None) => return,
+            Err(error) => {
+                log::error!("Cannot create portable tray instance: {error}");
+                return;
+            }
+        }
+    } else { None };
+    if !cfg!(windows) && !portable_managed && crate::ui_interface::get_builtin_option(hbb_common::config::keys::OPTION_HIDE_TRAY) == "Y" {
         #[cfg(target_os = "macos")]
         {
             loop {
@@ -62,8 +77,28 @@ fn make_tray() -> hbb_common::ResultType<()> {
     let tray_menu = Menu::new();
     let quit_i = MenuItem::new(translate("Stop service".to_owned()), true, None);
     let open_i = MenuItem::new(translate("Open".to_owned()), true, None);
+    #[cfg(windows)]
+    let portable_managed = crate::platform::windows::portable_managed::available();
+    #[cfg(windows)]
+    let start_i = MenuItem::new("启动后台服务", true, None);
+    #[cfg(windows)]
+    let uninstall_i = MenuItem::new("卸载后台服务", true, None);
+    #[cfg(windows)]
+    let exit_i = MenuItem::new("停止运行并退出程序", true, None);
     tray_menu.append_items(&[&open_i, &quit_i]).ok();
+    #[cfg(windows)]
+    if portable_managed {
+        tray_menu.append_items(&[&start_i, &uninstall_i, &exit_i]).ok();
+    }
     let tooltip = |count: usize| {
+        #[cfg(windows)]
+        if crate::platform::windows::portable_managed::available() {
+            match crate::platform::windows::portable_managed::stopped() {
+                Some(true) => return format!("{} · 后台服务已停止", crate::get_app_name()),
+                None => return format!("{} · 后台服务状态未知", crate::get_app_name()),
+                Some(false) => (),
+            }
+        }
         if count == 0 {
             format!(
                 "{} {}",
@@ -117,7 +152,11 @@ fn make_tray() -> hbb_common::ResultType<()> {
         start_query_session_count(ipc_sender.clone());
     });
     #[cfg(windows)]
-    let mut last_click = std::time::Instant::now();
+    let mut last_click: Option<std::time::Instant> = None;
+    #[cfg(windows)]
+    let mut last_status_refresh = std::time::Instant::now();
+    #[cfg(windows)]
+    let mut tray_session_count = 0;
     #[cfg(target_os = "macos")]
     {
         use tao::platform::macos::EventLoopExtMacOS;
@@ -156,6 +195,22 @@ fn make_tray() -> hbb_common::ResultType<()> {
         }
 
         if let Ok(event) = menu_channel.try_recv() {
+            #[cfg(windows)]
+            if portable_managed {
+                let action = if event.id == start_i.id() { Some("start") }
+                    else if event.id == uninstall_i.id() { Some("uninstall") }
+                    else if event.id == quit_i.id() { Some("stop") }
+                    else if event.id == exit_i.id() { Some("exit") }
+                    else { None };
+                if let Some(action) = action {
+                    match crate::platform::windows::portable_managed::request(action) {
+                        Ok(()) if event.id == exit_i.id() => *control_flow = ControlFlow::Exit,
+                        Ok(()) => (),
+                        Err(error) => crate::platform::message_box(&format!("后台服务操作失败：{error}!")),
+                    }
+                    return;
+                }
+            }
             if event.id == quit_i.id() {
                 /* failed in windows, seems no permission to check system process
                 if !crate::check_process("--server", false) {
@@ -182,11 +237,13 @@ fn make_tray() -> hbb_common::ResultType<()> {
                     if button == tray_icon::MouseButton::Left
                         && button_state == tray_icon::MouseButtonState::Up
                     {
-                        if last_click.elapsed() < std::time::Duration::from_secs(1) {
-                            return;
+                        let interval = Duration::from_millis(unsafe { winapi::um::winuser::GetDoubleClickTime() } as u64);
+                        if last_click.map(|at| at.elapsed() <= interval).unwrap_or(false) {
+                            last_click = None;
+                            open_func();
+                        } else {
+                            last_click = Some(std::time::Instant::now());
                         }
-                        open_func();
-                        last_click = std::time::Instant::now();
                     }
                 }
                 _ => {}
@@ -197,6 +254,7 @@ fn make_tray() -> hbb_common::ResultType<()> {
         if let Ok(data) = ipc_receiver.try_recv() {
             match data {
                 Data::ControlledSessionCount(count) => {
+                    tray_session_count = count;
                     _tray_icon
                         .lock()
                         .unwrap()
@@ -204,6 +262,13 @@ fn make_tray() -> hbb_common::ResultType<()> {
                         .map(|t| t.set_tooltip(Some(tooltip(count))));
                 }
                 _ => {}
+            }
+        }
+        #[cfg(windows)]
+        if portable_managed && last_status_refresh.elapsed() >= Duration::from_secs(1) {
+            last_status_refresh = std::time::Instant::now();
+            if let Some(tray) = _tray_icon.lock().unwrap().as_mut() {
+                tray.set_tooltip(Some(tooltip(tray_session_count))).ok();
             }
         }
     });

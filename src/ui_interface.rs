@@ -109,6 +109,11 @@ pub fn install_me(_options: String, _path: String, _silent: bool, _debug: bool) 
 
 #[inline]
 pub fn update_me(_path: String) {
+    #[cfg(windows)]
+    if crate::platform::windows::portable_managed::available() {
+        crate::platform::message_box("请下载并运行新版便携EXE以更新后台服务。");
+        return;
+    }
     goto_install();
 }
 
@@ -159,6 +164,12 @@ pub fn reset_connect_status() {
 
 #[inline]
 pub fn get_option<T: AsRef<str>>(key: T) -> String {
+    #[cfg(windows)]
+    if key.as_ref() == "stop-service" && crate::platform::windows::portable_managed::available() {
+        if let Some(stopped) = crate::platform::windows::portable_managed::stopped() {
+            return if stopped { "Y" } else { "" }.to_owned();
+        }
+    }
     #[cfg(not(any(target_os = "android", target_os = "ios")))]
     match key.as_ref() {
         hbb_common::server_profiles::PROFILE_STATE_OPTION => return crate::server_profile::state(),
@@ -335,6 +346,12 @@ pub fn get_options() -> String {
     for (k, v) in options.iter() {
         m.insert(k.into(), v.to_owned().into());
     }
+    #[cfg(windows)]
+    if crate::platform::windows::portable_managed::available() {
+        if let Some(stopped) = crate::platform::windows::portable_managed::stopped() {
+            m.insert("stop-service".into(), if stopped { "Y" } else { "" }.into());
+        }
+    }
     serde_json::to_string(&m).unwrap_or_default()
 }
 
@@ -415,6 +432,15 @@ pub fn set_option(key: String, value: String) {
         return;
     }
     if &key == "stop-service" {
+        #[cfg(windows)]
+        if crate::platform::windows::portable_managed::available() {
+            let action = if value == "Y" { "stop" } else { "start" };
+            match crate::platform::windows::portable_managed::request(action) {
+                Ok(()) => { OPTIONS.lock().unwrap().insert(key, value); }
+                Err(error) => crate::platform::message_box(&format!("后台服务操作失败：{error}!")),
+            }
+            return;
+        }
         #[cfg(target_os = "macos")]
         {
             let is_stop = value == "Y";

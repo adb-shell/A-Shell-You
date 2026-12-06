@@ -1,5 +1,19 @@
 # OpenWorld Project State
 
+2026-12-06 / STATE-20261206-004-r1：T004 active/T5，提交win的T002/T003已有41文件并推送，单次Windows/常规编译、不监控。起点c1cac5b，本地/远端main/test同SHA，远端win不存在，index空；本轮仅编排受理，不声称运行验证完成。WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-004-windows-build.md)。
+
+2026-12-06 / STATE-20261206-003-r4：T003源码完成/V0交付。按最终追加授权，主窗口×断开全部outgoing sessions/关闭子窗口并收托盘，－仅最小化，托盘双击恢复；右键停止运行并退出主GUI/托盘。新增可见OpenWorldWatchdog AutoStart守护，主动退出也约30秒恢复服务/托盘，卸载先撤销再移除守护和主服务，不自动重建；菜单不加说明。保留单EXE/UAC/受保护目录及T002。25产品/构建文件，V0配置/差异/引用检查；WIN-SVC-01—16正式运行NOT_RUN。win/c1cac5b/index空，无提交编译或宿主SCM/注册表写入，main/test/版本保持。D-041/ADR-0033 / WORK-r4 / CE-03，[任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。以下r2/r3为实施阶段历史。
+
+2026-12-06 / STATE-20261206-003-r3：T003 active/T5继续实施。新增主窗口×关闭所有远程会话/收托盘、托盘双击恢复、－正常最小化；用户明确30秒守护包括主动退出，卸载时停用守护。下方r2为前阶段源码事实，服务停止/退出语义将按新授权更新。仅Windows源码/V0，不提交编译或操作宿主SCM/注册表。[任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。
+
+2026-12-06 / STATE-20261206-003-r2：T003 complete/T8（源码/V0）。win/c1cac5b工作区保留单EXE，经UAC配置受保护版本目录与SCM AutoStart；按用户补充，停止/卸载/退出后再次双击恢复服务，双击只托盘，登录Run仅--tray，重启不打开主界面。托盘/设置/应用列表提供管理；无后台重建循环；T002默认full保全。D-041/ADR-0033，WORK-r2 / CE-01/02。V0差异/manifest/TOML/打包PowerShell/路径和引用核对；WIN-SVC-01—12的V2/V3/V4 NOT_RUN，未提交/编译/宿主服务或注册表修改，main/test/版本保持。[任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。下方为历史。
+
+2026-12-06 / STATE-20261206-003-r1：T003 active/T5。用户明确win便携单EXE经UAC授权配置Windows自动服务，重启后台运行且停止/卸载可用；保全T002的14个未提交文件，main/test/版本保持。仅C2源码与文档/V0；不执行宿主服务安装、编译或Git写入。WORK-r1 / CE-20261206-T003-01，[任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。
+
+2026-12-06 / STATE-20261206-002-r2：T002 complete/T8（源码/V0）。win/c1cac5b工作区3产品文件实现Windows默认full、Custom非空保存/回显/配置修改限制；其他平台、认证、版本及main/test保持。缺省模式旧配置按full，显式view/custom/强制配置优先，单项值保留。V0差异/调用链/范围/链接核对，正式构建及WIN-PERM-01—04 NOT_RUN；无stage/commit/push/编译/监控/设备。WORK-r2 / CE-20261206-T002-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-06-002-windows-default-full-access.md)。
+
+2026-12-06 / STATE-20261206-002-r1：T002 active/T5。用户已指定创建并切换win，起点c1cac5b与最新main/test一致、clean/index空；本轮只改Windows被控默认权限。计划Windows DEFAULT_SETTINGS access-mode=full，同步Dart custom保存/初值与canBeBlocked；其他平台及认证合同保持。不提交/编译/监控/版本变化，WORK-r1 / CE-20261206-T002-01，[任务](../docs/tasks/T-2026-12-06-002-windows-default-full-access.md)。
+
 2026-12-06 T001 complete/T8：客户端与 API 已合入 main 并同步推送 test；首轮客户端两支同 98ff421，API 两支同 413e3b3，远端一致。客户端直接保存 scripts/openworld-api-https.sh，API 保留 scripts/OpenWorld-HTTPS/；脚本 SHA256 一致，API 产品树与 4a6abac 相同，11 个既有删除保全。仅 Markdown 回执补交并继续对齐两支；无新构建/部署，WEB 未操作，主工作区均保留 test。STATE/WORK-20261206-001-r2 / CE-20261206-T001-01/02，[任务](../docs/tasks/T-2026-12-06-001-https-main-sync.md)。下方为历史时点。
 
 2026-12-06 T006交付：首次免激活码自动绑定已推送三仓test（client af73f91、API4a6abac、WEB59440f0）。Windows run47533918817与API run47533925151最终SUCCESS；Go认证并发回归、WEB构建、CI 14项真实密钥检查及EXE/ZIP/build-info来源/摘要通过。最终AOT已移除激活表单文本；Docker latest摘要00bd1dfc831564e256e6e01f66c0193316b03aba5d314a440007b2108adbceb3与实际镜像检查一致。先升级API再换Windows，生产未部署；main/版本/既有删除保持。STATE/WORK-20261205-006-r2 / CE-20261205-T006-02，complete/T8；仅Markdown回执，不二次构建。[任务/下载/摘要](../docs/tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。

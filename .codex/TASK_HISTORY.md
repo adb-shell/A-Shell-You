@@ -1,5 +1,11 @@
 # OpenWorld Task History
 
+2026-12-06 / T-2026-12-06-003 / 最终源码交付：用户追加主窗口×断开远程并收托盘、－仅最小化、托盘双击恢复，以及30秒守护；明确主动退出也恢复，卸载停用守护，不加菜单说明。新增固定名守护服务、30秒状态恢复与卸载撤销/互斥，主窗口与Rust outgoing sessions清理，简洁托盘退出入口关闭本会话GUI。25产品/构建文件含T002继续修改；V0通过，WIN-SVC-01—16的V2/V3/V4 NOT_RUN。win/c1cac5b/index空，未提交/编译/监控/设备/宿主注册表或SCM操作。STATE/WORK-r4 / CE-03 / D-041/ADR-0033，[任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。下方前阶段记录不覆盖最终生命周期。
+
+2026-12-06 / T-2026-12-06-003 / complete T8（源码/V0）：用户授权win单EXE经UAC配置自启动服务，并在实施中明确停止/卸载/退出后再次双击恢复、登录仅托盘不弹主界面。完成portable manifest/受保护目录、SCM复用及回滚、配置交接、HKLM Run --tray、托盘会话去重和管理入口、设置页与旧更新隔离、本地/CI打包校验。保全T002；没有静默绕过UAC，没有后台循环重建。V0差异/TOML/XML/PowerShell块/调用链/引用检查；Rust/Dart/C++编译与WIN-SVC-01—12正式运行NOT_RUN。当前仍win/c1cac5b，index空，未提交编译/监控/主机服务操作；main/test/版本保持。D-041/ADR-0033，STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。
+
+2026-12-06 / T-2026-12-06-002 / complete T8（源码/V0）：用户明确在win分支改Windows被控默认完整权限。起点c1cac5b与main/test一致、clean/index空；3份源码在Windows初始化access-mode=full，并将Custom保存为custom、下拉回显匹配、canBeBlocked保留单项限制。显式view/custom及强制配置优先，缺省模式旧配置采用full，原单项值不删除。仅C2编辑，V0类型/配置/IPC/UI/平台与差异检查，WIN-PERM-01—04正式运行NOT_RUN；无提交/编译/监控/设备/版本变更，留win工作区。STATE/WORK-r2 / CE-01/02，N/A — no decision delta，[任务](../docs/tasks/T-2026-12-06-002-windows-default-full-access.md)。
+
 2026-12-06 / T-2026-12-06-001 / complete T8：按用户要求将客户端和 API 现有 test 合入 main、同步并推送 test，纳入客户端 scripts/openworld-api-https.sh 与 API scripts/OpenWorld-HTTPS/。首轮两仓分别同 98ff421 / 413e3b3；API 7 处冲突逐项核对后合并树等于原 test，双方历史及 11 个未提交删除保留。V0、Bash 语法、脚本哈希通过；无新编译、部署或镜像发布，WEB 未操作。纯 Markdown 回执补交继续对齐两支；STATE/WORK-20261206-001-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-001-https-main-sync.md)。
 
 2026-12-06 T006交付：首次免激活码自动绑定已推送三仓test（client af73f91、API4a6abac、WEB59440f0）。Windows run47533918817与API run47533925151最终SUCCESS；Go认证并发回归、WEB构建、CI 14项真实密钥检查及EXE/ZIP/build-info来源/摘要通过。最终AOT已移除激活表单文本；Docker latest摘要00bd1dfc831564e256e6e01f66c0193316b03aba5d314a440007b2108adbceb3与实际镜像检查一致。先升级API再换Windows，生产未部署；main/版本/既有删除保持。STATE/WORK-20261205-006-r2 / CE-20261205-T006-02，complete/T8；仅Markdown回执，不二次构建。[任务/下载/摘要](../docs/tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。

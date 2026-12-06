@@ -2887,6 +2887,11 @@ Future<void> onActiveWindowChanged() async {
   print(
       "[MultiWindowHandler] active window changed: ${rustDeskWinManager.getActiveWindows()}");
   if (rustDeskWinManager.getActiveWindows().isEmpty) {
+    // Windows keeps its main engine available for restoration from the tray.
+    if (isWindows) {
+      await windowManager.hide();
+      return;
+    }
     // close all sub windows
     try {
       if (isLinux) {
@@ -3187,7 +3192,9 @@ Future<bool> canBeBlocked() async {
   var access_mode = await bind.mainGetOption(key: kOptionAccessMode);
   var option = option2bool(kOptionAllowRemoteConfigModification,
       await bind.mainGetOption(key: kOptionAllowRemoteConfigModification));
-  return access_mode == 'view' || (access_mode.isEmpty && !option);
+  final customMode =
+      access_mode.isEmpty || (isWindows && access_mode == 'custom');
+  return access_mode == 'view' || (customMode && !option);
 }
 
 // to-do: web not implemented
@@ -3891,7 +3898,8 @@ get defaultOptionTheme => isCustomClient ? 'system' : '';
 get defaultOptionYes => isCustomClient ? 'Y' : '';
 get defaultOptionNo => isCustomClient ? 'N' : '';
 get defaultOptionWhitelist => isCustomClient ? ',' : '';
-get defaultOptionAccessMode => isCustomClient ? 'custom' : '';
+// Windows has a full-access default, so Custom needs a persistent nonempty value.
+get defaultOptionAccessMode => isWindows || isCustomClient ? 'custom' : '';
 get defaultOptionApproveMode => isCustomClient ? 'password-click' : '';
 
 bool whitelistNotEmpty() {

@@ -65,6 +65,43 @@ impl BinaryData {
         }
         let _ = fs::write(p, self.decompress());
     }
+
+    #[cfg(windows)]
+    pub fn write_runtime_file(&self, prefix: &Path) -> std::io::Result<()> {
+        use std::{io, path::Component, os::windows::fs::MetadataExt};
+        let relative = Path::new(&self.path);
+        if relative.components().any(|c| !matches!(c, Component::Normal(_) | Component::CurDir))
+            || self.path.contains(':') {
+            return Err(io::Error::new(io::ErrorKind::InvalidData, "Invalid package path"));
+        }
+        let destination = prefix.join(relative);
+        let mut parent = prefix.to_owned();
+        for part in relative.parent().unwrap_or(Path::new("")).components() {
+            if let Component::Normal(name) = part {
+                parent.push(name);
+                crate::runtime_directory::protect_directory(&parent, false)?;
+            }
+        }
+        match fs::symlink_metadata(&destination) {
+            Ok(metadata) => {
+                if !metadata.is_file() || metadata.file_attributes() & 0x400 != 0 {
+                    return Err(io::Error::new(io::ErrorKind::PermissionDenied, "Invalid package destination"));
+                }
+                if format!("{:x}", md5::compute(fs::read(&destination)?)).as_bytes() == self.md5_code {
+                    return Ok(());
+                }
+            }
+            Err(e) if e.kind() == io::ErrorKind::NotFound => (),
+            Err(e) => return Err(e),
+        }
+        let mut data = Vec::new();
+        brotli::Decompressor::new(Cursor::new(self.raw), BUF_SIZE).read_to_end(&mut data)?;
+        if format!("{:x}", md5::compute(&data)).as_bytes() != self.md5_code {
+            return Err(io::Error::new(io::ErrorKind::InvalidData, "Package checksum mismatch"));
+        }
+        fs::write(&destination, data)?;
+        Ok(())
+    }
 }
 
 impl BinaryReader {
