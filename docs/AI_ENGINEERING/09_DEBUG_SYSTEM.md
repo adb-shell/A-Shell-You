@@ -1,5 +1,9 @@
 # OpenWorld 调试与验证体系 / Debug System
 
+2026-12-06 T013：独立cleanup-openworld.cmd支持--preview、预检查后同目录OpenWorld-cleanup-*.log、失败非零和最多30轮残留报告；连续两次服务/目录/进程/启动登记均无目标才成功。Windows PowerShell 5.1 AST语法V0通过；未执行脚本/内嵌C#，Win10/11隔离VM的CLEAN-WIN-01—08全部NOT_RUN，不继承客户端CI证据。[任务](../tasks/T-2026-12-06-013-windows-cleanup-script.md)。
+
+2026-12-06 T012：HTTPS v6 每次部署在脚本所在目录创建 openworld-api-https-YYYYMMDD-HHMMSS-XXXXXX.log（600 权限），终端/错误输出、冲突选择、阶段、退出码及回滚同步记录；续签后台仍查看 systemd journal。冲突配置原件与路径/摘要/权限清单在本次备份目录 conflicts/manifest.json；检测到并行改动时保留现场、不重载，按清单人工恢复。29 项离线回归通过，真实 Nginx/ACME 未验证；见 [任务](../tasks/T-2026-12-06-012-https-site-override.md)。
+
 2026-12-06 T011：win/a36cb37的Windows/常规编译于15:07:10 Asia/Tokyo单次HTTP204受理；不监控，未读run/job/log/artifact，V2最终unknown。产品范围/相对引用/暂存差异V0通过，WIN-SVC-05/14与菜单界面NOT_RUN；受理及旧CI均不能证明本批成功。[任务](../tasks/T-2026-12-06-011-windows-tray-build.md)。
 
 2026-12-06 T009：win/7d85fa9的Windows/常规编译14:48:14 Asia/Tokyo单次HTTP204受理；不监控，未读run/job/log/artifact，V2最终unknown。提交前范围/差异/相对引用V0通过，WIN-LAUNCH-01—03和WIN-SVC-01—21运行NOT_RUN；不以受理或旧CI作为成功证明。回执纯Markdown、不二次编排。[任务](../tasks/T-2026-12-06-009-windows-recovery-build.md)。

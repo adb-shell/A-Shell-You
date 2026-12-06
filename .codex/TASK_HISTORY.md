@@ -1,5 +1,9 @@
 # OpenWorld Task History
 
+2026-12-06 T013 complete/T8（独立工具源码/V0）：按当前要求提供cleanup-openworld.cmd，手动UAC后禁用/删除两服务、清理专属文件/配置/启动项；文件占用按Restart Manager身份核对后终止，最多30轮，连续两次无残留才成功。预览入口、同目录报告和失败非零；不挂载离线注册表、不清系统关键进程/共享目录。不恢复T010客户端自动卸载方案。Windows PowerShell 5.1语法通过，C#编译/运行及Win10/11实际清理NOT_RUN；T012保全、win/refs/index保持，未提交编译/监控。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-013-windows-cleanup-script.md)。
+
+2026-12-06 T012 complete/T8（源码/离线验证）：用户要求 HTTPS IP/域名冲突显示原因与 1 覆盖/2 停止，追加脚本目录运行日志；明确 client win/API test。v6 最小调整站点、全量备份清单、失败恢复/并行改动保护、600 日志及 stdout/stderr/退出回执已实现。29 项临时配置测试 PASS，未运行真实 Nginx/ACME；两仓工作区保留修改、未提交/推送/部署。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-012-https-site-override.md)。
+
 2026-12-06 / T-2026-12-06-011 / complete T8（提交及触发受理）：13文件提交推送win/a36cb37，产品仅src/tray.rs菜单删除；15:07:10 Asia/Tokyo单次Windows/常规编译HTTP204。不监控，run/最终结果/产物unknown；回执纯Markdown不二次编排，WIN-SVC-05/14与界面运行NOT_RUN。main/test/版本/工作流保持，未操作宿主或设备。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-011-windows-tray-build.md)。
 
 2026-12-06 / T-2026-12-06-010 / complete T8（源码/V0）：用户指定先恢复080ed19后仅移除两个Windows托盘菜单；已还原clean，再修改src/tray.rs。独立完整卸载方案撤销，未实现或执行；服务/解压/配置/卸载与基准相同。运行NOT_RUN，保持win，未提交编译/监控。STATE/WORK-r2 / CE-01，[任务](../docs/tasks/T-2026-12-06-010-windows-tray-menu.md)。

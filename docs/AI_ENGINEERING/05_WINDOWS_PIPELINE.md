@@ -1,5 +1,7 @@
 # OpenWorld Windows 完整链路 / Windows Pipeline
 
+2026-12-06 T013独立工具：scripts/cleanup-openworld.cmd由用户手动运行，保留UAC，验证服务路径后先撤销/Disabled再Stop/强制结束/删除；清理Program Files/OpenWorldPortable、已登记用户/系统服务账户的OpenWorld配置与旧便携目录、可归属临时文件/Run/Startup快捷方式/便携登记。原下载EXE在范围外时保留，客户端启动流程未改；文件占用用Restart Manager核验PID/创建时间/路径，有限重试且两次无残留才成功。Windows PowerShell 5.1语法V0，C#运行/Win10/11实测NOT_RUN；见[说明](../../scripts/cleanup-openworld.md)与[任务](../tasks/T-2026-12-06-013-windows-cleanup-script.md)。
+
 2026-12-06 T011：仅移除两个托盘菜单的T010源码已推送win/a36cb37；15:07:10 Asia/Tokyo单次Windows/常规编译HTTP204。不监控，最终结果/产物unknown；第2项独立卸载未纳入。回执纯Markdown、不二次编排，托盘/设置操作仍待实机。[任务](../tasks/T-2026-12-06-011-windows-tray-build.md)。
 
 2026-12-06 T010：按用户指定先恢复080ed19，产品仅在src/tray.rs移除“启动后台服务”“卸载后台服务”菜单与事件；Open、Stop service、停止运行并退出程序和双击保持，设置页服务管理保持。独立完整卸载方案取消，解压/配置/临时目录/服务与基准一致。源码/V0、未提交编译或实机验证。[任务](../tasks/T-2026-12-06-010-windows-tray-menu.md)。

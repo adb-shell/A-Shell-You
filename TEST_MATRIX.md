@@ -1,5 +1,37 @@
 # OpenWorld Commercial Test Matrix
 
+## 2026-12-06 独立Windows清理CMD / T013
+
+交付后用户回传一次两轮无残留SUCCESS日志（user-reported）；未提供OS版本和30秒/重启/锁场景证据，以下正式矩阵状态保持。[提交同步任务T014](docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。
+
+仅源码/Windows PowerShell 5.1 AST语法V0；以下隔离Win10/11 VM用例全部NOT_RUN，禁止据此宣称实际卸载成功。客户端CI不覆盖独立CMD。[任务](docs/tasks/T-2026-12-06-013-windows-cleanup-script.md)。
+
+| ID | 覆盖与期望 | 结果 |
+|---|---|---|
+| CLEAN-WIN-01 | Win10/11 Windows PowerShell 5.1内嵌C#编译、含空格/中文/单引号/&的脚本路径；UAC同意/取消及错误可见 | NOT_RUN |
+| CLEAN-WIN-02 | --preview不改变服务/进程/注册表/应用文件；空系统和重复执行幂等 | NOT_RUN |
+| CLEAN-WIN-03 | 两服务运行/停止/Disabled/标记删除、SCM已排队恢复；先Disabled，再停止删除，30秒后/重启不重建 | NOT_RUN |
+| CLEAN-WIN-04 | 多构建目录、多用户/LocalService/SYSTEM配置、限定临时文件与Run/Startup清理；原下载EXE和无关内容保留 | NOT_RUN |
+| CLEAN-WIN-05 | 普通应用锁文件/长路径/只读文件；Restart Manager精确身份终止后重删，PID复用不误杀 | NOT_RUN |
+| CLEAN-WIN-06 | 关键/系统/非本程序服务进程锁、权限不足、目录锁、持续重建；保留系统并非零报告残留 | NOT_RUN |
+| CLEAN-WIN-07 | 路径前缀碰撞、UNC/盘根/重解析点及替换竞态、异常服务路径/参数/登记；拒绝越界，外部哨兵文件不变 | NOT_RUN |
+| CLEAN-WIN-08 | 文件/服务/进程/启动登记两轮无残留才成功；报告/退出码准确；原EXE再次运行正常部署 | NOT_RUN |
+
+## 2026-12-06 HTTPS 站点接管与日志 / T012
+
+以下为 scripts/ci/test_https_site_conflicts.py 的 29 项离线合成配置/临时目录回归，全部 PASS；无真实 Nginx、Docker、ACME 或生产调用。源码留 win/API test 工作区，[任务](docs/tasks/T-2026-12-06-012-https-site-override.md)。
+
+| ID | 覆盖 | 结果 |
+|---|---|---|
+| HTTPS-SITE-01 | IP/域名精确冲突、共享别名/配置块、无关域名/通配符/其他端口保留 | PASS |
+| HTTPS-SITE-02 | IP 默认 443 接管、既有脚本站点/目标路径、主配置/共享 include/网卡/链接保护 | PASS |
+| HTTPS-SITE-03 | 显式确认、停止/空输入/EOF、非法选项、非交互拒绝 | PASS |
+| HTTPS-SITE-04 | 备份摘要/metadata、确认后漂移、部分写入失败、损坏备份及并行修改保护 | PASS |
+| HTTPS-SITE-05 | 实际 cleanup 恢复顺序、恢复不完整不 reload、TERM 回滚日志 | PASS |
+| HTTPS-SITE-06 | 脚本目录与 cwd 分离、空格路径、日志唯一性/stdout+stderr/结束码 | PASS |
+
+Linux 文件 owner/mode、实际 Nginx 模块/共享监听兼容、ACME/续签、现场服务可用性仍 NOT_RUN；Windows 隔离测试不代替部署验证。
+
 2026-12-06 T011交付：win/a36cb37仅移除两个托盘菜单已推送，15:07:10 Asia/Tokyo单次Windows/常规编译HTTP204；不监控，V2最终unknown。WIN-SVC-05/14及菜单界面NOT_RUN，不以受理或旧CI替代；回执仅Markdown不二次编排。[任务](docs/tasks/T-2026-12-06-011-windows-tray-build.md)。
 
 2026-12-06 T009交付：win/7d85fa9已推送，14:48:14 Asia/Tokyo单次Windows/常规编译HTTP204；不监控，V2最终unknown。WIN-LAUNCH-01—03、WIN-SVC-01—21均未实机执行，不能用受理或旧CI替代；回执纯Markdown不二次编排。[任务](docs/tasks/T-2026-12-06-009-windows-recovery-build.md)。

@@ -1,5 +1,11 @@
 # OpenWorld Current Work Registry
 
+2026-12-06 T014 implementing/T5：用户要求win合main并同步main/test/win，明确纳入当前仓库T012 HTTPS与T013清理工具全部未提交修改。输入win/e2e1590、main/test c1cac5b，远端已核对0/0；准备提交、快进和原子推送，最终保留win。不编译/监控/部署或操作其他仓库。STATE/WORK-20261206-014-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。
+
+2026-12-06 T013 complete/T8（源码/V0），活动任务0：独立cleanup-openworld.cmd及使用说明已生成，UAC后验证归属、禁用/删除两服务、清理专属目录/启动项，Restart Manager定位占用并重试，连续两轮无残留才成功。Windows PowerShell 5.1语法检查通过，C#执行/Win10/11实际清理NOT_RUN；未运行清理、未改客户端、未提交编译/监控。win/e2e1590，保全T012既有修改，index空。STATE/WORK-20261206-013-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-013-windows-cleanup-script.md)。
+
+2026-12-06 T012 complete/T8，活动任务 0：HTTPS v6 冲突覆盖菜单、备份回滚与同目录日志已完成，29 项离线回归 PASS；两份脚本同步。client win/e2e1590、API test/413e3b3 留工作区修改，index 空，不提交/构建/部署；Windows 产品、语音及 main/test refs 保持。STATE/WORK-20261206-012-r2 / CE-20261206-T012-01/02，[任务](../docs/tasks/T-2026-12-06-012-https-site-override.md)。下方为历史时点。
+
 2026-12-06 T011 complete/T8（提交/编排受理），活动任务0：win/a36cb37已提交推送，仅移除两个托盘菜单；15:07:10 Asia/Tokyo单次Windows/常规编译HTTP204。不监控，run/结果/产物unknown；回执纯Markdown不二次触发。保持win，main/test c1cac5b、版本/工作流不变，第2项独立卸载未纳入，运行待验。STATE/WORK-20261206-011-r2 / CE-02，[任务](../docs/tasks/T-2026-12-06-011-windows-tray-build.md)。下方active为历史时点。
 
 2026-12-06 T011 implementing/T5：用户授权提交win的T010菜单修改并Windows单端编译，不监控。起点080ed19、12文件/index空，唯一产品src/tray.rs；准备提交推送并核对SHA后单次Windows/常规编译，受理即停止查询。第2项独立卸载仍取消，main/test/版本/工作流保持。STATE/WORK-20261206-011-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-011-windows-tray-build.md)。

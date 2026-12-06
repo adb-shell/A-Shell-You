@@ -1,5 +1,9 @@
 # OpenWorld AI Changelog
 
+2026-12-06 T013 complete/T8（源码/V0）：新增独立Windows cleanup-openworld.cmd和说明，清理两服务、已知运行/配置/临时目录及可归属启动项，按PID/创建时间/路径核对文件占用者并重试；两次无残留才成功。Windows PowerShell 5.1语法通过，实际清理/C#运行未测；保全T012，不改客户端/提交/编译/监控。[任务](../docs/tasks/T-2026-12-06-013-windows-cleanup-script.md)。
+
+2026-12-06 T012 complete/T8：HTTPS v6 增加 IP/域名站点占用原因、覆盖/停止菜单、备份回滚、同目录独立运行日志。两份脚本/说明/摘要同步，29 项离线回归 PASS；client win/API test 工作区未提交，Git refs/产品源码/语音/生产保持。STATE/WORK-r2，[任务](../docs/tasks/T-2026-12-06-012-https-site-override.md)。
+
 2026-12-06 T011交付：仅移除两个托盘菜单的源码win/a36cb37已推送；15:07:10 Asia/Tokyo单次Windows/常规编译HTTP204。不监控，最终unknown；回执仅Markdown，不二次触发，main/test/版本/工作流保持。STATE/WORK-r2 / CE-02，[任务](../docs/tasks/T-2026-12-06-011-windows-tray-build.md)。
 
 2026-12-06 T010源码/V0：先恢复080ed19并确认clean，再移除Windows托盘“启动后台服务”“卸载后台服务”菜单及分支；第2项卸载脚本方案撤销，无相关产品代码变更。仅src/tray.rs产品改动，未提交编译/监控，运行待验。[任务](../docs/tasks/T-2026-12-06-010-windows-tray-menu.md)。

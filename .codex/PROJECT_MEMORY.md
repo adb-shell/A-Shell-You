@@ -1,5 +1,9 @@
 # OpenWorld Project Memory
 
+2026-12-06 T013：用户另行要求独立Windows清理CMD，已生成scripts/cleanup-openworld.cmd及同名md说明；与T010取消的“客户端自动创建卸载脚本”分开。手动运行才UAC清理固定服务、专属目录、已归属启动项，有限重试/两轮核验/明确残留。Windows PowerShell 5.1仅语法通过，C#编译/运行与实机清理未验证；不宣称已完成宿主卸载。原下载EXE在清理范围外时保留，客户端再启动仍可部署服务。[任务](../docs/tasks/T-2026-12-06-013-windows-cleanup-script.md)。
+
+2026-12-06 T012：HTTPS 脚本当前工作区版 v6，两份相同；IP/域名冲突等待覆盖或停止，确认后备份并最小调整/失败恢复，不同域名及独立端口保留。运行日志写脚本目录，自动续签仍用 journal；29 项离线测试通过、实际服务器未测。client win/API test 未提交，既有 Windows/语音/账号功能保持；[任务](../docs/tasks/T-2026-12-06-012-https-site-override.md)。
+
 2026-12-06 T011：T010两个托盘菜单移除已提交推送win/a36cb37，15:07:10 Asia/Tokyo单次Windows/常规编译HTTP204。用户指定不监控，run/结果/产物unknown；独立卸载方案仍取消，其他产品代码保持080ed19基准。回执仅Markdown，不重复编排，运行待验。[任务](../docs/tasks/T-2026-12-06-011-windows-tray-build.md)。
 
 2026-12-06 T010最新范围：用户取消独立卸载脚本/全部清理，要求恢复080ed19后仅移除托盘“启动后台服务”“卸载后台服务”。已按此完成源码；其他菜单、设置页服务管理及解压/服务恢复/卸载保持基准。不得继续被取消的第2项。未提交编译，运行待验。[任务](../docs/tasks/T-2026-12-06-010-windows-tray-menu.md)。

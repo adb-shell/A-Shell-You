@@ -1,5 +1,11 @@
 # OpenWorld Change Event Log
 
+2026-12-06 / CE-20261206-T014-01：登记用户win合main、同步test/win及提交请求，补充确认当前仓库HTTPS改动纳入；核对6提交/18份dirty、main clean及fetch后三支0/0。计划提交、快进及原子推送，不编译监控/其他仓库；STATE/WORK-20261206-014-r1，[任务](../docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。
+
+2026-12-06 / CE-20261206-T013-01/02：01登记用户独立CMD清理需求、win/e2e1590与T012共13份dirty输入，授权仅写工具/V0；02完成单CMD/说明、路径与进程归属校验、SCM撤销/禁用/删除、Restart Manager重试和两轮复核。STATE/WORK-20261206-013-r2；Windows PowerShell 5.1语法通过，C#编译/运行及宿主清理NOT_RUN。Decision/ADR N/A（无客户端合同变化），External Asset无新增依赖；未提交/构建/监控。[任务](../docs/tasks/T-2026-12-06-013-windows-cleanup-script.md)。
+
+2026-12-06 / CE-20261206-T012-01/02：01 登记用户要求的 IP/域名覆盖菜单及 client win/API test 选择，追加同目录日志；02 完成 v6 两份脚本、说明/摘要/日志 ignore、29 项离线回归和文档同步。N/A — no decision delta；STATE/WORK-20261206-012-r2，未提交/部署，[任务](../docs/tasks/T-2026-12-06-012-https-site-override.md)。
+
 ## CE-20261206-T011-01/02：托盘菜单提交及Windows编排受理
 
 2026-12-06：CE-01记录用户授权提交win的T010菜单修改并Windows单端编译、不监控；13文件范围/链接/暂存差异V0通过，提交推送a36cb37ea6ba7874b4d761f0bb936dc106d411ca，唯一产品src/tray.rs。CE-02记录15:07:10 Asia/Tokyo单次ref=win、Platform=Windows、BuildMode=常规编译HTTP204，dispatch前远端精确同源。不查运行/日志/产物，不重试/取消/二次编排，最终unknown；回执仅Markdown，main/test/版本/工作流保持，无宿主操作。STATE/WORK-r2，D-041/ADR/外部资产无新增。[任务](../docs/tasks/T-2026-12-06-011-windows-tray-build.md)。
