@@ -1,5 +1,7 @@
 # OpenWorld Current Work Registry
 
+2026-12-06 T004 complete/T8（提交/编排受理），活动任务0：win/b5afeb5已提交推送，13:33:41 Asia/Tokyo单次Windows/常规编译HTTP204；用户要求不监控，未查运行/日志/产物，最终unknown。回执仅Markdown、不二次触发；保持win，main/test仍c1cac5b，版本/设备不变，WIN-PERM/WIN-SVC运行待验。STATE/WORK-20261206-004-r2 / CE-02，[任务](../docs/tasks/T-2026-12-06-004-windows-build.md)。下方active为历史时点。
+
 2026-12-06 T004 active/T5，活动任务1：用户授权提交win全部修改并单次Windows/常规编译，不监控。起点win/c1cac5b、T002/T003共41文件，远端win尚无；准备提交推送后核对SHA并触发，受理即停止查询。不合main/test、不改版本/设备。STATE/WORK-20261206-004-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-004-windows-build.md)。
 
 2026-12-06 T003 complete/T8（源码/V0），活动任务0：最终实现Windows单EXE/UAC服务与30秒守护，主动退出也恢复，卸载撤销；主窗口×关闭全部远程会话/窗口并收托盘，－只最小化，托盘双击打开，简洁菜单。25产品/构建文件，保全T002；V0配置/差异/新增相对链接核对，WIN-SVC-01—16正式运行未执行。win/c1cac5b/index空，未提交编译/监控/宿主服务或注册表写入，main/test/版本保持。STATE/WORK-20261206-003-r4 / CE-03 / D-041，[任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。下方活动项为实施阶段历史。

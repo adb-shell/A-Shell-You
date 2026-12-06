@@ -1,5 +1,7 @@
 # OpenWorld Project State
 
+2026-12-06 / STATE-20261206-004-r2：T004 complete/T8。T002/T003源码及文档42文件已提交推送win/b5afeb5；13:33:41 Asia/Tokyo单次Windows/常规编译HTTP204受理。不监控，run/结果/产物unknown，WIN-PERM-01—04与WIN-SVC-01—16运行仍NOT_RUN；源码UAC/可见托盘/SCM/卸载撤销路径复核不等于运行证明。纯Markdown回执不二次编排，main/test仍c1cac5b，版本不变，保持win。WORK-r2 / CE-02，[任务](../docs/tasks/T-2026-12-06-004-windows-build.md)。下方为历史时点。
+
 2026-12-06 / STATE-20261206-004-r1：T004 active/T5，提交win的T002/T003已有41文件并推送，单次Windows/常规编译、不监控。起点c1cac5b，本地/远端main/test同SHA，远端win不存在，index空；本轮仅编排受理，不声称运行验证完成。WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-004-windows-build.md)。
 
 2026-12-06 / STATE-20261206-003-r4：T003源码完成/V0交付。按最终追加授权，主窗口×断开全部outgoing sessions/关闭子窗口并收托盘，－仅最小化，托盘双击恢复；右键停止运行并退出主GUI/托盘。新增可见OpenWorldWatchdog AutoStart守护，主动退出也约30秒恢复服务/托盘，卸载先撤销再移除守护和主服务，不自动重建；菜单不加说明。保留单EXE/UAC/受保护目录及T002。25产品/构建文件，V0配置/差异/引用检查；WIN-SVC-01—16正式运行NOT_RUN。win/c1cac5b/index空，无提交编译或宿主SCM/注册表写入，main/test/版本保持。D-041/ADR-0033 / WORK-r4 / CE-03，[任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。以下r2/r3为实施阶段历史。

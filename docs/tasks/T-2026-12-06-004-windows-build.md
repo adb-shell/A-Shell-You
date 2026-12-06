@@ -1,6 +1,6 @@
 # T-2026-12-06-004：提交win分支并触发Windows单端编译
 
-依据[TASK_TEMPLATE](../../TASK_TEMPLATE.md)；2026-12-06 Asia/Tokyo；active/T5。
+依据[TASK_TEMPLATE](../../TASK_TEMPLATE.md)；2026-12-06 Asia/Tokyo；complete/T8（提交及编排受理，不含构建结果）。
 
 ## T0—T4. Authority / Baseline / Scope
 
@@ -16,10 +16,12 @@ Primary/Release：openworld-release-engineer，沿用前任务Rust/Flutter/Secur
 
 已核对当前workflow仅workflow_dispatch入口，contents:read、无release/仓库写入；Windows选择排除两个Android job。Windows EXE使用windows-2022、Rust1.75.0、Flutter3.24.5，沿用已存在的临时测试签名和Actions测试产物，不使用生产签名。GitHub连接工具无workflow dispatch接口，本机gh不存在；使用现有Git Credential Manager凭据在内存中请求GitHub API，不输出凭据。
 
-提交前git diff --check通过，原工作区41文件范围确认；先提交推送并核对远端win精确SHA，再单次POST工作流dispatch。只有HTTP受理回执可记为触发完成，不能记为编译成功。最终源码SHA/请求时间/响应待执行后填写。
+提交前git diff --cached --check通过；42文件（25产品/构建、17 Markdown，含本任务）提交为[b5afeb507e85379adeada43a2b7857f707194e91](https://github.com/adb-shell/A-Shell-You/commit/b5afeb507e85379adeada43a2b7857f707194e91)，git commit退出码0。git push -u origin win退出码0，创建远端win及跟踪关系；随后git ls-remote确认远端win精确等于该源码SHA，工作区clean。
+
+2026-12-06 13:33:41 Asia/Tokyo，单次POST /repos/adb-shell/A-Shell-You/actions/workflows/Build-Clients-BT.yml/dispatches，payload为ref=win、Platform=Windows、BuildMode=常规编译；HTTP 204受理，调用退出码0。[工作流入口](https://github.com/adb-shell/A-Shell-You/actions/workflows/Build-Clients-BT.yml?query=branch%3Awin)。未查询run/job/log/artifact，未重试、取消或监控；run ID、最终结果、产物/哈希/签名均unknown。此证据只能证明触发受理，不能证明构建开始或成功。
 
 《编译验证需求》：GitHub Actions的Build-Clients-BT.yml Windows/常规编译，源码ref=win。用户指定不监控，因此本任务停止于受理证据，正式构建结果与Windows运行验收均unknown/NOT_RUN；不查询结果或产物。
 
 ## T7/T8. Documentation / Handoff
 
-STATE/WORK-20261206-004-r1 / CE-20261206-T004-01。执行后同步Task、STATE/WORK/CHANGELOG/HISTORY/MEMORY/EVENT、Windows/Build/Debug/Actions和TEST_MATRIX证据边界；纯Markdown回执不二次编排。工作区保持win；main/test/版本不变。
+STATE/WORK-20261206-004-r2 / CE-20261206-T004-02。已同步Task、STATE/WORK/CHANGELOG/HISTORY/MEMORY/EVENT、Windows/Build/Debug/Actions和TEST_MATRIX证据边界；回执为后续纯Markdown提交，不改变构建产品树、不二次编排。工作区保持win；main/test仍c1cac5bcb3f343270cf99cbef3246afa429c61ea，版本不变。D-041/ADR-0033无新增决定，External Asset Registry无新增资产。V0通过不代替WIN-PERM-01—04、WIN-SVC-01—16正式运行验收；本轮未操作宿主服务、注册表或设备。

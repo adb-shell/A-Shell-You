@@ -1,5 +1,7 @@
 # OpenWorld 构建系统 / Build System
 
+2026-12-06 T004：win/b5afeb5已提交推送；13:33:41 Asia/Tokyo单次Build-Clients-BT.yml，ref=win、Platform=Windows、BuildMode=常规编译，HTTP204受理。按用户要求不监控，不查询运行/日志/产物；最终结果及产物证据unknown。纯Markdown回执不改变产品树、不二次触发，main/test/版本保持。[任务](../tasks/T-2026-12-06-004-windows-build.md)。下方为历史时点。
+
 2026-12-06 T003工作区：portable `build.rs`嵌入独立`libs/portable/manifest.xml`，`requireAdministrator/uiAccess=false`且不含DPI声明；`build.cmd`与Build-Clients-BT Windows打包阶段只校验此manifest，不再修改/备份/还原共享`res/manifest.xml`。单EXE输出仍为本地`PC-Bulid/openworld.exe`及CI`openworld-windows-x64.exe`，Release ZIP保留。仅增加现有winapi feature，无新crate/版本/签名策略变化；inner runner manifest保持原样。V0配置检查通过，未执行编译/打包/签名或监控，不能继承旧CI成功结论。[任务及编译验证需求](../tasks/T-2026-12-06-003-portable-windows-service.md)。
 
 2026-12-06 T006交付：首次免激活码自动绑定已推送三仓test（client af73f91、API4a6abac、WEB59440f0）。Windows run47533918817与API run47533925151最终SUCCESS；Go认证并发回归、WEB构建、CI 14项真实密钥检查及EXE/ZIP/build-info来源/摘要通过。最终AOT已移除激活表单文本；Docker latest摘要00bd1dfc831564e256e6e01f66c0193316b03aba5d314a440007b2108adbceb3与实际镜像检查一致。先升级API再换Windows，生产未部署；main/版本/既有删除保持。STATE/WORK-20261205-006-r2 / CE-20261205-T006-02，complete/T8；仅Markdown回执，不二次构建。[任务/下载/摘要](../tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。

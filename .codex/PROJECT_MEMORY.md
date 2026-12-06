@@ -1,5 +1,7 @@
 # OpenWorld Project Memory
 
+2026-12-06 T004：用户明确本轮用于自有服务器挂机/批量管理测试；win/b5afeb5已提交推送，13:33:41 Asia/Tokyo单次Windows/常规编译HTTP204。要求不监控，结果unknown；不得以旧CI成功覆盖本批。回执仅Markdown、不二次触发，main/test仍c1cac5b，保持win。[任务](../docs/tasks/T-2026-12-06-004-windows-build.md)。
+
 2026-12-06 T003最终规则：用户明确主PC窗口×关闭全部远程会话/子窗口、主界面移出任务栏收托盘，－只最小化，双击托盘打开；右键停止运行并退出。用户选择主动退出也30秒后恢复，仅卸载停用守护，且菜单不添加说明。源码新增OpenWorldWatchdog与主服务各固定名AutoStart，恢复仅后台/托盘；卸载必须先撤销并删除守护与主服务，不能只停止主服务。单EXE/UAC/受保护落地文件保持；当前源码/V0未提交编译，Windows重启、计时和窗口行为待实机。[最终合同](../docs/ADR/0033-portable-windows-service.md) / [任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。下方“不后台恢复”属于被用户追加指令替代的草案。
 
 2026-12-06 T003最新Windows便携合同：单EXE仍自解压，但经UAC将运行文件留在受保护Program Files/OpenWorldPortable/build-<timestamp>并注册SCM AutoStart。用户明确停止/卸载/退出后再次双击恢复；禁止把早期“下次双击不重建”草案当作需求。普通双击只配置服务并启托盘；SCM --service与登录Run --tray分离，不自动打开主界面；保留可见托盘和停止/卸载。停止/卸载即时有效，直到用户再次双击或启动，不后台循环重建。源码/V0、未提交编译，重启/登录实机待验，见[ADR-0033](../docs/ADR/0033-portable-windows-service.md)与[任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。

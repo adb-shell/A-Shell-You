@@ -1,5 +1,7 @@
 # OpenWorld Windows 完整链路 / Windows Pipeline
 
+2026-12-06 T004：下述T002/T003 Windows源码已提交推送win/b5afeb5，13:33:41 Asia/Tokyo单次Windows/常规编译HTTP204。不监控，正式构建结果unknown，UAC/SCM/重启/托盘/卸载等WIN-SVC运行验收仍NOT_RUN。回执仅Markdown不二次触发；下方“尚未编译”保留为源码交付时点。[本批构建回执](../tasks/T-2026-12-06-004-windows-build.md)。
+
 ## 2026-12-06 T003：便携服务与托盘
 
 win工作区最终源码，尚未编译/设备验证。[任务](../tasks/T-2026-12-06-003-portable-windows-service.md)、[ADR-0033](../ADR/0033-portable-windows-service.md)记录用户后续窗口/守护要求。`libs/portable/manifest.xml`只对launcher要求管理员；双击经UAC解压到受保护Program Files/OpenWorldPortable/build-<timestamp>，`--portable-managed`配置服务、启`--tray`后结束，不进入主界面。

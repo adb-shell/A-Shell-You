@@ -1,5 +1,9 @@
 # OpenWorld Change Event Log
 
+## CE-20261206-T004-02：win源码提交及Windows编排受理
+
+2026-12-06：用户说明自有服务器挂机/批量管理测试并再次授权提交和编译。42文件提交b5afeb5，push -u origin win成功，远端源码SHA精确核对；13:33:41 Asia/Tokyo单次Windows/常规编译HTTP204受理。未查询运行/日志/产物，最终unknown；本事件同步12份Markdown回执，无产品变化、无二次编排。STATE/WORK-r2、任务complete/T8；main/test仍c1cac5b，版本/宿主服务/注册表/设备保持，D-041/ADR-0033及外部资产无变化。[任务](../docs/tasks/T-2026-12-06-004-windows-build.md)。
+
 ## CE-20261206-T004-01：win提交与Windows单编译授权
 
 2026-12-06：用户明确提交win修改并执行Windows单端编译、不监控。核对win/c1cac5b、41个T002/T003文件与空index，远端main/test同基点且win不存在；登记本任务、STATE/WORK。只提交推送win及单次workflow_dispatch Windows/常规编译，受理后不查运行/日志/产物；回执仅Markdown，不重复触发，不合main/test/改版本/部署。见[任务](../docs/tasks/T-2026-12-06-004-windows-build.md)。

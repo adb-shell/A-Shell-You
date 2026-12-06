@@ -1,5 +1,7 @@
 # OpenWorld AI Changelog
 
+2026-12-06 T004：Windows默认权限及便携服务/托盘/守护修改已提交推送win/b5afeb5；13:33:41 Asia/Tokyo单次Windows/常规编译HTTP204。按要求不监控，最终结果unknown；回执仅Markdown不二次触发，main/test/版本保持，运行用例待验。STATE/WORK-r2 / CE-02，[任务](../docs/tasks/T-2026-12-06-004-windows-build.md)。
+
 2026-12-06 T003最终源码/V0：追加主窗口×关闭全部远程会话和窗口后收托盘、－仅最小化、双击托盘打开；右键停止运行并退出主GUI/托盘，独立SCM守护按用户确认30秒恢复，卸载同时撤销守护并禁止重建，菜单不加恢复说明。已有服务复用并切换受保护payload，保留单EXE/UAC、认证与T002。25产品/构建文件与合同/ADR/矩阵，V0配置/差异/引用核对；V2/V3全部待验，未提交编译/监控/宿主服务操作。STATE/WORK-r4 / CE-03 / D-041，[任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。下方r2交付为前阶段快照。
 
 2026-12-06 T003 complete/T8（源码/V0）：win便携单EXE新增独立UAC manifest、受保护版本目录、SCM服务复用/自启动、登录托盘、真实状态与停止/卸载入口。用户补充停止/卸载/退出后再次双击恢复，已落实为显式启动行为；双击/登录不进主界面，无后台重建。打包不再临时修改共享manifest，版本/认证/非Windows保持，T002保全。V0配置/差异/调用链核对，正式编译与重启等WIN-SVC用例NOT_RUN；未提交/编译/监控/宿主服务操作。D-041/ADR-0033，STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。

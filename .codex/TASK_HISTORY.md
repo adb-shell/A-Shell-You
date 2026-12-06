@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-06 / T-2026-12-06-004 / complete T8（提交与触发）：42文件提交推送win/b5afeb5；13:33:41 Asia/Tokyo单次Build-Clients-BT Windows/常规编译HTTP204受理。按要求不监控，run/结果/产物unknown；WIN-PERM-01—04、WIN-SVC-01—16运行待验。纯Markdown回执不重复编排，main/test仍c1cac5b，版本/设备不变。STATE/WORK-r2 / CE-02，[任务](../docs/tasks/T-2026-12-06-004-windows-build.md)。
+
 2026-12-06 / T-2026-12-06-003 / 最终源码交付：用户追加主窗口×断开远程并收托盘、－仅最小化、托盘双击恢复，以及30秒守护；明确主动退出也恢复，卸载停用守护，不加菜单说明。新增固定名守护服务、30秒状态恢复与卸载撤销/互斥，主窗口与Rust outgoing sessions清理，简洁托盘退出入口关闭本会话GUI。25产品/构建文件含T002继续修改；V0通过，WIN-SVC-01—16的V2/V3/V4 NOT_RUN。win/c1cac5b/index空，未提交/编译/监控/设备/宿主注册表或SCM操作。STATE/WORK-r4 / CE-03 / D-041/ADR-0033，[任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。下方前阶段记录不覆盖最终生命周期。
 
 2026-12-06 / T-2026-12-06-003 / complete T8（源码/V0）：用户授权win单EXE经UAC配置自启动服务，并在实施中明确停止/卸载/退出后再次双击恢复、登录仅托盘不弹主界面。完成portable manifest/受保护目录、SCM复用及回滚、配置交接、HKLM Run --tray、托盘会话去重和管理入口、设置页与旧更新隔离、本地/CI打包校验。保全T002；没有静默绕过UAC，没有后台循环重建。V0差异/TOML/XML/PowerShell块/调用链/引用检查；Rust/Dart/C++编译与WIN-SVC-01—12正式运行NOT_RUN。当前仍win/c1cac5b，index空，未提交编译/监控/主机服务操作；main/test/版本保持。D-041/ADR-0033，STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。

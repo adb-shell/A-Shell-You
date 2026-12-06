@@ -1,5 +1,7 @@
 # OpenWorld Commercial Test Matrix
 
+2026-12-06 T004证据：win/b5afeb5已提交推送，13:33:41 Asia/Tokyo单次Windows/常规编译HTTP204；用户指定不监控，正式构建结果unknown。WIN-PERM-01—04、WIN-SVC-01—16仍NOT_RUN，V0和编排受理不得标为V2/V3/V4运行通过。回执仅Markdown、不二次编排。[任务](docs/tasks/T-2026-12-06-004-windows-build.md)。
+
 ## 2026-12-06 Windows便携服务与托盘 / T003
 
 以下V2/V3/V4均NOT_RUN；仅源码/配置/差异V0，不继承旧CI。用户最新要求：主动退出也30秒恢复，卸载停用守护；主窗口×断开远程收托盘、－只最小化、托盘双击打开。菜单不添加额外说明。[任务](docs/tasks/T-2026-12-06-003-portable-windows-service.md)。
