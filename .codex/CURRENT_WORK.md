@@ -1,5 +1,9 @@
 # OpenWorld Current Work Registry
 
+2026-12-07 T002 complete/T8，活动任务0：test/d70d085的Windows常规编译run47664980922 SUCCESS，Android跳过；EXE/ZIP/build-info来源与摘要核对、14项DLL密钥检查通过，DEV-AUTH实机待验。最终Markdown回执同步test，不重复编译；main/e52e4a9、版本/API/WEB/生产保持，无后台监控。STATE/WORK-r3 / CE-03，[任务/下载](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。下方网络故障/unknown为历史时点。
+
+2026-12-07 T002 verifying/T6：GitHub API查询故障后，已通过github.com公开运行/任务页面恢复查询，run47664980922仍对应d70d085，正在Windows编译。继续跟进同一run，不重新触发；下方blocked为先前时点。[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
+
 2026-12-07 T002 blocked/T6（结果查询网络阻断）：源码d70d085已推送test，00:07:36 Asia/Tokyo单次Windows/常规编译HTTP204，run47664980922的Windows任务已开始，Android均skipped。此后连接器/API/备用TLS查询均失败，最终结果/产物unknown；无后台监控，不重复dispatch。纯Markdown回执，main/版本/部署保持，网络恢复后续查同一run。STATE/WORK-r2 / CE-02，[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。下方r1为启动时点。
 
 2026-12-07 T002 implementing/T5，活动任务1：用户授权将T001开发者连接修复提交推送test并Windows单端编译。起点e52e4a9、24文件/index空，计划单次Build-Clients-BT Windows/常规编译并核对结果；不改main/版本/工作流，不构建Android/API或部署。STATE/WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。

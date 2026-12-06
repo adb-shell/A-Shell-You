@@ -1,5 +1,7 @@
 # OpenWorld 调试与验证体系 / Debug System
 
+2026-12-07 T002最终：run47664980922 Windows SUCCESS、Android skipped，源码d70d085，14项真实DLL密钥检查PASS；build-info/产物元数据来源与摘要已核对，V2 PASS。查询网络故障已恢复，下方unknown为历史。DEV-AUTH-01—06仍NOT_RUN，构建成功不能代替开发者免账号连接/重连/多窗口及普通租约回归；未运行成品或生产API。[任务](../tasks/T-2026-12-07-002-developer-windows-build.md)。
+
 2026-12-07 T002：test/d70d085已提交推送并启动Windows构建run47664980922，初次Windows任务in_progress、Android skipped；后续状态查询TLS/网络失败，最终V2和产物unknown，不等同构建失败或成功。无重复触发或后台监控；网络恢复后核对原run，DEV-AUTH-01—06实机NOT_RUN。[任务](../tasks/T-2026-12-07-002-developer-windows-build.md)。
 
 2026-12-07 T001 排障：已解锁开发者仍提示账号认证失败时，检查 common.connect 的连接资格、native Client/start/reconnect 和租约看门狗是否都使用共享进程状态；API 401 仍应清理账号，但不误关已解锁的开发者远控窗口。新增只读 C ABI 与 EXE/DLL 必须配套，旧 DLL 缺符号拒绝解锁。V0 调用链/差异检查，正式 Windows 根目录 build.cmd 与 DEV-AUTH-01—06 待执行；未触发构建、设备或生产调用。[任务及编译验证需求](../tasks/T-2026-12-07-001-developer-session-auth.md)。

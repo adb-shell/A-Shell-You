@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-07 T002 complete/T8：d70d085已提交推送test，Windows常规编译run47664980922最终SUCCESS，Android跳过。期间网络故障后公开页面/连接器恢复，未重复编排；编译、真实DLL14项密钥检查、测试签名、打包和上传通过，build-info源码/run/哈希及EXE/ZIP元数据一致。未运行成品，DEV-AUTH-01—06实机仍NOT_RUN。最终Markdown回执同步test，main/e52e4a9/版本/生产保持，STATE/WORK-r3 / CE-03。[任务及下载](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
+
 2026-12-07 T002 blocked/T6（结果查询）：用户提交并编译授权已执行，25文件提交d70d085推送test成功，单次Windows常规编译run47664980922启动；00:07:36 Asia/Tokyo HTTP204，Windows job已in_progress、Android两job skipped。此后连接器、GitHub API、PowerShell及curl均网络/TLS错误，最终结果和产物unknown，未重复编排或关闭TLS验证；无后台监控，网络恢复后查询原run。纯Markdown回执，main/版本/API/WEB/部署保持。[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
 
 2026-12-07 T001 complete/T8（源码/V0）：修复 Windows Ctrl+Shift+H 解锁后账号认证失败；8个产品文件分离真实账号租约与远程连接资格，Dart各engine共享native状态，4个native连接门/看门狗/401关窗一致。普通密钥/心跳/数量/封禁、密码摘要、远端认证和relay-only保持；未提交编译或实机操作。test/e52e4a9/index空，STATE/WORK-r2 / CE-01/02，DEV-AUTH-01—06 NOT_RUN；[任务与编译验证需求](../docs/tasks/T-2026-12-07-001-developer-session-auth.md)。

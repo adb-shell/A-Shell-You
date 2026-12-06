@@ -1,5 +1,7 @@
 # OpenWorld AI Changelog
 
+2026-12-07 T002 complete/T8：源码test/d70d085的Windows常规编译run47664980922最终SUCCESS，Android跳过；真实DLL密钥14项PASS，EXE/ZIP/build-info已上传，来源与元数据摘要核对通过。早期查询网络错误已恢复，最终结果取代unknown；回执仅Markdown，不二次编译，main/版本/生产保持，DEV-AUTH实机NOT_RUN。[任务/下载/校验值](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
+
 2026-12-07 T002：开发者连接修复d70d085已推送test，Windows常规编译run47664980922启动，Android跳过。结果查询受TLS/网络故障阻断，V2/产物unknown；纯Markdown回执不二次编排，main/版本/部署保持，DEV-AUTH实机NOT_RUN。[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
 
 2026-12-07 T001 complete/T8：Windows开发者模式连接被新增账号租约拦截的源码回归已修复，含新建/重连/多窗口及看门狗/401误关。真实账号认证不伪造，普通账号与远端认证保持。test/e52e4a9留未提交修改，V0通过，构建/DEV-AUTH运行NOT_RUN；N/A — no new decision delta，D-035/D-040补交叉边界。[任务](../docs/tasks/T-2026-12-07-001-developer-session-auth.md)。

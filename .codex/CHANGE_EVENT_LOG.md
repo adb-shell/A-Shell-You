@@ -1,5 +1,7 @@
 # OpenWorld Change Event Log
 
+2026-12-07 / CE-20261207-T002-03：查询通道恢复并确认run47664980922 completed/success，Windows job成功、Android skipped。下载build-info核对d70d085/run/工具链与归档摘要，14项真实DLL密钥检查PASS；EXE/ZIP清单与artifact digest一致，临时测试签名。未执行EXE/实机或生产API，DEV-AUTH运行仍NOT_RUN。最终纯Markdown回执同步test，不二次dispatch，STATE/WORK-r3，complete/T8。[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
+
 2026-12-07 / CE-20261207-T002-02：25文件提交d70d085并推送test成功，dispatch前远端同SHA/clean。00:07:36 Asia/Tokyo单次Windows常规编译HTTP204，定位run47664980922与Windows job146130788476，Android两job skipped；后续连接器/API/TLS多通道失败，无法取得最终结果。补纯Markdown回执，未重触发、取消、下载或运行产物；main/版本/API/WEB/生产保持。STATE/WORK-r2，blocked/T6，[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
 
 2026-12-07 / CE-20261207-T002-01：登记用户提交并编译授权；test/e52e4a9的T001共24文件/index空，工作流Windows常规输入及只读仓库/测试产物边界复核。准备精确提交推送并单次dispatch，后续核对结果与产物；main/版本/API/WEB/生产保持。STATE/WORK-r1，[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。

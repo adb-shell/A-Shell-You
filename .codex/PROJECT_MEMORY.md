@@ -1,5 +1,7 @@
 # OpenWorld Project Memory
 
+2026-12-07 T002最终：开发者连接认证修复源码test/d70d085，Windows run47664980922 SUCCESS；14项真实DLL密钥检查PASS，EXE/ZIP/build-info上传与来源/摘要核对完成。早期查询网络故障已恢复，不能继续沿用unknown；临时测试签名，DEV-AUTH实机仍待验。回执仅Markdown，不二次编译，保持test/main与版本/部署边界。[任务/产物](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
+
 2026-12-07 T002：T001开发者连接修复源码d70d085已推送test，Windows常规编译run47664980922已启动。监控通道TLS/网络失败，最终结果/产物unknown，不能引用旧CI为本批成功；网络恢复后续查该run，不重复编排。保持test/main原值与版本，API/WEB未操作。[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
 
 2026-12-07 T001：开发者连接资格与API账号认证分开。Windows密码解锁后，Dart通过openworld_developer_mode_enabled查询同一Rust进程状态；controller_session_authorized供所有native连接门及租约看门狗使用。401仍清账号/租约，已解锁开发者保留远控；普通账号数量/心跳/封禁、原端点密码和relay-only保持。test/e52e4a9源码/V0未提交，配套Windows构建及实机待验；[任务](../docs/tasks/T-2026-12-07-001-developer-session-auth.md)。

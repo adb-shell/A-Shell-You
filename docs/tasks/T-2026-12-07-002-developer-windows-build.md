@@ -1,6 +1,6 @@
 # T-2026-12-07-002：开发者连接修复提交与 Windows 编译
 
-依据 [TASK_TEMPLATE](../../TASK_TEMPLATE.md)，2026-12-07 Asia/Tokyo；blocked/T6（提交与编排完成，构建结果查询受网络阻断）。
+依据 [TASK_TEMPLATE](../../TASK_TEMPLATE.md)，2026-12-07 Asia/Tokyo；complete/T8（test 提交与 Windows V2 构建通过，实机待验）。
 
 ## T0—T4. Authority / Baseline / Scope
 
@@ -18,10 +18,20 @@
 
 2026-12-07 00:07:36 Asia/Tokyo，单次POST Build-Clients-BT.yml/dispatches，ref=test、Platform=Windows、BuildMode=常规编译，HTTP204。已定位 [run47664980922](https://github.com/adb-shell/A-Shell-You/actions/runs/47664980922)，workflow394791509 / run_number44；Windows EXE job146130788476 已in_progress（checkout），Android Native/APK均skipped。
 
-之后GitHub连接器连续Transport/HTTP网络失败，Python GitHub API出现SSL UNEXPECTED_EOF，PowerShell HttpRequestException，默认/直连及curl IPv4均无法完成TLS握手。未关闭证书校验、未重复dispatch或取消构建。监控未取得最终结论，构建/产物/hash/signature均unknown；网络恢复后应查询同一run，而非再次编译。无后台监控进程，未下载或运行产物。
+查询期间GitHub连接器/API出现Transport、SSL EOF及TLS错误；通过github.com公开运行页面恢复查询，随后连接器也恢复。未关闭证书校验、未重复dispatch或取消构建。早期blocked回执50b3861只记当时查询故障；此处最终结果取代unknown，不改写历史。
 
-V0范围/ABI/引用/diff通过，Git提交推送和dispatch已验证；V2等待网络恢复核对，DEV-AUTH-01—06仍NOT_RUN。构建成功也不证明远控/账号/多窗口实机通过。
+最终run47664980922 completed/success，Windows EXE job146130788476 success，Android两job skipped。Windows客户端编译于00:18:36 Asia/Tokyo完成；provider选择检查、真实DLL密钥检查、Release测试签名、ZIP/便携EXE打包、临时证书清理及三个产物上传全部成功。
+
+下载并核对build-info归档（SHA256 5ca33fee9278997f1ee1b1c6672ef5b5e527bca486361166d8b9f83d1c77ed45）；build-info.json与device-key-tests.json源码均为d70d085，run47664980922/attempt1，Rust1.75.0、Flutter3.24.5、LLVM15.0.6、常规编译。device-key-tests为PASS/14项，包含4进程并发创建、重启稳定、来源隔离、软件KSP、私钥导出拒绝、签名/篡改负例、HTTP与无效证明拒绝、pin损坏/更换/缺失不换钥。归档内文件哈希核对通过，EXE/ZIP清单哈希与GitHub artifact digest一致；签名沿用临时自签名Authenticode，仅测试用途。未在本机运行EXE或设备。
+
+| Artifact | Download | SHA256 |
+|---|---|---|
+| Windows便携EXE | [openworld-windows-x64.exe](https://github.com/adb-shell/A-Shell-You/actions/runs/47664980922/artifacts/15995180288) | 7151c6b8323e8aa15fb38fdd0aa60e73420dd43b777d0b436281f291a631485f |
+| Release ZIP | [openworld-windows-x64.zip](https://github.com/adb-shell/A-Shell-You/actions/runs/47664980922/artifacts/15994941231) | 3ef891593105e4d833d5943debfed67169c1b80da8174a474331fe2702eca232 |
+| 构建信息 | [openworld-windows-build-info-44-1](https://github.com/adb-shell/A-Shell-You/actions/runs/47664980922/artifacts/15995010959) | 5ca33fee9278997f1ee1b1c6672ef5b5e527bca486361166d8b9f83d1c77ed45 |
+
+V0范围/ABI/引用/diff通过，V2正式CI通过；构建信息与产物元数据来源/摘要已核对，未另行下载EXE/ZIP重算摘要。DEV-AUTH-01—06仍NOT_RUN，CI设备密钥检查不等于开发者连接/账号/多窗口实机通过，物理TPM迁移与生产账号API未测。产物保留14天。
 
 ## T7—T8. Documentation / Handoff
 
-STATE/WORK-20261207-002-r2 / CE-20261207-T002-01/02。补本任务、Build/Debug/矩阵及任务记忆纯Markdown回执，不再次触发构建。保持 test、main/版本/API/WEB/生产不变；下一步为网络恢复后核对此run及对应源码/产物。DEV-AUTH运行与生产签名/发布不在当前编译验收范围。回滚仅用户批准后的正常恢复提交，不重写历史或删数据。
+STATE/WORK-20261207-002-r3 / CE-20261207-T002-01/02/03。最终回执仅Markdown，随test提交推送，不再次编译；产品树与d70d085相同。保持test、main/e52e4a9及版本/API/WEB/生产不变。下一步为更新测试Windows并执行DEV-AUTH-01—06；不自动安装/运行或正式发布。回滚仅用户批准后的正常恢复提交，不重写历史或删数据。

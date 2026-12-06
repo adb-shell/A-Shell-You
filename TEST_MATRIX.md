@@ -1,5 +1,7 @@
 # OpenWorld Commercial Test Matrix
 
+2026-12-07 T002最终：test/d70d085的Windows run47664980922 SUCCESS，V2 PASS，Android skipped；14项真实DLL密钥检查PASS，build-info来源/归档哈希和EXE/ZIP artifact摘要一致。网络故障已恢复，下方unknown为历史；DEV-AUTH-01—06保持NOT_RUN，不将密钥检查/构建等同远控实机验证。[任务/证据](docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
+
 2026-12-07 T002：T001源码test/d70d085已推送，Windows常规编译run47664980922已启动，Android跳过；结果查询网络/TLS故障，V2最终unknown，DEV-AUTH-01—06仍NOT_RUN，不用旧CI替代本批结果。[编译回执](docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
 
 ## 2026-12-07 Windows 开发者连接认证 / T001
