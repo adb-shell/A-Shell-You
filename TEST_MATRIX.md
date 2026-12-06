@@ -1,5 +1,18 @@
 # OpenWorld Commercial Test Matrix
 
+## 2026-12-07 Windows 开发者连接认证 / T001
+
+[任务](docs/tasks/T-2026-12-07-001-developer-session-auth.md)。仅 V0 源码核对；以下运行用例全部 NOT_RUN，不沿用旧 CI 作为本批成功证据。正式 Windows 配套 EXE/DLL，隔离 API 与授权测试端点；既有 FLT-08、DSP-04/06/09/10、AUTH-DEVICE-05 同时回归。
+
+| Case | 操作及预期 | Level | Status |
+|---|---|---|---|
+| DEV-AUTH-01 | 全新 Windows 进程无账号，错误密码/取消仍拒绝；两个正确密码分别解锁后新建、子窗口发起、重连、多显示器均可通过本地连接门 | V2/V3 | NOT_RUN |
+| DEV-AUTH-02 | 开发者无账号或已注销/过期账号，等待超过60秒、触发原看门狗仍保持远控；不生成 token/租约 | V3/V4 | NOT_RUN |
+| DEV-AUTH-03 | 普通账号发起心跳后解锁，再返回401；账号/令牌/租约真实清理，开发者窗口不关闭且可重连；账号 API 仍拒绝无效令牌 | V3/V4 | NOT_RUN |
+| DEV-AUTH-04 | 未解锁普通模式：合法心跳可连接；解绑/撤销/封禁后的401关窗；断网60秒租约到期关闭且拒绝新增/重连，设备上限保持 | V3/V4 | NOT_RUN |
+| DEV-AUTH-05 | 完全退出/重启后 native 状态复位；配套符号可查询，旧/缺查询符号 DLL 不出现 UI-only 解锁；Android/Web 不启用该模式 | V2/V3 | NOT_RUN |
+| DEV-AUTH-06 | 解锁后错误远端密码/拒绝权限仍失败，显式直连仍拒绝；Android 原认证后才登记开发者画面角色，多PC优先与语音保持 | V3/V4 | NOT_RUN |
+
 ## 2026-12-06 独立Windows清理CMD / T013
 
 交付后用户回传一次两轮无残留SUCCESS日志（user-reported）；未提供OS版本和30秒/重启/锁场景证据，以下正式矩阵状态保持。[提交同步任务T014](docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。

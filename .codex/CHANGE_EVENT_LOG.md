@@ -1,5 +1,11 @@
 # OpenWorld Change Event Log
 
+2026-12-07 / CE-20261207-T002-01：登记用户提交并编译授权；test/e52e4a9的T001共24文件/index空，工作流Windows常规输入及只读仓库/测试产物边界复核。准备精确提交推送并单次dispatch，后续核对结果与产物；main/版本/API/WEB/生产保持。STATE/WORK-r1，[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
+
+2026-12-07 / CE-20261207-T001-02：完成8个客户端源码文件修复，新增native只读查询/连接资格谓词，覆盖common连接、4个Rust连接门、租约watcher及账号401关窗；严格租约/心跳/reset与HEAD逐段相同，密码/签名/协议/远端认证/配置/版本源文件不变。V0差异、ABI、调用链、范围/引用通过；DEV-AUTH-01—06运行未执行。同步领域文档、ADR组合边界、现有D-035/D-040、矩阵和记忆；无新决定/资产，不stage/提交/编译/生产。STATE/WORK-r2，[任务](../docs/tasks/T-2026-12-07-001-developer-session-auth.md)。
+
+2026-12-07 / CE-20261207-T001-01：登记开发者连接认证修复；用户确认账号认证失败。test/e52e4a9 clean，无并行任务；本轮 C2 客户端源码/文档与 V0，T5。沿用本地免账号合同，新增连接资格与真实账号租约分层，密码/普通心跳/远端认证保持；无 Git/构建/生产授权。STATE/WORK-r1，[任务](../docs/tasks/T-2026-12-07-001-developer-session-auth.md)。
+
 2026-12-06 / CE-20261206-T015-01/02：01登记用户删除两端win并返回test要求，fetch核对三支同721120a，win/origin-win对四个main/test refs未包含数均0、win reflog9个tip均通过ancestor；02切test、带expected-tip lease删除远端win、本地-d删除成功。仅删除引用，提交对象由main/test保留；回执Markdown同步两支，不编译监控/其他仓库。STATE/WORK-20261206-015-r2，Decision/ADR N/A，[任务](../docs/tasks/T-2026-12-06-015-remove-win-branch.md)。
 
 2026-12-06 / CE-20261206-T014-02：提交19文件为44462cc，main/test快进同步win，首次原子推送成功；ls-remote三支同SHA、各0/0、win与main工作区clean，三个脚本哈希保全。用户清理日志仅user-reported样本；本批回执仅Markdown提交并继续同步三支，不触发/监控编译，不操作API/WEB或生产。Decision/ADR/External Asset N/A；STATE/WORK-20261206-014-r2，[任务](../docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。

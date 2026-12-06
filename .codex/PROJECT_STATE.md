@@ -1,5 +1,11 @@
 # OpenWorld Project State
 
+2026-12-07 / STATE-20261207-002-r1：T002 implementing/T5，用户授权提交T001的24份修改并Windows编译；test/e52e4a9与远端一致，main同SHA。单次Windows/常规编译，结果待证，不部署/改版本/操作API/WEB。WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
+
+2026-12-07 / STATE-20261207-001-r2：T001 complete/T8（源码/V0）。test/e52e4a9工作区8个产品文件修复开发者连接认证冲突，普通账号/远端认证保持；index空、HEAD/main/版本不变，未提交编译/部署。DEV-AUTH-01—06及Windows构建仍NOT_RUN；WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-07-001-developer-session-auth.md)。下方r1为实施时点。
+
+2026-12-07 / STATE-20261207-001-r1：T001 implementing/T5，test/e52e4a9 初始 clean。Windows 开发者模式 UI 已解锁，但连接门/看门狗只看账号租约；在客户端修复组合行为，普通账号与远端认证保持。WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-07-001-developer-session-auth.md)。不执行 Git/编译/部署。
+
 2026-12-06 / STATE-20261206-015-r2：win本地与远端分支均已按用户要求删除，主工作区test；原win tip721120a及9个reflog历史tip全部由本地/远端main/test包含。仅删引用、无历史改写，回执Markdown随main/test快进原子同步。版本/产品保持，不编译监控；后续从test工作。WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-015-remove-win-branch.md)。
 
 2026-12-06 / STATE-20261206-014-r2：win源码提交44462cc包含T012 HTTPS/T013清理工具，连同win已有Windows改动已快进合main并同步test；首轮三支本地/远端同44462cc、0/0，两工作区clean。回执仅Markdown补交，三支继续一致，主工作区win；API/WEB未操作，版本保持，不编译/监控/部署，旧Windows CI unknown。用户清理成功日志只记单次回报，完整矩阵仍待验。WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。

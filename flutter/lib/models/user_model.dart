@@ -117,6 +117,15 @@ class UserModel {
   Future<bool>? _leaseRequest;
   bool _resetting = false;
 
+  // Only outgoing connections use the local developer exception. Account/API
+  // requests and the heartbeat still require a genuine device-bound lease.
+  Future<bool> validateRemoteSession() async {
+    if (isWindows && platformFFI.developerModeEnabled) return true;
+    final valid = await validateSessionLease();
+    // The user may unlock while an ordinary account heartbeat is in flight.
+    return valid || (isWindows && platformFFI.developerModeEnabled);
+  }
+
   Future<bool> validateSessionLease() {
     if (!deviceKeyEnabled) return Future.value(userName.isNotEmpty);
     return _leaseRequest ??= _refreshLease().whenComplete(() => _leaseRequest = null);
@@ -150,7 +159,10 @@ class UserModel {
     try {
       updateAccountLease('');
       await reset(resetOther: true);
-      if (deviceKeyEnabled && PlatformFFI.isMain) await rustDeskWinManager.closeAllSubWindows();
+      if (deviceKeyEnabled && PlatformFFI.isMain &&
+          !platformFFI.developerModeEnabled) {
+        await rustDeskWinManager.closeAllSubWindows();
+      }
       networkError.value = '登录已失效或账号已封禁，请重新登录';
     } finally { _resetting = false; }
   }

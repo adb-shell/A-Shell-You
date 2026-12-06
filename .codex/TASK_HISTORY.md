@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-07 T001 complete/T8（源码/V0）：修复 Windows Ctrl+Shift+H 解锁后账号认证失败；8个产品文件分离真实账号租约与远程连接资格，Dart各engine共享native状态，4个native连接门/看门狗/401关窗一致。普通密钥/心跳/数量/封禁、密码摘要、远端认证和relay-only保持；未提交编译或实机操作。test/e52e4a9/index空，STATE/WORK-r2 / CE-01/02，DEV-AUTH-01—06 NOT_RUN；[任务与编译验证需求](../docs/tasks/T-2026-12-07-001-developer-session-auth.md)。
+
 2026-12-06 T015 complete/T8（分支整理）：main/test四个本地/远端refs均包含win/origin-win全部提交及win reflog9个历史tip；已切test，以expected-tip lease删除远端win并本地-d删除。原721120a提交历史由main/test保留，回执纯Markdown同步两支；不改产品/版本、不编译监控或操作其他仓库。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-015-remove-win-branch.md)。
 
 2026-12-06 T014 complete/T8（Git交付）：按用户确认提交当前仓库T012 HTTPS与T013清理工具等19文件为44462cc；win完整快进合main，test快进同步，三支原子推送成功，首轮远端同SHA/本地0-0、两工作区clean。范围/引用/暂存差异/源码哈希V0通过；回执纯Markdown再同步，保留win。版本/API/WEB/生产保持，不编译/监控；旧CI unknown。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。

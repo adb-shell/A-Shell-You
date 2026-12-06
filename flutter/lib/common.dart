@@ -2671,7 +2671,7 @@ connect(BuildContext context, String id,
     return;
   }
   if (id == '') return;
-  if (isWindows && !await gFFI.userModel.validateSessionLease()) {
+  if (isWindows && !await gFFI.userModel.validateRemoteSession()) {
     showToast('账号认证失效，请重新登录或检查网络');
     return;
   }

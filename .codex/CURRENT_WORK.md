@@ -1,5 +1,11 @@
 # OpenWorld Current Work Registry
 
+2026-12-07 T002 implementing/T5，活动任务1：用户授权将T001开发者连接修复提交推送test并Windows单端编译。起点e52e4a9、24文件/index空，计划单次Build-Clients-BT Windows/常规编译并核对结果；不改main/版本/工作流，不构建Android/API或部署。STATE/WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
+
+2026-12-07 T001 complete/T8（源码/V0），活动任务0：开发者解锁后账号认证失败已修复，统一Dart/native连接资格、重连/多窗口、watcher与401误关；严格API账号与远端认证保持。test/e52e4a9保留本任务修改，index空，不提交编译/部署；Windows配套构建与DEV-AUTH-01—06待验。STATE/WORK-20261207-001-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-07-001-developer-session-auth.md)。下方r1为实施时点。
+
+2026-12-07 T001 implementing/T5，活动任务1：修复 Windows 开发者模式被账号租约误拦截。test/e52e4a9 clean 起步，用户确认弹出账号认证失败；统一 native 连接资格与多窗口查询，普通账号/端点认证保持。仅 C2 源码/V0，不提交、编译或部署。STATE/WORK-20261207-001-r1 / CE-01，[任务](../docs/tasks/T-2026-12-07-001-developer-session-auth.md)。
+
 2026-12-06 T015 complete/T8，活动任务0：本地/远端win已删除，主工作区切换test。删除前已核对win/origin-win全部提交及win reflog的9个历史tip都在本地/远端main/test中；原tip721120a继续保留，两支同源。回执仅Markdown提交并同步main/test，后续在test工作；不编译监控或改产品。STATE/WORK-20261206-015-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-015-remove-win-branch.md)。下方保留win为历史时点。
 
 2026-12-06 T014 complete/T8，活动任务0：win已有Windows改动及T012 HTTPS/T013清理工具已合main并同步test/win，首轮三支本地远端均44462cc、0/0，两个工作区clean。回执仅Markdown补交并保持三支同步，主工作区保留win。版本保持，不编译/监控/部署或操作其他仓库；旧CI unknown。STATE/WORK-20261206-014-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。下方未提交为历史时点。

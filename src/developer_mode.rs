@@ -8,6 +8,12 @@ pub(crate) fn enabled() -> bool {
     !cfg!(any(target_os = "android", target_os = "ios")) && ENABLED.load(Ordering::Acquire)
 }
 
+/// Read the same process state from every desktop Flutter engine. No account lease is issued.
+#[no_mangle]
+pub extern "C" fn openworld_developer_mode_enabled() -> u8 {
+    u8::from(enabled())
+}
+
 /// All desktop Flutter engines share the loaded Rust library and this process flag.
 #[no_mangle]
 pub extern "C" fn openworld_enable_developer_mode() {

@@ -139,6 +139,8 @@ Privacy abstraction 支持 exclude/topmost、Magnifier、virtual display。当�
 
 ### PC开发者免登录入口（2026-10-25 / T001）
 
+2026-12-07 T001 修复账号租约升级后的回归：Windows 的 `common.connect → UserModel.validateRemoteSession` 查询 native 进程状态；`Client::start`、Flutter session start/multi-display/reconnect 及租约看门狗统一使用 `device_auth::controller_session_authorized`。原 `session_authorized`、`validateSessionLease` 继续只表示真实账号有效性。手写只读 C ABI `openworld_developer_mode_enabled() -> u8` 对应 Dart `Uint8`，所有 Flutter engine 共享同一 AtomicBool；缺符号不解锁。401 仍清理账号，已解锁进程保留远程子窗口。源码/V0，正式验收见 [任务](../tasks/T-2026-12-07-001-developer-session-auth.md) 和 DEV-AUTH-01—06。
+
 `flutter/lib/desktop/pages/connection_page.dart` 的 Ctrl+Shift+H 仅在desktop main处理KeyDownEvent，先显示开发者密码框。`developer_login_bypass_model.dart::enableDeveloperLoginBypass(String password)` 精确校验UTF-8输入摘要，匹配 `_developerLoginPasswordHashes` 集合中任一摘要且`platformFFI.enableDeveloperMode()`成功后才设置本地免登录开关；native模式供同进程新建/重连会话使用，已有连接需重连。T001-r3加入的两个摘要保持不变。确认按钮、Enter/小键盘Enter共用提交逻辑，空值/错误输入保留弹窗并提示。
 
 输入隐藏且禁用纠错/建议/个性化学习，不trim、不保存或发送。弹窗已打开时重复快捷键不叠窗，错误输入可在原框重试；取消/Esc关闭且不启用，随后可再次按快捷键打开；页面dispose只按自身tag关闭弹窗，关闭后丢弃输入引用。已解锁不再次弹窗，进程重启恢复默认false。主连接按钮和peer card继续消费原开关；不改工具栏另一个开发者选项、产品API或endpoint认证。V0，运行验收见TEST_MATRIX FLT-08与[任务](../tasks/T-2026-10-25-001-developer-login-password.md)。

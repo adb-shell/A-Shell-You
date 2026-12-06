@@ -196,7 +196,7 @@ impl Client {
         (i32, String),
     )> {
         #[cfg(windows)]
-        if !crate::device_auth::session_authorized() {
+        if !crate::device_auth::controller_session_authorized() {
             bail!("Account session expired");
         }
         debug_assert!(peer == interface.get_id());

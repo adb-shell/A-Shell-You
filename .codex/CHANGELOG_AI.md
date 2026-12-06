@@ -1,5 +1,7 @@
 # OpenWorld AI Changelog
 
+2026-12-07 T001 complete/T8：Windows开发者模式连接被新增账号租约拦截的源码回归已修复，含新建/重连/多窗口及看门狗/401误关。真实账号认证不伪造，普通账号与远端认证保持。test/e52e4a9留未提交修改，V0通过，构建/DEV-AUTH运行NOT_RUN；N/A — no new decision delta，D-035/D-040补交叉边界。[任务](../docs/tasks/T-2026-12-07-001-developer-session-auth.md)。
+
 2026-12-06 T015 complete/T8：确认win全部提交及9个历史tip都在四个main/test refs后，切换test、远端lease删除win及本地-d删除成功。原tip721120a仍在main/test历史；回执仅Markdown同步两支，产品/版本不变，不编译监控。[任务](../docs/tasks/T-2026-12-06-015-remove-win-branch.md)。
 
 2026-12-06 T014 complete/T8：Windows清理工具及HTTPS站点配置提交44462cc，win已有Windows改动完整合main并同步test/win；首轮本地远端三支同SHA/0-0、两工作区clean。回执仅Markdown继续同步，主工作区win；版本不变，不编译/监控/部署，API/WEB未操作。STATE/WORK-r2，[任务](../docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。

@@ -104,6 +104,12 @@ pub fn session_authorized() -> bool {
         .unwrap_or(false)
 }
 
+/// Local outgoing-session eligibility, not product API or remote endpoint authentication.
+/// The password-unlocked developer mode has always provided a process-only account bypass.
+pub fn controller_session_authorized() -> bool {
+    crate::developer_mode::enabled() || session_authorized()
+}
+
 #[no_mangle]
 pub unsafe extern "C" fn openworld_account_lease(token: *const c_char) {
     let value = if token.is_null() {
@@ -126,8 +132,12 @@ pub unsafe extern "C" fn openworld_account_lease(token: *const c_char) {
     LEASE_WATCHER.call_once(|| {
         std::thread::spawn(|| loop {
             std::thread::sleep(std::time::Duration::from_secs(1));
-            if !session_authorized() {
+            if !controller_session_authorized() {
                 for session in crate::flutter::sessions::get_sessions() {
+                    // Unlock may happen after the snapshot above; do not keep closing windows.
+                    if controller_session_authorized() {
+                        break;
+                    }
                     session.close();
                 }
             }

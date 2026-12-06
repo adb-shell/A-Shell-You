@@ -47,12 +47,16 @@ class PlatformFFI {
   RustdeskImpl get ffiBind => _ffiBind;
   F3? _session_get_rgba;
   void Function()? _enableDeveloperMode;
+  int Function()? _developerModeEnabled;
+
+  // Native process state is shared by main and remote-window Flutter engines.
+  bool get developerModeEnabled => _developerModeEnabled?.call() == 1;
 
   bool enableDeveloperMode() {
     final enable = _enableDeveloperMode;
-    if (enable == null) return false;
+    if (enable == null || _developerModeEnabled == null) return false;
     enable();
-    return true;
+    return developerModeEnabled;
   }
 
   static get localeName => Platform.localeName;
@@ -154,9 +158,12 @@ class PlatformFFI {
       try {
         _enableDeveloperMode = dylib.lookupFunction<Void Function(), void Function()>(
             'openworld_enable_developer_mode');
+        _developerModeEnabled = dylib.lookupFunction<Uint8 Function(), int Function()>(
+            'openworld_developer_mode_enabled');
       } catch (_) {
-        // A mismatched native library cannot enable developer session priority.
+        // A mismatched native library must not report a UI-only unlock.
         _enableDeveloperMode = null;
+        _developerModeEnabled = null;
       }
       _setLoginUsername = dylib
           .lookup<NativeFunction<set_login_username_func>>('set_login_username')
