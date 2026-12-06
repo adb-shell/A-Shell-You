@@ -1,5 +1,7 @@
 # OpenWorld 调试与验证体系 / Debug System
 
+2026-12-07 T002：test/d70d085已提交推送并启动Windows构建run47664980922，初次Windows任务in_progress、Android skipped；后续状态查询TLS/网络失败，最终V2和产物unknown，不等同构建失败或成功。无重复触发或后台监控；网络恢复后核对原run，DEV-AUTH-01—06实机NOT_RUN。[任务](../tasks/T-2026-12-07-002-developer-windows-build.md)。
+
 2026-12-07 T001 排障：已解锁开发者仍提示账号认证失败时，检查 common.connect 的连接资格、native Client/start/reconnect 和租约看门狗是否都使用共享进程状态；API 401 仍应清理账号，但不误关已解锁的开发者远控窗口。新增只读 C ABI 与 EXE/DLL 必须配套，旧 DLL 缺符号拒绝解锁。V0 调用链/差异检查，正式 Windows 根目录 build.cmd 与 DEV-AUTH-01—06 待执行；未触发构建、设备或生产调用。[任务及编译验证需求](../tasks/T-2026-12-07-001-developer-session-auth.md)。
 
 2026-12-06 T014：只进行提交/快进/原子推送，首轮main/test/win本地远端同44462cc、0/0、两工作区clean；范围/引用/暂存差异/脚本哈希V0通过。不重跑T012测试、不编译/监控，旧CI最终unknown。用户T013清理日志显示两轮SUCCESS，仅单次user-reported，OS版本/30秒后/重启/锁场景未验；CLEAN-WIN正式矩阵保持。[任务](../tasks/T-2026-12-06-014-win-main-test-sync.md)。

@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-07 T002 blocked/T6（结果查询）：用户提交并编译授权已执行，25文件提交d70d085推送test成功，单次Windows常规编译run47664980922启动；00:07:36 Asia/Tokyo HTTP204，Windows job已in_progress、Android两job skipped。此后连接器、GitHub API、PowerShell及curl均网络/TLS错误，最终结果和产物unknown，未重复编排或关闭TLS验证；无后台监控，网络恢复后查询原run。纯Markdown回执，main/版本/API/WEB/部署保持。[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
+
 2026-12-07 T001 complete/T8（源码/V0）：修复 Windows Ctrl+Shift+H 解锁后账号认证失败；8个产品文件分离真实账号租约与远程连接资格，Dart各engine共享native状态，4个native连接门/看门狗/401关窗一致。普通密钥/心跳/数量/封禁、密码摘要、远端认证和relay-only保持；未提交编译或实机操作。test/e52e4a9/index空，STATE/WORK-r2 / CE-01/02，DEV-AUTH-01—06 NOT_RUN；[任务与编译验证需求](../docs/tasks/T-2026-12-07-001-developer-session-auth.md)。
 
 2026-12-06 T015 complete/T8（分支整理）：main/test四个本地/远端refs均包含win/origin-win全部提交及win reflog9个历史tip；已切test，以expected-tip lease删除远端win并本地-d删除。原721120a提交历史由main/test保留，回执纯Markdown同步两支；不改产品/版本、不编译监控或操作其他仓库。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-015-remove-win-branch.md)。

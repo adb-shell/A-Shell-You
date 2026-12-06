@@ -1,5 +1,7 @@
 # OpenWorld 构建系统 / Build System
 
+2026-12-07 T002：开发者连接认证修复源码test/d70d085，00:07:36 Asia/Tokyo单次Windows/常规编译HTTP204，run47664980922的Windows job已启动，Android两job skipped。随后查询通道TLS/网络失败，最终结论/产物unknown，无重复编排；本次仅编译，不发布或部署，待恢复后核对同一run。[任务](../tasks/T-2026-12-07-002-developer-windows-build.md)。
+
 2026-12-06 T011：win/a36cb37已推送且dispatch前精确核对远端；15:07:10 Asia/Tokyo单次Build-Clients-BT.yml，ref=win、Platform=Windows、BuildMode=常规编译，HTTP204。按要求不监控，run/最终结果/产物unknown；回执纯Markdown不二次编排，main/test/版本/工作流保持。[任务](../tasks/T-2026-12-06-011-windows-tray-build.md)。
 
 2026-12-06 T009：win/7d85fa9已提交推送且dispatch前远端精确匹配；14:48:14 Asia/Tokyo单次Build-Clients-BT.yml，ref=win、Platform=Windows、BuildMode=常规编译，HTTP204受理。按要求不监控，run/最终结果/产物unknown；回执纯Markdown，不改变产品树、不二次编排。main/test/版本/工作流保持。[任务](../tasks/T-2026-12-06-009-windows-recovery-build.md)。下方为历史时点。

@@ -1,5 +1,7 @@
 # OpenWorld Project State
 
+2026-12-07 / STATE-20261207-002-r2：T002源码d70d085已推送test并启动Windows/常规编译run47664980922（00:07:36 Asia/Tokyo HTTP204）；Windows in_progress、Android skipped后，查询通道TLS/网络失败，blocked/T6，最终V2/产物unknown。无重复编排或后台监控，main仍e52e4a9、版本/API/WEB/部署保持。WORK-r2 / CE-02，[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
+
 2026-12-07 / STATE-20261207-002-r1：T002 implementing/T5，用户授权提交T001的24份修改并Windows编译；test/e52e4a9与远端一致，main同SHA。单次Windows/常规编译，结果待证，不部署/改版本/操作API/WEB。WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
 
 2026-12-07 / STATE-20261207-001-r2：T001 complete/T8（源码/V0）。test/e52e4a9工作区8个产品文件修复开发者连接认证冲突，普通账号/远端认证保持；index空、HEAD/main/版本不变，未提交编译/部署。DEV-AUTH-01—06及Windows构建仍NOT_RUN；WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-07-001-developer-session-auth.md)。下方r1为实施时点。

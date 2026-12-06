@@ -1,5 +1,7 @@
 # OpenWorld Change Event Log
 
+2026-12-07 / CE-20261207-T002-02：25文件提交d70d085并推送test成功，dispatch前远端同SHA/clean。00:07:36 Asia/Tokyo单次Windows常规编译HTTP204，定位run47664980922与Windows job146130788476，Android两job skipped；后续连接器/API/TLS多通道失败，无法取得最终结果。补纯Markdown回执，未重触发、取消、下载或运行产物；main/版本/API/WEB/生产保持。STATE/WORK-r2，blocked/T6，[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
+
 2026-12-07 / CE-20261207-T002-01：登记用户提交并编译授权；test/e52e4a9的T001共24文件/index空，工作流Windows常规输入及只读仓库/测试产物边界复核。准备精确提交推送并单次dispatch，后续核对结果与产物；main/版本/API/WEB/生产保持。STATE/WORK-r1，[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
 
 2026-12-07 / CE-20261207-T001-02：完成8个客户端源码文件修复，新增native只读查询/连接资格谓词，覆盖common连接、4个Rust连接门、租约watcher及账号401关窗；严格租约/心跳/reset与HEAD逐段相同，密码/签名/协议/远端认证/配置/版本源文件不变。V0差异、ABI、调用链、范围/引用通过；DEV-AUTH-01—06运行未执行。同步领域文档、ADR组合边界、现有D-035/D-040、矩阵和记忆；无新决定/资产，不stage/提交/编译/生产。STATE/WORK-r2，[任务](../docs/tasks/T-2026-12-07-001-developer-session-auth.md)。

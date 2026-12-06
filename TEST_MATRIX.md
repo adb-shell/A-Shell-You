@@ -1,5 +1,7 @@
 # OpenWorld Commercial Test Matrix
 
+2026-12-07 T002：T001源码test/d70d085已推送，Windows常规编译run47664980922已启动，Android跳过；结果查询网络/TLS故障，V2最终unknown，DEV-AUTH-01—06仍NOT_RUN，不用旧CI替代本批结果。[编译回执](docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
+
 ## 2026-12-07 Windows 开发者连接认证 / T001
 
 [任务](docs/tasks/T-2026-12-07-001-developer-session-auth.md)。仅 V0 源码核对；以下运行用例全部 NOT_RUN，不沿用旧 CI 作为本批成功证据。正式 Windows 配套 EXE/DLL，隔离 API 与授权测试端点；既有 FLT-08、DSP-04/06/09/10、AUTH-DEVICE-05 同时回归。

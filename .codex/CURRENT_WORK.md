@@ -1,5 +1,7 @@
 # OpenWorld Current Work Registry
 
+2026-12-07 T002 blocked/T6（结果查询网络阻断）：源码d70d085已推送test，00:07:36 Asia/Tokyo单次Windows/常规编译HTTP204，run47664980922的Windows任务已开始，Android均skipped。此后连接器/API/备用TLS查询均失败，最终结果/产物unknown；无后台监控，不重复dispatch。纯Markdown回执，main/版本/部署保持，网络恢复后续查同一run。STATE/WORK-r2 / CE-02，[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。下方r1为启动时点。
+
 2026-12-07 T002 implementing/T5，活动任务1：用户授权将T001开发者连接修复提交推送test并Windows单端编译。起点e52e4a9、24文件/index空，计划单次Build-Clients-BT Windows/常规编译并核对结果；不改main/版本/工作流，不构建Android/API或部署。STATE/WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
 
 2026-12-07 T001 complete/T8（源码/V0），活动任务0：开发者解锁后账号认证失败已修复，统一Dart/native连接资格、重连/多窗口、watcher与401误关；严格API账号与远端认证保持。test/e52e4a9保留本任务修改，index空，不提交编译/部署；Windows配套构建与DEV-AUTH-01—06待验。STATE/WORK-20261207-001-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-07-001-developer-session-auth.md)。下方r1为实施时点。
