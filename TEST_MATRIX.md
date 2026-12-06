@@ -1,29 +1,44 @@
 # OpenWorld Commercial Test Matrix
 
+## 2026-12-06 手动启动与取消额外Run项 / T005/T006
+
+以下V2/V3待正式环境，源码/V0不证明窗口或系统通知实测。[T005任务](docs/tasks/T-2026-12-06-005-windows-launch-visibility.md)、[T006移除Run](docs/tasks/T-2026-12-06-006-windows-service-only-startup.md)。T004旧构建结果仍unknown，不覆盖本批。
+
+| ID | Action | Expected Oracle | Level / Status |
+|---|---|---|---|
+| WIN-LAUNCH-01 | 首次双击、再次双击；主窗口×隐藏后再次双击；服务已停止后双击 | UAC允许后配置服务并打开/恢复主窗口；同会话已有主窗口复用，单托盘；配置失败明确报告，无假成功 | V2+V3 / NOT_RUN |
+| WIN-LAUNCH-02 | 重启/登录、停止并退出后等待守护；自动驻留托盘后分别双击托盘、双击EXE、托盘Open；主窗口×隐藏后重复 | 自动路径只有后台服务/托盘，无主界面或新UAC；两种双击和Open都打开/恢复同一主窗口，不因自动驻留而拒绝显示，不重复主窗口（T007明确双入口） | V3 / NOT_RUN |
+| WIN-LAUNCH-03 | 旧版升级、首次/重复双击；原Run键/值不存在；注册表拒绝访问 | 只清理旧OpenWorldPortableTray，不创建Run键/值、不改其他启动项；不存在成功，其他错误报告；两服务AutoStart及系统通知设置保持 | V3+V4 / NOT_RUN |
+
 2026-12-06 T004证据：win/b5afeb5已提交推送，13:33:41 Asia/Tokyo单次Windows/常规编译HTTP204；用户指定不监控，正式构建结果unknown。WIN-PERM-01—04、WIN-SVC-01—16仍NOT_RUN，V0和编排受理不得标为V2/V3/V4运行通过。回执仅Markdown、不二次编排。[任务](docs/tasks/T-2026-12-06-004-windows-build.md)。
 
 ## 2026-12-06 Windows便携服务与托盘 / T003
 
-以下V2/V3/V4均NOT_RUN；仅源码/配置/差异V0，不继承旧CI。用户最新要求：主动退出也30秒恢复，卸载停用守护；主窗口×断开远程收托盘、－只最小化、托盘双击打开。菜单不添加额外说明。[任务](docs/tasks/T-2026-12-06-003-portable-windows-service.md)。
+以下V2/V3/V4均NOT_RUN；仅源码/配置/差异V0，不继承旧CI。最新T008：异常服务终止由SCM恢复，正常Stop/Disabled有效；应用Stop禁用两服务，Exit仍30秒恢复，卸载撤销。主窗口×断开远程收托盘、－只最小化，托盘/EXE双击主窗口。[T003](docs/tasks/T-2026-12-06-003-portable-windows-service.md)、[T008](docs/tasks/T-2026-12-06-008-windows-scm-recovery.md)。
 
 | ID | Action | Expected Oracle | Level / Status |
 |---|---|---|---|
-| WIN-SVC-01 | 构建单EXE，普通账户双击并取消/同意UAC；管理员已提升启动 | 仅launcher要求提升；取消无配置；允许后运行目录受保护、仅托盘，无Flutter主窗口/解压提示窗 | V2+V3 / NOT_RUN |
-| WIN-SVC-02 | 首次、连续及并发双击 | 主服务OpenWorld与守护OpenWorldWatchdog各一个AutoStart服务；后续复用，当前会话一个托盘，不递归删除旧运行目录 | V3 / NOT_RUN |
+| WIN-SVC-01 | 构建单EXE，普通账户双击并取消/同意UAC；管理员已提升启动 | 仅launcher要求提升；取消无配置；允许后运行目录受保护、托盘及主窗口可见，无额外解压提示窗（T005修正手动启动） | V2+V3 / NOT_RUN |
+| WIN-SVC-02 | 首次、连续及并发双击 | 主服务OpenWorld与守护OpenWorldWatchdog各一个AutoStart服务；后续复用，当前会话一个托盘，已有主窗口恢复；不递归删除旧运行目录 | V3 / NOT_RUN |
 | WIN-SVC-03 | 移动原下载EXE后关机开机/重启，在登录前后观察 | SCM从固定版本目录启动；登录后仅托盘，不出现主窗口/新UAC；检查被控实际可用，不能只看SCM Running | V3 / NOT_RUN |
-| WIN-SVC-04 | 设置或托盘停止，计时；再双击；分别从SCM停止/删除主服务 | Stop暂时停止并移除本任务Run项，守护约30秒后恢复服务/托盘/Run；主动双击可立即恢复，不重复创建 | V3 / NOT_RUN |
+| WIN-SVC-04 | 设置或托盘Stop，等待并重启；再双击；分别从SCM停止/禁用/删除主服务 | 应用Stop持续禁用两服务及恢复动作，不自动重新启用；正常SCM Stop/Disabled/删除不由守护重建；显式双击/Start才能恢复，不登记Run | V3 / NOT_RUN |
 | WIN-SVC-05 | 设置/托盘/应用列表卸载，等待超过30秒并重启；再双击 | 守护和主服务、本任务Run/卸载项删除，不自动重建；文件/配置保留；再次双击创建缺失服务，身份/认证不重置 | V3 / NOT_RUN |
-| WIN-SVC-06 | 托盘停止运行并退出，观察30秒；提前再次双击 | 当前会话主GUI/远程窗口/托盘退出，主服务停止，守护继续；约30秒仅恢复服务/托盘，不弹主界面；双击可提前恢复 | V3 / NOT_RUN |
+| WIN-SVC-06 | 中文/自定义显示名主窗口可见或隐藏时，托盘停止运行并退出，观察30秒；恢复前后再次双击 | 按显示名找到主窗口，当前会话主GUI/远程窗口/托盘退出，主服务停止，守护继续；约30秒仅恢复服务/托盘，不弹主界面；主动双击提前恢复或复用并打开主窗口（T007修复内部名不匹配） | V3 / NOT_RUN |
 | WIN-SVC-07 | 已有普通安装服务、同名异产品服务、SCM查询拒绝/删除pending | 已知服务复用；陌生路径/查询失败拒绝覆盖且显示错误；不把查询失败当成不存在 | V3+V4 / NOT_RUN |
 | WIN-SVC-08 | 新版本EXE升级已有运行服务；故意让新服务启动失败 | 新版本独立目录；成功切换且不重复建服务；失败恢复旧路径/运行状态，双重失败明确报告；旧窗口Start不降级 | V3 / NOT_RUN |
 | WIN-SVC-09 | 路径含空格、非系统盘Program Files、目录/文件重解析、包损坏、磁盘写失败 | 正确引用带空格路径；拒绝重解析/越界/摘要错误并报告，不启动残缺payload、不注册用户可写位置 | V3+V4 / NOT_RUN |
 | WIN-SVC-10 | 首次迁移已有用户配置；SYSTEM已有身份；配置落盘错误 | 保留既有SYSTEM身份/配置，首次交接只管理员可读；失败不假成功，交接后临时配置清除 | V3+V4 / NOT_RUN |
-| WIN-SVC-11 | 重启后普通用户操作托盘管理；拒绝UAC；多用户会话、Explorer重启 | 需要管理员操作时请求UAC、拒绝有效；状态准确，每会话单托盘；启动项/Explorer策略限制如实记录 | V3 / NOT_RUN |
+| WIN-SVC-11 | 重启后普通用户操作托盘管理；拒绝UAC；多用户会话、Explorer重启 | 管理操作请求UAC且拒绝有效；首次守护启动有桌面时立即补托盘，日常缺失约30秒，每会话单托盘；无Explorer只后台，系统策略限制如实记录 | V3 / NOT_RUN |
 | WIN-SVC-12 | Android/Linux/macOS配置与启动；Windows远控认证、窗口/升级入口 | 非Windows行为、认证/账号设备限制、版本保持；便携不调用旧完整安装更新，主窗口只显式打开 | V0静态 / V2+V3 NOT_RUN |
 | WIN-SVC-13 | 同时打开远控/文件/摄像头/终端/端口窗口，含最小化/隐藏/多屏与正在创建；主窗口点×或Alt+F4 | 全部outgoing sessions断开、native子窗口消失，主窗口从任务栏消失但主引擎/托盘保留；晚到创建取消；失败明确报告 | V3 / NOT_RUN |
 | WIN-SVC-14 | 托盘单击/双击/右键Open，恢复后主窗口－，再点×、再打开并关闭远程窗口 | 单击不打开；双击或Open恢复主界面及活动登记；－在任务栏且远控不断开；×再次按收托盘规则，CM/installer不受影响 | V3 / NOT_RUN |
-| WIN-SVC-15 | 强制结束tray/主服务/server子进程，保持守护；多用户登录和注销 | 各缺失检测后约30秒恢复，只有已登录Explorer会话启动托盘；不出现主界面/自动UAC/重复实例，错误有日志且不伪造Running | V3 / NOT_RUN |
+| WIN-SVC-15 | 强制结束tray/主服务/server子进程，保持守护；多用户登录和注销 | 主服务由SCM约30秒恢复；托盘/server沿用30秒恢复；只有已登录Explorer会话启动托盘，不出现主界面/自动UAC/重复实例，错误有日志不伪造Running | V3 / NOT_RUN |
 | WIN-SVC-16 | 守护恢复临界点同时卸载；升级主服务/守护并制造启动失败；停止守护 | 撤销标记在锁内阻止重建，无互锁；升级失败恢复旧配置或明确报错；守护可被OS管理停止，卸载后无服务/启动项自动恢复 | V3+V4 / NOT_RUN |
+| WIN-SVC-17 | 旧版有Run值升级新版；首次安装；服务/托盘恢复；注销登录及重启 | 仅旧OpenWorldPortableTray被清理且不重建，其他Run值不变；启用时主服务/守护AutoStart，登录前只后台，登录后守护首次可用桌面启托盘，无主窗口；手动双击正常开主界面 | V3+V4 / NOT_RUN |
+| WIN-SVC-18 | 新建/升级已存在两服务，查询failure actions/flag；分别及同时结束进程，多次重复 | 两服务首/次/后续Restart且延迟30000ms，non-crash=false；SCM独立恢复，最后动作持续重复，不依赖任一应用进程存活 | V2+V3 / NOT_RUN |
+| WIN-SVC-19 | 同时结束两服务及托盘，30秒后观察；首轮遇到配置锁忙或托盘启动失败；双击托盘/EXE；无用户登录时重启 | 服务SCM恢复后仅后台/托盘，不再额外叠加30秒首轮托盘等待；首轮锁忙/失败下轮重试，不消耗立即检查机会；无桌面不启GUI；两种双击恢复同一主界面 | V3 / NOT_RUN |
+| WIN-SVC-20 | 故障重启已排队时Stop/Disabled/卸载；Exit待恢复时禁用或删除主服务；正常SCM Stop | 应用停用/卸载先撤销并Disabled阻止排队启动；正常Stopped不触发故障恢复，守护不重建Disabled/删除对象；卸载删除两服务及恢复策略 | V3+V4 / NOT_RUN |
+| WIN-SVC-21 | 恢复配置写入/读回失败，已有服务升级或新服务启动失败，再次显式启动 | 不假成功；故障策略及原服务配置尝试恢复，失败明确报告；新服务失败清理且Disabled阻止排队重启；明确Start后重新配置AutoStart及恢复 | V3+V4 / NOT_RUN |
 
 ## 2026-12-06 Windows默认完整权限 / T002
 

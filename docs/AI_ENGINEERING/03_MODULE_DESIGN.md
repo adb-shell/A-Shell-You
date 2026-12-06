@@ -1,5 +1,11 @@
 # OpenWorld 模块设计 / Module Design
 
+2026-12-06 T008：portable service共享RecoveryPolicy读写/校验/回滚，两SCM服务各自配置Restart/30秒；新建守护句柄补QUERY_CONFIG/CHANGE_CONFIG。watchdog移除通用Stopped服务重建，仅SCM处理崩溃；只在明确Exit期限到期且服务未Disabled/删除时恢复。RecoveryDisabled与Removed约束正常停用/卸载，Disabled阻止SCM排队重启。首次托盘检查不再额外等待30秒；自动--tray与手动主窗口仍分离。无新依赖/ABI，源码/V0。[任务](../tasks/T-2026-12-06-008-windows-scm-recovery.md)。
+
+2026-12-06 T006：`windows_portable_service.rs::register`不再登记Run:OpenWorldPortableTray，改为精准清理旧值；两个SCM服务AutoStart不变，登录托盘完全由既有守护Explorer会话检测/约30秒恢复承担。设置页卸载文案同步为后台服务和运行守护；T005手动主窗口修复保留。无新增线程/定时器/桥接或通知策略，源码/V0。[任务](../tasks/T-2026-12-06-006-windows-service-only-startup.md)。下方T005的Run去重为已被替代的中间方案。
+
+2026-12-06 T005：portable无参启动附`--portable-managed`并传递现有前台激活标志；`core_main`服务配置成功后继续返回主窗口参数，native runner已有移除bootstrap/复用已有窗口路径，Flutter无需修改。`--service`/`--portable-watchdog-service`/`--tray`继续在Rust终止GUI启动。Run相同命令跳过重复写入；不修改系统通知设置。源码/V0，见[任务](../tasks/T-2026-12-06-005-windows-launch-visibility.md)。
+
 2026-12-06 T003最终：portable独立UAC manifest/受保护版本目录，`windows_portable_service.rs`负责SCM与配置交接，`windows_portable_watchdog.rs`独立AutoStart守护，主动/意外退出约30秒恢复，卸载撤销后不重建。`core_main`自动路径只托盘；`tray.rs`提供双击打开和简洁的启停/卸载/退出菜单。主窗口×通过`close_all_for_tray`关闭全部outgoing sessions并销毁子窗口，再隐藏到托盘；－保持最小化。共同FFI key复用，无generated变更；Config/Config2.store_result保留原加密语义并传播错误。源码/V0，见[Windows合同](05_WINDOWS_PIPELINE.md)、[任务](../tasks/T-2026-12-06-003-portable-windows-service.md)。
 
 2026-12-06 T002：Windows的`hbb_common::config::DEFAULT_SETTINGS`初始化`access-mode=full`，仍按OVERWRITE_SETTINGS > 已保存options > 默认值取值；非Windows默认map不变。Flutter Windows Custom选项保存现有字符串`custom`，下拉初值一致；`canBeBlocked()`将Windows custom按单项远程配置修改开关处理。Rust Connection::permission仍使用既有full/view/单项逻辑，IPC/FRB接口和认证不变。源码/V0、未提交编译，见[任务](../tasks/T-2026-12-06-002-windows-default-full-access.md)。

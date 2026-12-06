@@ -114,7 +114,8 @@ pub fn core_main() -> Option<Vec<String>> {
                     if let Err(error) = portable_managed::ensure_tray() {
                         crate::platform::message_box(&format!("无法启动托盘：{error}!"));
                     }
-                    return None;
+                    // An explicit portable launch opens (or restores) the main
+                    // window. Automatic starts use --service/--tray instead.
                 }
                 Err(error) => {
                     crate::platform::message_box(&format!("配置后台服务失败：{error}!"));

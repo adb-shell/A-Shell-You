@@ -1,5 +1,13 @@
 # OpenWorld Task History
 
+2026-12-06 / T-2026-12-06-008 / complete T8（源码/V0）：两服务标准SCM异常退出恢复，首次/第二次/后续Restart 30秒，配置读回/旧策略回滚；正常Stop/Disabled有效，应用Stop持续禁用，Exit临时恢复，卸载撤销/清理。首轮恢复托盘不叠加30秒且锁忙可重试，自动无GUI/双击主窗口保持。累计21未提交文件（5产品/16Markdown），保全T005—T007，差异/相对引用/API和权限/调用链V0完成；WIN-SVC-18—21等正式运行NOT_RUN。win/26a169e/index空，main/test/版本不变，未提交编译/监控/宿主操作。STATE/WORK-r2 / CE-01 / D-041，[任务](../docs/tasks/T-2026-12-06-008-windows-scm-recovery.md)。
+
+2026-12-06 / T-2026-12-06-007 / complete T8（源码/V0）：复核服务重启自启动、退出约30秒仅托盘及自动驻留后两种双击主窗口；修复close_main_window使用内部名导致显示标题不匹配，改用与runner一致的get_display_app_name。更新WIN-SVC-06/WIN-LAUNCH-02，累计19未提交文件保全T005/T006，正式运行NOT_RUN；win/26a169e/index空，main/test/版本保持，未提交编译/监控/宿主操作。STATE/WORK-r2 / CE-01，[任务](../docs/tasks/T-2026-12-06-007-windows-startup-exit-review.md)。
+
+2026-12-06 / T-2026-12-06-006 / complete T8（源码/V0）：取消额外Run登记，新版register精准清理旧值；主服务/守护AutoStart、既有守护托盘恢复及T005手动主窗口保持，卸载文案同步。含T005共18文件（4产品/14Markdown），差异/链接/调用链V0通过，WIN-SVC-17等运行NOT_RUN。win/26a169e/index空，未提交编译/监控或宿主注册表/服务操作，main/test/版本保持。STATE/WORK-r2 / CE-01 / D-041，[任务](../docs/tasks/T-2026-12-06-006-windows-service-only-startup.md)。
+
+2026-12-06 / T-2026-12-06-005 / complete T8（客户端源码/V0及通知边界说明）：win手动双击继续GUI并传递前台激活，已有主窗口复用；自动入口仍仅托盘。Run值相同时不重复写入，Windows系统通知未关闭、确切发送者/效果待实机。3产品/13Markdown，V0差异/引用/范围与调用链核对，WIN-LAUNCH-01—03运行NOT_RUN。win/26a169e/index空，未提交/编译/监控/宿主服务或注册表修改，main/test/版本保持。STATE/WORK-r2 / CE-01 / D-041，[任务](../docs/tasks/T-2026-12-06-005-windows-launch-visibility.md)。
+
 2026-12-06 / T-2026-12-06-004 / complete T8（提交与触发）：42文件提交推送win/b5afeb5；13:33:41 Asia/Tokyo单次Build-Clients-BT Windows/常规编译HTTP204受理。按要求不监控，run/结果/产物unknown；WIN-PERM-01—04、WIN-SVC-01—16运行待验。纯Markdown回执不重复编排，main/test仍c1cac5b，版本/设备不变。STATE/WORK-r2 / CE-02，[任务](../docs/tasks/T-2026-12-06-004-windows-build.md)。
 
 2026-12-06 / T-2026-12-06-003 / 最终源码交付：用户追加主窗口×断开远程并收托盘、－仅最小化、托盘双击恢复，以及30秒守护；明确主动退出也恢复，卸载停用守护，不加菜单说明。新增固定名守护服务、30秒状态恢复与卸载撤销/互斥，主窗口与Rust outgoing sessions清理，简洁托盘退出入口关闭本会话GUI。25产品/构建文件含T002继续修改；V0通过，WIN-SVC-01—16的V2/V3/V4 NOT_RUN。win/c1cac5b/index空，未提交/编译/监控/设备/宿主注册表或SCM操作。STATE/WORK-r4 / CE-03 / D-041/ADR-0033，[任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。下方前阶段记录不覆盖最终生命周期。

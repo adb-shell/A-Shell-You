@@ -1,5 +1,13 @@
 # OpenWorld AI Changelog
 
+2026-12-06 T008源码/V0：两项可见服务增加SCM异常退出30秒Restart，首/次/后续均恢复，复用也配置且读回核对/失败回滚。去除守护对正常Stopped的重建，保留管理员停止/禁用；应用Stop持续禁用两服务，Exit临时30秒恢复，卸载撤销/禁用/删除。恢复首轮托盘不叠加30秒，自动无GUI、双击主界面保留。累计21未提交文件，WIN-SVC-18—21等运行NOT_RUN；未提交编译/监控/宿主操作。STATE/WORK-r2 / CE-01，[任务](../docs/tasks/T-2026-12-06-008-windows-scm-recovery.md)。
+
+2026-12-06 T007源码/V0：复核重启/退出恢复仅托盘，以及自动驻留后托盘/EXE双击打开主界面；修复退出查找使用内部名导致中文主窗口可能残留，改与runner共用显示名。WIN-SVC-06、WIN-LAUNCH-02扩充，累计19未提交文件保全T005/T006，运行NOT_RUN；未提交编译/监控/宿主操作。STATE/WORK-r2 / CE-01，[任务](../docs/tasks/T-2026-12-06-007-windows-startup-exit-review.md)。
+
+2026-12-06 T006源码/V0：按用户要求取消额外Run登录启动项，新版服务配置仅清理旧OpenWorldPortableTray；主服务/守护AutoStart、主动双击主界面及自动仅托盘保持，卸载文案同步。含T005共18未提交文件，V0通过、实机待验；未提交编译/监控/宿主操作。STATE/WORK-r2 / CE-01 / D-041，[任务](../docs/tasks/T-2026-12-06-006-windows-service-only-startup.md)。
+
+2026-12-06 T005源码/V0：便携手动双击配置服务后继续打开/恢复主界面，自动启动/守护恢复仍只托盘；相同Run值跳过重复写入。Windows系统通知未关闭，首次/更新/重建仍可能显示，用户系统偏好控制。3产品/13Markdown，V0通过，运行NOT_RUN；win/26a169e，未提交编译/监控。STATE/WORK-r2 / CE-01 / D-041，[任务](../docs/tasks/T-2026-12-06-005-windows-launch-visibility.md)。
+
 2026-12-06 T004：Windows默认权限及便携服务/托盘/守护修改已提交推送win/b5afeb5；13:33:41 Asia/Tokyo单次Windows/常规编译HTTP204。按要求不监控，最终结果unknown；回执仅Markdown不二次触发，main/test/版本保持，运行用例待验。STATE/WORK-r2 / CE-02，[任务](../docs/tasks/T-2026-12-06-004-windows-build.md)。
 
 2026-12-06 T003最终源码/V0：追加主窗口×关闭全部远程会话和窗口后收托盘、－仅最小化、双击托盘打开；右键停止运行并退出主GUI/托盘，独立SCM守护按用户确认30秒恢复，卸载同时撤销守护并禁止重建，菜单不加恢复说明。已有服务复用并切换受保护payload，保留单EXE/UAC、认证与T002。25产品/构建文件与合同/ADR/矩阵，V0配置/差异/引用核对；V2/V3全部待验，未提交编译/监控/宿主服务操作。STATE/WORK-r4 / CE-03 / D-041，[任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。下方r2交付为前阶段快照。

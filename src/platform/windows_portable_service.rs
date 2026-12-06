@@ -2,7 +2,8 @@
 use std::{ffi::OsString, fs, path::{Path, PathBuf}, time::{Duration, Instant}};
 use hbb_common::{anyhow::{anyhow, Context}, bail, config::{self, Config, Config2}, ResultType};
 use windows_service::{
-    service::{Service, ServiceAccess, ServiceConfig, ServiceErrorControl, ServiceInfo, ServiceStartType, ServiceState, ServiceType},
+    service::{Service, ServiceAccess, ServiceAction, ServiceActionType, ServiceConfig, ServiceErrorControl,
+        ServiceFailureActions, ServiceFailureResetPeriod, ServiceInfo, ServiceStartType, ServiceState, ServiceType},
     service_manager::{ServiceManager, ServiceManagerAccess},
 };
 use winreg::{enums::*, RegKey};
@@ -93,6 +94,59 @@ fn info(exe: &Path, start_type: ServiceStartType) -> ServiceInfo {
     }
 }
 
+struct RecoveryPolicy {
+    actions: ServiceFailureActions,
+    non_crash: bool,
+}
+
+impl RecoveryPolicy {
+    fn read(service: &Service) -> ResultType<Self> {
+        Ok(Self { actions: service.get_failure_actions()?,
+            non_crash: service.get_failure_actions_on_non_crash_failures()? })
+    }
+
+    fn restore(&self, service: &Service) -> ResultType<()> {
+        // None means "leave unchanged" to SCM; use empty values to restore absence.
+        let mut actions = self.actions.clone();
+        actions.actions = Some(actions.actions.unwrap_or_default());
+        actions.command = Some(actions.command.unwrap_or_default());
+        actions.reboot_msg = Some(actions.reboot_msg.unwrap_or_default());
+        service.update_failure_actions(actions)?;
+        service.set_failure_actions_on_non_crash_failures(self.non_crash)?;
+        Ok(())
+    }
+}
+
+fn configure_recovery(service: &Service, enabled: bool) -> ResultType<RecoveryPolicy> {
+    let previous = RecoveryPolicy::read(service)?;
+    let policy = ServiceFailureActions {
+        reset_period: ServiceFailureResetPeriod::After(Duration::from_secs(86_400)),
+        reboot_msg: Some(OsString::new()), command: Some(OsString::new()),
+        // SCM repeats the last action for all subsequent failures.
+        actions: Some(vec![ServiceAction {
+            action_type: if enabled { ServiceActionType::Restart } else { ServiceActionType::None },
+            delay: if enabled { Duration::from_secs(30) } else { Duration::ZERO },
+        }; 3]),
+    };
+    let configured = (|| -> ResultType<()> {
+        service.set_failure_actions_on_non_crash_failures(false)?;
+        service.update_failure_actions(policy.clone())?;
+        let actual = RecoveryPolicy::read(service)?;
+        if actual.non_crash || actual.actions.actions != policy.actions
+            || actual.actions.reset_period != policy.reset_period
+            || actual.actions.command.as_ref().map(|s| !s.is_empty()).unwrap_or(false)
+            || actual.actions.reboot_msg.as_ref().map(|s| !s.is_empty()).unwrap_or(false) {
+            bail!("服务故障恢复配置校验失败");
+        }
+        Ok(())
+    })();
+    if let Err(error) = configured {
+        previous.restore(service).context("恢复原服务故障策略失败")?;
+        return Err(error);
+    }
+    Ok(previous)
+}
+
 fn wait(service: &Service, desired: ServiceState) -> ResultType<()> {
     let deadline = Instant::now() + Duration::from_secs(20);
     loop {
@@ -136,6 +190,7 @@ fn register(exe: &Path) -> ResultType<()> {
     let key = state()?;
     key.set_value("Executable", &exe.to_string_lossy().as_ref())?;
     key.set_value("Removed", &0u32)?;
+    key.set_value("RecoveryDisabled", &0u32)?;
     let uninstall = RegKey::predef(HKEY_LOCAL_MACHINE).create_subkey(UNINSTALL_KEY)?.0;
     uninstall.set_value("DisplayName", &"开放世界便携版后台服务")?;
     uninstall.set_value("DisplayVersion", &crate::VERSION)?;
@@ -145,12 +200,13 @@ fn register(exe: &Path) -> ResultType<()> {
     uninstall.set_value("UninstallString", &format!("\"{}\" --portable-service-uninstall", exe.display()))?;
     uninstall.set_value("NoModify", &1u32)?;
     uninstall.set_value("NoRepair", &1u32)?;
-    let run = RegKey::predef(HKEY_LOCAL_MACHINE).create_subkey(RUN_KEY)?.0;
-    run.set_value(TRAY_VALUE, &format!("\"{}\" --tray", exe.display()))?;
-    Ok(())
+    // The existing watchdog starts trays in logged-in desktop sessions.
+    // Remove the legacy login entry instead of registering a second path.
+    remove_tray_startup()
 }
 
 fn remove_tray_startup() -> ResultType<()> {
+    // Only this product's legacy value is removed; never create the Run key.
     let root = RegKey::predef(HKEY_LOCAL_MACHINE);
     match root.open_subkey_with_flags(RUN_KEY, KEY_SET_VALUE) {
         Ok(key) => match key.delete_value(TRAY_VALUE) {
@@ -243,14 +299,30 @@ fn prepare_inner(explicit_start: bool, from_watchdog: bool) -> ResultType<()> {
     } else {
         runtime_directory::lock()?
     };
-    if from_watchdog && !watchdog::recovery_enabled() { return Ok(()); }
-    let manager = manager(true)?;
+    if from_watchdog {
+        if !watchdog::recovery_enabled() { return Ok(()); }
+        let resume_at = state()?.get_value::<u64, _>("RestartNotBefore").unwrap_or(0);
+        if resume_at == 0 || watchdog::now() < resume_at { return Ok(()); }
+        // Only an explicit temporary Exit may be resumed here. SCM owns crash
+        // recovery; a manual Disabled/deleted service must never be recreated.
+        let existing = open(&manager(false)?)?;
+        if existing.as_ref().map(|s| s.query_config()).transpose()?
+            .map(|c| c.start_type == ServiceStartType::Disabled).unwrap_or(true) {
+            state()?.set_value("RestartNotBefore", &0u64)?;
+            return Ok(());
+        }
+    }
+    let manager = manager(!from_watchdog)?;
     let mut rollback = None;
     let mut created = false;
     let service = if let Some(service) = open(&manager)? {
         let config = service.query_config()?;
         let previous = binary(&config)?;
         let previous_managed = runtime_directory::validate_exe(&previous).is_ok();
+        if from_watchdog && (!previous_managed || config.start_type == ServiceStartType::Disabled) {
+            state()?.set_value("RestartNotBefore", &0u64)?;
+            return Ok(());
+        }
         if !previous_managed {
             let installed = PathBuf::from(super::get_install_info_with_subkey(super::get_valid_subkey()).3);
             if fs::canonicalize(&previous)? != fs::canonicalize(installed)? {
@@ -262,7 +334,9 @@ fn prepare_inner(explicit_start: bool, from_watchdog: bool) -> ResultType<()> {
         // A Start click from an older open window must not downgrade the service.
         // Only launching a portable package selects a different payload version.
         if explicit_start && previous_managed { exe = previous.clone(); }
-        let start_type = ServiceStartType::AutoStart;
+        // Automatic Exit recovery only starts the existing service; never
+        // rewrite its start type and race an administrator disabling it.
+        let start_type = if from_watchdog { config.start_type } else { ServiceStartType::AutoStart };
         if previous != exe || config.start_type != start_type {
             let was_running = service.query_status()?.current_state != ServiceState::Stopped;
             stop(&service)?;
@@ -278,6 +352,10 @@ fn prepare_inner(explicit_start: bool, from_watchdog: bool) -> ResultType<()> {
         }
         service
     } else {
+        if from_watchdog {
+            state()?.set_value("RestartNotBefore", &0u64)?;
+            return Ok(());
+        }
         seed_configuration()?;
         let service = match manager.create_service(&info(&exe, ServiceStartType::AutoStart),
             ServiceAccess::QUERY_CONFIG | ServiceAccess::QUERY_STATUS | ServiceAccess::START | ServiceAccess::CHANGE_CONFIG | ServiceAccess::STOP | ServiceAccess::DELETE) {
@@ -290,22 +368,28 @@ fn prepare_inner(explicit_start: bool, from_watchdog: bool) -> ResultType<()> {
         created = true;
         service
     };
+    let mut previous_recovery = None;
     let configured = (|| -> ResultType<bool> {
         register(&exe)?;
+        previous_recovery = Some(configure_recovery(&service, true)?);
         let disabled = service.query_config()?.start_type == ServiceStartType::Disabled;
         if !disabled { start(&service).context("后台服务启动失败")?; }
         if !from_watchdog {
-            state()?.set_value("RestartNotBefore", &0u64)?;
             watchdog::install(&exe)?;
         }
+        state()?.set_value("RestartNotBefore", &0u64)?;
         Ok(disabled)
     })();
     let disabled = match configured {
         Ok(disabled) => disabled,
         Err(error) => {
             let restored = (|| -> ResultType<()> {
+                if let Some(previous) = previous_recovery {
+                    previous.restore(&service).context("恢复原主服务故障策略失败")?;
+                }
                 if created {
                     state()?.set_value("Removed", &1u32)?;
+                    service.change_config(&info(&exe, ServiceStartType::Disabled))?;
                     stop(&service)?;
                     service.delete()?;
                     state()?.delete_value("Executable").ok();
@@ -341,19 +425,26 @@ fn prepare_inner(explicit_start: bool, from_watchdog: bool) -> ResultType<()> {
 fn action(action: &str) -> ResultType<()> {
     if action == "start" { prepare(true)?; ensure_tray()?; return Ok(()); }
     let _lock = runtime_directory::lock()?;
-    if action == "uninstall" {
+    let permanent_stop = action == "stop" || action == "uninstall";
+    if permanent_stop {
         // Publish revocation before stopping either service. The watchdog checks
         // it again under the same lock before any recovery operation.
-        state()?.set_value("Removed", &1u32)?;
-        watchdog::remove()?;
+        state()?.set_value("RecoveryDisabled", &1u32)?;
+        state()?.set_value("RestartNotBefore", &0u64)?;
+        if action == "uninstall" { state()?.set_value("Removed", &1u32)?; }
+        watchdog::deactivate(action == "uninstall")?;
     }
     let manager = manager(false)?;
     if let Some(service) = open(&manager)? {
         let config = service.query_config()?;
         let exe = runtime_directory::validate_exe(&binary(&config)?)?;
-        let mut disabled = info(&exe, ServiceStartType::Disabled);
-        disabled.dependencies = config.dependencies;
-        service.change_config(&disabled)?;
+        if permanent_stop {
+            // Disabling also blocks a restart already queued by SCM.
+            let mut disabled = info(&exe, ServiceStartType::Disabled);
+            disabled.dependencies = config.dependencies;
+            service.change_config(&disabled)?;
+            configure_recovery(&service, false)?;
+        }
         stop(&service)?;
         if action == "uninstall" {
             state()?.set_value("Removed", &1u32)?;
@@ -362,7 +453,7 @@ fn action(action: &str) -> ResultType<()> {
     }
     remove_tray_startup()?;
     Config::set_option("stop-service".into(), "Y".into());
-    if action != "uninstall" {
+    if action == "exit" {
         state()?.set_value("RestartNotBefore", &(watchdog::now() + 30_000))?;
     }
     if action == "exit" { close_main_window()?; }
@@ -393,7 +484,7 @@ pub fn start_watchdog() {
 fn close_main_window() -> ResultType<()> {
     use winapi::um::winuser::{FindWindowW, PostMessageW, RegisterWindowMessageW};
     let class: Vec<u16> = super::FLUTTER_RUNNER_WIN32_WINDOW_CLASS.encode_utf16().chain(Some(0)).collect();
-    let title: Vec<u16> = crate::get_app_name().encode_utf16().chain(Some(0)).collect();
+    let title: Vec<u16> = crate::common::get_display_app_name().encode_utf16().chain(Some(0)).collect();
     let event: Vec<u16> = "OpenWorld.ManagedExit".encode_utf16().chain(Some(0)).collect();
     unsafe {
         let window = FindWindowW(class.as_ptr(), title.as_ptr());

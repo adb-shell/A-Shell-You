@@ -1,5 +1,13 @@
 # OpenWorld Project Memory
 
+2026-12-06 T008最新规则：两项可见服务依靠Windows SCM处理异常/人为结束进程，首次/第二次/后续Restart均30秒；不隐藏或禁止结束进程。正常SCM Stop/Disabled必须有效，守护不把Stopped一律重启；应用Stop持续禁用两服务及动作，Exit仍是用户约定的30秒临时退出，Disabled/删除优先。卸载撤销并禁用/移除两服务。恢复仅后台/托盘，首轮不叠加30秒，两种双击打开主窗口。取代旧“Stop也恢复、只有卸载停用”规则；源码/V0未提交编译，设备需新版授权配置，实机待验。[任务](../docs/tasks/T-2026-12-06-008-windows-scm-recovery.md)。
+
+2026-12-06 T007确认规则：无论托盘来自开机还是退出后恢复，双击托盘和双击EXE均打开/恢复同一主界面；自动路径本身不显示主界面。主窗口标题必须用get_display_app_name，不能以内部get_app_name查中文窗口；本次已修正退出遗漏。源码/V0未提交编译，重启/计时/双入口实机待验。[任务](../docs/tasks/T-2026-12-06-007-windows-startup-exit-review.md)。
+
+2026-12-06 T006最新：用户明确取消额外Run登录启动项，保留主服务/守护AutoStart；新版配置只清理旧OpenWorldPortableTray，不能重新登记。登录托盘由现有守护检测Explorer后约30秒拉起，手动双击仍打开/恢复主界面。此规则取代T005仅去重Run的方案；源码/V0未提交编译，设备迁移及重启待验。[任务](../docs/tasks/T-2026-12-06-006-windows-service-only-startup.md)。
+
+2026-12-06 T005最新Windows启动要求：主动双击必须打开/恢复主界面；开机、登录和退出后守护恢复才仅托盘，覆盖T003“双击也只托盘”。相同Run项不重复写入；Windows右下角启动应用通知由系统通知偏好控制，本批未屏蔽，首次/升级/重建仍可能提示。源码/V0、未提交编译，正式运行待验。[任务](../docs/tasks/T-2026-12-06-005-windows-launch-visibility.md)。
+
 2026-12-06 T004：用户明确本轮用于自有服务器挂机/批量管理测试；win/b5afeb5已提交推送，13:33:41 Asia/Tokyo单次Windows/常规编译HTTP204。要求不监控，结果unknown；不得以旧CI成功覆盖本批。回执仅Markdown、不二次触发，main/test仍c1cac5b，保持win。[任务](../docs/tasks/T-2026-12-06-004-windows-build.md)。
 
 2026-12-06 T003最终规则：用户明确主PC窗口×关闭全部远程会话/子窗口、主界面移出任务栏收托盘，－只最小化，双击托盘打开；右键停止运行并退出。用户选择主动退出也30秒后恢复，仅卸载停用守护，且菜单不添加说明。源码新增OpenWorldWatchdog与主服务各固定名AutoStart，恢复仅后台/托盘；卸载必须先撤销并删除守护与主服务，不能只停止主服务。单EXE/UAC/受保护落地文件保持；当前源码/V0未提交编译，Windows重启、计时和窗口行为待实机。[最终合同](../docs/ADR/0033-portable-windows-service.md) / [任务](../docs/tasks/T-2026-12-06-003-portable-windows-service.md)。下方“不后台恢复”属于被用户追加指令替代的草案。

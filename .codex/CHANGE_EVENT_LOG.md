@@ -1,5 +1,21 @@
 # OpenWorld Change Event Log
 
+## CE-20261206-T008-01：两项服务标准SCM故障恢复
+
+2026-12-06：用户明确人为结束进程也可恢复，手动禁用/卸载有效。两服务新建/复用设置三次Restart/30秒，non-crash=false并读回；windows-service 0.6.0发布crate摘要与lock一致，API/权限V0核对。RecoveryPolicy错误回滚，Stop/卸载先撤销并Disabled阻止排队恢复；守护不再启动普通Stopped服务，Exit期限不重建Deleted/Disabled。首次托盘检查锁忙/失败重试不消耗首轮，后台恢复不弹主界面。保全T005—T007，累计21文件（5产品/16Markdown），index空，win/26a169e与main/test/版本保持；运行NOT_RUN，未提交编译/监控/宿主SCM或注册表操作。STATE/WORK-r2 / D-041 / ADR-0033，无新增外部资产。[任务](../docs/tasks/T-2026-12-06-008-windows-scm-recovery.md)。
+
+## CE-20261206-T007-01：启动/退出双入口复核及标题修复
+
+2026-12-06：用户强调重启/退出后自动仅托盘，托盘已自动运行时双击托盘或EXE都打开主界面。复核SCM AutoStart、守护--tray、launcher/runner/Flutter/托盘空参路径；发现close_main_window以内部名查中文标题，修正为get_display_app_name。保全T005/T006，累计19文件（4产品/15Markdown），V0差异/链路/引用核对，正式运行NOT_RUN。STATE/WORK-r2，win/26a169e/index空，未提交编译/监控或宿主操作；D-041/ADR及外部资产无变化。[任务](../docs/tasks/T-2026-12-06-007-windows-startup-exit-review.md)。
+
+## CE-20261206-T006-01：移除重复Run登录入口
+
+2026-12-06：用户明确移除额外登录启动，保留创建的系统服务AutoStart。register取消Run创建/写入，调用精准旧值清理；更新设置页卸载文案。主服务/守护AutoStart和守护代码保持，T005手动主窗口修复保全。同步合同/D-041/矩阵WIN-SVC-17及记忆，最终18未提交文件（4产品/14Markdown）；V0通过，实机NOT_RUN。STATE/WORK-r2，win/26a169e/index空，未提交编译/监控或宿主服务/注册表操作。设备实际迁移需运行新版。[任务](../docs/tasks/T-2026-12-06-006-windows-service-only-startup.md)。
+
+## CE-20261206-T005-01：区分手动主窗口与自动托盘入口
+
+2026-12-06：用户要求主动双击打开主界面，只有开机/登录/守护恢复只托盘，并确认配置通知位于Windows右下角。3处Rust修改：手动成功路径继续GUI、launcher传递前台激活标志、相同Run命令不重复写；未改变系统通知策略，首次/更新/重建提示仍可能存在。13份Markdown同步D-041/ADR-0033及WIN-LAUNCH-01—03；V0通过，正式运行NOT_RUN。STATE/WORK-r2，win/26a169e/index空，未提交/编译/监控/宿主服务或注册表操作，main/test/版本保持。[任务](../docs/tasks/T-2026-12-06-005-windows-launch-visibility.md)。
+
 ## CE-20261206-T004-02：win源码提交及Windows编排受理
 
 2026-12-06：用户说明自有服务器挂机/批量管理测试并再次授权提交和编译。42文件提交b5afeb5，push -u origin win成功，远端源码SHA精确核对；13:33:41 Asia/Tokyo单次Windows/常规编译HTTP204受理。未查询运行/日志/产物，最终unknown；本事件同步12份Markdown回执，无产品变化、无二次编排。STATE/WORK-r2、任务complete/T8；main/test仍c1cac5b，版本/宿主服务/注册表/设备保持，D-041/ADR-0033及外部资产无变化。[任务](../docs/tasks/T-2026-12-06-004-windows-build.md)。

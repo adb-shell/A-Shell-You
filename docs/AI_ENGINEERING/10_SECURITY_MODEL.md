@@ -1,5 +1,11 @@
 # OpenWorld 安全模型 / Security Model
 
+2026-12-06 T008：采用标准SCM异常终止恢复，三个Restart动作各30秒且non-crash=false；包括任务管理器结束进程，但不隐藏进程、不创建驱动/替代启动项、不提高管理员停止阻力。旧守护对所有Stopped重建行为已移除；正常SCM停止/禁用有效。应用Stop禁用两服务并关闭恢复，Exit仅用户已约定的临时退出；管理员Disabled/删除优先。卸载先Removed/RecoveryDisabled撤销再禁用和清除服务，Disabled阻止已经排队的SCM重启；失败明确报告。配置权限使用现有windows-service 0.6.0，读回核对及失败回滚，锁内检查不重启已撤销对象；并发外部SCM管理仍需V3/V4。[任务](../tasks/T-2026-12-06-008-windows-scm-recovery.md)。下方“Stop也恢复”只作历史。
+
+2026-12-06 T006：用户明确取消重复的Run登录启动入口，保留可见SCM主服务与守护AutoStart。新版register只删除HKLM Run的OpenWorldPortableTray旧值，键/值不存在成功，权限等错误返回；不删除其他启动项、不创建替代启动机制或修改通知设置。托盘沿用既有登录会话守护，主窗口仍只显式打开；UAC/认证/ACL/卸载撤销保持。源码/V0，清理范围/重启/会话/卸载需V3/V4；[任务](../tasks/T-2026-12-06-006-windows-service-only-startup.md)。下方Run去重为历史方案。
+
+2026-12-06 T005：主动双击恢复主窗口显示，UAC/服务目录ACL/认证/可见托盘/卸载撤销不变。Run项相同命令不重复写入，缺失/变化正常登记，读取失败向上返回；不写Windows通知策略、不隐藏系统启动项。用户描述的Windows右下角配置通知疑为系统Startup App Notification，客户端改动不保证消除首次/重建通知，需由设备用户管理系统通知偏好。源码复核/V0，正式运行待验。[任务](../tasks/T-2026-12-06-005-windows-launch-visibility.md)。
+
 2026-12-06 T003：便携Windows授权服务新增本地管理员/SCM/登录启动边界。单EXE由系统UAC提升，取消则不运行解压配置；服务使用管理员保护的Program Files目录及固定参数，不把用户可写临时目录注册为SYSTEM服务。解压检查路径、重解析点及包摘要，版本目录隔离，配置交接目录限制SYSTEM/管理员；MD5仅是嵌入包内容一致性检查，不是签名真实性保证。同名服务只复用已识别的产品路径，管理参数白名单、非管理员操作走runas并核对退出状态；不向peer新增服务管理命令。
 
 用户最新明确“主动退出也在30秒后恢复；卸载时停用守护”，并要求菜单不附加说明。据此新增可见SCM守护服务，Stop/Exit暂时停用，守护按30秒截止恢复；卸载先发布受保护Removed标记，再停删守护/主服务/登录项，恢复须在互斥锁下检查撤销，不能卸载后重建。服务/托盘及卸载入口可见，Run/守护仅启--tray，管理员仍可变更服务/ACL/启动策略。主窗口×明确清空本进程outgoing sessions和窗口，不影响被控端认证/账号设备凭据及连接审批。V0不能代替UAC/ACL/SCM/计时/卸载竞态/重启V3；见[ADR-0033](../ADR/0033-portable-windows-service.md)、[任务](../tasks/T-2026-12-06-003-portable-windows-service.md)。

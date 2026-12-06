@@ -169,11 +169,12 @@ fn main() {
 
     #[cfg(windows)]
     if !click_setup && !quick_support {
-        if args.is_empty() {
+        let interactive = args.is_empty();
+        if interactive {
             args.push("--portable-managed".to_owned());
         }
         match setup_runtime() {
-            Ok(exe) => execute(exe, args, false),
+            Ok(exe) => execute(exe, args, interactive),
             Err(error) => windows::show_error(&format!("无法准备开放世界运行文件：{error}")),
         }
         return;

@@ -1,14 +1,22 @@
 # OpenWorld Windows 完整链路 / Windows Pipeline
 
+2026-12-06 T008：两项服务均补SCM首/次/后续Restart 30秒，复用也设置，读回校验并记录旧策略用于错误回滚。正常Stopped不触发；守护只承担托盘与显式Exit期限，正常Stop/Disabled不被自动重新启用。应用Stop禁用两服务/恢复动作，卸载先撤销再禁用/删除，阻止已排队SCM重启；进程保持可见。[任务](../tasks/T-2026-12-06-008-windows-scm-recovery.md)，WIN-SVC-18—21正式验证待执行。
+
+2026-12-06 T007：源码复核两服务AutoStart、守护仅--tray和手动--portable-managed继续主窗口。修复close_main_window按内部名OpenWorld查找而实际标题为开放世界的遗漏，改用与native runner相同的get_display_app_name；自定义显示名同源，退出消息和进程/会话范围保持。无论托盘是开机还是退出恢复后启动，托盘双击经run_me空参、EXE双击经bootstrap，最终都进入runner已有主窗口复用/显示路径；自动启动本身不打开主界面。T005/T006修正保留，V0不能代替重启/退出/双击实机验收。[任务](../tasks/T-2026-12-06-007-windows-startup-exit-review.md)。
+
 2026-12-06 T004：下述T002/T003 Windows源码已提交推送win/b5afeb5，13:33:41 Asia/Tokyo单次Windows/常规编译HTTP204。不监控，正式构建结果unknown，UAC/SCM/重启/托盘/卸载等WIN-SVC运行验收仍NOT_RUN。回执仅Markdown不二次触发；下方“尚未编译”保留为源码交付时点。[本批构建回执](../tasks/T-2026-12-06-004-windows-build.md)。
 
-## 2026-12-06 T003：便携服务与托盘
+## 2026-12-06 T003/T005/T006/T008：便携服务、手动启动与托盘
 
-win工作区最终源码，尚未编译/设备验证。[任务](../tasks/T-2026-12-06-003-portable-windows-service.md)、[ADR-0033](../ADR/0033-portable-windows-service.md)记录用户后续窗口/守护要求。`libs/portable/manifest.xml`只对launcher要求管理员；双击经UAC解压到受保护Program Files/OpenWorldPortable/build-<timestamp>，`--portable-managed`配置服务、启`--tray`后结束，不进入主界面。
+win工作区最新源码，T005尚未编译/设备验证。[T003任务](../tasks/T-2026-12-06-003-portable-windows-service.md)、[T005修正](../tasks/T-2026-12-06-005-windows-launch-visibility.md)、[ADR-0033](../ADR/0033-portable-windows-service.md)记录当前要求。`libs/portable/manifest.xml`只对launcher要求管理员；主动双击经UAC解压到受保护Program Files/OpenWorldPortable/build-<timestamp>，`--portable-managed`配置服务并确保`--tray`后继续进入主窗口。launcher无参交互启动传递前台激活标志；runner移除bootstrap参数后复用/显示已有主窗口，Flutter无参show/focus。自动入口保持独立，不能因本次修正而打开主界面。
+
+T006按用户要求取消额外Run登录启动项：`register`只调用`remove_tray_startup`清理HKLM Run中的OpenWorldPortableTray旧值，不创建Run键或写回该值；键/值不存在视为已清理，其他错误返回，其他启动项保持。旧版升级时主动运行新版即可清理；首次、重复运行、升级或守护恢复均不再登记额外Run项。主服务/守护AutoStart和系统通知策略不变。[任务](../tasks/T-2026-12-06-006-windows-service-only-startup.md)；本次源码尚未编译/实机验证。
 
 `windows_portable_service.rs`创建/复用OpenWorld主服务，AutoStart、固定路径、`--service`。已知旧安装服务复用对象并切至当前payload，不覆盖旧安装文件；陌生同名服务拒绝覆盖。配置锁串行化，失败尝试恢复旧服务路径/状态，旧版本保留；配置交接仅SYSTEM/管理员可读，已有SYSTEM身份/非空配置保留。`windows_portable_watchdog.rs`另有固定名称OpenWorldWatchdog、显示名“开放世界运行守护”的AutoStart服务；不是重复创建主服务。
 
-登录Run:OpenWorldPortableTray仅`--tray`，每登录会话Local mutex去重。守护在服务/已登录桌面托盘缺失约30秒后恢复；用户明确主动停止/退出也恢复，只有卸载停用守护。Stop/Exit记录毫秒截止，服务内server异常退出也延迟30秒；所有恢复只启后台和托盘，无主界面。卸载在配置锁内先发布Removed，再停删守护、主服务和Run/卸载项；守护非阻塞取锁并再次检查撤销，避免卸载后重建。再次双击/Start重新启用，文件/配置保留。
+登录托盘由守护检测Explorer会话并执行`--tray`，每登录会话Local mutex去重；首次服务启动/故障恢复后的可用桌面立即检查，避免SCM恢复30秒后再叠加30秒；日常缺失托盘仍30秒。无需额外Run项，没有Explorer时只运行后台服务。主服务/守护被结束进程由SCM独立恢复，正常SCM停止不由守护反向拉起。应用Stop写RecoveryDisabled并清除RestartNotBefore，禁用两服务/故障动作；Exit正常停止主服务并写30秒期限，保留守护，到期在锁内核对未撤销、未Disabled且服务存在后才启动，不创建被管理员删除的服务、不重写其启动类型。手动Start/双击清除停用并恢复AutoStart/故障策略。卸载发布Removed/RecoveryDisabled，再禁用两服务、关闭恢复动作、停删服务及旧Run值/卸载项。所有自动恢复只后台/托盘，手动双击才主窗口。
+
+`RecoveryPolicy`记录原failure actions与non-crash标志，`configure_recovery`设置三个Restart/30秒、重置期86400秒、无命令/重启消息、non-crash=false，并读回检查；错误尝试回滚，无法回滚明确报告。停用使用三个None动作及Disabled，后者用于阻止已排队SCM重启。Windows对non-crash标志生效时机有系统启动边界，正常停止仍报告Stopped/0；本批时间、权限、回滚及禁用竞态以正式实机结果为准，不能由V0宣称“无法被杀死”。
 
 Windows主窗口×确保托盘、明确关闭Rust全部outgoing sessions、销毁所有native子窗口、清理登记后隐藏主窗口并移出任务栏；窗口代次取消晚到创建，失败报告且不假装关闭完成。活动窗口为空也保留主引擎，焦点恢复重新登记。－只最小化，托盘双击按系统时间打开主界面；右键停止运行并退出会关闭当前会话主GUI和托盘，守护独立保留。菜单按用户要求不附加恢复时间说明；卸载入口保持。CM/installer关闭逻辑和非Windows行为保持。WIN-SVC-01—16待正式验证，系统策略/Explorer/SCM时序不由V0保证。
 

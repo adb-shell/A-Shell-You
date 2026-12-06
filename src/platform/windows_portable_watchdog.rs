@@ -36,8 +36,14 @@ pub(super) fn install(exe: &Path) -> ResultType<()> {
         let config = service.query_config()?;
         let previous = runtime_directory::validate_exe(&binary_with_argument(&config, ARGUMENT)?)?;
         if previous == exe && config.start_type == ServiceStartType::AutoStart {
-            return start(&service);
+            let recovery = configure_recovery(&service, true)?;
+            if let Err(error) = start(&service) {
+                recovery.restore(&service).context("恢复原守护故障策略失败")?;
+                return Err(error);
+            }
+            return Ok(());
         }
+        let previous_recovery = RecoveryPolicy::read(&service)?;
         let was_running = service.query_status()?.current_state != ServiceState::Stopped;
         let mut old = service_info(&previous, config.start_type);
         old.dependencies = config.dependencies.clone();
@@ -46,17 +52,25 @@ pub(super) fn install(exe: &Path) -> ResultType<()> {
         stop(&service)?;
         let result: ResultType<()> = (|| {
             service.change_config(&updated)?;
+            configure_recovery(&service, true)?;
             start(&service)
         })();
         if let Err(error) = result {
             service.change_config(&old).context("恢复原守护配置失败")?;
+            previous_recovery.restore(&service).context("恢复原守护故障策略失败")?;
             if was_running { start(&service).context("恢复原守护进程失败")?; }
             return Err(error);
         }
     } else {
         let service = manager.create_service(&service_info(exe, ServiceStartType::AutoStart),
-            ServiceAccess::QUERY_STATUS | ServiceAccess::START | ServiceAccess::STOP | ServiceAccess::DELETE)?;
-        if let Err(error) = start(&service) {
+            ServiceAccess::QUERY_CONFIG | ServiceAccess::QUERY_STATUS | ServiceAccess::CHANGE_CONFIG
+                | ServiceAccess::START | ServiceAccess::STOP | ServiceAccess::DELETE)?;
+        let configured = (|| -> ResultType<()> {
+            configure_recovery(&service, true)?;
+            start(&service)
+        })();
+        if let Err(error) = configured {
+            service.change_config(&service_info(exe, ServiceStartType::Disabled))?;
             stop(&service)?;
             service.delete()?;
             return Err(error);
@@ -65,13 +79,17 @@ pub(super) fn install(exe: &Path) -> ResultType<()> {
     Ok(())
 }
 
-pub(super) fn remove() -> ResultType<()> {
+pub(super) fn deactivate(remove: bool) -> ResultType<()> {
     if let Some(service) = open_guard(&manager(false)?)? {
         let config = service.query_config()?;
         let exe = runtime_directory::validate_exe(&binary_with_argument(&config, ARGUMENT)?)?;
-        service.change_config(&service_info(&exe, ServiceStartType::Disabled))?;
+        let mut disabled = service_info(&exe, ServiceStartType::Disabled);
+        disabled.dependencies = config.dependencies;
+        // Disabled prevents even a recovery action already queued by SCM.
+        service.change_config(&disabled)?;
+        configure_recovery(&service, false)?;
         stop(&service)?;
-        service.delete()?;
+        if remove { service.delete()?; }
     }
     Ok(())
 }
@@ -83,6 +101,7 @@ pub(super) fn now() -> u64 {
 pub(super) fn recovery_enabled() -> bool {
     let Ok(key) = RegKey::predef(HKEY_LOCAL_MACHINE).open_subkey(STATE_KEY) else { return false; };
     key.get_value::<u32, _>("Removed").ok() == Some(0)
+        && key.get_value::<u32, _>("RecoveryDisabled").unwrap_or(0) == 0
 }
 
 define_windows_service!(ffi_main, service_main);
@@ -122,11 +141,10 @@ fn run() -> ResultType<()> {
         _ => ServiceControlHandlerResult::NotImplemented,
     })?;
     handle.set_service_status(status(ServiceState::Running))?;
-    let mut missing_service = None;
     let mut missing_trays = HashMap::new();
-    let mut consumed_pause = 0;
+    let mut initial_tray_scan = true;
     while !stopping.load(Ordering::SeqCst) && recovery_enabled() {
-        if let Err(error) = tick(&mut missing_service, &mut missing_trays, &mut consumed_pause) {
+        if let Err(error) = tick(&mut missing_trays, &mut initial_tray_scan) {
             hbb_common::log::warn!("Portable recovery deferred: {error}");
         }
         std::thread::sleep(Duration::from_secs(1));
@@ -135,31 +153,23 @@ fn run() -> ResultType<()> {
     Ok(())
 }
 
-fn tick(missing_service: &mut Option<Instant>, missing_trays: &mut HashMap<u32, Instant>, consumed_pause: &mut u64) -> ResultType<()> {
+fn tick(missing_trays: &mut HashMap<u32, Instant>, initial_tray_scan: &mut bool) -> ResultType<()> {
     let key = RegKey::predef(HKEY_LOCAL_MACHINE).open_subkey(STATE_KEY)?;
     let resume_at = key.get_value::<u64, _>("RestartNotBefore").unwrap_or(0);
     if now() < resume_at {
-        *missing_service = None;
         missing_trays.clear();
         return Ok(());
     }
-    let explicit_resume = resume_at != 0 && resume_at != *consumed_pause;
-    if explicit_resume { *consumed_pause = resume_at; }
-    let mut recovered_service = false;
-    match stopped() {
-        Some(true) => {
-            let since = missing_service.get_or_insert_with(Instant::now);
-            if explicit_resume || since.elapsed() >= RECOVERY_DELAY {
-                // Nonblocking registration lock avoids deadlocking an uninstall
-                // that is already stopping this watchdog while holding the lock.
-                *since = Instant::now();
-                prepare_inner(true, true)?;
-                recovered_service = true;
-                *missing_service = None;
-            }
-        }
-        Some(false) => *missing_service = None,
-        None => return Ok(()), // Access/query errors are never "missing".
+    let explicit_resume = resume_at != 0;
+    if explicit_resume {
+        // This is only the user's temporary Exit timer. The registration lock
+        // rechecks revocation, the deadline and Disabled before starting.
+        prepare_inner(true, true)?;
+    }
+    // SCM owns crash recovery. Never undo a normal service Stop/Disable here.
+    if stopped() != Some(false) {
+        missing_trays.clear();
+        return Ok(());
     }
     if !recovery_enabled() { return Ok(()); }
     let exe: String = key.get_value("Executable")?;
@@ -178,16 +188,22 @@ fn tick(missing_service: &mut Option<Instant>, missing_trays: &mut HashMap<u32, 
         }
     }
     missing_trays.retain(|session, _| desktop_sessions.contains(session));
+    let immediate = *initial_tray_scan;
+    let has_desktop = !desktop_sessions.is_empty();
     for session in desktop_sessions {
         if tray_sessions.contains(&session) { missing_trays.remove(&session); continue; }
         let since = missing_trays.entry(session).or_insert_with(Instant::now);
-        if explicit_resume || recovered_service || since.elapsed() >= RECOVERY_DELAY {
-            *since = Instant::now();
+        if immediate || explicit_resume || since.elapsed() >= RECOVERY_DELAY {
             // Serialize with removal so no tray can be spawned after revocation.
             let _lock = runtime_directory::lock_for(Duration::ZERO)?;
             if !recovery_enabled() { return Ok(()); }
+            if stopped() != Some(false) { return Ok(()); }
             super::super::run_exe_in_session(&exe.to_string_lossy(), vec!["--tray"], session, false)?;
+            *since = Instant::now();
         }
     }
+    // A busy registration lock or failed spawn must not consume the first scan
+    // and introduce another thirty-second delay after SCM has recovered us.
+    if has_desktop { *initial_tray_scan = false; }
     Ok(())
 }

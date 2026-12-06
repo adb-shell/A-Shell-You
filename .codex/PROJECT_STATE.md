@@ -1,5 +1,23 @@
 # OpenWorld Project State
 
+2026-12-06 / STATE-20261206-009-r1：用户授权交付win的T005—T008共21文件，并单次Windows/常规编译，不监控。输入win/26a169e，远端同源，main/test c1cac5b；本轮仅提交推送及编排，不改变产品范围/版本/工作流，不操作设备。WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-009-windows-recovery-build.md)。
+
+2026-12-06 / STATE-20261206-008-r2：T008源码/V0完成，主服务/守护各有SCM Restart/30秒，重复异常终止继续恢复；读回校验/旧策略回滚，进程可见。正常停用/Disabled及卸载有效；应用Stop持续禁用，Exit临时恢复不改启动类型、不创建管理员删除的服务。守护首次可用桌面立即检查托盘，自动无GUI，两种双击保持。累计21未提交文件（5产品/16Markdown），win/26a169e/index空，main/test c1cac5b、版本/依赖/工作流保持；V0差异/引用/权限/入口核对通过，正式运行NOT_RUN，未提交编译/监控/宿主操作。WORK-r2 / CE-01，[任务](../docs/tasks/T-2026-12-06-008-windows-scm-recovery.md)。
+
+2026-12-06 / STATE-20261206-008-r1：T008实施SCM服务故障恢复，首/次/后续异常退出30秒Restart；进程可见、正常停用和管理员Disabled/卸载必须有效。保全win/26a169e的19未提交文件，index空；仅源码/V0，不编译/监控/宿主SCM操作。WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-008-windows-scm-recovery.md)。
+
+2026-12-06 / STATE-20261206-007-r2：T007源码/V0完成，退出窗口查找统一get_display_app_name，避免OpenWorld与开放世界标题不符遗留GUI。源码确认两服务AutoStart、恢复仅托盘；自动驻留后托盘双击与EXE双击均进入主窗口打开/复用路径。累计19未提交文件含T005/T006，win/26a169e/index空，main/test/版本保持；未提交编译/监控/宿主操作，实际重启/退出/双击仍NOT_RUN。WORK-r2 / CE-01，[任务](../docs/tasks/T-2026-12-06-007-windows-startup-exit-review.md)。
+
+2026-12-06 / STATE-20261206-007-r1：T007复核并修正退出查找标题，get_app_name内部名与中文显示名不符可能遗留主GUI，改为与runner一致的get_display_app_name。两服务AutoStart、退出约30秒仅托盘、双击主窗口链路已源码核对，运行仍待验。保全win/26a169e既有18未提交文件，index空，不编译/宿主操作/监控。WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-007-windows-startup-exit-review.md)。
+
+2026-12-06 / STATE-20261206-006-r2：T006源码/V0完成。Run:OpenWorldPortableTray登记已从源码移除，register精准清理旧值，两项SCM AutoStart保持；托盘由现有守护在Explorer登录后约30秒拉起，主动双击仍打开/恢复主窗口。18未提交文件含T005，index空；未操作宿主服务/注册表、未编译监控，正式运行NOT_RUN，T004结果unknown。win/26a169e、main/test/版本保持。WORK-r2 / CE-01 / D-041，[任务](../docs/tasks/T-2026-12-06-006-windows-service-only-startup.md)。
+
+2026-12-06 / STATE-20261206-006-r1：T006 implementing/T5，win/26a169e保全T005未提交成果，按用户要求移除额外Run登记并兼容清理旧值；主服务/守护AutoStart、手动主窗口、自动仅托盘保持。仅源码/V0，T004结果仍unknown，不执行提交/编译/宿主服务或注册表操作。WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-006-windows-service-only-startup.md)。
+
+2026-12-06 / STATE-20261206-005-r2：T005源码/V0交付。修复便携手动启动提前return None，启用已有前台激活标志；已有窗口由runner恢复，自动入口仍仅托盘。Run命令相同跳过写入；没有屏蔽Windows通知，系统通知效果待实机。3产品/13Markdown，WIN-LAUNCH-01—03正式运行NOT_RUN。win/26a169e/index空，未提交/编译/监控，main/test/版本保持；T004结果仍unknown。WORK-r2 / CE-01 / D-041，[任务](../docs/tasks/T-2026-12-06-005-windows-launch-visibility.md)。
+
+2026-12-06 / STATE-20261206-005-r1：T005 implementing/T5；win/26a169e工作区clean，准备修复手动双击在配置服务后提前退出、不显示主窗口；自动入口仍仅托盘。配置通知疑为Windows Startup App Notification，减少相同Run值重复写入不等于屏蔽系统通知。仅源码/V0，无本轮提交/编译/设备授权，T004结果仍unknown。WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-005-windows-launch-visibility.md)。
+
 2026-12-06 / STATE-20261206-004-r2：T004 complete/T8。T002/T003源码及文档42文件已提交推送win/b5afeb5；13:33:41 Asia/Tokyo单次Windows/常规编译HTTP204受理。不监控，run/结果/产物unknown，WIN-PERM-01—04与WIN-SVC-01—16运行仍NOT_RUN；源码UAC/可见托盘/SCM/卸载撤销路径复核不等于运行证明。纯Markdown回执不二次编排，main/test仍c1cac5b，版本不变，保持win。WORK-r2 / CE-02，[任务](../docs/tasks/T-2026-12-06-004-windows-build.md)。下方为历史时点。
 
 2026-12-06 / STATE-20261206-004-r1：T004 active/T5，提交win的T002/T003已有41文件并推送，单次Windows/常规编译、不监控。起点c1cac5b，本地/远端main/test同SHA，远端win不存在，index空；本轮仅编排受理，不声称运行验证完成。WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-004-windows-build.md)。

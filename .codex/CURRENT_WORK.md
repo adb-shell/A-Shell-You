@@ -1,5 +1,23 @@
 # OpenWorld Current Work Registry
 
+2026-12-06 T009 implementing/T5，活动任务1：用户授权提交win全部现有修改并执行Windows单端编译，不监控。起点win/26a169e，T005—T008共21文件，index空；准备提交推送后核对SHA，单次Build-Clients-BT Windows/常规编译，受理即停止查询。main/test c1cac5b、版本/工作流/宿主保持。STATE/WORK-20261206-009-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-009-windows-recovery-build.md)。
+
+2026-12-06 T008 complete/T8（源码/V0），活动任务0：两服务新建/复用均配置SCM首/次/后续Restart 30秒并读回校验，异常/人为结束由系统独立恢复。正常Stop/Disabled有效，应用Stop禁用两服务/恢复动作，Exit保留30秒临时恢复且不重建Disabled/删除对象；卸载先撤销再禁用/删除。守护首次恢复托盘不叠加30秒，锁忙重试不消耗首轮；自动仅托盘、双击主界面保持。累计21文件（5产品/16Markdown），保全T005—T007，win/26a169e/index空，main/test/版本不变；未提交编译/监控/宿主操作，WIN-SVC-18—21等运行NOT_RUN。STATE/WORK-20261206-008-r2 / CE-01，[任务](../docs/tasks/T-2026-12-06-008-windows-scm-recovery.md)。下方active为历史时点。
+
+2026-12-06 T008 implementing/T5：用户授权两项可见服务配置SCM异常结束30秒恢复，手动禁用/停用及卸载有效；保全T005—T007共19文件，win/26a169e/index空。仅源码/V0，修复旧守护将正常停止当异常的问题，保留Exit临时恢复与双击主界面；不操作宿主服务/进程，不提交编译或监控。STATE/WORK-20261206-008-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-008-windows-scm-recovery.md)。
+
+2026-12-06 T007 complete/T8（源码/V0），活动任务0：复核重启服务自启、退出约30秒仅托盘及自动驻留后托盘/EXE两种双击打开同一主界面；修复退出按内部名而非显示名查窗口的遗漏。累计19未提交文件（4产品/15Markdown），保全T005/T006，win/26a169e/index空；运行待验，未提交编译/监控/宿主操作。STATE/WORK-r2 / CE-01，[任务](../docs/tasks/T-2026-12-06-007-windows-startup-exit-review.md)。下方active为历史时点。
+
+2026-12-06 T007 implementing/T5，活动任务1：复核重启自启动、退出后仅托盘和双击主界面。已确认AutoStart及手动/自动入口分离；发现退出按内部名查窗口与显示标题不符，修正为get_display_app_name。保全T005/T006共18文件，win/26a169e/index空；仅源码/V0，无编译或宿主操作。STATE/WORK-20261206-007-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-007-windows-startup-exit-review.md)。
+
+2026-12-06 T006 complete/T8（源码/V0），活动任务0：取消额外Run登录登记，新版register仅清理旧OpenWorldPortableTray；主服务及守护AutoStart保持，登录托盘由既有守护约30秒拉起，T005手动双击主界面保留。合并未提交改动18文件（4产品/14Markdown），V0通过、运行待验；win/26a169e/index空，未提交编译/监控/宿主注册表或服务操作。STATE/WORK-r2 / CE-01 / D-041，[任务](../docs/tasks/T-2026-12-06-006-windows-service-only-startup.md)。下方active为实施时点。
+
+2026-12-06 T006 implementing/T5，活动任务1：用户明确移除额外Run登录启动项，保留主服务及守护AutoStart。保全T005共16份未提交文件及手动主窗口修复，win/26a169e/index空；停止Run登记并精准清理旧OpenWorldPortableTray，托盘由现有守护拉起。仅源码/V0，不提交编译/监控/宿主注册表操作。STATE/WORK-20261206-006-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-006-windows-service-only-startup.md)。
+
+2026-12-06 T005 complete/T8（源码/V0及通知边界说明），活动任务0：win手动双击继续打开/恢复主界面，自动启动与守护恢复仍仅托盘；相同Run命令不重复写入。Windows系统通知未关闭，首次/更新/重建仍可能提示，由设备用户管理系统偏好。3产品/13Markdown，V0通过、WIN-LAUNCH-01—03运行待验；win/26a169e/index空，未提交编译/监控/宿主服务或注册表修改。STATE/WORK-r2 / CE-01，[任务](../docs/tasks/T-2026-12-06-005-windows-launch-visibility.md)。下方active为实施时点。
+
+2026-12-06 T005 implementing/T5，活动任务1：用户要求win手动双击打开主界面，自动启动/守护恢复仍仅托盘，定位Windows右下角启动应用通知。起点win/26a169e、clean/index空；仅源码/V0，修正手动启动提前结束与Run重复写入，不修改系统通知策略，不提交编译/监控。STATE/WORK-20261206-005-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-005-windows-launch-visibility.md)。
+
 2026-12-06 T004 complete/T8（提交/编排受理），活动任务0：win/b5afeb5已提交推送，13:33:41 Asia/Tokyo单次Windows/常规编译HTTP204；用户要求不监控，未查运行/日志/产物，最终unknown。回执仅Markdown、不二次触发；保持win，main/test仍c1cac5b，版本/设备不变，WIN-PERM/WIN-SVC运行待验。STATE/WORK-20261206-004-r2 / CE-02，[任务](../docs/tasks/T-2026-12-06-004-windows-build.md)。下方active为历史时点。
 
 2026-12-06 T004 active/T5，活动任务1：用户授权提交win全部修改并单次Windows/常规编译，不监控。起点win/c1cac5b、T002/T003共41文件，远端win尚无；准备提交推送后核对SHA并触发，受理即停止查询。不合main/test、不改版本/设备。STATE/WORK-20261206-004-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-004-windows-build.md)。

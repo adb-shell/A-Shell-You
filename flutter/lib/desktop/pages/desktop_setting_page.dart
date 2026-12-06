@@ -476,7 +476,7 @@ class _GeneralState extends State<_General> {
           gFFI.dialogManager.show((setState, close, context) => CustomAlertDialog(
                 title: Text('卸载后台服务'),
                 onCancel: close,
-                content: Text('停止并移除开机自启动服务和托盘启动项，保留客户端和配置。再次双击便携EXE或点击“启动”将重新创建并启用服务。'),
+                content: Text('停止并移除后台服务和运行守护，保留客户端和配置。再次双击便携EXE或点击“启动”将重新创建并启用服务。'),
                 actions: [
                   dialogButton('Cancel', onPressed: () => close()),
                   dialogButton('OK', onPressed: () {
