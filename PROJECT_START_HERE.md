@@ -1,5 +1,7 @@
 # OpenWorld Project Start Here
 
+2026-12-06 T015：已确认win所有提交及9个历史tip均在本地/远端main/test后，删除两端win并切换test。原tip721120a及Windows/HTTPS/清理脚本历史保留，回执只改Markdown并同步main/test；后续在test工作，产品/版本不变，不编译/监控。[任务](docs/tasks/T-2026-12-06-015-remove-win-branch.md)。下方保留win为历史时点。
+
 2026-12-06 T014：win已有Windows功能与独立清理工具、当前仓库HTTPS v6已完整快进合main并同步test/win；首轮三支本地远端同44462cc、0/0、两工作区clean。回执仅Markdown补交，三支继续对齐，主工作区保留win；版本保持，不编译/监控/部署，API/WEB未操作，旧CI unknown。[合并任务](docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。以下为历史时点。
 
 2026-12-02 T009：按用户要求以正常回退提交8de8784恢复f777f7e产品基线，main已快进合入并与test原子推送；首轮远端两支同8de8784、本地0/0、两工作区clean。回执纯Markdown补交、两支继续同步，主工作区test等待；版本不变，不编译/监控/设备，旧编译结果仍unknown。[合并任务](docs/tasks/T-2026-12-02-009-identity-main-merge.md)。以下为历史时点。

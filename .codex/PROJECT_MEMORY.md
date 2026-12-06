@@ -1,5 +1,7 @@
 # OpenWorld Project Memory
 
+2026-12-06 T015：用户指定删除本地/远端win并在test继续工作，已完成；删除前验证win与origin-win所有提交及9个reflog历史tip均在main/test本地远端历史中。原tip721120a保留，后续文档回执同步main/test；不是撤销Windows功能或清理脚本，不改产品/版本，不编译监控。[任务](../docs/tasks/T-2026-12-06-015-remove-win-branch.md)。
+
 2026-12-06 T014：用户明确将当前仓库HTTPS修改一并提交；Windows独立清理工具和HTTPS v6已提交44462cc，连同win已有改动快进合main，main/test/win首轮本地远端同SHA且0/0。回执文档随三支同步，主工作区保留win；不编译/监控/部署，其他仓库未操作。用户清理日志仅单次SUCCESS回报，完整Win10/11矩阵未验。[任务](../docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。
 
 2026-12-06 T013：用户另行要求独立Windows清理CMD，已生成scripts/cleanup-openworld.cmd及同名md说明；与T010取消的“客户端自动创建卸载脚本”分开。手动运行才UAC清理固定服务、专属目录、已归属启动项，有限重试/两轮核验/明确残留。Windows PowerShell 5.1仅语法通过，C#编译/运行与实机清理未验证；不宣称已完成宿主卸载。原下载EXE在清理范围外时保留，客户端再启动仍可部署服务。[任务](../docs/tasks/T-2026-12-06-013-windows-cleanup-script.md)。

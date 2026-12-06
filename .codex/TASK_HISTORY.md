@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-06 T015 complete/T8（分支整理）：main/test四个本地/远端refs均包含win/origin-win全部提交及win reflog9个历史tip；已切test，以expected-tip lease删除远端win并本地-d删除。原721120a提交历史由main/test保留，回执纯Markdown同步两支；不改产品/版本、不编译监控或操作其他仓库。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-015-remove-win-branch.md)。
+
 2026-12-06 T014 complete/T8（Git交付）：按用户确认提交当前仓库T012 HTTPS与T013清理工具等19文件为44462cc；win完整快进合main，test快进同步，三支原子推送成功，首轮远端同SHA/本地0-0、两工作区clean。范围/引用/暂存差异/源码哈希V0通过；回执纯Markdown再同步，保留win。版本/API/WEB/生产保持，不编译/监控；旧CI unknown。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。
 
 2026-12-06 T013 complete/T8（独立工具源码/V0）：按当前要求提供cleanup-openworld.cmd，手动UAC后禁用/删除两服务、清理专属文件/配置/启动项；文件占用按Restart Manager身份核对后终止，最多30轮，连续两次无残留才成功。预览入口、同目录报告和失败非零；不挂载离线注册表、不清系统关键进程/共享目录。不恢复T010客户端自动卸载方案。Windows PowerShell 5.1语法通过，C#编译/运行及Win10/11实际清理NOT_RUN；T012保全、win/refs/index保持，未提交编译/监控。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-013-windows-cleanup-script.md)。

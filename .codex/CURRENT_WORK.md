@@ -1,5 +1,7 @@
 # OpenWorld Current Work Registry
 
+2026-12-06 T015 complete/T8，活动任务0：本地/远端win已删除，主工作区切换test。删除前已核对win/origin-win全部提交及win reflog的9个历史tip都在本地/远端main/test中；原tip721120a继续保留，两支同源。回执仅Markdown提交并同步main/test，后续在test工作；不编译监控或改产品。STATE/WORK-20261206-015-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-015-remove-win-branch.md)。下方保留win为历史时点。
+
 2026-12-06 T014 complete/T8，活动任务0：win已有Windows改动及T012 HTTPS/T013清理工具已合main并同步test/win，首轮三支本地远端均44462cc、0/0，两个工作区clean。回执仅Markdown补交并保持三支同步，主工作区保留win。版本保持，不编译/监控/部署或操作其他仓库；旧CI unknown。STATE/WORK-20261206-014-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。下方未提交为历史时点。
 
 2026-12-06 T013 complete/T8（源码/V0），活动任务0：独立cleanup-openworld.cmd及使用说明已生成，UAC后验证归属、禁用/删除两服务、清理专属目录/启动项，Restart Manager定位占用并重试，连续两轮无残留才成功。Windows PowerShell 5.1语法检查通过，C#执行/Win10/11实际清理NOT_RUN；未运行清理、未改客户端、未提交编译/监控。win/e2e1590，保全T012既有修改，index空。STATE/WORK-20261206-013-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-013-windows-cleanup-script.md)。
