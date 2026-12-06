@@ -1,6 +1,6 @@
 # T-2026-12-06-014：Windows与运维脚本合入main并同步三分支
 
-依据[TASK_TEMPLATE](../../TASK_TEMPLATE.md)；2026-12-06 Asia/Tokyo；implementing/T5。Primary/Release为openworld-release-engineer，同一Codex进行范围与安全复核，无agent。风险medium（Git合并/远端同步），本任务最高验证V0；不改变产品行为或重新执行脚本。
+依据[TASK_TEMPLATE](../../TASK_TEMPLATE.md)；2026-12-06 Asia/Tokyo；complete/T8（源码提交、三支快进及远端同步）。Primary/Release为openworld-release-engineer，同一Codex进行范围与安全复核，无agent。风险medium（Git合并/远端同步），本任务最高验证V0；不改变产品行为或重新执行脚本。
 
 ## T0—T4：授权、输入与方案
 
@@ -18,8 +18,12 @@
 
 T012原29项离线用例PASS、T013原Windows PowerShell 5.1语法PASS沿用原证据，不扩大为新运行结论。用户另回传一次T013执行日志：结束程序进程、两轮复查后SUCCESS；仅为user-reported单次样本，OS版本未提供，没有30秒后/重启复查或外部锁场景证据。CLEAN-WIN-01—08正式矩阵仍NOT_RUN。旧Windows CI最终unknown，未查询。
 
-本轮V0检查：分支祖先/工作区/范围、diff whitespace、新增文档相对引用、已暂存内容与确认清单、源码哈希保全和最终三支ahead/behind；以实际后续回执补齐提交/推送证据。没有产品编译、测试执行、签名、发布或生产操作。
+本轮V0通过：分支祖先/工作区/范围、diff whitespace、新增文档相对引用、已暂存19文件与确认清单、三个脚本源码SHA256保全和三支ahead/behind。没有产品编译、测试执行、签名、发布或生产操作。
 
 ## T7—T8：记录与交付
 
-STATE/WORK-20261206-014-r1 / CE-20261206-T014-01；同步任务、薄记忆、Windows/Debug入口和用户清理反馈，T012/T013以前的“未提交”均为历史观察。最终提交SHA、远端同步和工作区状态待执行后记录。
+首轮提交44462cc58e9ab782a49a524b7940bb31ee7ea33b（添加Windows一键清理工具并完善HTTPS站点配置），19文件，含全部T012/T013待交付内容与T014初始记录。main通过既有工作区merge --ff-only合入win；test经祖先检查及expected-old CAS更新，均为快进，没有新merge冲突或历史改写。相对原main共60文件，包含win已有6提交及本次源码提交。
+
+git push --atomic origin main test win成功；随后ls-remote证明远端三支均44462cc58e9ab782a49a524b7940bb31ee7ea33b，本地三支同SHA且各自origin为0/0。主工作区win与main关联工作区均clean，index空。cleanup CMD、HTTPS主脚本及离线用例的工作区字节哈希在合并前后保持相同。
+
+STATE/WORK-20261206-014-r2 / CE-20261206-T014-01/02；同步任务、薄记忆、Windows/Debug和入口。此回执仅Markdown补交，三支继续快进并原子推送至同一最终提交；最终SHA由Git记录及交付回复给出，不自引用提交SHA。T012/T013以前的“未提交”均为历史观察；API/WEB仓库未操作，版本保持，没有编译/监控或生产变更，旧CI仍unknown。

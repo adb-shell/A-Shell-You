@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-06 T014 complete/T8（Git交付）：按用户确认提交当前仓库T012 HTTPS与T013清理工具等19文件为44462cc；win完整快进合main，test快进同步，三支原子推送成功，首轮远端同SHA/本地0-0、两工作区clean。范围/引用/暂存差异/源码哈希V0通过；回执纯Markdown再同步，保留win。版本/API/WEB/生产保持，不编译/监控；旧CI unknown。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。
+
 2026-12-06 T013 complete/T8（独立工具源码/V0）：按当前要求提供cleanup-openworld.cmd，手动UAC后禁用/删除两服务、清理专属文件/配置/启动项；文件占用按Restart Manager身份核对后终止，最多30轮，连续两次无残留才成功。预览入口、同目录报告和失败非零；不挂载离线注册表、不清系统关键进程/共享目录。不恢复T010客户端自动卸载方案。Windows PowerShell 5.1语法通过，C#编译/运行及Win10/11实际清理NOT_RUN；T012保全、win/refs/index保持，未提交编译/监控。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-013-windows-cleanup-script.md)。
 
 2026-12-06 T012 complete/T8（源码/离线验证）：用户要求 HTTPS IP/域名冲突显示原因与 1 覆盖/2 停止，追加脚本目录运行日志；明确 client win/API test。v6 最小调整站点、全量备份清单、失败恢复/并行改动保护、600 日志及 stdout/stderr/退出回执已实现。29 项临时配置测试 PASS，未运行真实 Nginx/ACME；两仓工作区保留修改、未提交/推送/部署。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-012-https-site-override.md)。

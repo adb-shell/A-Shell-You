@@ -1,5 +1,7 @@
 # OpenWorld Project Memory
 
+2026-12-06 T014：用户明确将当前仓库HTTPS修改一并提交；Windows独立清理工具和HTTPS v6已提交44462cc，连同win已有改动快进合main，main/test/win首轮本地远端同SHA且0/0。回执文档随三支同步，主工作区保留win；不编译/监控/部署，其他仓库未操作。用户清理日志仅单次SUCCESS回报，完整Win10/11矩阵未验。[任务](../docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。
+
 2026-12-06 T013：用户另行要求独立Windows清理CMD，已生成scripts/cleanup-openworld.cmd及同名md说明；与T010取消的“客户端自动创建卸载脚本”分开。手动运行才UAC清理固定服务、专属目录、已归属启动项，有限重试/两轮核验/明确残留。Windows PowerShell 5.1仅语法通过，C#编译/运行与实机清理未验证；不宣称已完成宿主卸载。原下载EXE在清理范围外时保留，客户端再启动仍可部署服务。[任务](../docs/tasks/T-2026-12-06-013-windows-cleanup-script.md)。
 
 2026-12-06 T012：HTTPS 脚本当前工作区版 v6，两份相同；IP/域名冲突等待覆盖或停止，确认后备份并最小调整/失败恢复，不同域名及独立端口保留。运行日志写脚本目录，自动续签仍用 journal；29 项离线测试通过、实际服务器未测。client win/API test 未提交，既有 Windows/语音/账号功能保持；[任务](../docs/tasks/T-2026-12-06-012-https-site-override.md)。

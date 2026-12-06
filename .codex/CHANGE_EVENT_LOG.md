@@ -1,5 +1,7 @@
 # OpenWorld Change Event Log
 
+2026-12-06 / CE-20261206-T014-02：提交19文件为44462cc，main/test快进同步win，首次原子推送成功；ls-remote三支同SHA、各0/0、win与main工作区clean，三个脚本哈希保全。用户清理日志仅user-reported样本；本批回执仅Markdown提交并继续同步三支，不触发/监控编译，不操作API/WEB或生产。Decision/ADR/External Asset N/A；STATE/WORK-20261206-014-r2，[任务](../docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。
+
 2026-12-06 / CE-20261206-T014-01：登记用户win合main、同步test/win及提交请求，补充确认当前仓库HTTPS改动纳入；核对6提交/18份dirty、main clean及fetch后三支0/0。计划提交、快进及原子推送，不编译监控/其他仓库；STATE/WORK-20261206-014-r1，[任务](../docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。
 
 2026-12-06 / CE-20261206-T013-01/02：01登记用户独立CMD清理需求、win/e2e1590与T012共13份dirty输入，授权仅写工具/V0；02完成单CMD/说明、路径与进程归属校验、SCM撤销/禁用/删除、Restart Manager重试和两轮复核。STATE/WORK-20261206-013-r2；Windows PowerShell 5.1语法通过，C#编译/运行及宿主清理NOT_RUN。Decision/ADR N/A（无客户端合同变化），External Asset无新增依赖；未提交/构建/监控。[任务](../docs/tasks/T-2026-12-06-013-windows-cleanup-script.md)。

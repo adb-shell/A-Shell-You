@@ -1,5 +1,7 @@
 # T-2026-12-06-012：API HTTPS 站点冲突确认与覆盖
 
+2026-12-06交付续记：用户在[T014](T-2026-12-06-014-win-main-test-sync.md)明确当前客户端仓库HTTPS修改一并提交，已随44462cc同步main/test/win。API仓库本次未操作；以下未提交描述为T012结束时点，不代表客户端当前Git状态。
+
 依据 [TASK_TEMPLATE](../../TASK_TEMPLATE.md)；2026-12-06 Asia/Tokyo；complete / T8（源码及离线回归；未部署）。
 
 ## T0—T4. Authority / Requirements / Impact / Design

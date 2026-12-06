@@ -1,5 +1,7 @@
 # AGENTS.md — 开放世界 / OpenWorld v2.0.26
 
+2026-12-06 T014：win已有Windows功能与独立清理工具、当前仓库HTTPS v6已完整快进合main并同步test/win；首轮三支本地远端同44462cc、0/0、两工作区clean。回执仅Markdown补交，三支继续对齐，主工作区保留win；版本保持，不编译/监控/部署，API/WEB未操作，旧CI unknown。[合并任务](docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。以下为历史时点。
+
 2026-12-02 T009：按用户要求通过正常恢复提交8de8784回到f777f7e产品基线，main快进合入并与test原子推送；首轮远端两支同8de8784、本地0/0、两工作区clean。回执纯Markdown补交，两支继续对齐，主工作区test等待工作。历史/版本保持，不编译/监控/设备，旧构建仍unknown。[合并任务](docs/tasks/T-2026-12-02-009-identity-main-merge.md)。以下为历史时点。
 
 2026-12-02 T002：验证码深色侧面板及三方式拉起已提交推送test/1f1be97；00:25:25 Asia/Tokyo单次Both/常规编译HTTP204，沿用不监控、最终unknown。纯Markdown回执补交，不二次编排，main/版本保持，设备待验。[交付任务](docs/tasks/T-2026-12-02-002-identity-launch-build.md)。以下未提交/未编译为历史观察。

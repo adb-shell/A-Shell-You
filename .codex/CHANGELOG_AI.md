@@ -1,5 +1,7 @@
 # OpenWorld AI Changelog
 
+2026-12-06 T014 complete/T8：Windows清理工具及HTTPS站点配置提交44462cc，win已有Windows改动完整合main并同步test/win；首轮本地远端三支同SHA/0-0、两工作区clean。回执仅Markdown继续同步，主工作区win；版本不变，不编译/监控/部署，API/WEB未操作。STATE/WORK-r2，[任务](../docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。
+
 2026-12-06 T013 complete/T8（源码/V0）：新增独立Windows cleanup-openworld.cmd和说明，清理两服务、已知运行/配置/临时目录及可归属启动项，按PID/创建时间/路径核对文件占用者并重试；两次无残留才成功。Windows PowerShell 5.1语法通过，实际清理/C#运行未测；保全T012，不改客户端/提交/编译/监控。[任务](../docs/tasks/T-2026-12-06-013-windows-cleanup-script.md)。
 
 2026-12-06 T012 complete/T8：HTTPS v6 增加 IP/域名站点占用原因、覆盖/停止菜单、备份回滚、同目录独立运行日志。两份脚本/说明/摘要同步，29 项离线回归 PASS；client win/API test 工作区未提交，Git refs/产品源码/语音/生产保持。STATE/WORK-r2，[任务](../docs/tasks/T-2026-12-06-012-https-site-override.md)。

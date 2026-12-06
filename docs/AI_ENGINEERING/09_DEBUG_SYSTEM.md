@@ -1,5 +1,7 @@
 # OpenWorld 调试与验证体系 / Debug System
 
+2026-12-06 T014：只进行提交/快进/原子推送，首轮main/test/win本地远端同44462cc、0/0、两工作区clean；范围/引用/暂存差异/脚本哈希V0通过。不重跑T012测试、不编译/监控，旧CI最终unknown。用户T013清理日志显示两轮SUCCESS，仅单次user-reported，OS版本/30秒后/重启/锁场景未验；CLEAN-WIN正式矩阵保持。[任务](../tasks/T-2026-12-06-014-win-main-test-sync.md)。
+
 2026-12-06 T013：独立cleanup-openworld.cmd支持--preview、预检查后同目录OpenWorld-cleanup-*.log、失败非零和最多30轮残留报告；连续两次服务/目录/进程/启动登记均无目标才成功。Windows PowerShell 5.1 AST语法V0通过；未执行脚本/内嵌C#，Win10/11隔离VM的CLEAN-WIN-01—08全部NOT_RUN，不继承客户端CI证据。[任务](../tasks/T-2026-12-06-013-windows-cleanup-script.md)。
 
 2026-12-06 T012：HTTPS v6 每次部署在脚本所在目录创建 openworld-api-https-YYYYMMDD-HHMMSS-XXXXXX.log（600 权限），终端/错误输出、冲突选择、阶段、退出码及回滚同步记录；续签后台仍查看 systemd journal。冲突配置原件与路径/摘要/权限清单在本次备份目录 conflicts/manifest.json；检测到并行改动时保留现场、不重载，按清单人工恢复。29 项离线回归通过，真实 Nginx/ACME 未验证；见 [任务](../tasks/T-2026-12-06-012-https-site-override.md)。

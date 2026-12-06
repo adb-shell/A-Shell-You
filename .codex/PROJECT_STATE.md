@@ -1,6 +1,6 @@
 # OpenWorld Project State
 
-2026-12-06 / STATE-20261206-014-r1：用户授权将win合main并对齐test/win，确认当前仓库HTTPS修改一并提交。输入win/e2e1590领先main/test c1cac5b共6提交，18份dirty来自T012/T013，main工作区clean、三支各自远端0/0。保留版本/功能，执行提交与原子同步；不编译/监控/部署。WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。
+2026-12-06 / STATE-20261206-014-r2：win源码提交44462cc包含T012 HTTPS/T013清理工具，连同win已有Windows改动已快进合main并同步test；首轮三支本地/远端同44462cc、0/0，两工作区clean。回执仅Markdown补交，三支继续一致，主工作区win；API/WEB未操作，版本保持，不编译/监控/部署，旧Windows CI unknown。用户清理成功日志只记单次回报，完整矩阵仍待验。WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。
 
 2026-12-06 / STATE-20261206-013-r2：独立Windows清理CMD及说明已生成，手动运行后才执行UAC/专属服务、目录、启动项清理；保留原下载EXE和脚本/报告，失败明确列残留。不恢复客户端自动生成卸载脚本方案。win/e2e1590及T012修改保持；Windows PowerShell 5.1语法V0通过，C#执行/清理实测NOT_RUN，未提交编译/监控或操作宿主SCM/注册表/进程。WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-013-windows-cleanup-script.md)。
 

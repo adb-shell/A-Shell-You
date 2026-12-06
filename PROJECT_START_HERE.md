@@ -1,5 +1,7 @@
 # OpenWorld Project Start Here
 
+2026-12-06 T014：win已有Windows功能与独立清理工具、当前仓库HTTPS v6已完整快进合main并同步test/win；首轮三支本地远端同44462cc、0/0、两工作区clean。回执仅Markdown补交，三支继续对齐，主工作区保留win；版本保持，不编译/监控/部署，API/WEB未操作，旧CI unknown。[合并任务](docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。以下为历史时点。
+
 2026-12-02 T009：按用户要求以正常回退提交8de8784恢复f777f7e产品基线，main已快进合入并与test原子推送；首轮远端两支同8de8784、本地0/0、两工作区clean。回执纯Markdown补交、两支继续同步，主工作区test等待；版本不变，不编译/监控/设备，旧编译结果仍unknown。[合并任务](docs/tasks/T-2026-12-02-009-identity-main-merge.md)。以下为历史时点。
 
 2026-12-02 T008：PC验证说明/五分钟期限18文件已提交推送test/f777f7e；01:25:46 Asia/Tokyo单次Both/常规编译HTTP204。按要求不监控，未查运行/日志/产物，最终unknown；回执纯Markdown补交不二次编排，main/版本保持、设备待验。[交付任务](docs/tasks/T-2026-12-02-008-identity-timeout-build.md)。以下为历史观察。

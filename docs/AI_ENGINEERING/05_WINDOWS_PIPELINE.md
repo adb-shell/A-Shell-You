@@ -1,5 +1,7 @@
 # OpenWorld Windows 完整链路 / Windows Pipeline
 
+2026-12-06 T014：win的便携服务/标准SCM恢复、主界面与托盘、菜单调整，以及独立cleanup-openworld.cmd已合入main并同步test/win；当前仓库HTTPS v6也经用户确认纳入。首轮三支同44462cc已推送，回执纯Markdown同步；不编译/监控，旧CI unknown。清理脚本有一次用户SUCCESS日志，未提供OS版本/重启证据，不覆盖正式矩阵。[合并任务](../tasks/T-2026-12-06-014-win-main-test-sync.md)。
+
 2026-12-06 T013独立工具：scripts/cleanup-openworld.cmd由用户手动运行，保留UAC，验证服务路径后先撤销/Disabled再Stop/强制结束/删除；清理Program Files/OpenWorldPortable、已登记用户/系统服务账户的OpenWorld配置与旧便携目录、可归属临时文件/Run/Startup快捷方式/便携登记。原下载EXE在范围外时保留，客户端启动流程未改；文件占用用Restart Manager核验PID/创建时间/路径，有限重试且两次无残留才成功。Windows PowerShell 5.1语法V0，C#运行/Win10/11实测NOT_RUN；见[说明](../../scripts/cleanup-openworld.md)与[任务](../tasks/T-2026-12-06-013-windows-cleanup-script.md)。
 
 2026-12-06 T011：仅移除两个托盘菜单的T010源码已推送win/a36cb37；15:07:10 Asia/Tokyo单次Windows/常规编译HTTP204。不监控，最终结果/产物unknown；第2项独立卸载未纳入。回执纯Markdown、不二次编排，托盘/设置操作仍待实机。[任务](../tasks/T-2026-12-06-011-windows-tray-build.md)。

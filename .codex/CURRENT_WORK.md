@@ -1,6 +1,6 @@
 # OpenWorld Current Work Registry
 
-2026-12-06 T014 implementing/T5：用户要求win合main并同步main/test/win，明确纳入当前仓库T012 HTTPS与T013清理工具全部未提交修改。输入win/e2e1590、main/test c1cac5b，远端已核对0/0；准备提交、快进和原子推送，最终保留win。不编译/监控/部署或操作其他仓库。STATE/WORK-20261206-014-r1 / CE-01，[任务](../docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。
+2026-12-06 T014 complete/T8，活动任务0：win已有Windows改动及T012 HTTPS/T013清理工具已合main并同步test/win，首轮三支本地远端均44462cc、0/0，两个工作区clean。回执仅Markdown补交并保持三支同步，主工作区保留win。版本保持，不编译/监控/部署或操作其他仓库；旧CI unknown。STATE/WORK-20261206-014-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。下方未提交为历史时点。
 
 2026-12-06 T013 complete/T8（源码/V0），活动任务0：独立cleanup-openworld.cmd及使用说明已生成，UAC后验证归属、禁用/删除两服务、清理专属目录/启动项，Restart Manager定位占用并重试，连续两轮无残留才成功。Windows PowerShell 5.1语法检查通过，C#执行/Win10/11实际清理NOT_RUN；未运行清理、未改客户端、未提交编译/监控。win/e2e1590，保全T012既有修改，index空。STATE/WORK-20261206-013-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-06-013-windows-cleanup-script.md)。
 
