@@ -1,5 +1,7 @@
 # AGENTS.md — 开放世界 / OpenWorld v2.0.26
 
+2026-12-08 T006：手动IP更新已提交57b4178并合main/test推送，main单次Both常规编译run47848533706全SUCCESS。双端产物/构建信息来源摘要通过，Windows密钥14项PASS；新服务器/设备联调待验。最终纯Markdown回执继续两支同步，停test等待工作，保护日志与WEB既有删除；不二次编译/部署，版本保持。[任务](docs/tasks/T-2026-12-07-006-server-ip-main-build.md)。
+
 2026-12-07 T005：HTTPS v7清除恢复已提交client/d83cf51及API/8d2d240，分别快进合main并atomic推送main/test；首轮各四refs一致、0/0，最终client纯Markdown回执继续同步。两个主工作区保留test等待工作，用户清理日志原样未跟踪，不编译/监控/部署，版本保持。[任务](docs/tasks/T-2026-12-07-005-https-main-sync.md)。下方未提交为历史时点。
 
 2026-12-07 T004：两仓test工作区HTTPS v7增加菜单3清除并恢复/IP域名选择，完整历史备份恢复、专属资源清理、现场保险副本和失败回滚；58项隔离检查PASS，真实宝塔待验。未提交推送/编译/部署，main/版本和既有用户日志保持。[任务](docs/tasks/T-2026-12-07-004-https-remove-restore.md)。

@@ -1,5 +1,7 @@
 # 集中服务器配置 / Server Profiles
 
+2026-12-08 T006交付：用户ANDROID/PC_1四项服务器IP替换已提交57b4178，main/test同步推送后main单次Both常规编译run47848533706全SUCCESS。两端构建信息与产物源码/摘要核验通过；原端口/API HTTPS/PC_2/公钥保持。不将构建成功等同于新服务器TLS/ID/API/语音联调通过；最终Markdown回执继续两支同步、不二次编译。[任务/下载](../tasks/T-2026-12-07-006-server-ip-main-build.md)。
+
 2026-12-07 T006：用户手动替换ANDROID及PC_1的ID/中继/API/语音Token服务器IP，两套仍一致；ID/中继10056/10057、API HTTPS默认443、语音Token HTTP/10053和公钥/PC_2保持。源码配置结构与非IP字节未改变，关联5份用户说明一同交付。计划合main并同步test、main单次Both/常规编译；服务器网络/TLS及双端联调仍待验。[任务与构建回执](../tasks/T-2026-12-07-006-server-ip-main-build.md)。
 
 2026-12-05 T004：HTTPS 配置已推送 test/214e91b，Both/常规编译 run47526048067 全部 SUCCESS。最终 APK/Windows DLL 的新 HTTPS 地址及旧 HTTP 地址缺失、来源和摘要已核验；临时测试签名，生产 HTTPS 与设备仍待验。main/版本保持，回执仅 Markdown，不二次编译。STATE/WORK-20261205-004-r2 / CE-20261205-T004-02。Config集中选项优先于旧磁盘配置，Android固定ANDROID、Windows默认PC_1，PC_2保留用户占位配置。[任务/下载/摘要](../tasks/T-2026-12-05-004-https-client-build.md)。下方为历史时点。

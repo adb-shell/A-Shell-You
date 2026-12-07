@@ -1,5 +1,7 @@
 # OpenWorld 构建系统 / Build System
 
+2026-12-08 T006：main源码57b4178的单次Both常规编译run47848533706最终SUCCESS，Android Native/APK与Windows EXE全部成功，APK/EXE/ZIP已上传。两端build-info及产物metadata源码/摘要匹配；Windows14项设备密钥检查PASS、4项测试签名Valid。工作流/工具链/版本未改，产物沿用临时测试签名；真实新服务器联调未验。最终仅Markdown回执同步main/test，不重复构建。[任务/下载/摘要](../tasks/T-2026-12-07-006-server-ip-main-build.md)。
+
 2026-12-07 T002最终：源码test/d70d085的Windows常规编译run47664980922 SUCCESS，Android跳过；编译、密钥策略/真实DLL检查、测试签名、EXE/ZIP打包上传和证书清理通过。build-info来源/digest与EXE/ZIP artifact摘要匹配；不是生产签名/部署或实机验收。期间查询网络故障已恢复，下方unknown为历史；最终Markdown回执不二次编排。[任务/下载/校验值](../tasks/T-2026-12-07-002-developer-windows-build.md)。
 
 2026-12-07 T002：开发者连接认证修复源码test/d70d085，00:07:36 Asia/Tokyo单次Windows/常规编译HTTP204，run47664980922的Windows job已启动，Android两job skipped。随后查询通道TLS/网络失败，最终结论/产物unknown，无重复编排；本次仅编译，不发布或部署，待恢复后核对同一run。[任务](../tasks/T-2026-12-07-002-developer-windows-build.md)。

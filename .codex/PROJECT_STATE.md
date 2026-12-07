@@ -1,5 +1,9 @@
 # OpenWorld Project State
 
+2026-12-08 / STATE-20261207-006-r3：T006 complete/T8；源码57b4178的main/Both常规编译run47848533706最终SUCCESS，Android Native/APK与Windows EXE全部通过。两端build-info与产物摘要/源码核验PASS，Windows14项真实DLL密钥检查/4项测试签名Valid；新服务器网络和账号/语音实机仍待验。仅Markdown回执同步main/test，主工作区test，产品/版本与构建源码一致；用户日志和WEB既有删除保全，无生产操作。WORK-r3 / CE-01/02/03，[任务](../docs/tasks/T-2026-12-07-006-server-ip-main-build.md)。
+
+2026-12-08 / STATE-20261207-006-r2：T006 verifying/T6；client main/test及远端同57b4178，当前test、main工作树clean，IP-only源码摘要已核对。2026-12-07 23:59:45 main单次Both常规编译HTTP204，续接定位run47848533706，Android Native/Windows EXE进行中；不重发。用户日志及API-WEB既有9文件删除均不操作，API保持8d2d240。WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-07-006-server-ip-main-build.md)。
+
 2026-12-07 / STATE-20261207-006-r1：T006 implementing/T5，client test/main34462eb+用户6文件纯IP替换；ANDROID/PC_1更新一致，HTTPS/端口/公钥/PC_2不变。授权精确提交并main/test同步推送，从main单次Both/常规编译；API test/8d2d240无改动，日志保全，无生产操作。WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-07-006-server-ip-main-build.md)。
 
 2026-12-07 / STATE-20261207-005-r2：T005 complete/T8，HTTPS v7两仓源码已提交/合main/推送，client/d83cf51、API/8d2d240；首轮各本地远端main/test同SHA、0/0，最终client仅Markdown回执继续两支同步。两个主工作区保持test；API/main工作树clean，client tracked/index clean且仅原用户日志未跟踪。沿用T004的58项隔离检查，不编译/监控/部署，版本保持；WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-07-005-https-main-sync.md)。

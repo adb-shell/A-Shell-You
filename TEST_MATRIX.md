@@ -1,5 +1,7 @@
 # OpenWorld Commercial Test Matrix
 
+2026-12-08 T006：服务器IP替换源码57b4178仅地址变化，API HTTPS/端口/PC_2/公钥保持，V0 PASS。main单次Both常规编译run47848533706三job全SUCCESS，V2 PASS；两端build-info与APK/EXE/ZIP来源/摘要核验、Android库清单、Windows14项设备密钥检查和4项测试签名Valid通过。新服务器TLS/ID/中继/API/语音/双端实机V3/V4仍NOT_RUN；仅Markdown回执继续main/test同步，不二次编译。[任务/证据](docs/tasks/T-2026-12-07-006-server-ip-main-build.md)。
+
 ## 2026-12-07 HTTPS 清除恢复 / T004
 
 [任务](docs/tasks/T-2026-12-07-004-https-remove-restore.md)。Windows Python3.15/Git Bash、合成临时目录及模拟服务命令；Bash语法及58项隔离检查PASS，不执行真实Nginx/Docker/systemd/ACME或服务器清除。

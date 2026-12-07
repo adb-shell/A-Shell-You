@@ -1,5 +1,9 @@
 # OpenWorld Change Event Log
 
+2026-12-08 / CE-20261207-T006-03：run47848533706 completed/success，Android Native146730778112/APK146734422853/Windows146730778594全success；main/57b4178，单次Both常规编译，无重发。下载两端build-info并核验归档/源码/run/产物清单摘要，Windows14项密钥检查PASS与4签名Valid，APK库清单通过。最终仅Markdown交付回执提交并继续main/test同步，停test；不部署或改版本，日志/WEB删除保全。STATE/WORK-r3，complete/T8，[任务/产物](../docs/tasks/T-2026-12-07-006-server-ip-main-build.md)。
+
+2026-12-08 / CE-20261207-T006-02：续接已完成的IP提交/合main/test同步，源码57b4178本地远端一致；核对持久dispatch回执为2026-12-07 23:59:45 JST、main/Both/常规编译HTTP204。连接器精确SHA/event定位run47848533706，双端运行中，无重复触发。仅补验证阶段记录，保护用户日志及WEB既有删除；STATE/WORK-r2，verifying/T6，[任务](../docs/tasks/T-2026-12-07-006-server-ip-main-build.md)。
+
 2026-12-07 / CE-20261207-T006-01：登记用户6文件IP更新及提交合main/test同步、main单次双端编译授权。V0确认源码和5说明仅IP替换，ANDROID/PC_1一致，其他配置不变；fetch后client四refs34462eb，main工作树clean，原日志排除。计划单次Both/常规编译并核对结果，不部署生产/改版本。STATE/WORK-r1，[任务](../docs/tasks/T-2026-12-07-006-server-ip-main-build.md)。
 
 2026-12-07 / CE-20261207-T005-02：API精确4文件提交8d2d240，client精确16文件提交d83cf51；既有main工作树ff-only合入，两个主工作区显式test对齐main，分别atomic push两支成功。ls-remote/本地refs一致且0/0；API/main工作树clean，用户日志不提交且哈希保持。最终client仅本任务及7份Markdown回执补交并继续同步，保持两仓test，不编译/部署/监控。STATE/WORK-r2，complete/T8，[任务](../docs/tasks/T-2026-12-07-005-https-main-sync.md)。

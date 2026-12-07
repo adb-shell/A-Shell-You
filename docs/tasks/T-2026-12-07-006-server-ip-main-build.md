@@ -1,6 +1,6 @@
 # T-2026-12-07-006：服务器 IP 更新合 main 与双端编译
 
-依据 [TASK_TEMPLATE](../../TASK_TEMPLATE.md)；2026-12-07 Asia/Tokyo；implementing/T5。
+依据 [TASK_TEMPLATE](../../TASK_TEMPLATE.md)；创建2026-12-07，完成2026-12-08 Asia/Tokyo；complete/T8。
 
 ## T0—T4. Authority / Baseline / Plan
 
@@ -26,8 +26,28 @@ V0：对比HEAD确认6文件仅IP替换，ANDROID/PC_1各四字段完整且一�
 - 执行目录：托管runner检出的本次main提交；本机不编译产品。
 - 验证目标：Android arm64 APK、Windows EXE/ZIP及build-info对应新地址源码；核对run、job结果与可用产物证据。
 
-连接器无dispatch能力、本机无gh；沿用Git Credential Manager既有授权在内存发起GitHub API请求，凭据不写文件或输出。单次受理结果先落无敏感值回执，避免重复触发。V2/产物结果待记录，Linux服务器/双端连接与账号/语音联调NOT_RUN。
+连接器无dispatch能力、本机无gh；既有执行通过Git Credential Manager在内存请求GitHub API，凭据不写文件或输出。续接时先核对持久回执和远端运行，未再次dispatch。
+
+源码提交[57b4178f5e482ec783033c234ee36db816b25f8d](https://github.com/adb-shell/A-Shell-You/commit/57b4178f5e482ec783033c234ee36db816b25f8d)已在main/test本地远端对齐；主工作区test、main工作树clean，仅保留原未跟踪清理日志。源码SHA256仍为上文值，比较前版本仅IP不同。2026-12-07 23:59:45 Asia/Tokyo单次ref=main、Platform=Both、BuildMode=常规编译获HTTP204，回执保存于.git/codex-builds/T-2026-12-07-006-dispatch.json。
+
+2026-12-08通过连接器按精确源码/event定位[run47848533706](https://github.com/adb-shell/A-Shell-You/actions/runs/47848533706)，workflow394791509/run_number45。Android Native job146730778112和Windows EXE job146730778594已运行；继续跟进这一次构建，不重新触发。V2/产物最终待记录；Linux服务器、双端连接及账号/语音联调NOT_RUN。续接观察API-WEB有既有9文件删除，本任务不操作或提交该仓。
+
+### 最终结果（2026-12-08）
+
+run47848533706最终completed/success；Android Native 146730778112、Android APK 146734422853、Windows EXE 146730778594全部success。编译、测试签名、产物校验及上传成功，无二次dispatch/retry。所有产物metadata的head_branch=main、head_sha=57b4178，与单次构建回执相符。
+
+两份build-info归档已下载到.git/codex-builds并验证SHA256；内部JSON源码/run/常规编译匹配，APK/EXE/ZIP清单摘要与GitHub artifact digest一致。Android APK内容清单含arm64-v8a下四项预期库，退役libadb.so未打包；Windows真实DLL设备密钥检查14项PASS，4项Authenticode签名状态Valid。未下载/运行最终APK/EXE/ZIP，不将构建信息核验描述为本机安装或二进制地址扫描。签名为现有临时测试签名，不是生产发布证书。
+
+| Artifact | 下载 | SHA256 |
+|---|---|---|
+| Android arm64 APK | [openworld-android-aarch64.apk](https://github.com/adb-shell/A-Shell-You/actions/runs/47848533706/artifacts/16073461703) | 937ffca7847a1770a6a5cb9124c50e049298a33ec33497c331cbbf76d68d9095 |
+| Windows便携EXE | [openworld-windows-x64.exe](https://github.com/adb-shell/A-Shell-You/actions/runs/47848533706/artifacts/16074635453) | 75a2c0eab13eefdc31fc78d5f8955b08a3b031faffb686a8ba46ecbad7845e82 |
+| Windows完整ZIP | [openworld-windows-x64.zip](https://github.com/adb-shell/A-Shell-You/actions/runs/47848533706/artifacts/16072388986) | da21b5fcf9d835ee4998344ce3cfbea0c5e91d9852268f556ad22ef3e3993cc4 |
+| Android构建信息 | [openworld-android-build-info-45-1](https://github.com/adb-shell/A-Shell-You/actions/runs/47848533706/artifacts/16074220679) | d81191c9e50ffcaab840863e8d7ccc17aae70cd13da2298963fbf6aa090fe4b9 |
+| Windows构建信息 | [openworld-windows-build-info-45-1](https://github.com/adb-shell/A-Shell-You/actions/runs/47848533706/artifacts/16073394151) | 97ec5b940a6e1236c1e1eaef21106fb86850b539e8ed910cb11c8a0c36163515 |
+
+正式产物保留14天。V0与V2/构建信息核验PASS；新服务器TLS/ID/中继/API/语音连通性、账号及双端实机仍NOT_RUN。服务器源码/数据库/部署不操作。
 
 ## T7—T8. Handoff / Memory
 
-STATE/WORK-20261207-006-r1 / CE-20261207-T006-01；本任务、State/Work/Event及配置说明先同步，结果回执补History/Changelog/Memory/构建说明。Decision/ADR/External Registry reviewed-no-change；只改变既有服务器值，无新产品决定/外部资产。最终保持test，main/test对齐，保全用户日志。
+STATE/WORK-20261207-006-r3 / CE-20261207-T006-01/02/03；本任务、State/Work/Event/History/Changelog/Memory/入口、配置/构建/调试文档和TEST_MATRIX同步。最终仅Markdown回执提交到test，main快进合入后test显式对齐main，atomic推送两支；无二次构建。Decision/ADR/External Registry reviewed-no-change，无新产品决定/外部资产。主工作区保持test且main/test同步，保护用户日志和API-WEB既有删除；产品内容与成功构建57b4178完全一致，版本不变。

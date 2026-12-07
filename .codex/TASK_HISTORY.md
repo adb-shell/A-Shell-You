@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-08 / T-2026-12-07-006 complete/T8：用户ANDROID/PC_1地址替换保留原文，提交57b4178后main/test同步推送；2026-12-07 23:59:45 JST从main单次Both/常规编译HTTP204，run47848533706最终三job全SUCCESS。双端build-info/产物来源摘要、Windows14项密钥检查和4项签名Valid核验；真实新服务器与设备联调NOT_RUN。最终仅Markdown回执同步main/test，保持test，保护用户日志/WEB删除，不部署或二次编译。STATE/WORK-r3 / CE-01/02/03，[任务](../docs/tasks/T-2026-12-07-006-server-ip-main-build.md)。
+
 2026-12-07 / T-2026-12-07-005 complete/T8（Git交付）：T004 HTTPS v7已提交client/d83cf51（16文件）及API/8d2d240（4文件），main快进合入后两仓各atomic推送main/test；首轮远端/本地一致且0/0。最终client纯Markdown回执继续对齐，两仓test等待工作；用户日志保留，未构建监控/部署/改版本。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-07-005-https-main-sync.md)。
 
 2026-12-07 / T-2026-12-07-004 complete/T8（源码）：HTTPS v7清除恢复菜单，IP/域名共用当前全局入口，沿完整备份链恢复原站点；专属资源清理、现场保险副本/失败回滚、外部改动/证据缺失保护。两仓test工作区未提交，58项合成隔离检查及语法PASS，真实Linux宝塔/ACL/systemd待验。未部署、编译或Git提交推送，保全既有用户日志。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-07-004-https-remove-restore.md)。

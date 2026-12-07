@@ -1,5 +1,7 @@
 # OpenWorld Project Memory
 
+2026-12-08 T006：服务器IP更新已提交57b4178、合main并同步test推送，main单次双端run47848533706 SUCCESS；APK/EXE/ZIP及构建信息来源/摘要通过，Windows密钥14项PASS。仅Markdown回执继续同步，主工作区保留test；API及生产未动，WEB既有删除和用户日志保持。测试签名/服务器实机待验边界见[任务](../docs/tasks/T-2026-12-07-006-server-ip-main-build.md)。
+
 2026-12-07 T005：HTTPS v7两份脚本已提交并合main推送，源码client/d83cf51、API/8d2d240；main/test各自对齐，最终client仅补Markdown回执继续同步。两个主工作区停在test，API工作区clean，client只保留原未跟踪清理日志；58项隔离检查不代表Linux实机验收，无部署/编译/监控。[交付回执](../docs/tasks/T-2026-12-07-005-https-main-sync.md)。
 
 2026-12-07 T004：两仓test工作区的HTTPS脚本已到v7，菜单3清除并恢复→IP/域名→清单确认。清除需完整原始备份；恢复最初站点、撤销专属续签/证书/验证目录并保留脚本旁保险副本和日志。58项隔离检查PASS，不替代Linux实机；未提交/部署/编译，client用户清理日志继续保护。[任务与边界](../docs/tasks/T-2026-12-07-004-https-remove-restore.md)。

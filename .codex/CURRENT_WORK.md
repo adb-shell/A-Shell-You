@@ -1,5 +1,9 @@
 # OpenWorld Current Work Registry
 
+2026-12-08 T006 complete/T8，活动任务0：IP更新源码57b4178已合main/test推送，main单次Both常规编译run47848533706最终全SUCCESS。Android APK/Windows EXE与ZIP及两端build-info来源/摘要核对，Windows14项密钥检查PASS；新服务器实机联调仍NOT_RUN。最终纯Markdown回执继续两支同步，主工作区test等待工作，不二次编译/部署；用户日志及WEB既有删除保全。STATE/WORK-r3 / CE-03，[任务/下载](../docs/tasks/T-2026-12-07-006-server-ip-main-build.md)。下方进行中为历史时点。
+
+2026-12-08续接T006 verifying/T6：IP更新已提交57b4178且本地/远端main/test对齐，主工作区test。发现并核对23:59:45 JST既有main/Both/常规编译HTTP204回执，按精确源码定位run47848533706，双端正在构建，不重复dispatch。最终结果与产物待验；用户日志和API-WEB既有删除保护，无生产操作。STATE/WORK-r2 / CE-02，[任务](../docs/tasks/T-2026-12-07-006-server-ip-main-build.md)。
+
 2026-12-07 T006 implementing/T5：用户手动IP更新6文件，授权提交/合main/推送/test同步后从main单次Both常规编译；起点test/main34462eb，fetch后远端未前进，main工作树clean。ANDROID/PC_1地址一致、API HTTPS及端口/公钥/PC_2保持；保护用户清理日志，API无改动。STATE/WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-07-006-server-ip-main-build.md)。
 
 2026-12-07 T005 complete/T8，活动任务0：HTTPS v7已在client/d83cf51和API/8d2d240提交，分别快进合main并atomic推送main/test，首轮两仓各四refs一致、0/0。最终client纯Markdown回执继续同步两支；两个主工作区保持test等待工作，API与main工作树clean，client仅原未跟踪清理日志保留。不编译/监控/部署。STATE/WORK-r2 / CE-02，[任务](../docs/tasks/T-2026-12-07-005-https-main-sync.md)。下方未提交/T5为历史时点。

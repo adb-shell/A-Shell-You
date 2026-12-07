@@ -1,5 +1,7 @@
 # GitHub Actions 客户端编译
 
+2026-12-08 T006：用户服务器IP更新源码57b4178已合main/test推送，2026-12-07 23:59:45 JST从main单次Both/常规编译HTTP204；run47848533706最终Android Native/APK、Windows EXE全SUCCESS。APK/EXE/ZIP及两端build-info已上传，来源/摘要核对，Windows密钥14项PASS及4项测试签名Valid；未部署或实机联调。最终仅Markdown回执同步main/test，不二次dispatch，主工作区保留test。[任务/下载/校验值](tasks/T-2026-12-07-006-server-ip-main-build.md)。
+
 2026-12-06 T011：win/a36cb37已提交推送并核对远端；15:07:10 Asia/Tokyo单次POST Build-Clients-BT.yml dispatch，ref=win、Platform=Windows、BuildMode=常规编译，HTTP204。Windows选择排除Android jobs；不监控，run/结果/产物unknown。回执纯Markdown、不二次编排，main/test/版本/工作流保持。[任务及回执](tasks/T-2026-12-06-011-windows-tray-build.md)。
 
 2026-12-06 T009：win/7d85fa9已提交推送并核对远端；14:48:14 Asia/Tokyo单次POST Build-Clients-BT.yml dispatch，ref=win、Platform=Windows、BuildMode=常规编译，HTTP204。本次不监控，run/结果/产物unknown；Windows输入排除Android jobs，回执纯Markdown不二次触发，main/test/版本/工作流保持。[任务及回执](tasks/T-2026-12-06-009-windows-recovery-build.md)。下方为历史时点。
