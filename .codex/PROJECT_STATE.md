@@ -1,5 +1,7 @@
 # OpenWorld Project State
 
+2026-12-07 / STATE-20261207-005-r2：T005 complete/T8，HTTPS v7两仓源码已提交/合main/推送，client/d83cf51、API/8d2d240；首轮各本地远端main/test同SHA、0/0，最终client仅Markdown回执继续两支同步。两个主工作区保持test；API/main工作树clean，client tracked/index clean且仅原用户日志未跟踪。沿用T004的58项隔离检查，不编译/监控/部署，版本保持；WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-07-005-https-main-sync.md)。
+
 2026-12-07 / STATE-20261207-005-r1：T005 implementing/T5，HTTPS v7两仓Git交付。client test/main=e88f26c、API test/main=5bcd407，fetch后同远端；两份脚本摘要保持T004，计划精确提交、快进main/test并每仓atomic push。保护用户清理日志，不编译/监控/部署；WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-07-005-https-main-sync.md)。
 
 2026-12-07 / STATE-20261207-004-r2：T004 complete/T8（源码与隔离验证），client/test e88f26c及API/test 5bcd407工作区已修改HTTPS v7；菜单3按IP/域名恢复最早完整基线，清除专属资源并保留清除前保险副本。两份脚本字节/清单一致，58项离线检查及Bash语法PASS，Linux宝塔实机NOT_RUN；未提交推送/编译/部署，main/产品版本/用户日志保持。WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-07-004-https-remove-restore.md)。

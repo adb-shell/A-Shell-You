@@ -1,5 +1,7 @@
 # OpenWorld Change Event Log
 
+2026-12-07 / CE-20261207-T005-02：API精确4文件提交8d2d240，client精确16文件提交d83cf51；既有main工作树ff-only合入，两个主工作区显式test对齐main，分别atomic push两支成功。ls-remote/本地refs一致且0/0；API/main工作树clean，用户日志不提交且哈希保持。最终client仅本任务及7份Markdown回执补交并继续同步，保持两仓test，不编译/部署/监控。STATE/WORK-r2，complete/T8，[任务](../docs/tasks/T-2026-12-07-005-https-main-sync.md)。
+
 2026-12-07 / CE-20261207-T005-01：登记用户对HTTPS v7两仓提交/合main/推送/test同步及保留test的授权。初始client/e88f26c、API/5bcd407，main工作树clean，fetch后远端无变化；脚本与T004的58项隔离检查版本完全一致。精确stage排除既有用户日志，不请求编译/部署。STATE/WORK-r1，[任务](../docs/tasks/T-2026-12-07-005-https-main-sync.md)。
 
 2026-12-07 / CE-20261207-T004-02：HTTPS v7菜单3与IP/域名清除完成源码；增加部署before/after记录、历史冲突链恢复、专属unit/stamp及目录清理、保险快照和失败回滚。API副本/说明/哈希同步，两仓忽略私密保险目录；58项隔离检查PASS，真实宝塔/ACL/systemd仍待验。两仓test未提交、HEAD/main不变，用户清理日志哈希保持，不操作服务器/产品编译。STATE/WORK-r2，complete/T8，[任务](../docs/tasks/T-2026-12-07-004-https-remove-restore.md)。

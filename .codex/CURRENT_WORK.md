@@ -1,5 +1,7 @@
 # OpenWorld Current Work Registry
 
+2026-12-07 T005 complete/T8，活动任务0：HTTPS v7已在client/d83cf51和API/8d2d240提交，分别快进合main并atomic推送main/test，首轮两仓各四refs一致、0/0。最终client纯Markdown回执继续同步两支；两个主工作区保持test等待工作，API与main工作树clean，client仅原未跟踪清理日志保留。不编译/监控/部署。STATE/WORK-r2 / CE-02，[任务](../docs/tasks/T-2026-12-07-005-https-main-sync.md)。下方未提交/T5为历史时点。
+
 2026-12-07 T005 implementing/T5：用户授权HTTPS v7两仓提交、合main并推送、test同步后保持test。client/e88f26c、API/5bcd407，fetch后远端未前进，既有main工作树clean；精确暂存T004，保护用户未跟踪日志。无编译/监控/部署，STATE/WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-07-005-https-main-sync.md)。
 
 2026-12-07 T004 complete/T8，活动任务0：HTTPS v7已加入菜单3清除并恢复/IP域名子菜单，沿完整备份链恢复原站点、撤销专属证书/续签/验证目录，失败保险回滚与漂移保护；两仓test未提交，同源脚本/说明/摘要已同步。58项隔离检查及语法PASS，真实Linux宝塔/ACL/systemd待验；不部署/编译/提交推送，既有用户日志原样。STATE/WORK-r2 / CE-02，[任务](../docs/tasks/T-2026-12-07-004-https-remove-restore.md)。下方T5为历史过程。

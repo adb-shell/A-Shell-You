@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-07 / T-2026-12-07-005 complete/T8（Git交付）：T004 HTTPS v7已提交client/d83cf51（16文件）及API/8d2d240（4文件），main快进合入后两仓各atomic推送main/test；首轮远端/本地一致且0/0。最终client纯Markdown回执继续对齐，两仓test等待工作；用户日志保留，未构建监控/部署/改版本。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-07-005-https-main-sync.md)。
+
 2026-12-07 / T-2026-12-07-004 complete/T8（源码）：HTTPS v7清除恢复菜单，IP/域名共用当前全局入口，沿完整备份链恢复原站点；专属资源清理、现场保险副本/失败回滚、外部改动/证据缺失保护。两仓test工作区未提交，58项合成隔离检查及语法PASS，真实Linux宝塔/ACL/systemd待验。未部署、编译或Git提交推送，保全既有用户日志。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-07-004-https-remove-restore.md)。
 
 2026-12-07 T003 complete/T8（Git合并）：按用户要求将Windows开发者连接修复d70d085及T002回执快进合main，首轮本地/远端main/test均7df90c8。最终Markdown回执继续同步，主工作区保持test并显式对齐main；tracked/index干净、用户清理日志未跟踪且哈希未变。无构建监控/部署/版本变化，原Windows成功证据与实机待验边界保持。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-07-003-developer-main-sync.md)。

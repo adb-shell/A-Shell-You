@@ -1,6 +1,6 @@
 # T-2026-12-07-005：HTTPS v7 两仓提交与 main/test 同步
 
-依据 [TASK_TEMPLATE](../../TASK_TEMPLATE.md)；2026-12-07 Asia/Tokyo；implementing/T5。
+依据 [TASK_TEMPLATE](../../TASK_TEMPLATE.md)；2026-12-07 Asia/Tokyo；complete/T8。
 
 ## T0—T4. Authority / Requirements / Plan
 
@@ -18,8 +18,12 @@ Primary/Release为openworld-release-engineer，同一Codex执行及范围复核�
 
 ## T6. Verification
 
-静态diff/脚本摘要和T004完全一致，沿用同源58项隔离检查及Bash语法PASS，不重复执行未变化的测试。两仓Git范围/索引/分支/远端核对待最终回执。客户端工作流仅手动，API工作流手动或tag触发；本次分支推送不请求编译。Linux宝塔/systemd/ACL实机仍NOT_RUN。
+静态diff/脚本摘要和T004完全一致，沿用同源58项隔离检查及Bash语法PASS，不重复执行未变化的测试。客户端工作流仅手动，API工作流手动或tag触发；本次分支推送不请求编译。Linux宝塔/systemd/ACL实机仍NOT_RUN。
+
+源码交付：client提交`d83cf5150d9b753917d96e8867b3a36e0b553def`（16文件，包含T004与本任务初始记录），API提交`8d2d24058d405de40010fa5a6ba6f9715661356c`（4文件）。既有main工作树均成功ff-only合入，两个主工作区显式switch test并ff-only对齐main，各自atomic push main/test成功。ls-remote确认首轮远端main/test分别同上述SHA，local/origin两支ahead/behind均0/0。
+
+两main工作树clean，API主工作区clean；client主工作区tracked/index clean，仅保留原用户未跟踪日志，未纳入提交。两份脚本及API哈希清单一致、LF保持。最终只补本任务及7份Markdown记忆回执，继续快进同步并推送client main/test；不改变脚本、API提交或验证结论。最后仍逐仓核对远端SHA/0-0/工作区，主工作区均test。
 
 ## T7—T8. Handoff / Memory Sync
 
-STATE/WORK-20261207-005-r1 / CE-20261207-T005-01；最终补充提交SHA、远端一致性和工作区状态。任务/State/Work/Event/History/Changelog/Memory同步；Decision/ADR/Registry reviewed-no-change。仅源码交付，不代表已更新服务器上的脚本。
+STATE/WORK-20261207-005-r2 / CE-20261207-T005-01/02。任务/State/Work/Event/History/Changelog/Memory/入口同步；Decision/ADR/Registry reviewed-no-change。活动任务0，两仓test等待下一任务；无构建/监控/服务器部署/版本变化，未操作API-WEB。仅源码交付，不代表已更新服务器上的脚本。T004中的“未提交”等为当时状态，由本回执替代。

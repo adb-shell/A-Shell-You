@@ -1,5 +1,7 @@
 # OpenWorld AI Changelog
 
+2026-12-07 T005 complete/T8：HTTPS v7清除恢复修改已提交client/d83cf51及API/8d2d240，并快进合main、atomic推送main/test，首轮各四refs一致、0/0。client最终Markdown回执继续两支对齐，两个主工作区保持test；既有清理日志未纳入提交，不编译/部署/监控。[任务](../docs/tasks/T-2026-12-07-005-https-main-sync.md)。
+
 2026-12-07 T004 complete/T8：HTTPS脚本v7增加3清除并恢复，再选IP/域名、核对清单并确认；依据完整备份恢复部署前配置并撤销专属续签/证书/验证目录，失败回滚，保留保险副本和运行日志。两仓test副本/说明/摘要同步未提交；58项隔离检查及语法通过，真实服务器待验，API/客户端业务不变。[任务](../docs/tasks/T-2026-12-07-004-https-remove-restore.md)。
 
 2026-12-07 T003 complete/T8：Windows开发者连接修复及构建回执已从test快进合main，首轮两支本地/远端同7df90c8；最终Markdown回执继续同步两支，原工作区保持test且显式对齐main。产品与成功构建d70d085一致，不二次编译/监控；用户未跟踪清理日志原样保留，不提交删除。[任务](../docs/tasks/T-2026-12-07-003-developer-main-sync.md)。

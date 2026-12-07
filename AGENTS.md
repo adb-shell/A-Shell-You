@@ -1,5 +1,7 @@
 # AGENTS.md — 开放世界 / OpenWorld v2.0.26
 
+2026-12-07 T005：HTTPS v7清除恢复已提交client/d83cf51及API/8d2d240，分别快进合main并atomic推送main/test；首轮各四refs一致、0/0，最终client纯Markdown回执继续同步。两个主工作区保留test等待工作，用户清理日志原样未跟踪，不编译/监控/部署，版本保持。[任务](docs/tasks/T-2026-12-07-005-https-main-sync.md)。下方未提交为历史时点。
+
 2026-12-07 T004：两仓test工作区HTTPS v7增加菜单3清除并恢复/IP域名选择，完整历史备份恢复、专属资源清理、现场保险副本和失败回滚；58项隔离检查PASS，真实宝塔待验。未提交推送/编译/部署，main/版本和既有用户日志保持。[任务](docs/tasks/T-2026-12-07-004-https-remove-restore.md)。
 
 2026-12-06 T015：已确认win所有提交及9个历史tip均在本地/远端main/test后，删除两端win并切换test。原tip721120a及Windows/HTTPS/清理脚本历史保留，回执只改Markdown并同步main/test；后续在test工作，产品/版本不变，不编译/监控。[任务](docs/tasks/T-2026-12-06-015-remove-win-branch.md)。下方保留win为历史时点。
