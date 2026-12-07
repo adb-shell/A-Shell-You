@@ -56,10 +56,10 @@ Windows：GitHub Build-Clients-BT.yml，ref=test，Platform=Windows，BuildMode=
 
 ## 用户提供的宝塔部署映射
 
-最新宝塔、软件商店安装的宿主机 Nginx；API 容器 ashell-api，宿主机 10054 → 容器 21114，SQLite 数据/配置挂载 `/www/ashell/api-data:/app/data`。HBBS/HBBR 使用 10055—10059，ID 为 216.236.63.58:10056，中继为 216.236.63.58:10057；此轮不操作服务器。
+最新宝塔、软件商店安装的宿主机 Nginx；API 容器 ashell-api，宿主机 10054 → 容器 21114，SQLite 数据/配置挂载 `/www/ashell/api-data:/app/data`。HBBS/HBBR 使用 10055—10059，ID 为 141.11.77.105:10056，中继为 141.11.77.105:10057；此轮不操作服务器。
 
-先给现有 API 建立 `https://216.236.63.58` → `http://127.0.0.1:10054` 的 Nginx 反向代理，开放 TCP80/443；反代禁用缓存、保持路径/查询和认证头，避免认证接口重定向。站点 SSL 选择 Let's Encrypt IP 证书/文件验证，确保证书自动续签和 Nginx 重载。IP 证书仅 160 小时，不按普通域名的 90 天估算。
+先给现有 API 建立 `https://141.11.77.105` → `http://127.0.0.1:10054` 的 Nginx 反向代理，开放 TCP80/443；反代禁用缓存、保持路径/查询和认证头，避免认证接口重定向。站点 SSL 选择 Let's Encrypt IP 证书/文件验证，确保证书自动续签和 Nginx 重载。IP 证书仅 160 小时，不按普通域名的 90 天估算。
 
-验证 `curl -fsS https://216.236.63.58/api/version`（不得跳过证书验证），后台 `https://216.236.63.58/_admin/`；现有 443 其他站点需检查 IP 访问实际返回的证书，不覆盖其配置。HTTPS 实际就绪、Windows 地址更新重编译后再升级 API：API_SERVER 改为 `https://216.236.63.58`，API 端口改为 `127.0.0.1:10054:21114/tcp`，原数据卷/ID/中继不变。只更新 rustdesk-api 服务，不 down 整个编排。当前 latest 包含认证升级，准备完成前不要在生产 pull/up。
+验证 `curl -fsS https://141.11.77.105/api/version`（不得跳过证书验证），后台 `https://141.11.77.105/_admin/`；现有 443 其他站点需检查 IP 访问实际返回的证书，不覆盖其配置。HTTPS 实际就绪、Windows 地址更新重编译后再升级 API：API_SERVER 改为 `https://141.11.77.105`，API 端口改为 `127.0.0.1:10054:21114/tcp`，原数据卷/ID/中继不变。只更新 rustdesk-api 服务，不 down 整个编排。当前 latest 包含认证升级，准备完成前不要在生产 pull/up。
 
 参考：[宝塔独立反向代理](https://docs.bt.cn/user-guide/site/reverse-proxy/)、[宝塔 SSL 申请说明](https://blog.bt.cn/baota-ssl-certificate/)、[Let's Encrypt IP 证书与 160 小时有效期](https://letsencrypt.org/2026/01/15/6day-and-ip-general-availability)、[Certbot IP 证书与自动续签](https://letsencrypt.org/2026/03/11/shorter-certs-certbot)。

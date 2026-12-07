@@ -1,5 +1,7 @@
 # OpenWorld Current Work Registry
 
+2026-12-07 T006 implementing/T5：用户手动IP更新6文件，授权提交/合main/推送/test同步后从main单次Both常规编译；起点test/main34462eb，fetch后远端未前进，main工作树clean。ANDROID/PC_1地址一致、API HTTPS及端口/公钥/PC_2保持；保护用户清理日志，API无改动。STATE/WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-07-006-server-ip-main-build.md)。
+
 2026-12-07 T005 complete/T8，活动任务0：HTTPS v7已在client/d83cf51和API/8d2d240提交，分别快进合main并atomic推送main/test，首轮两仓各四refs一致、0/0。最终client纯Markdown回执继续同步两支；两个主工作区保持test等待工作，API与main工作树clean，client仅原未跟踪清理日志保留。不编译/监控/部署。STATE/WORK-r2 / CE-02，[任务](../docs/tasks/T-2026-12-07-005-https-main-sync.md)。下方未提交/T5为历史时点。
 
 2026-12-07 T005 implementing/T5：用户授权HTTPS v7两仓提交、合main并推送、test同步后保持test。client/e88f26c、API/5bcd407，fetch后远端未前进，既有main工作树clean；精确暂存T004，保护用户未跟踪日志。无编译/监控/部署，STATE/WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-07-005-https-main-sync.md)。

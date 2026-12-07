@@ -30,20 +30,20 @@ pub struct ServerProfile {
 pub const ANDROID: ServerProfile = ServerProfile {
     id: "android",
     name: "Android",
-    id_server: "216.236.63.58:10056",
-    relay_server: "216.236.63.58:10057",
-    api_server: "https://216.236.63.58",
-    voice_token_url: "http://216.236.63.58:10053",
+    id_server: "141.11.77.105:10056",
+    relay_server: "141.11.77.105:10057",
+    api_server: "https://141.11.77.105",
+    voice_token_url: "http://141.11.77.105:10053",
 };
 
 // PC配置1
 pub const PC_1: ServerProfile = ServerProfile {
     id: "pc_1",
     name: "服务器 1",
-    id_server: "216.236.63.58:10056",
-    relay_server: "216.236.63.58:10057",
-    api_server: "https://216.236.63.58",
-    voice_token_url: "http://216.236.63.58:10053",
+    id_server: "141.11.77.105:10056",
+    relay_server: "141.11.77.105:10057",
+    api_server: "https://141.11.77.105",
+    voice_token_url: "http://141.11.77.105:10053",
 };
 
 // PC配置2
