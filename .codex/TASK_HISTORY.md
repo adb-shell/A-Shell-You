@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-07 / T-2026-12-07-004 complete/T8（源码）：HTTPS v7清除恢复菜单，IP/域名共用当前全局入口，沿完整备份链恢复原站点；专属资源清理、现场保险副本/失败回滚、外部改动/证据缺失保护。两仓test工作区未提交，58项合成隔离检查及语法PASS，真实Linux宝塔/ACL/systemd待验。未部署、编译或Git提交推送，保全既有用户日志。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-07-004-https-remove-restore.md)。
+
 2026-12-07 T003 complete/T8（Git合并）：按用户要求将Windows开发者连接修复d70d085及T002回执快进合main，首轮本地/远端main/test均7df90c8。最终Markdown回执继续同步，主工作区保持test并显式对齐main；tracked/index干净、用户清理日志未跟踪且哈希未变。无构建监控/部署/版本变化，原Windows成功证据与实机待验边界保持。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-07-003-developer-main-sync.md)。
 
 2026-12-07 T002 complete/T8：d70d085已提交推送test，Windows常规编译run47664980922最终SUCCESS，Android跳过。期间网络故障后公开页面/连接器恢复，未重复编排；编译、真实DLL14项密钥检查、测试签名、打包和上传通过，build-info源码/run/哈希及EXE/ZIP元数据一致。未运行成品，DEV-AUTH-01—06实机仍NOT_RUN。最终Markdown回执同步test，main/e52e4a9/版本/生产保持，STATE/WORK-r3 / CE-03。[任务及下载](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。

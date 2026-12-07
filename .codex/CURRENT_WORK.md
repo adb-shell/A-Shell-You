@@ -1,5 +1,11 @@
 # OpenWorld Current Work Registry
 
+2026-12-07 T005 implementing/T5：用户授权HTTPS v7两仓提交、合main并推送、test同步后保持test。client/e88f26c、API/5bcd407，fetch后远端未前进，既有main工作树clean；精确暂存T004，保护用户未跟踪日志。无编译/监控/部署，STATE/WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-07-005-https-main-sync.md)。
+
+2026-12-07 T004 complete/T8，活动任务0：HTTPS v7已加入菜单3清除并恢复/IP域名子菜单，沿完整备份链恢复原站点、撤销专属证书/续签/验证目录，失败保险回滚与漂移保护；两仓test未提交，同源脚本/说明/摘要已同步。58项隔离检查及语法PASS，真实Linux宝塔/ACL/systemd待验；不部署/编译/提交推送，既有用户日志原样。STATE/WORK-r2 / CE-02，[任务](../docs/tasks/T-2026-12-07-004-https-remove-restore.md)。下方T5为历史过程。
+
+2026-12-07 T004 implementing/T5：HTTPS主菜单3清除恢复与IP/域名子菜单，两仓test修改；client/e88f26c、API/5bcd407，v6同源，保护既有未跟踪日志。按完整备份链恢复站点并撤销专属续签/证书目录，缺失证据/并行变化拒绝误删；仅源码及隔离验证，不部署/提交/产品编译。STATE/WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-07-004-https-remove-restore.md)。
+
 2026-12-07 T003 complete/T8，活动任务0：本次开发者连接修复已合main并同步推送test，首轮两支本地远端同7df90c8；最终Markdown回执继续同步。原工作区保留test并显式对齐main，tracked/index干净，用户清理日志原样未跟踪，不纳入提交。不编译/监控/部署，等待下一任务。STATE/WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-07-003-developer-main-sync.md)。
 
 2026-12-07 T003 implementing/T5，活动任务1：用户授权本次开发者修复合main并同步test/推送，最后保留test。输入main/e52e4a9、test/7df90c8，fetch后各0/0且可快进；保护新增未跟踪清理日志，不读取/提交/删除。不编译监控/部署，STATE/WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-07-003-developer-main-sync.md)。

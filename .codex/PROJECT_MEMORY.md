@@ -1,5 +1,7 @@
 # OpenWorld Project Memory
 
+2026-12-07 T004：两仓test工作区的HTTPS脚本已到v7，菜单3清除并恢复→IP/域名→清单确认。清除需完整原始备份；恢复最初站点、撤销专属续签/证书/验证目录并保留脚本旁保险副本和日志。58项隔离检查PASS，不替代Linux实机；未提交/部署/编译，client用户清理日志继续保护。[任务与边界](../docs/tasks/T-2026-12-07-004-https-remove-restore.md)。
+
 2026-12-07 T003：本次Windows开发者连接修复和构建回执已完整合main并同步推送test，两支保持一致；产品对应Windows成功构建d70d085/run47664980922，未二次编译/监控。主工作区保持test且显式对齐main，用户新增清理日志保留未跟踪，不提交删除；等待下一任务。[合并回执](../docs/tasks/T-2026-12-07-003-developer-main-sync.md)。
 
 2026-12-07 T002最终：开发者连接认证修复源码test/d70d085，Windows run47664980922 SUCCESS；14项真实DLL密钥检查PASS，EXE/ZIP/build-info上传与来源/摘要核对完成。早期查询网络故障已恢复，不能继续沿用unknown；临时测试签名，DEV-AUTH实机仍待验。回执仅Markdown，不二次编译，保持test/main与版本/部署边界。[任务/产物](../docs/tasks/T-2026-12-07-002-developer-windows-build.md)。

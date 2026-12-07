@@ -1,5 +1,11 @@
 # OpenWorld Project State
 
+2026-12-07 / STATE-20261207-005-r1：T005 implementing/T5，HTTPS v7两仓Git交付。client test/main=e88f26c、API test/main=5bcd407，fetch后同远端；两份脚本摘要保持T004，计划精确提交、快进main/test并每仓atomic push。保护用户清理日志，不编译/监控/部署；WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-07-005-https-main-sync.md)。
+
+2026-12-07 / STATE-20261207-004-r2：T004 complete/T8（源码与隔离验证），client/test e88f26c及API/test 5bcd407工作区已修改HTTPS v7；菜单3按IP/域名恢复最早完整基线，清除专属资源并保留清除前保险副本。两份脚本字节/清单一致，58项离线检查及Bash语法PASS，Linux宝塔实机NOT_RUN；未提交推送/编译/部署，main/产品版本/用户日志保持。WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-07-004-https-remove-restore.md)。
+
+2026-12-07 / STATE-20261207-004-r1：T004 implementing/T5，HTTPS清除恢复菜单，client test/e88f26c和API test/5bcd407；原tracked/index干净，client用户清理日志保留。按完整历史备份、安全路径和失败恢复设计，只源码/隔离检查，不操作服务器或Git提交。WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-07-004-https-remove-restore.md)。
+
 2026-12-07 / STATE-20261207-003-r2：T003 complete/T8；开发者连接修复及构建回执已快进合main并与test同步推送，首轮四refs同7df90c8，最终Markdown回执继续两支对齐。原工作区test、tracked/index干净，用户未跟踪清理日志原样保留。产品与成功Windows构建d70d085一致，本轮不编译监控/改版本/部署；DEV-AUTH实机仍待验。WORK-r2 / CE-01/02，[任务](../docs/tasks/T-2026-12-07-003-developer-main-sync.md)。
 
 2026-12-07 / STATE-20261207-003-r1：T003 implementing/T5，main/e52e4a9与test/7df90c8准备快进合并并同步推送；两支fetch后0/0。test仅一份既有未跟踪清理日志，保留原处不纳入提交，main工作区clean；不编译/监控/部署。WORK-r1 / CE-01，[任务](../docs/tasks/T-2026-12-07-003-developer-main-sync.md)。

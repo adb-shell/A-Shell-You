@@ -1,5 +1,7 @@
 # OpenWorld 调试与验证体系 / Debug System
 
+2026-12-07 T004：HTTPS v7清除恢复在脚本旁保留`openworld-api-https-restore-时间-随机值/`（700，含私钥）及运行日志；`restore-plan.json`保存清除前文件/恢复目标，`0/`和`1/`分别保存BASE/WEBROOT，`READY`表示快照完成。失败自动尝试回滚；外部改动/副本损坏则停止覆盖并提示人工恢复，断电/kill -9无法自动回滚。新部署备份的`deployment.json`保存before/after及结果；原站点冲突仍在conflicts/manifest.json。仅完整历史链可自动清除，不得删除备份后强制重试。29项新恢复隔离测试+29项旧冲突测试PASS，真实宝塔及POSIX ACL/systemd待验；[任务](../tasks/T-2026-12-07-004-https-remove-restore.md)。
+
 2026-12-07 T002最终：run47664980922 Windows SUCCESS、Android skipped，源码d70d085，14项真实DLL密钥检查PASS；build-info/产物元数据来源与摘要已核对，V2 PASS。查询网络故障已恢复，下方unknown为历史。DEV-AUTH-01—06仍NOT_RUN，构建成功不能代替开发者免账号连接/重连/多窗口及普通租约回归；未运行成品或生产API。[任务](../tasks/T-2026-12-07-002-developer-windows-build.md)。
 
 2026-12-07 T002：test/d70d085已提交推送并启动Windows构建run47664980922，初次Windows任务in_progress、Android skipped；后续状态查询TLS/网络失败，最终V2和产物unknown，不等同构建失败或成功。无重复触发或后台监控；网络恢复后核对原run，DEV-AUTH-01—06实机NOT_RUN。[任务](../tasks/T-2026-12-07-002-developer-windows-build.md)。

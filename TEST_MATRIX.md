@@ -1,5 +1,20 @@
 # OpenWorld Commercial Test Matrix
 
+## 2026-12-07 HTTPS 清除恢复 / T004
+
+[任务](docs/tasks/T-2026-12-07-004-https-remove-restore.md)。Windows Python3.15/Git Bash、合成临时目录及模拟服务命令；Bash语法及58项隔离检查PASS，不执行真实Nginx/Docker/systemd/ACME或服务器清除。
+
+| Case | 覆盖 | Status |
+|---|---|---|
+| HTTPS-RESTORE-01 | 菜单3、IP/域名、空值重问、停止/EOF/非交互、无公网查询 | PASS |
+| HTTPS-RESTORE-02 | 原站点/嵌套vhost、旧v4/v6、重复部署/类型切换、再次清除 | PASS |
+| HTTPS-RESTORE-03 | 缺失/损坏备份、外部编辑/确认后漂移、未知资源/其他证书、路径/链接/挂载保护 | PASS |
+| HTTPS-RESTORE-04 | 部分apply/purge失败、owner被删、保险副本损坏、证书相对链接回滚 | PASS |
+| HTTPS-RESTORE-05 | 实际shell恢复函数接线、Nginx失败退出/回滚日志、残留证书引用拦截 | PASS |
+| HTTPS-RESTORE-06 | 宝塔/Linux、真实续签unit/stamp、POSIX uid/gid/ACL/xattr、断电后人工恢复 | NOT_RUN |
+
+既有HTTPS-SITE-01—06的29项离线测试本轮重新PASS；脚本两份同源，摘要见任务。
+
 2026-12-07 T002最终：test/d70d085的Windows run47664980922 SUCCESS，V2 PASS，Android skipped；14项真实DLL密钥检查PASS，build-info来源/归档哈希和EXE/ZIP artifact摘要一致。网络故障已恢复，下方unknown为历史；DEV-AUTH-01—06保持NOT_RUN，不将密钥检查/构建等同远控实机验证。[任务/证据](docs/tasks/T-2026-12-07-002-developer-windows-build.md)。
 
 2026-12-07 T002：T001源码test/d70d085已推送，Windows常规编译run47664980922已启动，Android跳过；结果查询网络/TLS故障，V2最终unknown，DEV-AUTH-01—06仍NOT_RUN，不用旧CI替代本批结果。[编译回执](docs/tasks/T-2026-12-07-002-developer-windows-build.md)。

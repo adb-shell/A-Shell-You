@@ -67,3 +67,4 @@ flutter/lib/generated_plugin_registrant.dart
 libsciter.dylib
 flutter/web/
 scripts/openworld-api-https-*.log
+scripts/openworld-api-https-restore-*/

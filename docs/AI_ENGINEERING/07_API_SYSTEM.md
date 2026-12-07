@@ -1,5 +1,7 @@
 # OpenWorld API 系统 / API System
 
+2026-12-07 T004部署工具：`scripts/openworld-api-https.sh` v7（API仓`scripts/OpenWorld-HTTPS/`同源副本）增加主菜单3清除并恢复，再选当前IP/域名类型、核对清单并输入1确认。它恢复最早完整备份及历次冲突站点，停止移除专属续签service/timer/stamp；Nginx检查/无专用目录引用/reload后清理专用证书与ACME验证目录。先保存脚本旁700权限保险副本；失败回滚，外部编辑/备份缺失/其他证书/不安全路径拒绝盲删。脚本/运行日志/保险副本/共享镜像和journal保留；API数据库、账号绑定、ID/中继及语音不改。清除后原HTTPS地址不可继续供客户端使用，需另配有效HTTPS。58项离线检查PASS，真实服务器NOT_RUN；见[任务](../tasks/T-2026-12-07-004-https-remove-restore.md)。
+
 2026-12-06 T006交付：首次免激活码自动绑定已推送三仓test（client af73f91、API4a6abac、WEB59440f0）。Windows run47533918817与API run47533925151最终SUCCESS；Go认证并发回归、WEB构建、CI 14项真实密钥检查及EXE/ZIP/build-info来源/摘要通过。最终AOT已移除激活表单文本；Docker latest摘要00bd1dfc831564e256e6e01f66c0193316b03aba5d314a440007b2108adbceb3与实际镜像检查一致。先升级API再换Windows，生产未部署；main/版本/既有删除保持。STATE/WORK-20261205-006-r2 / CE-20261205-T006-02，complete/T8；仅Markdown回执，不二次构建。[任务/下载/摘要](../tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。
 
 2026-12-06 T006实施：用户选择首次免激活码，账号密码和设备证明通过后在账号锁内自动绑定，已绑定指纹不覆盖；客户端及后台撤下激活码入口。原账户/绑定/密钥/心跳/限额/封禁保持；旧无密钥绑定由首次成功登录补齐，存在密码持有人抢先占空名额的已确认取舍。隔离Go service/cmd/http回归与WEB生产构建PASS，Windows/API正式构建待证；保全API/WEB既有删除，main/版本保持。[任务](../tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。

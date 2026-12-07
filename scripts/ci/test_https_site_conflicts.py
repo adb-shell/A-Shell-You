@@ -256,7 +256,8 @@ class SiteTests(unittest.TestCase):
         prefix = SOURCE.split('[[ ${1:-} != --help ]]', 1)[0]
         settings = {'SITE': self.managed, 'BACKUP': self.backup, 'DUMP': self.dump,
                     'CONFLICT_PLAN': self.plan, 'RENEW': self.base / 'renew.sh',
-                    'SERVICE': self.base / 'renew.service', 'TIMER': self.base / 'renew.timer'}
+                    'SERVICE': self.base / 'renew.service', 'TIMER': self.base / 'renew.timer',
+                    'STAMP': self.base / 'renew.stamp'}
         harness = self.base / 'cleanup-fixture.sh'
         body = prefix + '\n'
         for name, path in settings.items():
