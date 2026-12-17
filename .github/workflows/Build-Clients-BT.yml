@@ -439,7 +439,7 @@ jobs:
           update: true
           install: >-
             bash coreutils diffutils file findutils gawk grep gzip make patch
-            perl pkgconf sed tar unzip autoconf automake1.16 libtool
+            perl pkgconf sed tar unzip autoconf automake-wrapper libtool
             mingw-w64-x86_64-pkgconf
 
       - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1.13.0
@@ -510,8 +510,19 @@ jobs:
           # Use the complete pacman-managed tool environment for pkgconf/libvpx/ffmpeg.
           # Keep the dependency baseline, ports and MSVC compiler unchanged.
           $msysRoot = (Resolve-Path -LiteralPath $env:MSYS2_LOCATION).Path.Replace('\', '/')
+          # Both the FFmpeg overlay and pinned vcpkg_configure_make use this legacy PATH entry.
+          $legacyDir = Join-Path $msysRoot 'usr/share/automake-1.16'
+          if (!(Test-Path -LiteralPath $legacyDir)) {
+            $automake = Get-ChildItem -LiteralPath "$msysRoot/usr/share" -Directory -Filter 'automake-*' |
+              Where-Object { $_.Name -match '^automake-\d+\.\d+$' -and (Test-Path -LiteralPath "$($_.FullName)/compile" -PathType Leaf) } |
+              Sort-Object { [version]($_.Name -replace '^automake-', '') } -Descending |
+              Select-Object -First 1
+            if (!$automake) { throw 'No Automake compile helper found under MSYS2 usr/share' }
+            Write-Host "Using $($automake.Name)/compile for legacy vcpkg paths"
+            New-Item -ItemType Junction -Path $legacyDir -Target $automake.FullName -ErrorAction Stop | Out-Null
+          }
           foreach ($tool in @('usr/bin/bash.exe', 'usr/bin/make.exe', 'usr/bin/perl.exe', 'mingw64/bin/pkg-config.exe', 'usr/share/automake-1.16/compile')) {
-            if (!(Test-Path -LiteralPath "$msysRoot/$tool")) { throw "Missing MSYS2 tool: $tool" }
+            if (!(Test-Path -LiteralPath "$msysRoot/$tool" -PathType Leaf)) { throw "Missing MSYS2 tool: $tool" }
           }
           $msysPackages = Join-Path $env:RUNNER_TEMP 'openworld-msys2-packages.txt'
           & "$msysRoot/usr/bin/pacman.exe" -Q | Set-Content -Encoding utf8 $msysPackages

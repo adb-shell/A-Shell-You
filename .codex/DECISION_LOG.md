@@ -1,5 +1,7 @@
 # OpenWorld Decision Log
 
+2026-12-17 T001：Windows CI 使用 automake-wrapper，在 runner 内兼容旧版 vcpkg 和 FFmpeg 的目录约定。保留依赖基线，见[任务](../docs/tasks/T-2026-12-17-001-windows-automake.md)。
+
 ## D-041：Windows便携单EXE经UAC配置服务并驻留托盘
 
 2026-12-06 T010菜单更新：以080ed19为基准仅移除托盘“启动后台服务”“卸载后台服务”；设置页/系统服务管理与其他托盘操作保留。用户取消独立卸载脚本方案，未改变解压、配置、恢复或卸载实现。[任务](../docs/tasks/T-2026-12-06-010-windows-tray-menu.md)。
