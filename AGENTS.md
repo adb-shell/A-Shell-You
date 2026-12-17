@@ -1,59 +1,10 @@
-# AGENTS.md — 开放世界 / OpenWorld v2.0.26
+# AGENTS.md — 开放世界 / OpenWorld
 
-2026-12-08 T006：手动IP更新已提交57b4178并合main/test推送，main单次Both常规编译run47848533706全SUCCESS。双端产物/构建信息来源摘要通过，Windows密钥14项PASS；新服务器/设备联调待验。最终纯Markdown回执继续两支同步，停test等待工作，保护日志与WEB既有删除；不二次编译/部署，版本保持。[任务](docs/tasks/T-2026-12-07-006-server-ip-main-build.md)。
+[工程入口](PROJECT_START_HERE.md)规定会话恢复和任务顺序。先读入口、[规则](.codex/AI_RULES.md)和[执行协议](docs/AI_ENGINEERING/AI_TASK_EXECUTION_PROTOCOL.md)，核对工作区及用户授权后再修改。开发任务使用 [任务模板](TASK_TEMPLATE.md)，引用[基线](docs/BASELINE/BASELINE_INDEX.md)，按[开发流程](DEVELOPMENT_WORKFLOW.md)与[测试矩阵](TEST_MATRIX.md)交接。
 
-2026-12-07 T005：HTTPS v7清除恢复已提交client/d83cf51及API/8d2d240，分别快进合main并atomic推送main/test；首轮各四refs一致、0/0，最终client纯Markdown回执继续同步。两个主工作区保留test等待工作，用户清理日志原样未跟踪，不编译/监控/部署，版本保持。[任务](docs/tasks/T-2026-12-07-005-https-main-sync.md)。下方未提交为历史时点。
+[专题导航](docs/README-ZH.md) · [源码地图](docs/AI_ENGINEERING/02_SOURCE_MAP.md) · [脚本用途](scripts/README.md) · [当前状态](.codex/PROJECT_STATE.md)
 
-2026-12-07 T004：两仓test工作区HTTPS v7增加菜单3清除并恢复/IP域名选择，完整历史备份恢复、专属资源清理、现场保险副本和失败回滚；58项隔离检查PASS，真实宝塔待验。未提交推送/编译/部署，main/版本和既有用户日志保持。[任务](docs/tasks/T-2026-12-07-004-https-remove-restore.md)。
-
-2026-12-06 T015：已确认win所有提交及9个历史tip均在本地/远端main/test后，删除两端win并切换test。原tip721120a及Windows/HTTPS/清理脚本历史保留，回执只改Markdown并同步main/test；后续在test工作，产品/版本不变，不编译/监控。[任务](docs/tasks/T-2026-12-06-015-remove-win-branch.md)。下方保留win为历史时点。
-
-2026-12-06 T014：win已有Windows功能与独立清理工具、当前仓库HTTPS v6已完整快进合main并同步test/win；首轮三支本地远端同44462cc、0/0、两工作区clean。回执仅Markdown补交，三支继续对齐，主工作区保留win；版本保持，不编译/监控/部署，API/WEB未操作，旧CI unknown。[合并任务](docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。以下为历史时点。
-
-2026-12-02 T009：按用户要求通过正常恢复提交8de8784回到f777f7e产品基线，main快进合入并与test原子推送；首轮远端两支同8de8784、本地0/0、两工作区clean。回执纯Markdown补交，两支继续对齐，主工作区test等待工作。历史/版本保持，不编译/监控/设备，旧构建仍unknown。[合并任务](docs/tasks/T-2026-12-02-009-identity-main-merge.md)。以下为历史时点。
-
-2026-12-02 T002：验证码深色侧面板及三方式拉起已提交推送test/1f1be97；00:25:25 Asia/Tokyo单次Both/常规编译HTTP204，沿用不监控、最终unknown。纯Markdown回执补交，不二次编排，main/版本保持，设备待验。[交付任务](docs/tasks/T-2026-12-02-002-identity-launch-build.md)。以下未提交/未编译为历史观察。
-
-2026-12-02 T001：验证码收集改为PC状态组左侧深色面板，菜单普通/无障碍/ADB/关闭，两侧开验证分别走无障碍/ADB。Misc43 v2显式模式/v1 normal兼容、真实组件/UID/user/token与实际presented，取消/错误明确。test/a6dca93工作区11产品文件/V0，未提交/编译/监控，main/版本保持，IDV-01—13待验。见[当前合同](docs/AI_ENGINEERING/17_IDENTITY_VERIFICATION.md)与[任务](docs/tasks/T-2026-12-02-001-identity-launch-panel.md)。以下为历史时点。
-
-2026-12-01 T002：身份验证码功能已提交推送test/51c3269；23:21:41 Asia/Tokyo单次Both/常规编译HTTP204，用户要求不监控，最终结果unknown。回执纯Markdown补交、不二次编排，main/版本保持，IDV-01—08待验。见[交付任务](docs/tasks/T-2026-12-01-002-identity-verification-build.md)。以下为历史时点。
-
-2026-12-01 T001：test/fc1e930工作区实现PC菜单“验证身份”与App应用内全屏六位数字页，满位一次回传并关闭，PC人工核对；独立Misc43/JNI/Activity、请求隔离/取消/超时/断线清理，不依赖ADB、不自动授权。源码/V0，未提交/编译/监控/设备，最新键盘保持，main/版本不变。见[会话验证码](docs/AI_ENGINEERING/17_IDENTITY_VERIFICATION.md)与[任务](docs/tasks/T-2026-12-01-001-identity-verification.md)。以下为历史时点。
-
-2026-11-28 T001：test的ADB包名/取消竞态修复已完整合入main，合并提交3c520c7，说明“修复ADB的包名问题”。main/test已原子推送并对齐，首轮同SHA/0-0；回执纯文档补交两支保持同步，主工作区test等待工作。版本不变，不编译/监控，设备待验。见[合并任务](docs/tasks/T-2026-11-28-001-adb-package-main-merge.md)。以下为历史时点。
-
-2026-11-27 T002：T001改包/切网取消修复已提交推送test/e1526fa；23:21:49 Asia/Tokyo单次Both/常规编译HTTP204，按要求不监控，最终结果unknown。回执仅文档补交，不二次编排；main/版本不变，真机待验。见[交付任务](docs/tasks/T-2026-11-27-002-adb-package-build.md)。以下为历史观察时点。
-
-2026-11-27 T001：test/e3fd784工作区完成内置ADB真实ProviderInfo/component/authority及类入口适配、激活ready后取消免误停、分阶段错误与双端提示。private Binder v2 / status apiVersion7；源码/V0，未提交/编译/监控，改包/蜂窝/OEM待真机。main/版本保持，详见[修复任务](docs/tasks/T-2026-11-27-001-adb-package-reconnect.md)与[执行合同](docs/AI_ENGINEERING/16_EMBEDDED_ADB.md)。以下为历史回执。
-
-2026-11-21 T005：test的内置ADB、保活和界面文案已完整快进合入main并推送，首轮远端两支同e82f8df、本地0/0；本批回执仅文档补交两支并保持对齐，主工作区保留test。版本不变，不触发/监控编译，b12cbdb最终结果仍unknown。见[main合并任务](docs/tasks/T-2026-11-21-005-embedded-adb-main-merge.md)。以下“尚未合main”等为历史时点。
-
-2026-11-21 T004：T002内置ADB保活续修与T003界面文案已一并提交推送test/b12cbdb；Both/常规编译run44890553076已启动、精确匹配源码。用户补充不监控，已停止查询，最终结果未知；旧成功CI不覆盖本批。回执只改文档、不二次编排；见[交付任务](docs/tasks/T-2026-11-21-004-adb-resilience-build.md)/[当前工作](.codex/CURRENT_WORK.md)。下方为历史回执。
-
-2026-11-21当前源码：test/febf7f0已推送本应用专属[内置ADB服务](docs/AI_ENGINEERING/16_EMBEDDED_ADB.md)，无线调试只用于显式激活，运行时Binder/FD执行；版本2.0.26。main仍956ecf4，本次新功能尚未合main；双端常规编译run44883517881全部SUCCESS，设备/蜂窝/OEM存活仍待验，产物与使用步骤见[任务](docs/tasks/T-2026-11-21-001-embedded-adb.md)/[STATE](.codex/PROJECT_STATE.md)。用户长期要求：每次test合main后，返回test作业前先对齐最新main并保全未完成改动，不能只切分支；详见[开发流程](DEVELOPMENT_WORKFLOW.md)。下方为历史。
-
-当前主分支合并输入为main/5d2d2e9与test/a8abdd4：保留Rust/portable 2.0.26、Flutter 2.0.26+59，纳入集中服务器配置、PC空闲切换、Windows编译修复与Android APT续修。三套地址以test最新源码为准，Android与PC1分别配置，共用ID公钥。见[Baseline28](docs/BASELINE/28_UNIFIED_CONFIG_MAIN_BASELINE_2026-11-12.md)、[当前任务](docs/tasks/T-2026-11-12-002-unified-config-main-merge.md)及[当前状态](.codex/PROJECT_STATE.md)。本轮仅合并推送，不触发或监控编译；此前c788e8d双端编排仅有HTTP204受理，最终结果未知。
-
-PC主窗口Ctrl+Shift+H双密码验证保持；成功后增加进程native模式，新建/重连携带角色。Android有已认证开发者连接时，普通连接暂停普通/截图/ADB画面及盲输入/采集控制，保留会话与ZEGO；最后开发者离开恢复。角色是协作声明而非抗伪造凭证，见ADR-0028。历史任务/基线只供追溯，不继承旧授权或构建结论；新会话先核对HEAD/status。
-
-当前ADB包含远程配对/独立Shell、投屏/无视/节点穿透、独立白字黑屏、全局优先触摸、键盘/远程输入/剪贴板同步和本应用电池优化豁免。Android默认连接服务运行期间静默常亮。详细实现、参数和待验边界见[12本机ADB](docs/AI_ENGINEERING/12_LOCAL_ADB.md)、[13远程ADB](docs/AI_ENGINEERING/13_REMOTE_ADB.md)、[14媒体与输入](docs/AI_ENGINEERING/14_ADB_MIRROR.md)。
-
-> 本文件是 **Codex** 的项目入口说明。
-> 它是补充导航，不是最终真相层。
-> 每次会话开始时请优先阅读：
->
-> 1. `PROJECT_START_HERE.md`
-> 2. `.codex/AI_RULES.md`
-> 3. `docs/AI_ENGINEERING/AI_TASK_EXECUTION_PROTOCOL.md`
-> 4. 开发任务建立 `TASK_TEMPLATE.md` 并引用 `docs/BASELINE/BASELINE_INDEX.md`
-> 5. `docs/AI_ENGINEERING/00_PROJECT_OVERVIEW.md`、`01_ARCHITECTURE.md`、`02_SOURCE_MAP.md` 和对应领域文档
-> 6. 长期决定读 `docs/ADR/README.md`；验证读 `TEST_MATRIX.md`
-> 7. 开发任务再读 `DEVELOPMENT_WORKFLOW.md`；仓外依赖再读 `EXTERNAL_ASSET_REGISTRY.md`
-> 8. `docs/ENGINEERING_*` 与 `docs/TASK_ENTRYPOINTS.md` 只作 2026-07-12 前的旧主套件和历史细节
->
-> 本文件中的中文用于解释；**代码路径、类名、函数名、常量、构建产物名一律保留英文原文**，以避免检索歧义。
-
----
+中文解释，保留英文源码路径与符号。产品事实以当前源码为准。构建结果、提交和任务回执保存在对应任务中。每次获准合并 test 到 main 后，先保全改动、同步最新 main 到 test，再在 test 上继续工作。
 
 ## 1. 项目身份（Project Identity）
 
@@ -238,45 +189,9 @@ Rust 映射：
 
 ---
 
-## 6. 构建命令（Build Commands）
+## 6. 构建入口
 
-> 以下命令只记录正式环境入口，不构成 AI 执行授权。默认禁止自动 build/test/analyze/codegen；需要验证时先遵守 `.codex/AI_RULES.md`，并按 `docs/AI_ENGINEERING/09_DEBUG_SYSTEM.md` 输出《编译验证需求》。构建事实以 `docs/AI_ENGINEERING/08_BUILD_SYSTEM.md` 为准。
-
-### Android（Linux 构建机）
-
-```bash
-./build.sh 1
-./build.sh 2
-```
-
-### Windows / PC（Windows Server 构建机）
-
-```bat
-build.cmd
-```
-
-说明：
-
-- `build.cmd` 适配 `PC-Build.md` 中的 `C:\DevEnv` + `C:\DevTool` 环境。
-- 生成的自解压产物输出到：`PC-Bulid\openworld.exe`。
-- 2026-10-12 T005：仅保留 `build.cmd`，沿用原新环境入口；自解压只包含本次编译的Release目录，不再附加外部DLL/驱动。
-
-### Desktop / Flutter（通用）
-
-```bash
-python3 build.py --flutter --release
-cd flutter && flutter pub get
-cd flutter && flutter build apk --release
-```
-
-### Rust
-
-```bash
-cargo build --release --features flutter
-cargo test
-```
-
----
+本地工具链见 [08 构建系统](docs/AI_ENGINEERING/08_BUILD_SYSTEM.md)，云端参数和签名限制见 [Actions](docs/BUILD_CLIENTS_ACTIONS.md)。默认不执行 build/test/analyze/codegen，按当前任务授权和[验证规则](docs/AI_ENGINEERING/09_DEBUG_SYSTEM.md)处理。
 
 ## 7. 构建产物与命名现实（Artifact Naming Reality）
 
@@ -323,7 +238,7 @@ cargo test
 | 构建/命名 | `build.sh`, `Cargo.toml`, `config.rs`, `native_model.dart`, `main.cpp` |
 | AI 工程入口/规则 | `PROJECT_START_HERE.md`, `.codex/AI_RULES.md`, `docs/AI_ENGINEERING/AI_TASK_EXECUTION_PROTOCOL.md`, `TASK_TEMPLATE.md`, `DEVELOPMENT_WORKFLOW.md` |
 | 决策/基线/测试 | `docs/ADR/README.md`, `docs/BASELINE/BASELINE_INDEX.md`, `TEST_MATRIX.md` |
-| 旧文档/结构审计 | `docs/ENGINEERING_INDEX.md`, `docs/DOCUMENT_AUDIT.md`, `docs/TASK_ENTRYPOINTS.md`, `docs/REPO_TRUE_STRUCTURE_MAP.md` |
+| 历史文件 | [旧路径与替代说明](docs/HISTORY.md) |
 
 ---
 
@@ -334,25 +249,6 @@ cargo test
 3. **改 Android JNI 后主动检查 `ffi.rs`**
 4. **改命令链必须检查完整跨层链路**
 5. **改品牌 / 命名 / deep link / SO / DLL 时做全链路核对**
-6. **改 terminal 时不要再直接相信 `terminal.md`**
+6. **改 terminal 时核对 `src/server/terminal_service.rs` 和协议定义**
 7. **改 Android runtime 时不要把 service state 与 frame state 混为一谈**
 8. **获准修改且事实发生变化后，按 Task Protocol 同步 `docs/AI_ENGINEERING/`、Decision Log、Task History 和 External Asset Registry**
-
----
-
-## 10. 本文件与其他文档的关系
-
-- 唯一第一入口：`PROJECT_START_HERE.md`
-- AI 行为与权限：`.codex/AI_RULES.md`
-- 逐任务状态机：`docs/AI_ENGINEERING/AI_TASK_EXECUTION_PROTOCOL.md`
-- 当前工程真相层：源码 + `docs/AI_ENGINEERING/`
-- 架构决策：`docs/ADR/README.md`
-- 工程基线：`docs/BASELINE/BASELINE_INDEX.md`
-- 任务模板：`TASK_TEMPLATE.md`
-- 测试矩阵：`TEST_MATRIX.md`
-- 开发流程：`DEVELOPMENT_WORKFLOW.md`
-- 仓外资产：`EXTERNAL_ASSET_REGISTRY.md`
-- 原 `docs/ENGINEERING_*` / `TASK_ENTRYPOINTS.md` / structure map：历史细节和 no-regression 参考
-- 本文件：Codex 的补充速查表，不提供额外权限
-
-若本文件与新入口、规则、当前工程文档或源码冲突，按 `PROJECT_START_HERE.md` 定义的层级处理，源码仍是实现真相。

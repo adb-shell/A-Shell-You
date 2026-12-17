@@ -1,5 +1,7 @@
 # OpenWorld AI Changelog
 
+2026-12-17 [T003](../docs/tasks/T-2026-12-17-003-repository-cleanup.md) · 整理 OpenWorld 导航和构建资料，去除冗余记录与未使用的工具代码。
+
 2026-12-08 T006 complete/T8：用户IP更新已提交57b4178并合main/test推送，main单次Both常规编译run47848533706全SUCCESS。APK/EXE/ZIP来源/摘要和两端构建信息核验通过，Windows14项密钥检查PASS；测试签名沿用，服务器联调未做。仅Markdown回执继续同步两支，主工作区test，不二次编译/部署，保全用户日志及WEB既有删除。[任务/下载](../docs/tasks/T-2026-12-07-006-server-ip-main-build.md)。
 
 2026-12-07 T005 complete/T8：HTTPS v7清除恢复修改已提交client/d83cf51及API/8d2d240，并快进合main、atomic推送main/test，首轮各四refs一致、0/0。client最终Markdown回执继续两支对齐，两个主工作区保持test；既有清理日志未纳入提交，不编译/部署/监控。[任务](../docs/tasks/T-2026-12-07-005-https-main-sync.md)。

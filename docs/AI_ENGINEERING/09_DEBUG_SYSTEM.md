@@ -1,77 +1,37 @@
 # OpenWorld 调试与验证体系 / Debug System
 
-2026-12-08 T006：服务器IP更新57b4178对应main/Both run47848533706全SUCCESS；两端构建信息和产物摘要核对通过，Windows真实DLL密钥14项PASS。APK内容清单四库与退役libadb排除通过；未安装运行客户端或探测新服务器。排查连接问题仍需核对部署/TLS/ID/中继/API/语音，不能用构建结果代替实机联调。仅Markdown回执继续同步main/test，[任务](../tasks/T-2026-12-07-006-server-ip-main-build.md)。
+## 先按失败步骤定位
+
+| 日志或步骤 | 检查顺序 |
+|---|---|
+| Android Native 的 Install native build prerequisites | 先确定 checkout 是否成功，再看轮次、镜像、DNS、HTTPS 探测、_apt 路径权限和 update 退出码。124 表示超时。所有候选失败会在 install 前退出。实际预算见 [08 构建系统](08_BUILD_SYSTEM.md) |
+| Windows 的 Set up MSYS2 build tools | 若日志仍在安装 automake1.16，先核对运行 SHA 和实际工作流。新流程安装 automake-wrapper |
+| Windows 的 Configure vcpkg | 检查 runner 内实际安装的 Automake 版本、compile 文件、目录联接与 pacman 清单。安装成功不能证明原生库已经编译 |
+| 上传产物或签名失败 | 分开核对编译、打包、验证和上传。记录首个失败步骤及其上下文，避免只引用末行 exit code |
+
+更多示例见 [Android 镜像重试](../tasks/T-2026-12-17-002-android-apt-retries.md) 和 [Windows 工具链](../tasks/T-2026-12-17-001-windows-automake.md)。
+
+## 专项排障记录
 
 2026-12-07 T004：HTTPS v7清除恢复在脚本旁保留`openworld-api-https-restore-时间-随机值/`（700，含私钥）及运行日志；`restore-plan.json`保存清除前文件/恢复目标，`0/`和`1/`分别保存BASE/WEBROOT，`READY`表示快照完成。失败自动尝试回滚；外部改动/副本损坏则停止覆盖并提示人工恢复，断电/kill -9无法自动回滚。新部署备份的`deployment.json`保存before/after及结果；原站点冲突仍在conflicts/manifest.json。仅完整历史链可自动清除，不得删除备份后强制重试。29项新恢复隔离测试+29项旧冲突测试PASS，真实宝塔及POSIX ACL/systemd待验；[任务](../tasks/T-2026-12-07-004-https-remove-restore.md)。
 
-2026-12-07 T002最终：run47664980922 Windows SUCCESS、Android skipped，源码d70d085，14项真实DLL密钥检查PASS；build-info/产物元数据来源与摘要已核对，V2 PASS。查询网络故障已恢复，下方unknown为历史。DEV-AUTH-01—06仍NOT_RUN，构建成功不能代替开发者免账号连接/重连/多窗口及普通租约回归；未运行成品或生产API。[任务](../tasks/T-2026-12-07-002-developer-windows-build.md)。
-
-2026-12-07 T002：test/d70d085已提交推送并启动Windows构建run47664980922，初次Windows任务in_progress、Android skipped；后续状态查询TLS/网络失败，最终V2和产物unknown，不等同构建失败或成功。无重复触发或后台监控；网络恢复后核对原run，DEV-AUTH-01—06实机NOT_RUN。[任务](../tasks/T-2026-12-07-002-developer-windows-build.md)。
-
 2026-12-07 T001 排障：已解锁开发者仍提示账号认证失败时，检查 common.connect 的连接资格、native Client/start/reconnect 和租约看门狗是否都使用共享进程状态；API 401 仍应清理账号，但不误关已解锁的开发者远控窗口。新增只读 C ABI 与 EXE/DLL 必须配套，旧 DLL 缺符号拒绝解锁。V0 调用链/差异检查，正式 Windows 根目录 build.cmd 与 DEV-AUTH-01—06 待执行；未触发构建、设备或生产调用。[任务及编译验证需求](../tasks/T-2026-12-07-001-developer-session-auth.md)。
-
-2026-12-06 T014：只进行提交/快进/原子推送，首轮main/test/win本地远端同44462cc、0/0、两工作区clean；范围/引用/暂存差异/脚本哈希V0通过。不重跑T012测试、不编译/监控，旧CI最终unknown。用户T013清理日志显示两轮SUCCESS，仅单次user-reported，OS版本/30秒后/重启/锁场景未验；CLEAN-WIN正式矩阵保持。[任务](../tasks/T-2026-12-06-014-win-main-test-sync.md)。
 
 2026-12-06 T013：独立cleanup-openworld.cmd支持--preview、预检查后同目录OpenWorld-cleanup-*.log、失败非零和最多30轮残留报告；连续两次服务/目录/进程/启动登记均无目标才成功。Windows PowerShell 5.1 AST语法V0通过；未执行脚本/内嵌C#，Win10/11隔离VM的CLEAN-WIN-01—08全部NOT_RUN，不继承客户端CI证据。[任务](../tasks/T-2026-12-06-013-windows-cleanup-script.md)。
 
 2026-12-06 T012：HTTPS v6 每次部署在脚本所在目录创建 openworld-api-https-YYYYMMDD-HHMMSS-XXXXXX.log（600 权限），终端/错误输出、冲突选择、阶段、退出码及回滚同步记录；续签后台仍查看 systemd journal。冲突配置原件与路径/摘要/权限清单在本次备份目录 conflicts/manifest.json；检测到并行改动时保留现场、不重载，按清单人工恢复。29 项离线回归通过，真实 Nginx/ACME 未验证；见 [任务](../tasks/T-2026-12-06-012-https-site-override.md)。
 
-2026-12-06 T011：win/a36cb37的Windows/常规编译于15:07:10 Asia/Tokyo单次HTTP204受理；不监控，未读run/job/log/artifact，V2最终unknown。产品范围/相对引用/暂存差异V0通过，WIN-SVC-05/14与菜单界面NOT_RUN；受理及旧CI均不能证明本批成功。[任务](../tasks/T-2026-12-06-011-windows-tray-build.md)。
-
-2026-12-06 T009：win/7d85fa9的Windows/常规编译14:48:14 Asia/Tokyo单次HTTP204受理；不监控，未读run/job/log/artifact，V2最终unknown。提交前范围/差异/相对引用V0通过，WIN-LAUNCH-01—03和WIN-SVC-01—21运行NOT_RUN；不以受理或旧CI作为成功证明。回执纯Markdown、不二次编排。[任务](../tasks/T-2026-12-06-009-windows-recovery-build.md)。
-
-2026-12-06 T004：win/b5afeb5的Windows/常规编译于13:33:41 Asia/Tokyo单次HTTP204受理；按要求不监控，未读run/job/log/artifact，最终unknown。V0差异及源码复核已完成，受理不等于编译通过；WIN-PERM-01—04、WIN-SVC-01—16运行验收仍NOT_RUN，不继承下方旧CI成功证据。回执纯Markdown、不二次编排。[任务](../tasks/T-2026-12-06-004-windows-build.md)。
-
-2026-12-06 T006交付：首次免激活码自动绑定已推送三仓test（client af73f91、API4a6abac、WEB59440f0）。Windows run47533918817与API run47533925151最终SUCCESS；Go认证并发回归、WEB构建、CI 14项真实密钥检查及EXE/ZIP/build-info来源/摘要通过。最终AOT已移除激活表单文本；Docker latest摘要00bd1dfc831564e256e6e01f66c0193316b03aba5d314a440007b2108adbceb3与实际镜像检查一致。先升级API再换Windows，生产未部署；main/版本/既有删除保持。STATE/WORK-20261205-006-r2 / CE-20261205-T006-02，complete/T8；仅Markdown回执，不二次构建。[任务/下载/摘要](../tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。
-
-2026-12-05 T005交付：无TPM Windows设备认证已推送test/b1655fb，Windows/常规编译run47529951629最终SUCCESS。CI及本机无TPM Windows Server2022真实DLL各14项密钥检查PASS；4项策略单测、EXE/ZIP/build-info来源/摘要与测试签名记录已核验。旧可用TPM身份与账号/绑定/签名/心跳/限额保持；物理TPM迁移及生产账号端到端仍NOT_RUN。main/版本/API/WEB保持，回执仅Markdown、不二次编译。STATE/WORK-20261205-005-r2 / CE-20261205-T005-02。源码、CI签名前DLL与下载后签名DLL验证分别记录；[任务/下载/摘要](../tasks/T-2026-12-05-005-windows-key-compatibility.md)。下方为历史时点。
-
-2026-12-05 T004：HTTPS 配置已推送 test/214e91b，Both/常规编译 run47526048067 全部 SUCCESS。最终 APK/Windows DLL 的新 HTTPS 地址及旧 HTTP 地址缺失、来源和摘要已核验；临时测试签名，生产 HTTPS 与设备仍待验。main/版本保持，回执仅 Markdown，不二次编译。STATE/WORK-20261205-004-r2 / CE-20261205-T004-02。用户部署404发生在正式申请证书前的本机HTTP文件检查；回滚后的nginx -t成功不表示部署成功。独立脚本v4增加有限重试/诊断，真实服务器原因仍待确认。[任务/下载/摘要](../tasks/T-2026-12-05-004-https-client-build.md)。下方为历史时点。
-
 2026-12-05 T001：离线读取用户ZIP，确认checkout6caa1d3及唯一Rust E0433（tray.rs:52），历史调用需crate::privacy_mode本地枚举；当前产品934条非Markdown与959cd1e一致，错误已随回退移除。V0日志来源/函数签名/差异/链接检查通过；test/9c31c03单次Windows/常规编译HTTP204，不监控、新V2unknown，设备用例NOT_RUN。旧失败只覆盖6caa1d3，不代表当前失败或通过。[诊断与边界](../tasks/T-2026-12-05-001-windows-build-log-fix.md)。
 
-2026-12-02 T017验证：main快进到959cd1e并与test原子推送/同步；仅Git和Markdown V0，不运行编译/设备或查询CI。T013已交付，旧run46889421395按要求停止监控、最终unknown；回退带回的active记录已纠正，不能据此恢复监控或重触发。WIN-CM-01—04、WIN-STATUS-01—03仍待验，T011旧成功不能覆盖959cd1e。[任务](../tasks/T-2026-12-02-017-windows-main-merge.md)。
-
-2026-12-02 T011：Windows被控提示修改源码b2088a3已通过单次Windows/常规编译run46882286211，Android两job均skipped。Windows编译/打包/测试签名/上传成功，V2 PASS；EXE/ZIP/source及build-info哈希已核对。WIN-CM-01—04仍NOT_RUN，编译成功不证明CM无闪现、焦点、重连、多连接或聊天/语音交互；需Windows10/11 installed/portable回归。[证据与下载](../tasks/T-2026-12-02-011-windows-cm-build.md)。
-
-2026-12-02 T008：PC说明/五分钟期限test/f777f7e已推送；01:25:46 Asia/Tokyo单次Both/常规编译HTTP204，不监控、V2unknown。T007源码计时/清理V0与本轮暂存/diff/新链接通过，IDV-01/02/05/16仍NOT_RUN；不得以受理或旧构建替代实际边界计时验证。[回执](../tasks/T-2026-12-02-008-identity-timeout-build.md)。
-
-2026-12-02 T006：验证页布局test/1d9c29f已推送；01:16:51 Asia/Tokyo单次Both/常规编译HTTP204，不监控、V2unknown。源码精确差异/暂存/diff/新链接V0通过，IDV-01/02/06/14/15仍NOT_RUN；不以受理或旧构建代替设备显示证据。[回执](../tasks/T-2026-12-02-006-identity-spacing-build.md)。
-
-2026-12-02 T004：验证页黑屏修复test/fdd2ebb已推送；01:04:59 Asia/Tokyo单次Both/常规编译HTTP204，不监控，V2unknown。源码精确两行删除/暂存差异/新链接V0通过；IDV-01/02/08/14仍NOT_RUN，不以受理或旧构建代替本批证据。[回执](../tasks/T-2026-12-02-004-identity-capture-build.md)。
-
-2026-12-02 T002：三模式验证源码test/1f1be97已推送，00:25:25 Asia/Tokyo单次Both/常规编译HTTP204；不监控，V2unknown，IDV-01—13仍NOT_RUN。受理仅说明请求接受，不提供编译/界面/OEM证据，旧构建不可覆盖本批。[回执](../tasks/T-2026-12-02-002-identity-launch-build.md)。
-
-2026-12-01 T002：test/51c3269验证码功能已提交推送，23:21:41 Asia/Tokyo单次Both/常规编译HTTP204；按用户要求不监控，V2unknown，不查询运行/日志/产物。静态V0通过，IDV-01—08仍NOT_RUN，旧构建不覆盖本批。见[回执](../tasks/T-2026-12-01-002-identity-verification-build.md)。
-
 2026-12-01 T001会话验证码：当前仅V0（词法、字段唯一性、Manifest/JNI、局部import、完整链路/owner/期限/清理、差异/链接），无编译或设备执行。正式Linux根目录`./build.sh 1`与Windows根目录`build.cmd`需配套验证proto43/Release JNI/Activity及PC收集窗口；IDV-01—08均NOT_RUN，勿把旧CI作为本批证据。查看[任务及编译验证需求](../tasks/T-2026-12-01-001-identity-verification.md)，诊断仅记录状态/时序，不输出实际验证码。
-
-2026-11-30 T010：test/93d53b3最新键盘布局/贴边/透明度源码已推送，00:01:34 Asia/Tokyo单次Both/常规编译HTTP204；沿用不监控，不查运行/日志/产物，V2结果unknown。恢复17文件与备份精确一致、diff/本地链接V0通过；FK-PC01—11仍NOT_RUN，旧构建不覆盖本批。[交付任务](../tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。
-
-2026-11-29 T004：test/92d28a4键盘重设计与纯数字布局已推送，单次Both/常规编译HTTP204；不监控、不查运行日志或产物，V2结果unknown。FK-PC01—09仍NOT_RUN，T002旧成功不能证明本批编译或UI通过。[交付任务](../tasks/T-2026-11-29-004-pc-keyboard-redesign-build.md)。
-
-2026-11-29 T002：悬浮键盘源码test/a1d4a64的Both/常规编译run46264714068精确head_sha，Android Native/APK与Windows EXE全部SUCCESS，V2 PASS；产物/哈希/临时测试签名核对完成。FK-PC01—08真机/隐私负例仍NOT_RUN，编译成功不证明焦点编辑、OEM注入或虚拟层穿透效果，见[交付任务](../tasks/T-2026-11-29-002-pc-floating-keyboard-build.md)。
-
-2026-11-27 T002：test/e1526fa已推送并单次触发Both/常规编译HTTP204；不监控、未读取新运行/日志/产物，V2结果unknown，ADB-P19—P22与既有真机回归NOT_RUN。HTTP204不等于编译通过；详见[回执](../tasks/T-2026-11-27-002-adb-package-build.md)。
-
-2026-11-21 T004：保活与界面源码test/b12cbdb已推送并启动Both/常规编译run44890553076。用户随后要求不监控，停止查询；最终V2结果unknown，设备与视觉用例NOT_RUN，不能把旧成功run或本次HTTP204当作PASS。[回执](../tasks/T-2026-11-21-004-adb-resilience-build.md)。
 
 2026-11-21 T002：排障区分reconnecting与activation_required、暂时系统查询/探测失败与确认服务死亡。记录恢复前后服务PID/实际UID、状态时序和重启计数是否可读即可，不记录generation、配对码或完整命令。ADB-P13—P18覆盖误停、退避、lease撤销、App重建及激活取消竞态；当前仅V0，旧CI不覆盖本批。[任务](../tasks/T-2026-11-21-002-embedded-adb-resilience.md)。
 
 2026-11-21 ADB排障先分离 paired / wirelessConnected / activationState / connected：端口只用于激活，能力是否可用以验证后的Binder存活为准。激活失败检查Release入口/provider、SDK隐藏API、包/完整UID/APK/generation、真实id -u；运行期失效检查服务死亡，不自动扫描无线调试或重放命令。诊断不得记录配对码、身份密钥、完整命令或设备标识。[16_EMBEDDED_ADB](16_EMBEDDED_ADB.md)列正式Linux/Windows命令；test/febf7f0的CI run44883517881已通过Android arm64与Windows x64 V2构建及既有包校验，TEST_MATRIX的设备与安全验收仍NOT_RUN。不得将编译成功当作激活/切网存活证明。
 
-2026-11-12 T001续修：f4a71c6的Android主源DNS仍失败且_apt无法穿过RUNNER_TEMP父路径。现改/tmp独立目录、root 0755父目录与_apt:root 0700 partial，实际以_apt检查目录/源文件/解析器配置访问；主源→kernel.org→MIT顺序探测完整Jammy三套索引，APT官方签名验证成功才使用。每候选索引隔离，全部失败禁止安装；索引更新每次3分钟、安装10分钟、步骤总限24分钟。 curl探测以_apt身份进行，连接5秒/总10秒（外层15秒）；固定三候选失败后退出，无无限重试。离线检查13/13通过，真实runner DNS/文件权限仍待新构建。较早5分钟/17分钟及RUNNER_TEMP描述为上一版快照。
-
-2026-11-12 T001：若Android Native停在Install native build prerequisites，先读APT源/DNS与索引日志；此次azure.archive.ubuntu.com解析失败，旧apt-get update仅警告后继续install，不是Rust编译或Android应用死锁。现用独立官方HTTPS源/新索引，索引失败即退出，更新/安装分别5/10分钟，步骤17分钟。Windows源码编译错误另核对anyhow!宏作用域及异步future变量所有权。见[日志与修复](../tasks/T-2026-11-12-001-build-fixes.md)。
-
 2026-11-07 T004增加`screenPausedByDeveloper`与`screenResumePending`：前者是端点策略暂停，后者等待恢复后的真实普通/ADB帧，均不代表断连或共享服务停止。先查LoginRequest角色、Features能力、ScreenAccess revision，再查发送资格、ACK/QoS、解码generation和Texture首帧通知；不要用重启采集/挂断语音“修复”策略暂停。DSP-01—DSP-10见TEST_MATRIX；当前仅V0，本机无Rust/Flutter工具链，正式命令/环境/停止边界见[任务验证需求](../tasks/T-2026-11-07-004-developer-screen-priority.md)。
 
 2026-11-07当前身份：开放世界 / OpenWorld / openworld / com.openworld.me。原功能合同保持，ADB及构建引用同步；实施起点为main/7361d39，已交付test；准确源码SHA、编译run与验收结果以本次迁移回执为准。见[本次迁移](OPENWORLD_IDENTITY_MIGRATION_2026-11-07.md)。下文旧日期记录为功能沿革，产品术语/路径按当前名称映射；冻结原文以对应Task/Baseline为准。
-
-2026-10-16 T001：当前4d3c446；区分paired、握手、UID验证、touchReady、媒体phase与首帧，命令忙不等于ADB失联。穿透排查按节点连接/读取、私有流、App绘图、helper退出阶段；exit134通常为SIGABRT但不单凭退出码定根因。黑屏先查App PNG生成、默认显示layerStack、READY及ROM截图排除；无节点与不支持/失败分开，不伪造就绪。V0，构建/真机待证。 当前详细合同：[本机ADB](12_LOCAL_ADB.md)、[远程ADB](13_REMOTE_ADB.md)、[媒体与触摸](14_ADB_MIRROR.md)。
-
-接管基线：2026-07-12  
-状态：`verified` + `verification-required`
 
 ## 1. 调试原则
 

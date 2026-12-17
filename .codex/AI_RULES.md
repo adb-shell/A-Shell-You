@@ -21,7 +21,7 @@
 行为权限与工程事实是两套层级：
 
 - 行为权限：用户当前明确指令 → 本文件 → Task Protocol → Development Workflow / Skills。下游规则只能收窄，不能扩大。
-- 工程事实：当前源码/manifest/protocol/build script → `docs/AI_ENGINEERING/` → 旧 `docs/ENGINEERING_*` → historical/proposed 文档。
+- 工程事实：当前源码/manifest/protocol/build script → `docs/AI_ENGINEERING/` → [旧工程资料索引](../docs/HISTORY.md) → historical/proposed 文档。
 
 源码中存在某个命令或功能不代表 AI 获得执行权限。
 
@@ -98,7 +98,7 @@
 1. 当前源码/manifest/protocol/build script。
 2. `docs/AI_ENGINEERING/`。
 3. accepted `docs/ADR/` 提供 decision context，`docs/BASELINE/` 提供固定 snapshot；二者与源码冲突时记录 drift，不覆盖实现事实。
-4. 原 `docs/ENGINEERING_*` 和 `docs/TASK_ENTRYPOINTS.md`。
+4. [旧工程指南和任务入口的历史版本](../docs/HISTORY.md)。
 5. `.codex`、`AGENTS.md`、`CLAUDE.md` 入口摘要。
 6. README、历史设计、upstream/community 文档。
 

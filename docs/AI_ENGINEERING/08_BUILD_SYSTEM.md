@@ -1,93 +1,15 @@
 # OpenWorld 构建系统 / Build System
 
-2026-12-17 [T002](../tasks/T-2026-12-17-002-android-apt-retries.md)：Android Native 的 Install native build prerequisites 步骤上限 70 分钟，作业仍为 180 分钟。Ubuntu 官方、Kernel.org、MIT、Princeton 最多两轮，间隔 15 秒。每个 InRelease 探测连接 15 秒、总计 20 秒、外层 25 秒。每次独立更新索引最多 5 分钟，跳过翻译索引，保留 _apt 和官方签名验证。首个成功源只安装一次，安装上限 10 分钟。下方 2026-11-12 的三源单轮参数为历史记录。
+[云构建参数和产物](../BUILD_CLIENTS_ACTIONS.md) · [本地及独立脚本](../../scripts/README.md) · [失败定位](09_DEBUG_SYSTEM.md)
 
-2026-12-17 [T001](../tasks/T-2026-12-17-001-windows-automake.md)：Build-Clients-BT.yml 的 Windows 作业安装 automake-wrapper。若 usr/share/automake-1.16 不存在，Configure vcpkg 在 runner 上创建目录联接，指向含 compile 的最新已安装版本，供 res/vcpkg/ffmpeg 与 vcpkg_configure_make 共用。保留工具文件检查。
+## 云端依赖准备
 
-2026-12-08 T006：main源码57b4178的单次Both常规编译run47848533706最终SUCCESS，Android Native/APK与Windows EXE全部成功，APK/EXE/ZIP已上传。两端build-info及产物metadata源码/摘要匹配；Windows14项设备密钥检查PASS、4项测试签名Valid。工作流/工具链/版本未改，产物沿用临时测试签名；真实新服务器联调未验。最终仅Markdown回执同步main/test，不重复构建。[任务/下载/摘要](../tasks/T-2026-12-07-006-server-ip-main-build.md)。
+| 步骤 | 现行行为 | 依据 |
+|---|---|---|
+| Android Native · Install native build prerequisites | Ubuntu 官方、Kernel.org、MIT、Princeton 最多两轮，轮间等待 15 秒。HTTPS 探测连接 15 秒、总计 20 秒、外层 25 秒。每次用独立索引更新最多 5 分钟，保留 _apt 沙箱与 Ubuntu 签名校验。首个成功源安装一次，安装上限 10 分钟。步骤 70 分钟，作业 180 分钟 | [脚本](../../scripts/ci/install_ubuntu_dependencies.sh) · [超时预算](../tasks/T-2026-12-17-002-android-apt-retries.md) |
+| Windows EXE · Set up MSYS2 build tools / Configure vcpkg | 安装 automake-wrapper。旧目录 usr/share/automake-1.16 缺失时，在 runner 内为 FFmpeg 和 vcpkg 创建目录联接，指向含 compile 的最新已装版本。找不到脚本则停止 | [工作流](../../.github/workflows/Build-Clients-BT.yml) · [修复记录](../tasks/T-2026-12-17-001-windows-automake.md) |
 
-2026-12-07 T002最终：源码test/d70d085的Windows常规编译run47664980922 SUCCESS，Android跳过；编译、密钥策略/真实DLL检查、测试签名、EXE/ZIP打包上传和证书清理通过。build-info来源/digest与EXE/ZIP artifact摘要匹配；不是生产签名/部署或实机验收。期间查询网络故障已恢复，下方unknown为历史；最终Markdown回执不二次编排。[任务/下载/校验值](../tasks/T-2026-12-07-002-developer-windows-build.md)。
-
-2026-12-07 T002：开发者连接认证修复源码test/d70d085，00:07:36 Asia/Tokyo单次Windows/常规编译HTTP204，run47664980922的Windows job已启动，Android两job skipped。随后查询通道TLS/网络失败，最终结论/产物unknown，无重复编排；本次仅编译，不发布或部署，待恢复后核对同一run。[任务](../tasks/T-2026-12-07-002-developer-windows-build.md)。
-
-2026-12-06 T011：win/a36cb37已推送且dispatch前精确核对远端；15:07:10 Asia/Tokyo单次Build-Clients-BT.yml，ref=win、Platform=Windows、BuildMode=常规编译，HTTP204。按要求不监控，run/最终结果/产物unknown；回执纯Markdown不二次编排，main/test/版本/工作流保持。[任务](../tasks/T-2026-12-06-011-windows-tray-build.md)。
-
-2026-12-06 T009：win/7d85fa9已提交推送且dispatch前远端精确匹配；14:48:14 Asia/Tokyo单次Build-Clients-BT.yml，ref=win、Platform=Windows、BuildMode=常规编译，HTTP204受理。按要求不监控，run/最终结果/产物unknown；回执纯Markdown，不改变产品树、不二次编排。main/test/版本/工作流保持。[任务](../tasks/T-2026-12-06-009-windows-recovery-build.md)。下方为历史时点。
-
-2026-12-06 T004：win/b5afeb5已提交推送；13:33:41 Asia/Tokyo单次Build-Clients-BT.yml，ref=win、Platform=Windows、BuildMode=常规编译，HTTP204受理。按用户要求不监控，不查询运行/日志/产物；最终结果及产物证据unknown。纯Markdown回执不改变产品树、不二次触发，main/test/版本保持。[任务](../tasks/T-2026-12-06-004-windows-build.md)。下方为历史时点。
-
-2026-12-06 T003工作区：portable `build.rs`嵌入独立`libs/portable/manifest.xml`，`requireAdministrator/uiAccess=false`且不含DPI声明；`build.cmd`与Build-Clients-BT Windows打包阶段只校验此manifest，不再修改/备份/还原共享`res/manifest.xml`。单EXE输出仍为本地`PC-Bulid/openworld.exe`及CI`openworld-windows-x64.exe`，Release ZIP保留。仅增加现有winapi feature，无新crate/版本/签名策略变化；inner runner manifest保持原样。V0配置检查通过，未执行编译/打包/签名或监控，不能继承旧CI成功结论。[任务及编译验证需求](../tasks/T-2026-12-06-003-portable-windows-service.md)。
-
-2026-12-06 T006交付：首次免激活码自动绑定已推送三仓test（client af73f91、API4a6abac、WEB59440f0）。Windows run47533918817与API run47533925151最终SUCCESS；Go认证并发回归、WEB构建、CI 14项真实密钥检查及EXE/ZIP/build-info来源/摘要通过。最终AOT已移除激活表单文本；Docker latest摘要00bd1dfc831564e256e6e01f66c0193316b03aba5d314a440007b2108adbceb3与实际镜像检查一致。先升级API再换Windows，生产未部署；main/版本/既有删除保持。STATE/WORK-20261205-006-r2 / CE-20261205-T006-02，complete/T8；仅Markdown回执，不二次构建。[任务/下载/摘要](../tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。
-
-2026-12-05 T005交付：无TPM Windows设备认证已推送test/b1655fb，Windows/常规编译run47529951629最终SUCCESS。CI及本机无TPM Windows Server2022真实DLL各14项密钥检查PASS；4项策略单测、EXE/ZIP/build-info来源/摘要与测试签名记录已核验。旧可用TPM身份与账号/绑定/签名/心跳/限额保持；物理TPM迁移及生产账号端到端仍NOT_RUN。main/版本/API/WEB保持，回执仅Markdown、不二次编译。STATE/WORK-20261205-005-r2 / CE-20261205-T005-02。Windows单平台，Rust1.75.0/Flutter3.24.5；[任务/下载/摘要](../tasks/T-2026-12-05-005-windows-key-compatibility.md)。下方为历史时点。
-
-2026-12-05 T005：Build-Clients-BT的Windows任务增加编译前独立Rust provider策略测试、编译后真实openworld.dll软件密钥回归；只使用随机.invalid本地身份，不访问生产API，成功后device-key-tests.json进入build-info和SHA256SUMS。版本/工具链/签名策略保持，本轮Windows构建待回执。[任务](../tasks/T-2026-12-05-005-windows-key-compatibility.md)。
-
-2026-12-05 T004：HTTPS 配置已推送 test/214e91b，Both/常规编译 run47526048067 全部 SUCCESS。最终 APK/Windows DLL 的新 HTTPS 地址及旧 HTTP 地址缺失、来源和摘要已核验；临时测试签名，生产 HTTPS 与设备仍待验。main/版本保持，回执仅 Markdown，不二次编译。STATE/WORK-20261205-004-r2 / CE-20261205-T004-02。Rust1.75.0/Flutter3.24.5，Android arm64、Windows x64。[任务/下载/摘要](../tasks/T-2026-12-05-004-https-client-build.md)。下方为历史时点。
-
-2026-12-05 T002 / CE-20261205-T002-02：complete/T8（源码、test 推送与 V2 构建发布）。client/f4ae8cd、API/61de7c3、WEB/ec3fa52 已推送；Windows run47521444464 与 API run47521449916 SUCCESS，EXE/ZIP/build-info 与 Docker Hub latest 摘要已核验，登录页无 Logo 检查通过。按用户要求等待 HTTPS 就绪后部署；当前 Windows 仍含 HTTP 配置，须更新地址重编译，TPM 实机验收 NOT_RUN。保全 API/WEB 既有删除，main/版本不变；本批仅 Markdown 回执，不二次编译。STATE/WORK-20261205-002-r2，[当前任务](../tasks/T-2026-12-05-002-account-device-security.md)。
-
-2026-12-05 T001：用户ZIP对应旧6caa1d3，Windows Rust因tray.rs错误PrivacyModeState路径失败；当前959cd1e产品已移除该代码。诊断提交推送test/9c31c039e296fd144eb0ff7d4683a7c809d471bf，21:10:15 Asia/Tokyo单次Build-Clients-BT / Windows / 常规编译HTTP204。触发前ref同源/clean；不监控，最终unknown，未核实新run/产物。回执仅Markdown补交，不二次编排，main/版本/工作流保持。[任务](../tasks/T-2026-12-05-001-windows-build-log-fix.md)。
-
-2026-12-02 T017合并回执：959cd1e源码基线已合入main并与test同步，补充仅Markdown记录；本次不触发/监控/取消编译，版本/工作流保持。T013曾于22:14:43 Asia/Tokyo单次Both/常规编译HTTP204、run46889421395精确源码，后按用户要求停止监控，最终unknown。T015的6caa1d3旧编译不覆盖当前已回退源码；没有本次新的构建或产物结论。[任务](../tasks/T-2026-12-02-017-windows-main-merge.md)。
-
-2026-12-02 T011：源码test/b2088a3已推送，21:33:26 Asia/Tokyo单次Build-Clients-BT / Windows / 常规编译；run46882286211精确HEAD、Windows EXE于21:50:00成功，Android Native/APK均skipped。EXE/ZIP/build-info上传成功，source/run/哈希与临时测试签名记录核验，V2 PASS；设备WIN-CM-01—04待验。版本/工作流/main保持，回执纯Markdown补交不二次编排。[交付与下载](../tasks/T-2026-12-02-011-windows-cm-build.md)。
-
-2026-12-02 T008：PC说明/五分钟期限test/f777f7e6014923347ef82369288387b28d5b9d50已推送；01:25:46 Asia/Tokyo单次Build-Clients-BT / Both / 常规编译HTTP204，触发前ref同源。按要求不监控，未查运行/日志/产物，最终unknown；回执纯Markdown补交不二次编排，main/版本/工作流保持。[交付任务](../tasks/T-2026-12-02-008-identity-timeout-build.md)。
-
-2026-12-02 T006：验证页布局test/1d9c29fac47d92071e776687f6acef5d2752b128已推送；01:16:51 Asia/Tokyo单次Build-Clients-BT / Both / 常规编译HTTP204，触发前ref同源。沿用不监控，未查运行/日志/产物，最终unknown；回执纯Markdown补交不二次编排，main/版本/工作流保持。[交付任务](../tasks/T-2026-12-02-006-identity-spacing-build.md)。
-
-2026-12-02 T004：验证页黑屏修复test/fdd2ebbf90ec403ac0f13a8f47b8b9634842ab85已推送；01:04:59 Asia/Tokyo单次Build-Clients-BT / Both / 常规编译HTTP204，触发前ref完整SHA同源。按要求不监控，未查run/jobs/logs/artifacts，最终unknown；回执仅Markdown补交不二次编排，main/版本/工作流保持。[交付任务](../tasks/T-2026-12-02-004-identity-capture-build.md)。
-
-2026-12-02 T002：验证码侧面板/三种拉起源码test/1f1be9715e2b8f06195407bb8640243662b0c895已推送；00:25:25 Asia/Tokyo单次Build-Clients-BT / Both / 常规编译HTTP204。触发前ref/源码一致，沿用不监控，最终unknown；未查run/jobs/logs/artifacts，回执仅Markdown补交、不二次编排，main/版本/工作流保持。[交付任务](../tasks/T-2026-12-02-002-identity-launch-build.md)。
-
-2026-12-01 T002：身份验证码源码test/51c3269110d2e757357d4d504af965c0c04c6da3已提交推送，23:21:41 Asia/Tokyo单次Build-Clients-BT / Both / 常规编译HTTP204。按要求不监控，未查运行/日志/产物，最终结果unknown；仅补Markdown回执不二次编排，main/版本/构建配置保持。[交付任务](../tasks/T-2026-12-01-002-identity-verification-build.md)。
-
-2026-11-30 T010：备份中最新键盘布局/贴边/透明度已恢复并提交推送test/93d53b3a3cb5341f871e51ebc1ee3f2325916505，00:01:34 Asia/Tokyo单次Build-Clients-BT / Both / 常规编译HTTP204。沿用不监控，未查本次run/jobs/logs/artifacts，最终结果unknown；不以T002旧成功或T004受理代替。回执仅Markdown补交、不二次编排，main/版本/工作流保持。[交付任务](../tasks/T-2026-11-29-010-pc-keyboard-layout-build.md)。
-
-2026-11-29 T004：键盘新外观/纯数字源码test/92d28a4已提交推送，22:50:45 Asia/Tokyo单次Build-Clients-BT/Both/常规编译HTTP204；准确远端源码已核对。按用户要求不监控，未查run/jobs/logs/artifacts，最终结果unknown；T002成功CI不覆盖新外观。回执纯文档补交、不二次编排，main/版本/工作流保持。[交付任务](../tasks/T-2026-11-29-004-pc-keyboard-redesign-build.md)。
-
-2026-11-29 T002：悬浮键盘源码test/a1d4a64已提交推送，21:54:52 Asia/Tokyo单次Build-Clients-BT/Both/常规编译；[run46264714068](https://github.com/adb-shell/A-Shell-You/actions/runs/46264714068)精确匹配完整源SHA，于22:21:12以SUCCESS结束，Android Native/APK与Windows EXE全部通过。APK/EXE/ZIP及build-info上传，哈希/临时测试签名证据核实。版本/工作流/工具链未改，设备FK-PC01—08仍NOT_RUN；回执纯文档补交，不二次编排。[交付任务及下载](../tasks/T-2026-11-29-002-pc-floating-keyboard-build.md)。
-
-2026-11-27 T002：ADB改包/切网取消修复test/e1526fa已推送；23:21:49 Asia/Tokyo单次Build-Clients-BT/test/Both/常规编译HTTP204，准确源码SHA已核对。按要求不监控、未查询run/jobs/logs/artifacts，最终结果unknown；回执只改文档、不二次编排。旧CI不覆盖，工具链/版本保持，[交付任务](../tasks/T-2026-11-27-002-adb-package-build.md)。
-
-2026-11-21 T004：ADB保活T002与文案T003已一起推送test/b12cbdb；18:38:40 Asia/Tokyo单次Build-Clients-BT/Both/常规编译HTTP204，run44890553076精确匹配。用户补充不监控后停止查询，不取消构建，最终结果未知；没有本批成品/签名/hash结果。回执只改文档、不再编排，[交付任务](../tasks/T-2026-11-21-004-adb-resilience-build.md)；下方为历史时点。
-
-2026-11-21 T002保活续修：7份Java与4份Dart恢复语义在test/e137d44工作区完成，无工具链/Manifest/依赖/版本变更；本批未提交或构建，旧run44883517881不覆盖。正式入口和ADB-P01—P18验证需求见[任务](../tasks/T-2026-11-21-002-embedded-adb-resilience.md)。并行T003的界面文案以其独立记录为准。
-
-2026-11-21 T001：内置ADB源码test/febf7f0已推送，17:09:13 Asia/Tokyo触发Build-Clients-BT.yml / Both / 常规编译，HTTP204。[run44883517881](https://github.com/adb-shell/A-Shell-You/actions/runs/44883517881)精确head_sha匹配，17:46:24以SUCCESS结束；Android Native/APK与Windows EXE全部通过。Android arm64、Windows x64 EXE/ZIP及build-info已上传，沿用临时测试签名，不代表生产发布或设备验收。最终回执见[任务](../tasks/T-2026-11-21-001-embedded-adb.md)，下方为实施阶段快照。
-
-2026-11-21 T001：内置ADB服务新增Java入口/provider、Manifest和R8规则，以及Shizuku Apache-2.0 LICENSE/NOTICE资产；无Gradle/Maven/native工具链或二进制升级，无FRB/JNI签名生成。正式Release必须验证app_process入口可加载、provider身份核对、Android30/31/33+隐藏接口适配及APK许可打包。当前test未提交实现，仅V0，未编译或触发CI；[任务与验证需求](../tasks/T-2026-11-21-001-embedded-adb.md)。此前构建结果不覆盖此改造。
-
-2026-11-15 T001：UDID展示移除源码test/696a87b已推送；09:27:19 UTC / 18:27:19 Asia/Tokyo触发Both/常规编译，HTTP204受理。按用户要求不监控，不查询新运行/日志/产物，最终结果未知；只补回执文档、不二次编排。见[任务](../tasks/T-2026-11-15-001-hide-desktop-udid.md)。
-
-当前整合输入为main/5d2d2e9与test/a8abdd4，见[Baseline28](../BASELINE/28_UNIFIED_CONFIG_MAIN_BASELINE_2026-11-12.md)及[合并任务](../tasks/T-2026-11-12-002-unified-config-main-merge.md)。保留Rust/portable 2.0.26、Flutter 2.0.26+59与OpenWorld产品身份，纳入服务器配置、PC切换及编译/CI修复。本轮只合并推送；历史编排受理及离线检查不能证明合并后编译或运行通过。
-
-2026-11-12 T001续修回执：源码c788e8d224433fc0e149d741d25ac174f7cb56df已推送origin/test，dispatch前远端一致。2026-11-11 16:33:34 UTC（2026-11-12 01:33:34 Asia/Tokyo）向Build-Clients-BT.yml（394791509）提交ref=test、Platform=Both、BuildMode=常规编译，HTTP204受理。按要求未查询新run/jobs/logs/artifacts，不监控；最终结果未知。 仅补文档回执，不二次编排；此前f4a71c6的Android失败已明确，不能沿用其受理记录推定成功。
-
-2026-11-12 T001续修：f4a71c6的Android主源DNS仍失败且_apt无法穿过RUNNER_TEMP父路径。现改/tmp独立目录、root 0755父目录与_apt:root 0700 partial，实际以_apt检查目录/源文件/解析器配置访问；主源→kernel.org→MIT顺序探测完整Jammy三套索引，APT官方签名验证成功才使用。每候选索引隔离，全部失败禁止安装；索引更新每次3分钟、安装10分钟、步骤总限24分钟。 curl探测以_apt身份进行，连接5秒/总10秒（外层15秒）；固定三候选失败后退出，无无限重试。离线检查13/13通过，真实runner DNS/文件权限仍待新构建。较早5分钟/17分钟及RUNNER_TEMP描述为上一版快照。
-
-2026-11-12 / T-2026-11-12-001重新触发回执：修复源码f4a71c6e6d57ac41ca1ecf49aa50bb791ad8458b已提交推送origin/test，dispatch前远端SHA一致。2026-11-11 16:23:49 UTC（2026-11-12 01:23:49 Asia/Tokyo）向Build-Clients-BT.yml（394791509）发送ref=test、Platform=Both、BuildMode=常规编译，HTTP204受理。按用户要求未查询新run/jobs/logs/artifacts，未监控，最终构建结果未知。 只补文档回执，不二次编排。
-
-2026-11-12 / T-2026-11-12-001：依据用户ZIP修复cd21705的Windows三处Rust编译错误；Android卡在APT镜像DNS解析，更新失败后旧索引继续安装，约28分钟后取消。Rust补宏导入与async move所有权；CI改独立官方HTTPS源/新索引，更新错误即退出，更新5分钟、安装10分钟、步骤17分钟上限。 `scripts/ci/install_ubuntu_dependencies.sh`使用APT::Update::Error-Mode=any、下载重试2次/超时30秒、锁等待60秒，保留Ubuntu签名验证。离线流程7/7通过；新构建结果待证。[修复记录](../tasks/T-2026-11-12-001-build-fixes.md)。
-
-2026-11-12 / T-2026-11-11-002：源码cd2170512613291d48709bc5ec9e393c8feb42e8已提交并推送origin/test，提交说明“集中服务器配置并支持PC双服务器切换”；dispatch前远端SHA与本地一致。2026-11-11 15:47:44 UTC（2026-11-12 00:47:44 Asia/Tokyo）向Build-Clients-BT.yml（394791509）发送ref=test、Platform=Both、BuildMode=常规编译，HTTP204受理。遵从用户要求，未查询run/jobs/logs/artifacts，未启动监控；构建最终结果未知。 仅补回执文档，不二次dispatch；详见[任务](../tasks/T-2026-11-11-002-server-profiles.md)。
-
-## 2026-11-12：服务器地址编译输入
-
-地址唯一输入改为`libs/hbb_common/src/server_profiles.rs`；`.info`保留为`build.cmd`兼容文件但不再含API/ID端点。旧环境变量/文件名端点覆盖不改变有效地址；修改配置需重新编译，构建脚本、版本、锁文件保持。当前仅V0，无本轮构建结果；命令和环境见[15_SERVER_PROFILES](15_SERVER_PROFILES.md)。
-
-2026-11-07 T004：源码test/25bc2ce已推送并触发唯一BT工作流，Platform=Both、BuildMode=常规编译，HTTP204；沿用既有临时测试签名和Actions产物。用户要求不监控，单次定位尚无run，最终编译/产物未验证；无工作流、依赖或版本变更。后续文档提交不重复编排，详见[任务回执](../tasks/T-2026-11-07-004-developer-screen-priority.md)。
-
-唯一手动CI为Build-Clients-BT，正式Windows/Android本地入口不变。2026-11-07 T004为源码test/25bc2ce请求Platform=Both、BuildMode=常规编译，HTTP204；沿用既有临时测试签名和Actions产物。用户要求不监控，单次定位尚无run，最终产物未验证。该旧test版本回执不能证明当前main的2.0.26整合版本已编译；本轮不再次编排。详见[历史任务回执](../tasks/T-2026-11-07-004-developer-screen-priority.md)和[Actions说明](../BUILD_CLIENTS_ACTIONS.md)。
-
-历史接管基线：2026-07-12；当前实现基线见页首
-状态：`verified` + `verification-required`
-
-> 本机未执行产品构建/测试。下列命令是正式环境入口，CI执行证据必须绑定具体run/head SHA，不能从命令存在推断已通过。
-
-版本、依赖、lock hashes 与正式 host contract 的当前冻结值见 `docs/BASELINE/`；正式验证 case 和 evidence schema 见根目录 `TEST_MATRIX.md`。本文解释构建链路，不替代 baseline snapshot。
+服务配置的编译输入见 [15 服务配置](15_SERVER_PROFILES.md)。构建回执按提交查 [tasks](../tasks/)。历史成功记录不能替代目标提交的验证。
 
 ## 1. 版本与工具链锚点
 
@@ -207,22 +129,11 @@ build.cmd
 
 验证范围：仅V0；用户提供的旧脚本日志只证明此前主编译成功，不能证明本次修改后的构建或自解压成功。任务及正式环境验证要求见 [T005](../tasks/T-2026-10-12-005-pc-build-entry.md)。
 
-`PC-Build.md` 包含大量历史/环境搭建材料，其中仍有上游 RustDesk 名称和旧命令；当前入口以 `build.cmd` 源码为准。
+[Windows 本机环境](../../PC-Build.md)列出输入和排障步骤。构建命令以 [build.cmd](../../build.cmd) 为准。
 
 ## 6. 其他平台
 
-通用历史入口包括：
-
-```bash
-python3 build.py --flutter --release
-cd flutter && flutter pub get
-cd flutter && flutter build apk --release
-cargo build --release --features flutter
-```
-
-但 `build.py` 的 macOS/Linux 分支仍有 `librustdesk` 等上游命名残留，未在本轮验证。iOS、Linux、macOS、Web 的源码存在不等于 OpenWorld 当前发布矩阵已经覆盖这些平台。
-
-发布支持矩阵必须由产品 owner 明确：
+iOS、Linux、macOS、Web 等平台保留源码或辅助工具。两个已停用的打包脚本见[脚本清单](../../scripts/README.md)。发布支持矩阵需要另行确认。
 
 - Tier 1：实际发布并有回归设备。
 - Tier 2：可构建但不承诺生产支持。

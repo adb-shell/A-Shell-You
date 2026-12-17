@@ -1,5 +1,7 @@
 # OpenWorld Change Event Log
 
+2026-12-17 [T003](../docs/tasks/T-2026-12-17-003-repository-cleanup.md) · CE-20261217-T003-01 · 文档和辅助脚本本地变更。保留用户文件、旧任务、ADR 与基线，未执行构建或 Git 写入。
+
 2026-12-08 / CE-20261207-T006-03：run47848533706 completed/success，Android Native146730778112/APK146734422853/Windows146730778594全success；main/57b4178，单次Both常规编译，无重发。下载两端build-info并核验归档/源码/run/产物清单摘要，Windows14项密钥检查PASS与4签名Valid，APK库清单通过。最终仅Markdown交付回执提交并继续main/test同步，停test；不部署或改版本，日志/WEB删除保全。STATE/WORK-r3，complete/T8，[任务/产物](../docs/tasks/T-2026-12-07-006-server-ip-main-build.md)。
 
 2026-12-08 / CE-20261207-T006-02：续接已完成的IP提交/合main/test同步，源码57b4178本地远端一致；核对持久dispatch回执为2026-12-07 23:59:45 JST、main/Both/常规编译HTTP204。连接器精确SHA/event定位run47848533706，双端运行中，无重复触发。仅补验证阶段记录，保护用户日志及WEB既有删除；STATE/WORK-r2，verifying/T6，[任务](../docs/tasks/T-2026-12-07-006-server-ip-main-build.md)。

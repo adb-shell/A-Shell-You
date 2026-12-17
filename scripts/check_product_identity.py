@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 """Read-only product identity contract checks; does not build or generate code."""
 import ast
-import hashlib
 import json
 import pathlib
 import re
-import subprocess
 import sys
 import tomllib
 import xml.etree.ElementTree as ET
@@ -26,19 +24,6 @@ def require(condition, label):
     if not condition:
         raise AssertionError(label)
     checks += 1
-
-
-def reference_files():
-    paths = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", "HEAD"], cwd=ROOT).decode().splitlines()
-    requests = "".join("HEAD:" + path + "\n" for path in paths).encode()
-    data = subprocess.check_output(["git", "cat-file", "--batch"], input=requests, cwd=ROOT)
-    offset, result = 0, {}
-    for path in paths:
-        end = data.index(b"\n", offset)
-        size = int(data[offset:end].split()[-1])
-        result[path] = data[end + 1:end + 1 + size]
-        offset = end + size + 2
-    return result
 
 
 def check():
@@ -133,27 +118,6 @@ def check():
         ast.parse(read(path))
         require(True, f"Python syntax {path}")
 
-    reference = reference_files()
-    if b'name = "ashell"' in reference.get("Cargo.toml", b""):
-        # The pre-migration HEAD permits stronger regression checks before commit.
-        for path in ("Cargo.lock", "libs/portable/Cargo.lock"):
-            before = tomllib.loads(reference[path].decode())
-            after = tomllib.loads(read(path))
-            for package in before["package"]:
-                if package["name"] in ("ashell", "ashell-portable-packer"):
-                    package["name"] = package["name"].replace("ashell", "openworld")
-            require(before == after, f"Dependency lock versions/checksums unchanged {path}")
-        before_bridge = reference["flutter/lib/generated_bridge.dart"].decode().replace("\r\n", "\n").replace("ashell", "openworld")
-        require(before_bridge == read("flutter/lib/generated_bridge.dart"), "Generated bridge only changes product C symbols")
-        before_proto = reference["libs/hbb_common/protos/message.proto"].decode().replace("\r\n", "\n").replace("AShell", "OpenWorld").replace("ashell_status", "openworld_status")
-        require(before_proto == proto, "All protocol field numbers/types/structure unchanged")
-        for path in (".info", "libs/hbb_common/src/fingerprint.rs", "libs/hbb_common/src/password_security.rs", "libs/hbb_common/protos/rendezvous.proto", "flutter/pubspec.lock", "flutter/lib/models/developer_login_bypass_model.dart", "flutter/android/app/local-adb.gradle"):
-            require((ROOT / path).read_bytes().replace(b"\r\n", b"\n") == reference[path].replace(b"\r\n", b"\n"), f"Unchanged critical input {path}")
-        old_icon = reference["flutter/android/app/src/main/res/drawable-nodpi/ashell_floating_icon.png"]
-        new_icon = (ROOT / "flutter/android/app/src/main/res/drawable-nodpi/openworld_floating_icon.png").read_bytes()
-        require(hashlib.sha256(old_icon).digest() == hashlib.sha256(new_icon).digest(), "Drawable content unchanged")
-        old_workflow = reference[".github/workflows/Build-Clients-BT.yml"].decode().replace("\r\n", "\n").replace("ASHELL", "OPENWORLD").replace("AShell", "OpenWorld").replace("ashell", "openworld")
-        require(old_workflow == workflow, "CI jobs/actions/permissions/toolchains unchanged")
     print(f"PASS: {checks} static identity contract checks (V0); product compilation/runtime NOT_RUN")
 
 

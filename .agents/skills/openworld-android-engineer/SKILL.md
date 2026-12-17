@@ -11,7 +11,7 @@ Maintain the Android endpoint without collapsing service, projection, frame-sour
 
 ## Read First
 
-Resolve all paths from the OpenWorld repository root. Complete the mandatory baseline in `PROJECT_START_HERE.md`, then read `.codex/AI_RULES.md`, `docs/AI_ENGINEERING/AI_TASK_EXECUTION_PROTOCOL.md`, `docs/AI_ENGINEERING/04_ANDROID_PIPELINE.md`, `docs/AI_ENGINEERING/09_DEBUG_SYSTEM.md`, and `docs/AI_ENGINEERING/10_SECURITY_MODEL.md`. Consult `docs/ENGINEERING_ANDROID_RUNTIME.md` only as historical/no-regression evidence; current source and the new AI engineering documents win on normal-refresh and `mediaReady` drift. Inspect active Kotlin/JNI sources instead of trusting obfuscated names or old comments. Follow protocol T0—T8 and stop at the confirmation gate before mutation.
+Resolve all paths from the OpenWorld repository root. Complete the mandatory baseline in `PROJECT_START_HERE.md`, then read `.codex/AI_RULES.md`, `docs/AI_ENGINEERING/AI_TASK_EXECUTION_PROTOCOL.md`, `docs/AI_ENGINEERING/04_ANDROID_PIPELINE.md`, `docs/AI_ENGINEERING/09_DEBUG_SYSTEM.md`, and `docs/AI_ENGINEERING/10_SECURITY_MODEL.md`. Use `docs/HISTORY.md` to locate the retired Android runtime guide only as historical/no-regression evidence; current source and the new AI engineering documents win on normal-refresh and `mediaReady` drift. Inspect active Kotlin/JNI sources instead of trusting obfuscated names or old comments. Follow protocol T0—T8 and stop at the confirmation gate before mutation.
 
 For development, record the Baseline ID and related ADRs in `TASK_TEMPLATE.md`, then select AND/FLT/RST/NET cases from `TEST_MATRIX.md`.
 

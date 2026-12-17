@@ -176,7 +176,7 @@ OpenWorld 至少存在六个身份域：
 
 ### S-TR-04：Plaintext product control/data — Critical / E1
 
-默认 API、login、heartbeat/sysinfo、record upload 与 ZEGO token 路径存在 HTTP。登录请求可含原始产品账号密码；heartbeat response 能驱动 disconnect/config changes；录屏和 voice metadata 都是高敏数据。
+[当前配置](15_SERVER_PROFILES.md)的 API 基址均使用 HTTPS，ZEGO Token 仍使用 HTTP。应逐条核对 login、heartbeat/sysinfo 与可选上传路径的最终请求地址、重定向和证书校验。登录请求可含原始产品账号密码；heartbeat response 能驱动 disconnect/config changes；录屏和 voice metadata 都是高敏数据。
 
 要求：全面 HTTPS、证书校验、服务端认证、response integrity、最小 scope、timeout/size limit、replay protection。server-driven disconnect/config 必须作为高权限控制输入验证。
 
@@ -304,7 +304,7 @@ Plugin ZIP 解压使用 archive-provided name 拼接 target path，未见 `enclo
 | SEC-002 | Critical | E1 | shared fixed remote password + ineffective setter | release blocker |
 | SEC-003 | Critical | E1 | peer secure handshake fail-open | protocol review/negative test |
 | SEC-004 | Critical | E1 | same key/nonce sequence in both directions | crypto redesign/review |
-| SEC-005 | Critical | E1 | plaintext login/API/sync/ZEGO paths | HTTPS/auth migration |
+| SEC-005 | Critical | E1 | ZEGO token over HTTP, API/sync transport review | HTTPS/auth migration |
 | SEC-006 | Critical | E1 | unauthenticated heartbeat control/config | fail-closed control auth |
 | SEC-007 | Critical | E1 | Android config deep-link trust rewrite | disable/harden + consent |
 | SEC-008 | Critical | E1 | unverified update execution | suspend until signed manifest |

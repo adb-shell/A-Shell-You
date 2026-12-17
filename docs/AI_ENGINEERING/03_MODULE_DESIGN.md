@@ -26,7 +26,7 @@
 
 历史版本整合记录：
 
-当前主分支整合版本与功能：[Baseline27](../BASELINE/27_MAIN_DEVELOPER_PRIORITY_BASELINE_2026-11-11.md)，main/9040c53的2.0.26版本配置与test/51292c2（功能源码25bc2ce）的开发者画面优先。Rust/portable 2.0.26、Flutter 2.0.26+59；产品身份“开放世界 / OpenWorld / openworld / com.openworld.me”。本轮仅文档与Git交付，历史双端编译只记录受理、结果未知；V0不等于编译或真机通过。准确回执见[当前任务](../tasks/T-2026-11-11-001-docs-main-merge.md)。
+产品身份和版本见[总览](00_PROJECT_OVERVIEW.md)，交付记录见[任务档案](../tasks/)。
 
 开发者密码成功后调用手写C ABI `openworld_enable_developer_mode()`，Rust进程标志供desktop各engine连接/重连使用；已有会话需重连。`screen_policy.rs`持有纯连接策略，`developer_mode.rs`负责Android注册与状态排队；`connection.rs`、service/video_qos/video_service与remote_adb_video过滤普通画面和操作，保留语音。PC `io_loop.rs`串行化策略与解码发布，`FlutterHandler`缓存/重放状态并重新启用Texture首帧通知，`FfiModel`区分策略暂停与首帧等待，`RemoteAdbMirror`清旧图但保持订阅。暂停/恢复不关闭ZEGO、不改变录屏选择或MediaProjection。详见[ADR-0028](../ADR/0028-developer-screen-priority.md)。
 
@@ -101,7 +101,7 @@ PC浮层扩展（2026-11-29 T001/T003/T005）：remote_keyboard.dart的RemoteKey
 - Flutter：`terminal_model.dart`, `terminal_*` pages。
 - 当前 service ID：`ts_<uuid>`。
 
-`terminal.md` 中 `tmp_`/`persist_` 属历史设计，不能解释当前生命周期。Port forward 由 `src/port_forward.rs` 和 session interface 管理。
+[旧终端文档](../HISTORY.md)中的 `tmp_`/`persist_` 属历史设计，不能解释当前生命周期。Port forward 由 `src/port_forward.rs` 和 session interface 管理。
 
 ## 8. Android runtime 模块
 

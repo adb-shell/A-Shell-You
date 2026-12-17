@@ -63,7 +63,7 @@ flowchart LR
 
 模块不依赖产品 `MainService`、Accessibility、`ServerModel`、MediaProjection、normal/SKL/ignore、side-button 或远程 terminal。远程扩展通过独立 Rust 模块/JNI 和专用 peer 消息/PC UI，不走产品采集 JNI；没有新增后台服务、开机入口或 Manifest 权限。ADB connected 只表示本地 shell 验证后的传输状态，不表示远控在线、屏幕共享或首帧就绪。
 
-“独立本机入口”不等于额外实现了对既有远控触控 UI 的隔离或二次授权；PC ADB 的权限合同见13_REMOTE_ADB。旧实现的历史档案见 [ADB/LADB Integration Memory](../ADB_LADB_INTEGRATION_MEMORY.md)，不得按该档案恢复自动化和旧权限。
+“独立本机入口”不等于额外实现了对既有远控触控 UI 的隔离或二次授权；PC ADB 的权限合同见13_REMOTE_ADB。旧实现的历史档案见 [ADB/LADB Integration Memory](../HISTORY.md)，不得按该档案恢复自动化和旧权限。
 
 ## 3. MethodChannel 合同
 

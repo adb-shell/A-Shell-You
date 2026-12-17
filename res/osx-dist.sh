@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# 已停用，请勿直接执行。旧 RustDesk.app 签名与公证命令仅供追溯，当前 OpenWorld 编排不调用。
 
 echo $MACOS_CODESIGN_IDENTITY
 cargo install flutter_rust_bridge_codegen --version 1.80.1 --features uuid

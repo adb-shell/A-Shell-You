@@ -1,42 +1,8 @@
-# OpenWorld Project Start Here
+# OpenWorld 工程入口
 
-2026-12-06 T015：已确认win所有提交及9个历史tip均在本地/远端main/test后，删除两端win并切换test。原tip721120a及Windows/HTTPS/清理脚本历史保留，回执只改Markdown并同步main/test；后续在test工作，产品/版本不变，不编译/监控。[任务](docs/tasks/T-2026-12-06-015-remove-win-branch.md)。下方保留win为历史时点。
+[专题导航](docs/README-ZH.md) · [脚本清单](scripts/README.md) · [当前状态](.codex/PROJECT_STATE.md) · [任务索引](.codex/TASK_HISTORY.md) · [旧路径](docs/HISTORY.md)
 
-2026-12-06 T014：win已有Windows功能与独立清理工具、当前仓库HTTPS v6已完整快进合main并同步test/win；首轮三支本地远端同44462cc、0/0、两工作区clean。回执仅Markdown补交，三支继续对齐，主工作区保留win；版本保持，不编译/监控/部署，API/WEB未操作，旧CI unknown。[合并任务](docs/tasks/T-2026-12-06-014-win-main-test-sync.md)。以下为历史时点。
-
-2026-12-02 T009：按用户要求以正常回退提交8de8784恢复f777f7e产品基线，main已快进合入并与test原子推送；首轮远端两支同8de8784、本地0/0、两工作区clean。回执纯Markdown补交、两支继续同步，主工作区test等待；版本不变，不编译/监控/设备，旧编译结果仍unknown。[合并任务](docs/tasks/T-2026-12-02-009-identity-main-merge.md)。以下为历史时点。
-
-2026-12-02 T008：PC验证说明/五分钟期限18文件已提交推送test/f777f7e；01:25:46 Asia/Tokyo单次Both/常规编译HTTP204。按要求不监控，未查运行/日志/产物，最终unknown；回执纯Markdown补交不二次编排，main/版本保持、设备待验。[交付任务](docs/tasks/T-2026-12-02-008-identity-timeout-build.md)。以下为历史观察。
-
-2026-12-02 T006：验证页移除三行/下移24dp已提交推送test/1d9c29f；01:16:51 Asia/Tokyo单次Both/常规编译HTTP204。沿用不监控，未查运行/日志/产物，最终unknown；回执纯Markdown补交不二次编排，main/版本保持、设备待验。[交付任务](docs/tasks/T-2026-12-02-006-identity-spacing-build.md)。以下为历史观察。
-
-2026-12-02 T004：验证页黑屏修复15文件已提交推送test/fdd2ebb；01:04:59 Asia/Tokyo单次Both/常规编译HTTP204。按用户要求不监控，未查运行/日志/产物、最终unknown；回执纯Markdown补交不二次编排，main/版本保持，设备待验。[交付任务](docs/tasks/T-2026-12-02-004-identity-capture-build.md)。以下为历史观察。
-
-2026-12-02 T002：侧面板/三方式身份验证32文件已提交推送test/1f1be97；00:25:25 Asia/Tokyo单次Both/常规编译HTTP204。沿用不监控，未查运行/日志/产物、最终unknown；回执纯Markdown补交、不二次编排，main/版本保持。[交付任务](docs/tasks/T-2026-12-02-002-identity-launch-build.md)。以下为历史观察。
-
-2026-12-02 T001：test/a6dca93工作区已改PC验证码深色侧面板与普通/无障碍/ADB三种显式拉起，两侧开验证分别走无障碍/ADB；真实组件/token/显示回执与错误、旧版兼容。11产品文件及必要文档，V0通过；未提交/编译/监控/设备，main/版本保持。[当前合同](docs/AI_ENGINEERING/17_IDENTITY_VERIFICATION.md)、[任务](docs/tasks/T-2026-12-02-001-identity-launch-panel.md)。以下为历史观察。
-
-2026-12-01 T002：应用身份验证码功能已提交推送test/51c3269；23:21:41 Asia/Tokyo单次Both/常规编译HTTP204。用户要求不监控，未查运行/日志/产物，最终结果unknown；回执仅文档补交、不二次编排，main/版本/设备保持。[交付任务](docs/tasks/T-2026-12-01-002-identity-verification-build.md)。以下未提交/编译为历史观察时点。
-
-2026-12-01 T001：test/fc1e930工作区新增PC发起、App输入六位会话验证码、满位自动回传关闭与PC人工核对；独立Misc43/JNI/Activity及取消/超时/断线清理。源码/V0交付，未提交/编译/监控/设备，保留最新键盘；main/版本不变。见[当前合同](docs/AI_ENGINEERING/17_IDENTITY_VERIFICATION.md)与[任务](docs/tasks/T-2026-12-01-001-identity-verification.md)。以下为历史观察时点。
-
-2026-11-28 T001：ADB包名修复已随test完整合main，合并提交3c520c7、说明“修复ADB的包名问题”；两支已推送并对齐，首轮同SHA/0-0，回执仅文档补交并保持相同SHA。主工作区test等待工作；无版本变化、编译或监控。[合并任务](docs/tasks/T-2026-11-28-001-adb-package-main-merge.md)。下方为历史观察时点。
-
-2026-11-27 T002：改包兼容、激活断线误停与错误提示修复已推送test/e1526fa；23:21:49 Asia/Tokyo单次Both/常规编译HTTP204，不监控、最终结果unknown。回执仅文档补交，不再次编排；main/版本保持。[交付任务](docs/tasks/T-2026-11-27-002-adb-package-build.md)。下方未提交说明为源码阶段。
-
-2026-11-27 T001：在已与main对齐的test/e3fd784上完成工作区内置ADB改包组件解析、激活完成与断线取消竞态、阶段错误及双端提示修复。源码/V0交付，未提交/推送/编译/监控；改包APK与蜂窝真机仍待验，版本2.0.26保持。[任务](docs/tasks/T-2026-11-27-001-adb-package-reconnect.md) / [当前执行合同](docs/AI_ENGINEERING/16_EMBEDDED_ADB.md)。下方为历史观察时点。
-
-2026-11-21 T005：test内置ADB、保活及双端文案已快进合入main并推送；首轮main/test本地远端均e82f8df、0/0，纯文档回执补交两支保持对齐，主工作区继续test。无新版本或构建/监控动作，b12cbdb编译最终结果unknown。[合并回执](docs/tasks/T-2026-11-21-005-embedded-adb-main-merge.md)。以下为历史观察时点。
-
-2026-11-21 T004：ADB保活T002与界面文案T003已一并提交推送test/b12cbdb；Both/常规编译run44890553076已启动、源码匹配。用户随后要求不监控，停止查询且不取消构建，最终结果未知；旧成功run不覆盖本批。回执仅文档、不二次编排，见[交付任务](docs/tasks/T-2026-11-21-004-adb-resilience-build.md)/[Current Work](.codex/CURRENT_WORK.md)。以下为前阶段。
-
-2026-11-21当前源码：test/febf7f0已提交推送[内置ADB服务](docs/AI_ENGINEERING/16_EMBEDDED_ADB.md)，版本2.0.26；双端常规编译run44883517881全部SUCCESS，设备验收仍待证，见[任务](docs/tasks/T-2026-11-21-001-embedded-adb.md)/[STATE](.codex/PROJECT_STATE.md)。无线调试仅用于显式激活，日常Binder/FD执行；服务死亡/重启需重新激活。main仍956ecf4；以后每次test合main后、返回test作业前先对齐最新main，详见[开发流程](DEVELOPMENT_WORKFLOW.md)。下方为历史。
-
-当前主分支合并输入为main/5d2d2e9与test/a8abdd4：保留Rust/portable 2.0.26、Flutter 2.0.26+59，纳入集中服务器配置、PC空闲切换、Windows编译修复与Android APT续修。三套地址以test最新源码为准，Android与PC1分别配置，共用ID公钥。见[Baseline28](docs/BASELINE/28_UNIFIED_CONFIG_MAIN_BASELINE_2026-11-12.md)、[当前任务](docs/tasks/T-2026-11-12-002-unified-config-main-merge.md)及[当前状态](.codex/PROJECT_STATE.md)。本轮仅合并推送，不触发或监控编译；此前c788e8d双端编排仅有HTTP204受理，最终结果未知。
-
-PC主窗口Ctrl+Shift+H双密码验证保持；成功后增加进程native模式，新建/重连携带角色。Android有已认证开发者连接时，普通连接暂停普通/截图/ADB画面及盲输入/采集控制，保留会话与ZEGO；最后开发者离开恢复。角色是协作声明而非抗伪造凭证，见ADR-0028。历史任务/基线只供追溯，不继承旧授权或构建结论；新会话先核对HEAD/status。
-
-当前ADB包含远程配对/独立Shell、投屏/无视/节点穿透、独立白字黑屏、全局优先触摸、键盘/远程输入/剪贴板同步和本应用电池优化豁免。Android默认连接服务运行期间静默常亮。详细实现、参数和待验边界见[12本机ADB](docs/AI_ENGINEERING/12_LOCAL_ADB.md)、[13远程ADB](docs/AI_ENGINEERING/13_REMOTE_ADB.md)、[14媒体与输入](docs/AI_ENGINEERING/14_ADB_MIRROR.md)。
+按用户指定，维护交接标识由 `6.0-astra` 更新为 `6.3astare`。该标识只记录协作交接，不改变产品版本、执行权限或工具链。每次接手先核对 Git 状态和当前源码。
 
 ## 1. 五分钟启动顺序
 
@@ -58,7 +24,7 @@ PC主窗口Ctrl+Shift+H双密码验证保持；成功后增加进程native模式
 11. [`.codex/PROJECT_MEMORY.md`](.codex/PROJECT_MEMORY.md)、[`00_PROJECT_OVERVIEW.md`](docs/AI_ENGINEERING/00_PROJECT_OVERVIEW.md)、[`01_ARCHITECTURE.md`](docs/AI_ENGINEERING/01_ARCHITECTURE.md)、[`02_SOURCE_MAP.md`](docs/AI_ENGINEERING/02_SOURCE_MAP.md) 和相关领域文档。
 12. 修改任务补读 [`DEVELOPMENT_WORKFLOW.md`](DEVELOPMENT_WORKFLOW.md)；验证读取 [`TEST_MATRIX.md`](TEST_MATRIX.md)；仓外资产读取 [`EXTERNAL_ASSET_REGISTRY.md`](EXTERNAL_ASSET_REGISTRY.md)。
 
-第 1—8 项恢复上下文，第 9—12 项激活当前任务；两组均不得跳过。旧 `docs/ENGINEERING_*` 只作为历史细节和 no-regression 证据。项目文件可以恢复事实和历史，但绝不能恢复或继承旧会话授权。
+第 1—8 项恢复上下文，第 9—12 项激活当前任务；两组均不得跳过。旧资料按[历史索引](docs/HISTORY.md)追溯。项目文件可以恢复事实和历史，但绝不能恢复或继承旧会话授权。
 
 ### 文档职责不得混用
 
@@ -80,7 +46,7 @@ PC主窗口Ctrl+Shift+H双密码验证保持；成功后增加进程native模式
 | `DEVELOPMENT_WORKFLOW.md` | 人工与 AI 的长期开发/评审/交付流程 |
 | `EXTERNAL_ASSET_REGISTRY.md` | 仓外资产、owner、provenance 与 release blockers |
 | `11_ROADMAP.md` | proposed 路线，不是当前行为或授权 |
-| takeover/strengthening report | 固定日期交付快照，不自动覆盖后续源码 |
+| [12–18 专题](docs/README-ZH.md) | ADB、服务配置、会话验证与账号设备认证 |
 
 ## 2. 项目身份速记
 
@@ -200,17 +166,6 @@ PC主窗口Ctrl+Shift+H双密码验证保持；成功后增加进程native模式
 - 没有测试、没有错误输出或“看起来正确”都不是运行验证。
 - 最终答复必须列出做了什么、没做什么、风险和后续确认门。
 
-## 10. 当前接管状态
+## 10. 如何维护入口
 
-- Repository-side architecture、文档和 Skills 已完成第一轮接管。
-- ADR、Baseline、Task Template、Test Matrix 和 safe Superpowers profile 已完成最终治理封版。
-- Global memory、multi-session current-work registry、AI changelog、change-event ledger 和 session recovery protocol 已建立。
-- External backend、hbbs/hbbr、database、token service、driver/binary provenance 尚未闭环。
-- 正式 Android/Windows build/device evidence 尚未回填。
-- 公开 credential、transport、update/plugin 和高权限平台风险仍是 release blockers。
-
-本轮体系状态见 [`ASHELL_AI_ENGINEERING_STRENGTHENING_REPORT.md`](docs/AI_ENGINEERING/ASHELL_AI_ENGINEERING_STRENGTHENING_REPORT.md)。
-
-最终封版状态见 [`ASHELL_AI_ENGINEERING_FINAL_SEAL_REPORT.md`](docs/AI_ENGINEERING/ASHELL_AI_ENGINEERING_FINAL_SEAL_REPORT.md)。
-
-如对权限、状态层或真相来源有疑问：停在修改前，回到 `.codex/AI_RULES.md` 和任务协议。
+启动页只记录稳定规则。每个主题在 [AI_ENGINEERING](docs/AI_ENGINEERING/) 维护一份当前说明，脚本清单指向具体实现。单次构建、失败日志和提交回执归入对应任务。状态快照只保留当前事实与未决风险。历史任务中的旧授权不会延续到新会话。

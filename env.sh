@@ -4,22 +4,21 @@ set -Eeuo pipefail
 # ============================================================
 # OpenWorld Android 全局环境菜单脚本(Ubuntu)
 # 目标: 为本地 OpenWorld 源码构建准备全局环境
-# 配套: 源码目录内 Build.sh
+# 配套: 源码目录内 build.sh
 # ============================================================
 
 # ===== 彩色输出 =====
 if [[ -t 1 ]]; then
   C_RESET=$'\033[0m'; C_BOLD=$'\033[1m'; C_DIM=$'\033[2m'
   C_RED=$'\033[31m'; C_GREEN=$'\033[32m'; C_YELLOW=$'\033[33m'
-  C_BLUE=$'\033[34m'; C_MAGENTA=$'\033[35m'; C_CYAN=$'\033[36m'
+  C_BLUE=$'\033[34m'; C_MAGENTA=$'\033[35m'
 else
   C_RESET=""; C_BOLD=""; C_DIM=""
   C_RED=""; C_GREEN=""; C_YELLOW=""
-  C_BLUE=""; C_MAGENTA=""; C_CYAN=""
+  C_BLUE=""; C_MAGENTA=""
 fi
 
 ts() { date '+%F %T'; }
-log()  { echo "[$(ts)] ${C_CYAN}$*${C_RESET}"; }
 info() { echo "[$(ts)] ${C_BLUE}$*${C_RESET}"; }
 ok()   { echo "[$(ts)] ${C_GREEN}$*${C_RESET}"; }
 warn() { echo "[$(ts)] ${C_YELLOW}[WARN] $*${C_RESET}" >&2; }

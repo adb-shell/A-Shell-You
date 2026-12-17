@@ -6,7 +6,7 @@
 
 2026-11-21 ADB新增入口：`flutter/android/app/src/main/java/com/openworld/me/localadb/` 下 `OpenWorldPrivilegedService.java` 为app_process入口，`PrivilegedSystem.java`适配framework Binder，`PrivilegedProvider.java`递送服务，`PrivilegedBridge.java`验证/激活/撤销，`PrivilegedProtocol.java`与`AdbChannel.java`定义私有IPC及FD。原LocalAdbClient分离激活与正常执行；Manifest/local-adb.pro注册保留，assets/adb-privileged记录来源许可。见[16_EMBEDDED_ADB](16_EMBEDDED_ADB.md)。
 
-当前整合输入为main/5d2d2e9与test/a8abdd4，见[Baseline28](../BASELINE/28_UNIFIED_CONFIG_MAIN_BASELINE_2026-11-12.md)及[合并任务](../tasks/T-2026-11-12-002-unified-config-main-merge.md)。保留Rust/portable 2.0.26、Flutter 2.0.26+59与OpenWorld产品身份，纳入服务器配置、PC切换及编译/CI修复。本轮只合并推送；历史编排受理及离线检查不能证明合并后编译或运行通过。
+账号设备认证从 `flutter/lib/utils/device_auth.dart` 与 `src/device_auth.rs` 进入，策略见 `src/device_auth/policy.rs`。详见 [18 账号设备认证](18_ACCOUNT_DEVICE_SECURITY.md)。
 
 ## 服务器配置维护入口
 
@@ -23,7 +23,7 @@ PC快捷键/弹窗在`flutter/lib/desktop/pages/connection_page.dart`，两个�
 
 ADB模块位于localadb：AdbVideoCapture/AdbVideoSurface负责GPU视频，AdbScreenshotCapture/LocalAdbScreenshotSession负责常驻截图，AdbLayoutNodes/Snapshot/Renderer区分节点与绘图，AdbPrivacyHint/Overlay区分字图生成与显示。LocalAdbKeyboard/LocalAdbTouch负责输入，LocalAdbKeepAlive负责豁免；KeepScreenOnState负责静默常亮。详见[本机ADB](12_LOCAL_ADB.md)、[远程ADB](13_REMOTE_ADB.md)、[媒体与输入](14_ADB_MIRROR.md)。
 
-历史接管基线：2026-07-12，`77062b4`；当前实现见本页顶部
+[专题导航](../README-ZH.md) · [脚本清单](../../scripts/README.md) · [旧路径映射](../HISTORY.md)
 
 ## 1. 状态标签
 

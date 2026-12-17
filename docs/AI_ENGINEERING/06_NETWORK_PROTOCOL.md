@@ -171,7 +171,7 @@ OpenWorld 在 `MouseEvent.url` 上复用了若干 Android command 字符串。�
 ## 7. 文件、终端与隧道
 
 - 文件传输：`src/client/io_loop.rs`、`src/server/connection.rs`、`libs/hbb_common/src/fs.rs` 与 Flutter `FileModel` 协作。
-- Terminal：`src/server/terminal_service.rs` 创建 `ts_<uuid>` 临时会话；旧 `terminal.md` 的持久化描述不是当前实现。
+- Terminal：`src/server/terminal_service.rs` 创建 `ts_<uuid>` 临时会话；[旧终端说明](../HISTORY.md) 的持久化描述不是当前实现。
 - Tunnel/port forwarding：使用会话协议协商后转发字节流。
 - Remote printer：Windows 专属能力，需显式 option 和平台依赖。
 
@@ -196,7 +196,7 @@ Token 由外部 HTTP service 获取，音频经 ZEGO SDK 传输。原 RustDesk `
 1. `src/client.rs::secure_connection(...)` 对缺失、无效或不匹配 signed key 的部分路径可能回退到非 secure 连接，呈 fail-open 风险。
 2. `libs/hbb_common/src/tcp.rs` 的 secretbox 双向使用相同 key，方向计数器/nonce 初值相同，可能形成跨方向 nonce reuse。
 3. 本地 password protection 使用可读取设备 UUID 派生材料，并在多项数据上使用固定 nonce，安全性更接近混淆而非强 at-rest protection。
-4. 部分产品 API、sync 和 ZEGO token 地址使用明文 HTTP。
+4. [服务配置](15_SERVER_PROFILES.md)的 API 基址使用 HTTPS，ZEGO Token 仍使用明文 HTTP。同步及其他请求的传输行为须分别验证。
 
 这些结论来自静态源码审计，尚未通过抓包、互操作或攻击复现。修复前必须设计协议版本、兼容窗口和降级拒绝策略。
 

@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-17 [T003](../docs/tasks/T-2026-12-17-003-repository-cleanup.md) · test/a20a3f1 起点，保留旧平台脚本并标注停用。范围与恢复见任务。
+
 2026-12-17 [T002](../docs/tasks/T-2026-12-17-002-android-apt-retries.md)：优化 Android Native APT 超时、重试与离线用例。静态检查通过，用户追加授权推送 test 并单次双端常规编译，不监控。
 
 2026-12-17 [T001](../docs/tasks/T-2026-12-17-001-windows-automake.md)：test 修复 Windows MSYS2 安装和 compile 路径，用户指定 Windows 单端常规编译验证。

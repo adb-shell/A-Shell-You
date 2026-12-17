@@ -1,20 +1,18 @@
 # OpenWorld 完整架构 / Architecture
 
-2026-11-21 ADB执行层更新：`LocalAdbManager → LocalAdbClient → PrivilegedBridge → OpenWorldPrivilegedService`。`connectAdb`只在显式激活时使用；命令/媒体各自绑定服务并持有FD。App UID、独立shell进程、PC owner权限分层，配对身份/服务存活/远控连接分别判断。[完整合同](16_EMBEDDED_ADB.md) / ADR-0030；源码V0，未构建。
+[总览](00_PROJECT_OVERVIEW.md) · [源码地图](02_SOURCE_MAP.md) · [模块设计](03_MODULE_DESIGN.md)
 
-当前整合输入为main/5d2d2e9与test/a8abdd4，见[Baseline28](../BASELINE/28_UNIFIED_CONFIG_MAIN_BASELINE_2026-11-12.md)及[合并任务](../tasks/T-2026-11-12-002-unified-config-main-merge.md)。保留Rust/portable 2.0.26、Flutter 2.0.26+59与OpenWorld产品身份，纳入服务器配置、PC切换及编译/CI修复。本轮只合并推送；历史编排受理及离线检查不能证明合并后编译或运行通过。
-
-## 2026-11-12：Server Profiles
+## 跨层边界
 
 `hbb_common::server_profiles`提供编译期Android/PC1/PC2端点及共用公钥；桌面经服务IPC持久化profile+revision后重启注册，按配置隔离账号/peer数据。Flutter复用option桥接并过滤旧异步结果；Android固定配置、不参与PC选择。完整当前合同见[15_SERVER_PROFILES](15_SERVER_PROFILES.md)，后续旧端点优先级描述由该合同取代。
 
-2026-11-07 T004当前：在test/d9f1119工作区增加开发者画面优先。PC本地模式通过进程native标志进入LoginRequest；Android在原端点认证后统一裁定各普通远控会话的画面资格。暂停媒体分发而保留会话与ZEGO，最后开发者离开恢复。普通VideoFrame和独立ADB媒体共用策略，不合并两条采集链。角色声明不是抗伪造授权，原认证不变。见[ADR-0028](../ADR/0028-developer-screen-priority.md)、[协议](06_NETWORK_PROTOCOL.md)；V0，正式编译/运行待证。以下密码任务描述仅代表当时快照。
-
 PC本地密码校验经手写native C ABI设置进程模式，供desktop各engine连接/重连写入LoginRequest。Android在原端点认证后统一裁定各普通远控会话的画面资格；有开发者时暂停普通画面与控制，保留会话和ZEGO，最后开发者离开恢复。普通VideoFrame和独立ADB媒体共用连接策略，两条采集链仍独立。角色声明不是抗伪造授权；详见[ADR-0028](../ADR/0028-developer-screen-priority.md)、[协议](06_NETWORK_PROTOCOL.md)。
+
+ADB 执行层：`LocalAdbManager → LocalAdbClient → PrivilegedBridge → OpenWorldPrivilegedService`。`connectAdb`只在显式激活时使用；命令/媒体各自绑定服务并持有FD。App UID、独立shell进程、PC owner权限分层，配对身份/服务存活/远控连接分别判断。[完整合同](16_EMBEDDED_ADB.md) / ADR-0030。
 
 ADB由Android持有身份和设备状态，命令/媒体/黑屏/输入资源独立；视频复用scrcpy ScreenCapture，经独立GPU/H.264编码，截图优先常驻UiAutomation，节点由Shell读取/App绘制。普通采集与接收独立，QoS参数只读共享。详细合同：[本机ADB](12_LOCAL_ADB.md)、[远程ADB](13_REMOTE_ADB.md)、[媒体与输入](14_ADB_MIRROR.md)。
 
-历史接管基线：2026-07-12，`77062b4`；当前实现见本页顶部
+产品账号、远程连接与会话核对使用不同的状态和认证合同。参见 [账号设备认证](18_ACCOUNT_DEVICE_SECURITY.md) 与 [会话核对](17_IDENTITY_VERIFICATION.md)。
 
 ## 1. 运行体与信任边界
 

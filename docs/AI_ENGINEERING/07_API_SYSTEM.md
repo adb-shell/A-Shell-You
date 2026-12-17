@@ -1,25 +1,11 @@
 # OpenWorld API 系统 / API System
 
-2026-12-07 T004部署工具：`scripts/openworld-api-https.sh` v7（API仓`scripts/OpenWorld-HTTPS/`同源副本）增加主菜单3清除并恢复，再选当前IP/域名类型、核对清单并输入1确认。它恢复最早完整备份及历次冲突站点，停止移除专属续签service/timer/stamp；Nginx检查/无专用目录引用/reload后清理专用证书与ACME验证目录。先保存脚本旁700权限保险副本；失败回滚，外部编辑/备份缺失/其他证书/不安全路径拒绝盲删。脚本/运行日志/保险副本/共享镜像和journal保留；API数据库、账号绑定、ID/中继及语音不改。清除后原HTTPS地址不可继续供客户端使用，需另配有效HTTPS。58项离线检查PASS，真实服务器NOT_RUN；见[任务](../tasks/T-2026-12-07-004-https-remove-restore.md)。
+## 当前配置与认证
 
-2026-12-06 T006交付：首次免激活码自动绑定已推送三仓test（client af73f91、API4a6abac、WEB59440f0）。Windows run47533918817与API run47533925151最终SUCCESS；Go认证并发回归、WEB构建、CI 14项真实密钥检查及EXE/ZIP/build-info来源/摘要通过。最终AOT已移除激活表单文本；Docker latest摘要00bd1dfc831564e256e6e01f66c0193316b03aba5d314a440007b2108adbceb3与实际镜像检查一致。先升级API再换Windows，生产未部署；main/版本/既有删除保持。STATE/WORK-20261205-006-r2 / CE-20261205-T006-02，complete/T8；仅Markdown回执，不二次构建。[任务/下载/摘要](../tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。
-
-2026-12-06 T006实施：用户选择首次免激活码，账号密码和设备证明通过后在账号锁内自动绑定，已绑定指纹不覆盖；客户端及后台撤下激活码入口。原账户/绑定/密钥/心跳/限额/封禁保持；旧无密钥绑定由首次成功登录补齐，存在密码持有人抢先占空名额的已确认取舍。隔离Go service/cmd/http回归与WEB生产构建PASS，Windows/API正式构建待证；保全API/WEB既有删除，main/版本保持。[任务](../tasks/T-2026-12-05-006-password-device-enrollment.md)。下方为历史时点。
-
-2026-12-05 T002 / CE-20261205-T002-02：complete/T8（源码、test 推送与 V2 构建发布）。client/f4ae8cd、API/61de7c3、WEB/ec3fa52 已推送；Windows run47521444464 与 API run47521449916 SUCCESS，EXE/ZIP/build-info 与 Docker Hub latest 摘要已核验，登录页无 Logo 检查通过。按用户要求等待 HTTPS 就绪后部署；当前 Windows 仍含 HTTP 配置，须更新地址重编译，TPM 实机验收 NOT_RUN。保全 API/WEB 既有删除，main/版本不变；本批仅 Markdown 回执，不二次编译。STATE/WORK-20261205-002-r2，[当前任务](../tasks/T-2026-12-05-002-account-device-security.md)。
-
-2026-11-12 T002续接复查：PC HTTP暂停/超时只作用桌面端，移动端请求及缓存异步调度沿用原流程。ZEGO仍由PC请求双方Token、Android接收callee邀请，不新增Android独立Token请求；签发URL来自当前PC配置，既有鉴权不变。V0 31/31；[详情](15_SERVER_PROFILES.md)。
-
-## 2026-11-12：API与Token配置
-
-API和语音Token URL从`server_profiles.rs`的平台/当前PC配置读取；不再由`.info`或旧option地址覆盖。两套PC服务独立，切换重新登录，账号/Ab/Group/策略时间戳按配置隔离，旧异步结果丢弃；Token broker鉴权和ZEGO字段保持。部署与B鉴权匹配未验证，详见[15_SERVER_PROFILES](15_SERVER_PROFILES.md)。
-
-2026-11-07当前身份：开放世界 / OpenWorld / openworld / com.openworld.me。原功能合同保持，ADB及构建引用同步；实施起点为main/7361d39，已交付test；准确源码SHA、编译run与验收结果以本次迁移回执为准。见[本次迁移](OPENWORLD_IDENTITY_MIGRATION_2026-11-07.md)。下文旧日期记录为功能沿革，产品术语/路径按当前名称映射；冻结原文以对应Task/Baseline为准。
-
-接管基线：2026-07-12  
-状态：`verified` + `external` + `verification-required`
-
-2026-10-12 默认配置更新（T004 / V0）：`src/common.rs::get_api_server()` 的显式API默认值与 `.info` 构建输入已更新为用户指定服务器、端口10054；其 `RENDEZVOUS_PORT - 2` 派生也为10054。`src/client/helper.rs::DEFAULT_ZEGO_TOKEN_URL` 使用新服务器、端口10053；`scripts/deploy_zego_token_service.sh` 的Shell及内嵌Go默认端口和ZEGO部署文档同步。HTTP scheme、请求字段、认证与覆盖逻辑未改，服务未启动/部署/访问。构建环境的 `API_SERVER` 等实际值仍需由维护方核对，不能从源码默认值替换推断已经迁移。
+- [服务配置](15_SERVER_PROFILES.md)统一提供 API 与语音 Token 地址。当前三套配置的 API 使用 HTTPS，语音 Token 仍为 HTTP。切换 PC 配置时重新登录，旧请求结果按配置隔离。
+- [账号设备认证](18_ACCOUNT_DEVICE_SECURITY.md)说明设备证明、首次绑定、在线限制与封禁。账号密码和设备证明通过后首次自动绑定。已知取舍是密码持有者可能抢先占用空余名额。实际服务端部署需单独核实。
+- PC 负责请求语音双方的 Token，Android 接收被叫邀请。HTTP 超时和切换策略按具体调用方区分。
+- HTTPS 的备份、恢复和站点冲突检查见[独立运维工具](../../scripts/README.md)。客户端配置、脚本版本与服务端实际部署分别验证。
 
 ## 1. 结论先行
 

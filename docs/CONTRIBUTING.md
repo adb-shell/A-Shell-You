@@ -1,4 +1,12 @@
-# Contributing to RustDesk
+# Contributing to OpenWorld
+
+See the [local workflow](../DEVELOPMENT_WORKFLOW.md) and [documentation index](README-ZH.md). Work on `test`. After an authorized merge into `main`, synchronize `test` with `main` before starting new work. Describe the impact, verification and rollback of each change. Keep sensitive details out of public reports. See [security](SECURITY.md) and the [license](../LICENCE).
+
+---
+
+> The instructions below describe upstream RustDesk. Its branch names, PR process and contacts apply to upstream contributions.
+
+## Contributing to RustDesk
 
 RustDesk welcomes contribution from everyone. Here are the guidelines if you are
 thinking of helping us:
