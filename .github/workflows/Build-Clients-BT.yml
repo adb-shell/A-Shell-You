@@ -55,7 +55,8 @@ jobs:
           persist-credentials: false
 
       - name: Install native build prerequisites
-        timeout-minutes: 24
+        # Eight candidates including retries, plus one installation (64m30s with kill grace).
+        timeout-minutes: 70
         run: |
           bash scripts/ci/install_ubuntu_dependencies.sh \
             build-essential autoconf automake libtool libtool-bin m4 gettext \

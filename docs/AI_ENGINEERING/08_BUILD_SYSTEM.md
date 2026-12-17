@@ -1,5 +1,7 @@
 # OpenWorld 构建系统 / Build System
 
+2026-12-17 [T002](../tasks/T-2026-12-17-002-android-apt-retries.md)：Android Native 的 Install native build prerequisites 步骤上限 70 分钟，作业仍为 180 分钟。Ubuntu 官方、Kernel.org、MIT、Princeton 最多两轮，间隔 15 秒。每个 InRelease 探测连接 15 秒、总计 20 秒、外层 25 秒。每次独立更新索引最多 5 分钟，跳过翻译索引，保留 _apt 和官方签名验证。首个成功源只安装一次，安装上限 10 分钟。下方 2026-11-12 的三源单轮参数为历史记录。
+
 2026-12-17 [T001](../tasks/T-2026-12-17-001-windows-automake.md)：Build-Clients-BT.yml 的 Windows 作业安装 automake-wrapper。若 usr/share/automake-1.16 不存在，Configure vcpkg 在 runner 上创建目录联接，指向含 compile 的最新已安装版本，供 res/vcpkg/ffmpeg 与 vcpkg_configure_make 共用。保留工具文件检查。
 
 2026-12-08 T006：main源码57b4178的单次Both常规编译run47848533706最终SUCCESS，Android Native/APK与Windows EXE全部成功，APK/EXE/ZIP已上传。两端build-info及产物metadata源码/摘要匹配；Windows14项设备密钥检查PASS、4项测试签名Valid。工作流/工具链/版本未改，产物沿用临时测试签名；真实新服务器联调未验。最终仅Markdown回执同步main/test，不重复构建。[任务/下载/摘要](../tasks/T-2026-12-07-006-server-ip-main-build.md)。

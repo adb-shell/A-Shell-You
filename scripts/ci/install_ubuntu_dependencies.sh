@@ -22,6 +22,7 @@ apt_common_options=(
   -o 'Dir::Cache::pkgcache='
   -o 'Dir::Cache::srcpkgcache='
   -o 'APT::Sandbox::User=_apt'
+  -o 'Acquire::Languages=none'
   -o 'Acquire::Retries=2'
   -o 'Acquire::http::Timeout=30'
   -o 'Acquire::https::Timeout=30'
@@ -30,23 +31,35 @@ apt_common_options=(
 
 # All candidates serve Ubuntu-signed metadata, checked by apt using this keyring.
 # Do not replace DNS/hosts, pin IPs, disable TLS, or trust a mirror's own signing key.
-archives=(https://archive.ubuntu.com/ubuntu https://mirrors.kernel.org/ubuntu https://mirrors.mit.edu/ubuntu)
-security_archives=(https://security.ubuntu.com/ubuntu https://mirrors.kernel.org/ubuntu https://mirrors.mit.edu/ubuntu)
+mirrors=(
+  https://mirrors.kernel.org/ubuntu
+  https://mirrors.mit.edu/ubuntu
+  https://mirror.math.princeton.edu/pub/ubuntu
+)
+archives=(https://archive.ubuntu.com/ubuntu "${mirrors[@]}")
+security_archives=(https://security.ubuntu.com/ubuntu "${mirrors[@]}")
 probe_index() {
-  sudo -u _apt timeout --signal=TERM --kill-after=5s 15s \
+  sudo -u _apt timeout --signal=TERM --kill-after=5s 25s \
     curl --fail --silent --show-error --location --max-redirs 3 \
-    --proto '=https' --proto-redir '=https' --connect-timeout 5 --max-time 10 \
+    --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 20 \
     --output /dev/null "$1/dists/$2/InRelease"
 }
 
 selected=false
-for attempt in "${!archives[@]}"; do
-  archive="${archives[$attempt]}"
-  security_archive="${security_archives[$attempt]}"
-  echo "Checking Ubuntu indexes via $archive and $security_archive as _apt"
+count=${#archives[@]}
+rounds=2
+for ((attempt=0; attempt < count * rounds; attempt++)); do
+  candidate=$((attempt % count))
+  if ((attempt > 0 && candidate == 0)); then
+    echo '::warning::All Ubuntu sources failed this round; retrying in 15 seconds'
+    sleep 15
+  fi
+  archive="${archives[$candidate]}"
+  security_archive="${security_archives[$candidate]}"
+  echo "Round $((attempt / count + 1))/$rounds: checking $archive and $security_archive as _apt"
   if ! probe_index "$archive" jammy || ! probe_index "$archive" jammy-updates \
       || ! probe_index "$security_archive" jammy-security; then
-    echo '::warning::Ubuntu mirror probe failed; trying the next signed mirror'
+    echo "::warning::Ubuntu mirror probe failed for $archive or $security_archive"
     continue
   fi
 
@@ -64,13 +77,19 @@ for attempt in "${!archives[@]}"; do
     exit 1
   fi
   apt_options=("${apt_common_options[@]}" -o "Dir::Etc::sourcelist=$source_list" -o "Dir::State::lists=$lists")
-  echo 'Updating signed Ubuntu indexes (3 minute limit per candidate)'
-  if sudo timeout --signal=TERM --kill-after=15s 3m \
+  echo 'Updating signed Ubuntu indexes (5 minute limit per candidate)'
+  if sudo timeout --signal=TERM --kill-after=15s 5m \
       apt-get "${apt_options[@]}" -o 'APT::Update::Error-Mode=any' update; then
     selected=true
     break
+  else
+    status=$?
+    if ((status == 124)); then
+      echo "::warning::Signed index update timed out after 5 minutes for $archive"
+    else
+      echo "::warning::Signed index update failed for $archive (exit $status)"
+    fi
   fi
-  echo '::warning::Signed index update failed; trying the next mirror with fresh indexes'
 done
 
 if [[ "$selected" != true ]]; then

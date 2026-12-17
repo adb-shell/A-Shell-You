@@ -1,5 +1,7 @@
 # OpenWorld Decision Log
 
+2026-12-17 [T002](../docs/tasks/T-2026-12-17-002-android-apt-retries.md)：Android Native 仅对探测和索引更新轮询，四组源最多两轮。每次独立校验，安装失败直接返回，避免重复执行包安装。
+
 2026-12-17 T001：Windows CI 使用 automake-wrapper，在 runner 内兼容旧版 vcpkg 和 FFmpeg 的目录约定。保留依赖基线，见[任务](../docs/tasks/T-2026-12-17-001-windows-automake.md)。
 
 ## D-041：Windows便携单EXE经UAC配置服务并驻留托盘

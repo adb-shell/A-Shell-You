@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-17 [T002](../docs/tasks/T-2026-12-17-002-android-apt-retries.md)：优化 Android Native APT 超时、重试与离线用例。静态检查通过，用户追加授权推送 test 并单次双端常规编译，不监控。
+
 2026-12-17 [T001](../docs/tasks/T-2026-12-17-001-windows-automake.md)：test 修复 Windows MSYS2 安装和 compile 路径，用户指定 Windows 单端常规编译验证。
 
 2026-12-08 / T-2026-12-07-006 complete/T8：用户ANDROID/PC_1地址替换保留原文，提交57b4178后main/test同步推送；2026-12-07 23:59:45 JST从main单次Both/常规编译HTTP204，run47848533706最终三job全SUCCESS。双端build-info/产物来源摘要、Windows14项密钥检查和4项签名Valid核验；真实新服务器与设备联调NOT_RUN。最终仅Markdown回执同步main/test，保持test，保护用户日志/WEB删除，不部署或二次编译。STATE/WORK-r3 / CE-01/02/03，[任务](../docs/tasks/T-2026-12-07-006-server-ip-main-build.md)。

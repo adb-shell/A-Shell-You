@@ -42,6 +42,9 @@ sudo() {
   fi
   "$@"
 }
+sleep() {
+  printf 'sleep %s\n' "$1" >> "$TRACE"
+}
 timeout() {
   printf 'timeout %s %s %s\n' "$1" "$2" "$3" >> "$TRACE"
   local duration="$3"; shift 3
@@ -54,6 +57,7 @@ curl() {
     https://archive.ubuntu.com/*|https://security.ubuntu.com/*) candidate=0 ;;
     https://mirrors.kernel.org/*) candidate=1 ;;
     https://mirrors.mit.edu/*) candidate=2 ;;
+    https://mirror.math.princeton.edu/pub/ubuntu/*) candidate=3 ;;
     *) return 99 ;;
   esac
   printf 'probe %s %s\n' "$candidate" "$url" >> "$TRACE"
@@ -74,7 +78,7 @@ apt-get() {
   printf 'apt-options <%s>\n' "$@" >> "$TRACE"
   cp "$source_list" "$MOCK_ROOT/observed-$candidate.list"
   if [[ "$stage" == update ]]; then
-    [[ ! -f "$lists/old-index" ]]
+    [[ ! -f "$lists/old-index" ]] || return 99
     printf 'partial index' > "$lists/old-index"
     if [[ ",${FAIL_UPDATES:-}," == *",$candidate,"* ]]; then return 100; fi
   else
@@ -110,6 +114,10 @@ class InstallDependenciesTest(unittest.TestCase):
         code, events, sources, stderr = result
         self.assertEqual(code, 0, stderr)
         self.assertIn(f"apt install {candidate}\n", events)
+        self.assertEqual(events.count("apt install"), 1)
+        self.assertIn("--connect-timeout 15 --max-time 20", events)
+        self.assertIn("timeout --signal=TERM --kill-after=15s 5m", events)
+        self.assertIn("apt-options <Acquire::Languages=none>", events)
         self.assertIn("apt-options <APT::Sandbox::User=_apt>", events)
         self.assertIn("apt-options <APT::Update::Error-Mode=any>", events)
         self.assertIn("sudo install -d -o _apt -g root -m 700", events)
@@ -130,6 +138,18 @@ class InstallDependenciesTest(unittest.TestCase):
     def test_first_two_mirrors_fail_uses_mit(self):
         self.assert_selected(self.run_case({"FAIL_PROBES": "0,1"}), 2)
 
+    def test_first_three_fail_use_princeton(self):
+        result = self.run_case({"FAIL_PROBES": "0,1,2"})
+        self.assert_selected(result, 3)
+        self.assertNotIn("sleep ", result[1])
+
+    def test_second_round_uses_fresh_indexes_then_stops(self):
+        result = self.run_case({"FAIL_UPDATES": "0,1,2,3"})
+        self.assert_selected(result, 4)
+        self.assertEqual(result[1].count("sleep 15\n"), 1)
+        self.assertEqual(result[1].count("apt update"), 5)
+        self.assertEqual(result[2]["observed-0.list"], result[2]["observed-4.list"])
+
     def test_security_suite_probe_failure_uses_next_mirror(self):
         self.assert_selected(self.run_case({"FAIL_SECURITY": "yes"}), 1)
 
@@ -137,20 +157,23 @@ class InstallDependenciesTest(unittest.TestCase):
         self.assert_selected(self.run_case({"FAIL_UPDATES": "0"}), 1)
 
     def test_no_install_when_all_probes_fail(self):
-        code, events, _, _ = self.run_case({"FAIL_PROBES": "0,1,2"})
+        code, events, _, _ = self.run_case({"FAIL_PROBES": "0,1,2,3"})
         self.assertEqual(code, 1)
+        self.assertEqual(events.count("probe "), 8)
+        self.assertEqual(events.count("sleep 15\n"), 1)
         self.assertNotIn("apt update", events)
         self.assertNotIn("apt install", events)
 
     def test_no_install_when_all_index_updates_fail(self):
-        code, events, _, _ = self.run_case({"FAIL_UPDATES": "0,1,2"})
+        code, events, _, _ = self.run_case({"FAIL_UPDATES": "0,1,2,3,4,5,6,7"})
         self.assertEqual(code, 1)
-        self.assertEqual(events.count("apt update"), 3)
+        self.assertEqual(events.count("apt update"), 8)
         self.assertNotIn("apt install", events)
 
     def test_update_timeouts_do_not_install(self):
-        code, events, _, _ = self.run_case({"MOCK_TIMEOUT": "3m"})
+        code, events, _, _ = self.run_case({"MOCK_TIMEOUT": "5m"})
         self.assertEqual(code, 1)
+        self.assertEqual(events.splitlines().count("timeout --signal=TERM --kill-after=15s 5m"), 8)
         self.assertNotIn("apt install", events)
 
     def test_install_failure_propagates_without_reinstall(self):
