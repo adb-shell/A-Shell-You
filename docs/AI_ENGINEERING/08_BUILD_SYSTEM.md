@@ -7,6 +7,7 @@
 | 步骤 | 现行行为 | 依据 |
 |---|---|---|
 | Android Native · Install native build prerequisites | Ubuntu 官方、Kernel.org、MIT、Princeton 最多两轮，轮间等待 15 秒。HTTPS 探测连接 15 秒、总计 20 秒、外层 25 秒。每次用独立索引更新最多 5 分钟，保留 _apt 沙箱与 Ubuntu 签名校验。首个成功源安装一次，安装上限 10 分钟。步骤 70 分钟，作业 180 分钟 | [脚本](../../scripts/ci/install_ubuntu_dependencies.sh) · [超时预算](../tasks/T-2026-12-17-002-android-apt-retries.md) |
+| Windows EXE · Flutter SDK | 先在 Git Bash 检查 unzip，缺少时仅暴露指向 MSYS2 unzip.exe 的临时入口。后续独立步骤试解压并校验内容，即使 SDK 命中缓存也执行 | [BCF-07](../tasks/T-2026-12-18-001-windows-flutter-unzip.md) |
 | Windows EXE · Set up MSYS2 build tools / Configure vcpkg | 安装 automake-wrapper。旧目录 usr/share/automake-1.16 缺失时，在 runner 内为 FFmpeg 和 vcpkg 创建目录联接，指向含 compile 的最新已装版本。找不到脚本则停止 | [工作流](../../.github/workflows/Build-Clients-BT.yml) · [修复记录](../tasks/T-2026-12-17-001-windows-automake.md) |
 
 服务配置的编译输入见 [15 服务配置](15_SERVER_PROFILES.md)。构建回执按提交查 [tasks](../tasks/)。历史成功记录不能替代目标提交的验证。

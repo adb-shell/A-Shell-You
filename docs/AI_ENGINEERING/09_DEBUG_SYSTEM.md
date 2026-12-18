@@ -6,6 +6,7 @@
 |---|---|
 | Android Native 的 Install native build prerequisites | 先确定 checkout 是否成功，再看轮次、镜像、DNS、HTTPS 探测、_apt 路径权限和 update 退出码。124 表示超时。所有候选失败会在 install 前退出。实际预算见 [08 构建系统](08_BUILD_SYSTEM.md) |
 | Windows 的 Set up MSYS2 build tools | 若日志仍在安装 automake1.16，先核对运行 SHA 和实际工作流。新流程安装 automake-wrapper |
+| Windows 的 Flutter Action 退出 127 | 查看 [Git Bash 解压检查](../tasks/T-2026-12-18-001-windows-flutter-unzip.md) 的命令路径和结果。MSYS2 安装成功不代表 Git Bash 可直接找到 unzip |
 | Windows 的 Configure vcpkg | 检查 runner 内实际安装的 Automake 版本、compile 文件、目录联接与 pacman 清单。安装成功不能证明原生库已经编译 |
 | 上传产物或签名失败 | 分开核对编译、打包、验证和上传。记录首个失败步骤及其上下文，避免只引用末行 exit code |
 

@@ -1,5 +1,7 @@
 # OpenWorld Decision Log
 
+2026-12-18 [T001](../docs/tasks/T-2026-12-18-001-windows-flutter-unzip.md) · Flutter SDK 解压复用 MSYS2 已安装的 unzip，仅在缺失时加入单命令目录，不改变整套工具优先级。
+
 2026-12-17 [T003](../docs/tasks/T-2026-12-17-003-repository-cleanup.md) · 当前规则和行为按主题维护，交付回执归入任务，主入口不再堆叠相同的回执。旧资料按提交和路径查阅。
 
 2026-12-17 [T002](../docs/tasks/T-2026-12-17-002-android-apt-retries.md)：Android Native 仅对探测和索引更新轮询，四组源最多两轮。每次独立校验，安装失败直接返回，避免重复执行包安装。

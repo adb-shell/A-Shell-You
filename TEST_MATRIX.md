@@ -347,6 +347,7 @@ T003续检追加：ADB-A04需覆盖队列满/排队取消/连接失败后，手�
 | BCF-02 | APT官方源/独立索引、失败传播与超时、空参数保护 | 上一版7/7未覆盖真实权限；续修Bash语法与13/13离线回归通过，CI须实际验证_apt读写与DNS |
 | BCF-05 | [当前 APT](docs/AI_ENGINEERING/08_BUILD_SYSTEM.md) 四组源、最多两轮、独立索引、全失败不安装、成功只安装一次、步骤 70 分钟 | a20a3f1 双端常规编译已受理，未监控。旧版离线通过数不可沿用 |
 | BCF-06 | Windows automake-wrapper、compile 路径、vcpkg、EXE 打包和上传 | ba4712a 的 [Windows 作业](https://github.com/adb-shell/A-Shell-You/actions/runs/50008052095) 成功 |
+| BCF-07 | Windows Git Bash 可解析 unzip，以 Flutter 参数解压并核对内容，随后安装 SDK | [验证步骤](docs/tasks/T-2026-12-18-001-windows-flutter-unzip.md)，按本次 Windows 作业核对 |
 | BCF-04 | 历史三候选镜像、独立索引、失败不安装、24分钟上限 | 13项离线回归通过；c788e8d / Both / 常规编译于2026-11-11 16:33:34 UTC HTTP204受理，不监控，新结果未知 |
 | BCF-03 | test修复提交Both/常规编译 | f4a71c6 / run 43057903776：Android Native失败（主源DNS+_apt权限），APK跳过；一次性观察Windows仍运行，未追踪最终结果 |
 
