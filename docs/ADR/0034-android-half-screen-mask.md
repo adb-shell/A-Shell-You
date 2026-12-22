@@ -101,5 +101,6 @@
 ## Verification
 
 - V0：源码/协议/命令链/差异/括号与静态检查；本文件与任务/测试矩阵同步。
+- 2026-12-23 T003热修：T002重写`AdbPrivacyOverlay`时误改`setFormat`反射参数数量，导致ADB full/half均在stage3失败；恢复为基线`setFormat(int)`并完成反射签名审计，保留捕获排除必需步骤，可选trust/边界读取与错误提示增强。V0静态；需新构建与真机复测，见[T003](../tasks/T-2026-12-23-003-adb-private-overlay-fix.md)。
 - V2：《编译验证需求》在 test 推送后单次 `Build-Clients-BT.yml`，`Platform=Both`、`BuildMode=常规编译`（Android aarch64 + Windows x64）。
 - V3/V4：真机验证上半屏50%边界、无文字/触摸穿透、无障碍开启/关闭/旋转/与整屏切换/断服务清理、PC普通视频恢复与画质、ADB SurfaceControl 排除采集/旋转/整屏半屏切换/多PC/只读/断开、旧端兼容。当前全部 NOT_RUN；不得把 V0、旧构建或 HTTP204 当作设备通过。

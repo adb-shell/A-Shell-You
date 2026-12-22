@@ -92,7 +92,8 @@ class RemoteAdbMirror extends ChangeNotifier {
   bool get canStopScreenshot => _canStopMode('jpeg');
   bool get canStopLayout => _canStopMode('layout');
   // Opposite intents stay available during teardown; Android retains one latest target.
-  bool get canBlackOn => _watching && privacySupported && adbPriority && !ffi.ffiModel.viewOnly &&
+  // Privacy layers only need the verified ADB Shell; they do not depend on touch takeover.
+  bool get canBlackOn => _watching && privacySupported && !ffi.ffiModel.viewOnly &&
       (_desiredPrivacyEnabled != null ? _desiredPrivacyEnabled == false
           : privacyPhase != 'starting' && privacyPhase != 'on');
   bool get canBlackOff => _watching && privacySupported && _desiredPrivacyEnabled != false && !ffi.ffiModel.viewOnly;
@@ -100,7 +101,7 @@ class RemoteAdbMirror extends ChangeNotifier {
       : privacyPhase == 'on' ? '手机黑色遮罩已开启；PC 继续接收底层画面'
       : privacyPhase == 'starting' ? '正在建立手机黑色遮罩…'
       : privacyPhase == 'stopping' ? '正在移除手机黑色遮罩…' : '手机黑色遮罩未开启';
-  bool get canMaskOn => _watching && maskSupported && adbPriority && !ffi.ffiModel.viewOnly &&
+  bool get canMaskOn => _watching && maskSupported && !ffi.ffiModel.viewOnly &&
       (_desiredMaskEnabled != null ? _desiredMaskEnabled == false
           : maskPhase != 'starting' && maskPhase != 'on');
   bool get canMaskOff => _watching && maskSupported && _desiredMaskEnabled != false && !ffi.ffiModel.viewOnly;
@@ -356,6 +357,10 @@ class RemoteAdbMirror extends ChangeNotifier {
         changed = true;
       }
       changed = changed || privacyChanged;
+      if (privacyChanged && nextPrivacyPhase == 'error' &&
+          nextPrivacyError.isNotEmpty && nextPrivacyError != _privacyRemoteError) {
+        showToast(nextPrivacyError);
+      }
       privacySupported = nextPrivacySupported;
       privacyPhase = nextPrivacyPhase;
       _privacyRemoteError = nextPrivacyError;
@@ -370,6 +375,10 @@ class RemoteAdbMirror extends ChangeNotifier {
         changed = true;
       }
       changed = changed || maskChanged;
+      if (maskChanged && nextMaskPhase == 'error' &&
+          nextMaskError.isNotEmpty && nextMaskError != _maskRemoteError) {
+        showToast(nextMaskError);
+      }
       maskSupported = nextMaskSupported;
       maskPhase = nextMaskPhase;
       _maskRemoteError = nextMaskError;

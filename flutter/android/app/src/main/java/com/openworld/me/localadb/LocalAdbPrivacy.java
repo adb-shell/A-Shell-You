@@ -193,7 +193,7 @@ final class LocalAdbPrivacy {
                         if (channel == 1) {
                             for (int i = 0; i < count; i++) {
                                 int ch = buffer[i] & 255;
-                                if (ch == '\n') { onLine(run, line.toString()); line.setLength(0); }
+                                if (ch == '\n') { onLine(run, line.toString().trim()); line.setLength(0); }
                                 else if (line.length() < 256) line.append((char) ch);
                             }
                         }

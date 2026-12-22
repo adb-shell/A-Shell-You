@@ -1,5 +1,7 @@
 # OpenWorld Change Event Log
 
+2026-12-23 [T003](../docs/tasks/T-2026-12-23-003-adb-private-overlay-fix.md) · CE-20261223-T003-01 · C2/C1，test/02c5717工作区。修复T002引入的ADB helper `setFormat`反射签名回归：`AdbPrivacyOverlay.java`恢复`Builder#setFormat(int)`、可选trustedOverlay、lockCanvas显式Rect校验、helper输出trim；`remote_adb_mirror.dart`移除隐私按钮`adbPriority`门槛并显示真实错误toast。同步任务/TEST_MATRIX HM-05/14_ADB_MIRROR/ADR-0034与记忆。V0静态通过，待提交/云构建/真机复测；不改协议/版本/依赖/发布。
+
 2026-12-23 [T002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) · CE-20261223-T002-02 · Git/云构建与纯文档回执。源码26b5426已push origin/test；用户并发提交712a48c/3eda090保留在其上。本任务dispatch run51103454137/#55 Android Native/APK success、Windows因并发新编排被外部取消；用户手动run51108909873/#57（3eda090）attempt1三job全success，V2 PASS。同步任务/TEST_MATRIX/ADR/记忆回执；不改产品源码/版本/依赖/签名/main，V3/V4 NOT_RUN；本次receipt仅Markdown提交推送test，不重复编排。
 
 2026-12-23 [T002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) · CE-20261223-T002-01 · C2/C1，test/7d6e1b1 + T001工作区。实现无障碍与ADB Shell双入口上半屏遮罩、两侧栏关穿透下方遮罩按钮组/15行槽高、字段41追加23—25及mask动作、Rust半幅恢复/状态/清理；同步ADR-0034/D-042、域合同、TEST_MATRIX HM-01—04、任务/记忆。仅源码/V0，不改版本/依赖/签名/发布；用户未跟踪scripts/ci/ci.lnk与预览artifacts不提交，Git/云构建结果后续记录。

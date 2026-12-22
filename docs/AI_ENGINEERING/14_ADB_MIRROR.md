@@ -1,5 +1,7 @@
 # OpenWorld ADB 投屏、无视、穿透、黑屏与输入
 
+2026-12-23 T003热修：T002重写helper时误把`SurfaceControl.Builder#setFormat(int)`反射写成双参数`(int,int)`，编译可通过但运行时`NoSuchMethodException`导致ADB整屏黑屏与半屏遮罩均无法显示；已恢复单参数并逐项核对全部反射签名。另将`setTrustedOverlay`降为可选增强、`lockCanvas`显式bounds、ADB隐私按钮不再依赖触摸优先`adbPriority`，并在PC显示真实`privacyError/maskError`。保留`SKIP_SCREENSHOT`/Android11元数据排除采集，PC继续见底层。见[T003](../tasks/T-2026-12-23-003-adb-private-overlay-fix.md)。
+
 2026-12-23 T002：PC 无障碍栏与 ADB `Shell栏` 在“关穿透”下方新增独立分隔线及 `开遮罩 / 关遮罩`，两栏槽高统一为 `45×15×scale`。无障碍栏经 `wheelhalfmask`（endpoint mask 45）由 `TYPE_ACCESSIBILITY_OVERLAY` 遮挡上半屏并仅对 raw/截图缓冲前一半恢复；ADB 栏经字段41 `mask_on/mask_off` 驱动内置 shell helper 的排除采集 `SurfaceControl` 上半屏图层。整屏黑屏与上半屏遮罩互斥，不新增权限/资产/持久化；源码/V0，V2/V3 待验，详见[ADR-0034](../ADR/0034-android-half-screen-mask.md)与[任务](../tasks/T-2026-12-23-002-half-screen-mask.md)。
 
 2026-11-21传输更新：[内置权限服务](16_EMBEDDED_ADB.md)。LocalAdbMirror/Touch/Privacy/Screenshot/Layout/Paste/Keyboard使用独立AdbChannel描述符，不再为每个通道连接无线adbd；原helper、scrcpy资产、shell-v2帧、字段41与媒体几何/QoS规则保持。先激活能力再调用媒体，关闭无线调试后只要服务存活即可继续执行；Android/OEM/蜂窝实测尚未进行。下文“独立ADB连接/socket”在新后端指独立Binder授予的FD。

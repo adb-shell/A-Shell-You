@@ -1,5 +1,7 @@
 # OpenWorld AI Changelog
 
+2026-12-23 [T003](../docs/tasks/T-2026-12-23-003-adb-private-overlay-fix.md) · verifying/T6：用户报告ADB开黑屏/关黑屏无作用且开遮罩异常；源码确认T002重写helper误改`SurfaceControl.Builder#setFormat(int)`为双参数`(int,int)`导致运行期NoSuchMethodException、helper在stage3退出。已恢复单参数并与基线逐项核对全部`getMethod`；可选`setTrustedOverlay`不再阻断遮罩创建，`lockCanvas`显式Rect/null检查，helper行trim，移除隐私按钮的`adbPriority`前置条件，PC新增真实`privacyError/maskError` toast。保留`setSkipScreenshot`/Android11元数据排除采集，PC继续见底层。V0静态通过，Git/云构建/真机复测待续。
+
 2026-12-23 [T002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) · 交付回执：源码`26b5426`已push origin/test；本人run51103454137/#55 Android双job success、Windows被并发新编排取消（非编译失败）；用户随后手动提交最新run51108909873/#57（SHA`3eda090`，含26b5426及服务器配置712a48c/3eda090）attempt1 Android Native/Android APK/Windows EXE三job全部success，V2 PASS；APK/EXE/ZIP/build-info产物已列任务。未重复dispatch/取消用户编排；V3/V4真机仍NOT_RUN，tests仅Markdown回执提交推送test，不改版本/签名/main/生产。
 
 2026-12-23 [T002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) · complete/T8（源码/V0阶段记录；最终V2回执见上条）。无障碍栏与ADB Shell栏在关穿透下方新增独立分隔线及开/关遮罩、槽高15行；无障碍用上半屏`TYPE_ACCESSIBILITY_OVERLAY`近黑无文字层+仅上半幅raw/截图恢复，ADB用helper模式1排除采集`SurfaceControl`上半屏纯黑层，PC仍见底层；整屏/半屏互斥，字段41追加23—25与`mask_on/off`，旧端忽略/禁用。CE-20261223-T002-01，D-042/ADR-0034，V0静态，不改版本/依赖/发布。

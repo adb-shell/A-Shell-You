@@ -2,7 +2,7 @@
 
 ## 1. Active Tasks
 
-none。T001 的开验证位置调整已保留；剩余半屏遮罩由 T002 完成。
+[T-2026-12-23-003](../docs/tasks/T-2026-12-23-003-adb-private-overlay-fix.md) · active / T6（修复已写入，V0静态通过；待提交/构建/真机复测）。修复T002的ADB helper反射签名回归：`setFormat(int)`单参数恢复；其余见任务。CE-20261223-T003-01。
 
 ## 2. Concurrent Session Rules
 

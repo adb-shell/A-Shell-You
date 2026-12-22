@@ -6,6 +6,7 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.PixelFormat;
 import android.graphics.PorterDuff;
+import android.graphics.Rect;
 import android.os.Build;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -86,7 +87,7 @@ public final class AdbPrivacyOverlay {
                     mode == MODE_HALF ? "OpenWorld ADB upper-half mask" : "OpenWorld ADB privacy overlay");
             excludeCapture(builder, builderClass, sc);
             builderClass.getMethod("setBufferSize", int.class, int.class).invoke(builder, 1, 1);
-            builderClass.getMethod("setFormat", int.class, int.class).invoke(builder, PixelFormat.RGBA_8888);
+            builderClass.getMethod("setFormat", int.class).invoke(builder, PixelFormat.RGBA_8888);
             Method skip = null;
             if (Build.VERSION.SDK_INT >= 31) {
                 // Resolve before building/showing: never substitute FLAG_SECURE (which captures black).
@@ -103,7 +104,12 @@ public final class AdbPrivacyOverlay {
             if (Build.VERSION.SDK_INT >= 31) {
                 // Own layer only: allow input below this overlay, without disabling the
                 // system-wide untrusted-touch protection or giving the layer an input channel.
-                tx.getMethod("setTrustedOverlay", sc, boolean.class).invoke(transaction, surface, true);
+                try {
+                    tx.getMethod("setTrustedOverlay", sc, boolean.class).invoke(transaction, surface, true);
+                } catch (Throwable ignored) {
+                    // Some OEM shells deny ACCESS_SURFACE_FLINGER. The non-input layer can
+                    // still be shown; never make this optional hint abort mask creation.
+                }
             }
             tx.getMethod("setLayerStack", sc, int.class).invoke(transaction, surface, layerStack);
             tx.getMethod("setLayer", sc, int.class).invoke(transaction, surface, Integer.MAX_VALUE - 1);
@@ -118,7 +124,8 @@ public final class AdbPrivacyOverlay {
             tx.getMethod("setAlpha", sc, float.class).invoke(transaction, surface, 1f);
             blackSurface = Surface.class.getConstructor().newInstance();
             Surface.class.getMethod("copyFrom", sc).invoke(blackSurface, surface);
-            Canvas blackCanvas = blackSurface.lockCanvas(null);
+            Canvas blackCanvas = blackSurface.lockCanvas(new Rect(0, 0, 1, 1));
+            if (blackCanvas == null) throw new IOException("Black overlay canvas unavailable");
             try { blackCanvas.drawColor(Color.BLACK); }
             finally { blackSurface.unlockCanvasAndPost(blackCanvas); }
 
@@ -134,11 +141,14 @@ public final class AdbPrivacyOverlay {
                 builderClass.getMethod("setName", String.class).invoke(hintBuilder, "OpenWorld ADB privacy hint");
                 excludeCapture(hintBuilder, builderClass, sc);
                 builderClass.getMethod("setBufferSize", int.class, int.class).invoke(hintBuilder, hint.getWidth(), hintHeight);
-                builderClass.getMethod("setFormat", int.class, int.class).invoke(hintBuilder, PixelFormat.RGBA_8888);
+                builderClass.getMethod("setFormat", int.class).invoke(hintBuilder, PixelFormat.RGBA_8888);
                 hintControl = builderClass.getMethod("build").invoke(hintBuilder);
                 if (skip != null) skip.invoke(transaction, hintControl, true);
-                if (Build.VERSION.SDK_INT >= 31)
-                    tx.getMethod("setTrustedOverlay", sc, boolean.class).invoke(transaction, hintControl, true);
+                if (Build.VERSION.SDK_INT >= 31) {
+                    try {
+                        tx.getMethod("setTrustedOverlay", sc, boolean.class).invoke(transaction, hintControl, true);
+                    } catch (Throwable ignored) { }
+                }
                 tx.getMethod("setLayerStack", sc, int.class).invoke(transaction, hintControl, layerStack);
                 tx.getMethod("setLayer", sc, int.class).invoke(transaction, hintControl, Integer.MAX_VALUE);
                 position = tx.getMethod("setPosition", sc, float.class, float.class);
@@ -146,7 +156,8 @@ public final class AdbPrivacyOverlay {
                 // Surface's empty constructor/copyFrom are framework APIs, not public SDK APIs.
                 hintSurface = Surface.class.getConstructor().newInstance();
                 Surface.class.getMethod("copyFrom", sc).invoke(hintSurface, hintControl);
-                Canvas canvas = hintSurface.lockCanvas(null);
+                Canvas canvas = hintSurface.lockCanvas(new Rect(0, 0, hint.getWidth(), hintHeight));
+                if (canvas == null) throw new IOException("Hint overlay canvas unavailable");
                 try {
                     canvas.drawColor(Color.TRANSPARENT, PorterDuff.Mode.CLEAR);
                     canvas.drawBitmap(hint, 0f, 0f, null);

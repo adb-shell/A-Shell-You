@@ -10,6 +10,7 @@
 | HM-02 ADB Shell上半屏 | `mask_on/off`能力门与`privacy_sequence`；helper模式1不加载提示PNG/无提示层，纯黑图层仅覆盖上半屏且被ADB镜像/采集排除，PC仍见完整底层；整屏与半屏互斥切换；同模式幂等/按模式关闭；最后订阅、ADB断开/撤销/服务停止清理；Android11/12+/OEM/旋转 | V2+V3+V4 | V2 PASS / V3+V4 NOT_RUN |
 | HM-03 PC侧栏与状态 | 双端新版本：无障碍栏与Shell栏在关穿透下出现独立分隔线+蓝开遮罩/红关遮罩，15行槽高、拖动/缩放/窄窗滚动；状态只来自真实回执，30秒确认/失败提示；旧PC忽略字段23—25，旧Android无maskSupported时按钮禁用；普通投屏/无视/穿透/黑屏/ADB/键盘不回归 | V2+V3 | V2 PASS / V3 NOT_RUN |
 | HM-04 安全与兼容 | 未认证/只读/无控制权限拒绝mask动作；不新增权限/外部资产/落盘；原生helper只见固定模式字节且不接受peer任意类/字体路径；无障碍alpha248恢复不宣称防截屏；旧端无障碍忽略mask45；日志无敏感内容 | V0+V2+V4 | V0静态通过；V2 PASS / V4 NOT_RUN |
+| HM-05 ADB隐私热修 | [T003](docs/tasks/T-2026-12-23-003-adb-private-overlay-fix.md)：恢复`SurfaceControl.Builder#setFormat(int)`单参数反射；helper整屏黑屏/关黑屏、上半屏遮罩/关遮罩均能显示且排除采集，PC仍见底层；`setTrustedOverlay`失败不阻断遮罩；ADB开黑屏/开遮罩不再因`adbPriority`禁用；真实错误显示到PC | V0+V2+V3 | V0静态通过；V2/V3待验 |
 
 2026-12-08 T006：服务器IP替换源码57b4178仅地址变化，API HTTPS/端口/PC_2/公钥保持，V0 PASS。main单次Both常规编译run47848533706三job全SUCCESS，V2 PASS；两端build-info与APK/EXE/ZIP来源/摘要核验、Android库清单、Windows14项设备密钥检查和4项测试签名Valid通过。新服务器TLS/ID/中继/API/语音/双端实机V3/V4仍NOT_RUN；仅Markdown回执继续main/test同步，不二次编译。[任务/证据](docs/tasks/T-2026-12-07-006-server-ip-main-build.md)。
 

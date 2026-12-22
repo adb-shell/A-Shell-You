@@ -1,6 +1,6 @@
 # OpenWorld 当前状态
 
-2026-12-23 · STATE-20261223-003 · test/3eda090（origin/test；本任务源码提交26b5426在其历史中，用户并发提交712a48c/3eda090的服务器配置保留）。[T002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md)完成：无障碍栏/ADB Shell栏在“关穿透”下方新增独立分隔线及 `开遮罩/关遮罩`，两栏槽高15行；无障碍以 `TYPE_ACCESSIBILITY_OVERLAY` 上半屏无文字近黑层+Rust半幅恢复，ADB以 `AdbPrivacyOverlay` 模式1排除采集SurfaceControl上半屏纯黑层保障PC仍见底层；整屏/半屏互斥并同步字段41状态23—25。D-042/ADR-0034，V0静态通过；本任务run51103454137/#55 Android双job success、Windows被并发新编排外部取消；用户手动最新[run51108909873](https://github.com/adb-shell/A-Shell-You/actions/runs/51108909873) #57（SHA3eda090含本任务）attempt1三job全部success，V2 PASS；V3/V4真机NOT_RUN。未改版本/依赖/签名/发布/main；本地预览与CI日志artifacts未提交。下方保留历史快照。
+2026-12-23 · STATE-20261223-004 · test/02c5717（origin/test），工作区[T003](../docs/tasks/T-2026-12-23-003-adb-private-overlay-fix.md) ADB隐私热修未提交。[T002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md)已完成V0+V2（run51108909873 #57三job success）；用户真机反馈无障碍正常、ADB开黑屏/关黑屏无作用。源码确认T002重写helper误把`SurfaceControl.Builder#setFormat(int)`反射写成双参数`(int,int)`，编译通过但运行抛`NoSuchMethodException`，导致ADB full/half均在stage3失败。T003恢复单参数并逐项比对全部反射签名，另将`setTrustedOverlay`降为可选、`lockCanvas`显式bounds、隐私按钮不再依赖`adbPriority`、PC toast显示真实错误；保留采集排除以保PC见底层。V0静态检查通过，待提交/云构建/用户真机复测；未改版本/依赖/签名/main/发布，本地`artifacts/`不提交。下方保留历史快照。
 
 2026-12-17 · STATE-20261217-003 · 工作区观察。每次接手重新核对 HEAD、分支和未提交内容。
 
