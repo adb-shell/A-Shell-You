@@ -1,6 +1,8 @@
 # OpenWorld AI Changelog
 
-2026-12-23 [T002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) · complete/T8（源码/V0；Git与云构建回执待追加）。无障碍栏与ADB Shell栏在关穿透下方新增独立分隔线及开/关遮罩、槽高15行；无障碍用上半屏`TYPE_ACCESSIBILITY_OVERLAY`近黑无文字层+仅上半幅raw/截图恢复，ADB用helper模式1排除采集`SurfaceControl`上半屏纯黑层，PC仍见底层；整屏/半屏互斥，字段41追加23—25与`mask_on/off`，旧端忽略/禁用。CE-20261223-T002-01，D-042/ADR-0034，V0静态；V2本次云构建与V3真机待回执，不改版本/依赖/发布。
+2026-12-23 [T002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) · 交付回执：源码`26b5426`已push origin/test；本人run51103454137/#55 Android双job success、Windows被并发新编排取消（非编译失败）；用户随后手动提交最新run51108909873/#57（SHA`3eda090`，含26b5426及服务器配置712a48c/3eda090）attempt1 Android Native/Android APK/Windows EXE三job全部success，V2 PASS；APK/EXE/ZIP/build-info产物已列任务。未重复dispatch/取消用户编排；V3/V4真机仍NOT_RUN，tests仅Markdown回执提交推送test，不改版本/签名/main/生产。
+
+2026-12-23 [T002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) · complete/T8（源码/V0阶段记录；最终V2回执见上条）。无障碍栏与ADB Shell栏在关穿透下方新增独立分隔线及开/关遮罩、槽高15行；无障碍用上半屏`TYPE_ACCESSIBILITY_OVERLAY`近黑无文字层+仅上半幅raw/截图恢复，ADB用helper模式1排除采集`SurfaceControl`上半屏纯黑层，PC仍见底层；整屏/半屏互斥，字段41追加23—25与`mask_on/off`，旧端忽略/禁用。CE-20261223-T002-01，D-042/ADR-0034，V0静态，不改版本/依赖/发布。
 
 2026-12-23 [T001](../docs/tasks/T-2026-12-23-001-sidebar-order.md) · blocked/T8，Shell栏开验证位置已改，半屏遮罩未实现。CE-20261223-T001-01，V0，运行待验。N/A — no decision delta。
 

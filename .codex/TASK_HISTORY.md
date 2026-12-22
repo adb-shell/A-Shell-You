@@ -1,6 +1,8 @@
 # OpenWorld Task History
 
-2026-12-23 [T002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) · 无障碍与ADB Shell双入口上半屏黑屏遮罩、两侧栏关穿透下方开/关遮罩与15行布局、字段41追加23—25和mask动作、Rust半幅恢复。D-042/ADR-0034，V0静态；test提交推送与单次Both常规云编译按授权待执行/回执更新，V3真机NOT_RUN。
+2026-12-23 [T002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) · 交付关闭：源码26b5426已push origin/test；用户并发提交712a48c/3eda090叠加其上保留。本任务run51103454137/#55 Android Native/APK success、Windows被并发新编排外部取消；用户手动run51108909873/#57（3eda090）attempt1 Android Native/Android APK/Windows EXE三job全部success，V2 PASS，产物/任务见回执。V3/V4真机仍NOT_RUN；纯Markdown回执提交推送test，不重复编排、不改版本/签名/main/生产。
+
+2026-12-23 [T002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) · V0阶段记录（最终交付与V2回执见上条）：无障碍与ADB Shell双入口上半屏黑屏遮罩、两侧栏关穿透下方开/关遮罩与15行布局、字段41追加23—25和mask动作、Rust半幅恢复。D-042/ADR-0034，V3真机NOT_RUN。
 
 2026-12-23 [T001](../docs/tasks/T-2026-12-23-001-sidebar-order.md) · Shell栏开验证移到点亮屏之前，半屏遮罩未实现，任务部分完成。V0，未编译、运行或提交。
 

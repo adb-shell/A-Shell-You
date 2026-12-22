@@ -2,7 +2,7 @@
 
 ## D-042：Android 上半屏黑屏遮罩采用无障碍与 ADB Shell 双入口及单活动模式
 
-2026-12-23 T002：用户确认预览并授权实现。两侧栏在“关穿透”下方新增 `开遮罩/关遮罩`、槽高15行；无障碍侧以 `TYPE_ACCESSIBILITY_OVERLAY` 上半屏近黑无文字View + Rust仅前一半raw/截图恢复保障PC可见；ADB侧扩展 `AdbPrivacyOverlay` 模式1为排除采集的 `SurfaceControl` 上半屏纯黑层。整屏与上半屏互斥，字段41追加23—25与`mask_on/off`并共用`privacy_sequence`；不新增权限/外部资产/持久化。无障碍恢复是近似/非防截屏边界。源码/V0，V2/V3待验；[ADR-0034](../docs/ADR/0034-android-half-screen-mask.md)、[任务](../docs/tasks/T-2026-12-23-002-half-screen-mask.md)。
+2026-12-23 T002：用户确认预览并授权实现。两侧栏在“关穿透”下方新增 `开遮罩/关遮罩`、槽高15行；无障碍侧以 `TYPE_ACCESSIBILITY_OVERLAY` 上半屏近黑无文字View + Rust仅前一半raw/截图恢复保障PC可见；ADB侧扩展 `AdbPrivacyOverlay` 模式1为排除采集的 `SurfaceControl` 上半屏纯黑层。整屏与上半屏互斥，字段41追加23—25与`mask_on/off`并共用`privacy_sequence`；不新增权限/外部资产/持久化。无障碍恢复是近似/非防截屏边界。源码26b5426已push test；V2由用户手动run51108909873/#57（3eda090含26b5426）三job全success，V3/V4真机待验；[ADR-0034](../docs/ADR/0034-android-half-screen-mask.md)、[任务](../docs/tasks/T-2026-12-23-002-half-screen-mask.md)。
 
 2026-12-18 [T001](../docs/tasks/T-2026-12-18-001-windows-flutter-unzip.md) · Flutter SDK 解压复用 MSYS2 已安装的 unzip，仅在缺失时加入单命令目录，不改变整套工具优先级。
 

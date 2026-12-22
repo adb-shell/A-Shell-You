@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Task ID / Title | T-2026-12-23-002 · Android 上半屏黑屏遮罩（无障碍 + ADB Shell） |
-| Status / T-State | complete / T8（源码与V0；V2/V3见验证节） |
+| Status / T-State | complete / T8（V0+V2 PASS；V3/V4 NOT_RUN） |
 | Requester / Product Owner | 当前用户 |
 | Principal Engineer / Primary Skill | Codex / openworld-master（协调）；openworld-flutter-engineer、openworld-android-engineer、openworld-security-engineer |
 | Domain Owners | Flutter/Android/Rust/Docs 同一Codex，跨域按master整合 |
@@ -22,7 +22,7 @@
 | Related External Asset IDs | N/A — 无新增/替换外部资产 |
 | Project State Revision | STATE-20261223-002 |
 | Current Work Registry Revision | WORK-20261223-002 |
-| Change Event IDs | CE-20261223-T002-01（源码/文档）；Git/云构建回执另记 |
+| Change Event IDs | CE-20261223-T002-01（源码/文档）；CE-20261223-T002-02（Git/云构建回执） |
 
 ## T0. Authority and Baseline
 
@@ -174,7 +174,7 @@
 |---|---|---|---|---|---|---|
 | V0 static | Yes | diff --check、差异审查、括号/调用链/旧字段核对、预览像素核对 | Yes（代码与文档写入后执行） | PASS（以下节记录） | 静态不等于编译/运行 | Codex |
 | V1 lint/unit/analyzer | No（本地未授权） | 云构建会执行其既定检查 | No | NOT_RUN（本地） | 不安装/运行本地工具链 | Release/QA |
-| V2 formal build | Yes（云授权） | `Build-Clients-BT.yml` test/Both/常规编译 | 待推送后单次dispatch | 待回执；HTTP204仅受理 | 见任务末尾追加与Git回执 | Release/QA |
+| V2 formal build | Yes（云授权） | `Build-Clients-BT.yml` test/Both/常规编译 | Yes — run51108909873/#57，SHA `3eda090`（含本任务`26b5426`） | PASS：Android Native、Android APK、Windows EXE三job全部success | 用户手动提交的最新编排；产物见[run57](https://github.com/adb-shell/A-Shell-You/actions/runs/51108909873) | Release/QA |
 | V3 device/OS runtime | 期望 | HM-01—03 Android11+/OEM、Windows成品 | No | NOT_RUN | 无真机/未运行产物 | QA |
 | V4 isolated security/integration | 期望 | HM-02/04 权限/边界/多PC | No | NOT_RUN | 无隔离设备/服务 | Security/QA |
 | V5 staging/production | No | — | No | N/A | 非发布任务 | — |
@@ -185,9 +185,9 @@
 
 ### Test Cases
 
-- V0已执行：`git diff --check`；变更文件花括号/圆括号平衡辅助检查；搜索无旧`is_blank_overlay_active_for_raw`悬空引用；核对mask13/45、action校验、字段17—19保留/23—25追加、full/half状态机与清理路径；Markdown本地链接核对（后续执行）。
+- V0已执行：`git diff --check`；变更文件花括号/圆括号平衡辅助检查；搜索无旧`is_blank_overlay_active_for_raw`悬空引用；核对mask13/45、action校验、字段17—19保留/23—25追加、full/half状态机与清理路径；16份变更Markdown本地链接检查0缺失。
 - 预览像素自检（设计产物，不是运行证据）：手机上半屏样点 `(0,0,0)`，中点-1像素仍纯黑，下一像素露出底层白卡；PC上半屏仍为原蓝色内容。仅验证预览图，不是Android运行截图。
-- V2/云结果、最终SHA、artifact/status信息见交付与必要回执追加；失败不得写成PASS。
+- V2实际回执：本任务源码提交`26b542672c556fbc3018499d502485ee74e71837`已push到origin/test。本人单次dispatch `Build-Clients-BT.yml` test/Both/常规编译为run51103454137/#55：Android Native与Android APK success，Windows EXE在Flutter依赖恢复后的`Compile Windows client`被并发新编排取消（日志为外部取消/KeyboardInterrupt，不是编译报错）。用户随后手动提交服务器配置`712a48c`、`3eda090`（均在26b5426之上）并提交最新编排run51108909873/#57；该轮attempt1对同源`3eda090...`三job全部success：Android Native job157823695943、Windows EXE job157823696497、Android APK job157827201515。产物：`openworld-android-aarch64.apk`（17568168672，38,895,631 bytes）、`openworld-windows-x64.exe`（17569937833，41,885,592 bytes）、`openworld-windows-x64.zip`（17570478358，49,737,676 bytes）及两端build-info。未重复dispatch、未取消/重跑用户编排；V2 PASS，V3/V4保持NOT_RUN。
 
 ## T7. Documentation and Memory
 
@@ -199,7 +199,7 @@
 
 ## T8. Delivery
 
-- 源码实现/V0完成；预览确认内容已落实：两侧栏 `开遮罩/关遮罩` 位于穿透下方、15行槽高、手机上半个屏幕无文字黑色、PC仍见底层。整屏黑屏和ADB白字保持。
-- Git/云构建按用户授权执行；实际commit SHA、push与workflow run结果以交付和追加回执为准，不在文档里预写成功。
+- 源码实现/V0与V2完成；预览确认内容已落实：两侧栏 `开遮罩/关遮罩` 位于穿透下方、15行槽高、手机上半个屏幕无文字黑色、PC仍见底层。整屏黑屏和ADB白字保持。
+- Git/云构建：源码提交`26b5426`已push到origin/test；用户并发提交`712a48c`/`3eda090`叠加其上，未覆盖。run51103454137/#55 Android双job success、Windows被并发取消；用户手动run51108909873/#57（SHA `3eda090`）三job全success，V2 PASS；本次纯Markdown回执随后提交推送test，不改变被编译源码。
 - 正式设备验证HM-01—04及关联矩阵仍NOT_RUN；需按Android11/12+/主要OEM与Windows成品实机验收，特别是无障碍恢复画质、旋转/切换过渡与ADB隐藏API行为。
-- 未改版本/依赖/签名/main；未发布或操作生产；既有 `scripts/ci/ci.lnk` 与预览 `artifacts/` 保持未提交。
+- 未改版本/依赖/签名/main；未发布或操作生产；本地预览/CI日志`artifacts/`保持未提交，用户并发服务器配置`712a48c`/`3eda090`不由本任务改写。

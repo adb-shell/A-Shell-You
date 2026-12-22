@@ -18,4 +18,4 @@ none。T001 的开验证位置调整已保留；剩余半屏遮罩由 T002 完�
 
 ## 4. Last Closed Task
 
-[T-2026-12-23-002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) · complete / T8（源码/V0；Git与云构建回执待追加）· CE-20261223-T002-01。无障碍与ADB Shell双入口上半屏遮罩、两侧栏15行及遮罩按钮组、字段41追加23—25、ADR-0034/D-042、文档/矩阵/记忆同步；未运行真机，V3 NOT_RUN。未提交的本地预览artifacts与用户scripts/ci/ci.lnk排除。
+[T-2026-12-23-002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) · complete / T8（V0+V2 PASS；V3/V4 NOT_RUN）· CE-20261223-T002-01/02。无障碍与ADB Shell双入口上半屏遮罩、两侧栏15行及遮罩按钮组、字段41追加23—25、ADR-0034/D-042、文档/矩阵/记忆同步；源码26b5426已push test，用户并发712a48c/3eda090保留在其上；用户手动run51108909873/#57（3eda090）Android Native/APK与Windows EXE三job全success，V2 PASS。未运行真机/安全V3/V4；本地预览与CI日志artifacts未提交。

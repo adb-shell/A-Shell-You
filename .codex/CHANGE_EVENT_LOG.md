@@ -1,5 +1,7 @@
 # OpenWorld Change Event Log
 
+2026-12-23 [T002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) · CE-20261223-T002-02 · Git/云构建与纯文档回执。源码26b5426已push origin/test；用户并发提交712a48c/3eda090保留在其上。本任务dispatch run51103454137/#55 Android Native/APK success、Windows因并发新编排被外部取消；用户手动run51108909873/#57（3eda090）attempt1三job全success，V2 PASS。同步任务/TEST_MATRIX/ADR/记忆回执；不改产品源码/版本/依赖/签名/main，V3/V4 NOT_RUN；本次receipt仅Markdown提交推送test，不重复编排。
+
 2026-12-23 [T002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) · CE-20261223-T002-01 · C2/C1，test/7d6e1b1 + T001工作区。实现无障碍与ADB Shell双入口上半屏遮罩、两侧栏关穿透下方遮罩按钮组/15行槽高、字段41追加23—25及mask动作、Rust半幅恢复/状态/清理；同步ADR-0034/D-042、域合同、TEST_MATRIX HM-01—04、任务/记忆。仅源码/V0，不改版本/依赖/签名/发布；用户未跟踪scripts/ci/ci.lnk与预览artifacts不提交，Git/云构建结果后续记录。
 
 2026-12-23 [T001](../docs/tasks/T-2026-12-23-001-sidebar-order.md) · CE-20261223-T001-01 · C2，test/7d6e1b1。remote_adb_sidebar.dart 将开验证移到点亮屏之前；14_ADB_MIRROR、任务回执和全局记忆同步。半屏遮罩未实现。V0，运行待验，原有 scripts/ci/ci.lnk 未动，无 Git/build/release 操作。

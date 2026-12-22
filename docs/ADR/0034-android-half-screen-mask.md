@@ -1,6 +1,6 @@
 # ADR-0034: Android 上半屏黑屏遮罩（无障碍与 ADB Shell 双入口）
 
-- Status：`accepted for implementation` / V0
+- Status：`accepted for implementation` / V0 + V2（run51108909873 #57三job success）
 - Record Type：`contemporaneous`
 - Decision Date：2026-12-23
 - Recorded Date：2026-12-23
@@ -15,7 +15,7 @@
 - Related Baseline / Test Cases / External Asset IDs：[Baseline29](../BASELINE/29_EMBEDDED_ADB_ALIGNED_BASELINE_2026-11-21.md)、HM-01—HM-04；无新增外部资产
 - Supersedes / Superseded By：`none`；补充 ADR-0023 的 ADB 隐私图层与 04_ANDROID_PIPELINE 的 blank 恢复合同
 - Implementation State：source implemented / V0
-- Evidence / Verification：V0 静态检查；V2 以本次 test 推送后工作流回执为准；V3 设备矩阵 NOT_RUN
+- Evidence / Verification：V0 静态检查；源码`26b5426`推送test并包含于用户最新`3eda090`；[run51108909873](https://github.com/adb-shell/A-Shell-You/actions/runs/51108909873) #57 attempt1 Android Native/APK/Windows EXE全success，V2 PASS；V3/V4设备矩阵NOT_RUN
 
 ## Context / Problem
 
