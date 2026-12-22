@@ -1,5 +1,7 @@
 # OpenWorld Architecture Decision Records
 
+2026-12-23新增 [ADR-0034 Android 上半屏黑屏遮罩（无障碍与 ADB Shell 双入口）](0034-android-half-screen-mask.md)，D-042：两侧栏在穿透下方增加开/关遮罩，无障碍用 `TYPE_ACCESSIBILITY_OVERLAY` 上半屏近黑 + 仅上半幅 raw 恢复，ADB 用排除采集的 `SurfaceControl` 上半屏图层；两种模式互斥，PC继续见底层画面。源码/V0，正式双端/真机待验。
+
 2026-12-06新增 [ADR-0033 便携Windows服务与托盘](0033-portable-windows-service.md)，D-041：单EXE经UAC配置服务/守护，主动退出也30秒恢复、卸载撤销；主窗口×断开远程并收托盘、－只最小化、托盘双击打开。源码/V0，运行待验。
 
 2026-12-05新增 [ADR-0032 产品账号设备密钥](0032-account-device-keys.md)，D-040；管理员激活、TPM、HTTPS、认证会话限额，实机边界见合同。
@@ -118,4 +120,3 @@ retrospective -> 只有 decision owner 重新批准才可 accepted
 | `TEST_MATRIX.md` | 验证覆盖、证据和 release gate |
 | Source | 当前实现真相 |
 | Roadmap | proposed 未来方向，不是 accepted decision |
-

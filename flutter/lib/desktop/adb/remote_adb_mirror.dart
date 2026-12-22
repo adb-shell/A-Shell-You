@@ -38,13 +38,14 @@ class RemoteAdbMirror extends ChangeNotifier {
   bool _touchSending = false;
   int _touchSequence = 0;
   int _controlSequence = 0;
-  int _videoRequest = 0, _privacyRequest = 0;
+  int _videoRequest = 0, _privacyRequest = 0, _maskRequest = 0;
   int _stateRevision = 0;
   String? _remoteInstance;
-  bool? _desiredEnabled, _desiredPrivacyEnabled;
+  bool? _desiredEnabled, _desiredPrivacyEnabled, _desiredMaskEnabled;
   String _desiredFormat = '';
   Timer? _commandDeadline;
   Timer? _privacyDeadline;
+  Timer? _maskDeadline;
   String phase = 'idle';
   String _remoteError = '';
   String _requestError = '';
@@ -59,6 +60,11 @@ class RemoteAdbMirror extends ChangeNotifier {
   String _privacyRemoteError = '';
   String _privacyRequestError = '';
   String get privacyError => _privacyRequestError.isNotEmpty ? _privacyRequestError : _privacyRemoteError;
+  bool maskSupported = false;
+  String maskPhase = 'idle';
+  String _maskRemoteError = '';
+  String _maskRequestError = '';
+  String get maskError => _maskRequestError.isNotEmpty ? _maskRequestError : _maskRemoteError;
   final ValueNotifier<bool> hasFrame = ValueNotifier(false);
   final ValueNotifier<int> frameUpdates = ValueNotifier(0);
   bool adbPriority = false;
@@ -94,6 +100,14 @@ class RemoteAdbMirror extends ChangeNotifier {
       : privacyPhase == 'on' ? '手机黑色遮罩已开启；PC 继续接收底层画面'
       : privacyPhase == 'starting' ? '正在建立手机黑色遮罩…'
       : privacyPhase == 'stopping' ? '正在移除手机黑色遮罩…' : '手机黑色遮罩未开启';
+  bool get canMaskOn => _watching && maskSupported && adbPriority && !ffi.ffiModel.viewOnly &&
+      (_desiredMaskEnabled != null ? _desiredMaskEnabled == false
+          : maskPhase != 'starting' && maskPhase != 'on');
+  bool get canMaskOff => _watching && maskSupported && _desiredMaskEnabled != false && !ffi.ffiModel.viewOnly;
+  String get maskSummary => maskError.isNotEmpty ? maskError
+      : maskPhase == 'on' ? '手机上半屏遮罩已开启；PC 继续接收底层画面'
+      : maskPhase == 'starting' ? '正在建立手机上半屏遮罩…'
+      : maskPhase == 'stopping' ? '正在移除手机上半屏遮罩…' : '手机上半屏遮罩未开启';
   String get summary => error.isNotEmpty ? error : phase == 'starting' ? (layoutMode ? '正在读取界面布局…' : screenshotMode ? '正在启动无视…' : '正在启动投屏…')
       : phase == 'stopping' ? '正在关闭所有 PC 的 ADB 画面…'
       : phase == 'streaming' ? (image == null ? '等待画面…' : '画面传输中')
@@ -188,10 +202,15 @@ class RemoteAdbMirror extends ChangeNotifier {
     _polling = false;
     _commandDeadline?.cancel();
     _privacyDeadline?.cancel();
+    _maskDeadline?.cancel();
     privacySupported = false;
     privacyPhase = 'idle';
     _privacyRemoteError = '';
     _privacyRequestError = '';
+    maskSupported = false;
+    maskPhase = 'idle';
+    _maskRemoteError = '';
+    _maskRequestError = '';
     supported = false;
     screenshotSupported = false;
     layoutSupported = false;
@@ -199,10 +218,10 @@ class RemoteAdbMirror extends ChangeNotifier {
     _touchQueue.clear();
     _touchSequence = 0;
     _controlSequence = 0;
-    _videoRequest = 0; _privacyRequest = 0;
+    _videoRequest = 0; _privacyRequest = 0; _maskRequest = 0;
     _stateRevision = 0;
     _remoteInstance = null;
-    _desiredEnabled = null; _desiredPrivacyEnabled = null;
+    _desiredEnabled = null; _desiredPrivacyEnabled = null; _desiredMaskEnabled = null;
     _desiredFormat = '';
     format = '';
     adbPriority = false;
@@ -273,10 +292,10 @@ class RemoteAdbMirror extends ChangeNotifier {
       final instance = adbState is Map ? adbState['instance'] as String? : null;
       if (_remoteInstance != null && instance != null && instance != _remoteInstance) {
         _cancelPastes();
-        _desiredEnabled = null; _desiredPrivacyEnabled = null;
-        _commandDeadline?.cancel(); _privacyDeadline?.cancel();
+        _desiredEnabled = null; _desiredPrivacyEnabled = null; _desiredMaskEnabled = null;
+        _commandDeadline?.cancel(); _privacyDeadline?.cancel(); _maskDeadline?.cancel();
         _touchQueue.clear();
-        _requestError = ''; _privacyRequestError = '';
+        _requestError = ''; _privacyRequestError = ''; _maskRequestError = '';
       }
       if (instance != null) _remoteInstance = instance;
       if (adbState is Map) sessionState?.acceptSnapshot(Map<String, dynamic>.from(adbState));
@@ -303,6 +322,9 @@ class RemoteAdbMirror extends ChangeNotifier {
       final nextPrivacySupported = value['privacySupported'] == true;
       final nextPrivacyPhase = value['privacyState'] as String? ?? 'idle';
       final nextPrivacyError = value['privacyError'] as String? ?? '';
+      final nextMaskSupported = value['maskSupported'] == true;
+      final nextMaskPhase = value['maskState'] as String? ?? 'idle';
+      final nextMaskError = value['maskError'] as String? ?? '';
       final frame = next == 'streaming' && !ffi.ffiModel.screenPausedByDeveloper.value
           ? takeAdbFrame(ffi.sessionId.toString(), _owner, nextGeneration) : null;
       // Verified device Shell owns priority even while the private touch transport restarts.
@@ -337,6 +359,20 @@ class RemoteAdbMirror extends ChangeNotifier {
       privacySupported = nextPrivacySupported;
       privacyPhase = nextPrivacyPhase;
       _privacyRemoteError = nextPrivacyError;
+      final maskAcknowledged = newState && _desiredMaskEnabled != null && (nextMaskPhase == 'error' ||
+          (_desiredMaskEnabled == true ? nextMaskPhase == 'starting' || nextMaskPhase == 'on'
+              : nextMaskPhase == 'idle' || nextMaskPhase == 'stopping'));
+      final maskChanged = maskPhase != nextMaskPhase || _maskRemoteError != nextMaskError || maskSupported != nextMaskSupported;
+      if (maskAcknowledged || (maskChanged && _desiredMaskEnabled == null)) {
+        _desiredMaskEnabled = null;
+        _maskDeadline?.cancel();
+        _maskRequestError = '';
+        changed = true;
+      }
+      changed = changed || maskChanged;
+      maskSupported = nextMaskSupported;
+      maskPhase = nextMaskPhase;
+      _maskRemoteError = nextMaskError;
       adbPriority = priority;
       ffi.inputModel.adbTouchPriority = priority;
       touchReady = ready;
@@ -448,6 +484,10 @@ class RemoteAdbMirror extends ChangeNotifier {
 
   Future<void> setBlack(bool enabled) async {
     if (enabled ? !canBlackOn : !canBlackOff) return;
+    // One privacy layer on Android: a new full-screen request supersedes pending half-mask intent.
+    _desiredMaskEnabled = null;
+    _maskDeadline?.cancel();
+    _maskRequestError = '';
     final epoch = _epoch;
     final request = _privacyRequest = ++_controlSequence;
     _desiredPrivacyEnabled = enabled;
@@ -472,6 +512,36 @@ class RemoteAdbMirror extends ChangeNotifier {
     }
   }
 
+  Future<void> setMask(bool enabled) async {
+    if (enabled ? !canMaskOn : !canMaskOff) return;
+    // One privacy layer on Android: a new upper-half request supersedes pending full-black intent.
+    _desiredPrivacyEnabled = null;
+    _privacyDeadline?.cancel();
+    _privacyRequestError = '';
+    final epoch = _epoch;
+    final request = _maskRequest = ++_controlSequence;
+    _desiredMaskEnabled = enabled;
+    _maskRequestError = '';
+    _maskDeadline?.cancel();
+    _maskDeadline = Timer(const Duration(seconds: 30), () {
+      if (_disposed || epoch != _epoch || request != _maskRequest) return;
+      _desiredMaskEnabled = null;
+      _maskRequestError = '遮罩操作未确认，请点击关遮罩重试。';
+      notifyListeners();
+    });
+    notifyListeners();
+    try {
+      if (await _call(enabled ? 'mask_on' : 'mask_off', sequence: request) == null) throw StateError('offline');
+    } catch (_) {
+      if (!_disposed && epoch == _epoch && request == _maskRequest && _desiredMaskEnabled != null) {
+        _desiredMaskEnabled = null;
+        _maskDeadline?.cancel();
+        _maskRequestError = '遮罩请求未发送，请检查连接。';
+        notifyListeners();
+      }
+    }
+  }
+
   @override
   void dispose() {
     _disposed = true;
@@ -482,6 +552,7 @@ class RemoteAdbMirror extends ChangeNotifier {
     _timer?.cancel();
     _commandDeadline?.cancel();
     _privacyDeadline?.cancel();
+    _maskDeadline?.cancel();
     ffi.ffiModel.removeListener(_peerChanged);
     hasFrame.dispose();
     frameUpdates.dispose();

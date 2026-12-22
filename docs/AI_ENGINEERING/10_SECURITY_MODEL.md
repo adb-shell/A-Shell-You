@@ -1,6 +1,8 @@
 # OpenWorld 安全模型 / Security Model
 
-2026-12-07 T001：修复 ADR-0028 免账号开发者模式与 ADR-0032 Windows 租约检查冲突。只对本地远程连接资格使用密码解锁后的 native 进程标志；账号心跳/设备签名/令牌清理/服务端封禁保持，未登录不会获得 API 权限，远端认证与 relay-only 保持。开发者会话不受账号租约看门狗误关闭；重启复位，缺 native 符号拒绝解锁。此既有免账号例外和 SEC-016 固定客户端校验边界必须明确，不能称为服务端开发者认证或全链路账号配额。源码/V0，DEV-AUTH 负例与普通账号回归待验，[任务](../tasks/T-2026-12-07-001-developer-session-auth.md)。
+2026-12-23 T002半屏黑屏遮罩：仅已认证且非只读的普通Android远控会话可触发；无障碍侧经既有鼠标控制命令`wheelhalfmask`（mask45）由本应用AccessibilityService创建上半屏非触摸`TYPE_ACCESSIBILITY_OVERLAY`，不新增系统权限、不吞触摸、不含文字，使用alpha248近黑以便既有raw恢复在PC继续呈现底层内容；这是可见性/画质取舍，不是防截屏或对控制端隐藏。ADB侧扩展`LocalAdbPrivacy`与APK内`AdbPrivacyOverlay`模式1（无提示层），经既有已激活shell进程创建排除采集的`SurfaceControl`上半屏图层；`mask_on/off`仍受字段41 normal+control权限门、能力门、单调`privacy_sequence`和只读拒绝保护，最后订阅/断开/撤销/服务销毁清理，且与整屏黑屏互斥。旧端忽略新字段或禁用缺失能力；无新增外部资产/凭据/落盘数据。V0自审，隐藏API/OEM、旋转/过渡帧、恢复画质和多PC并发用例NOT_RUN，详见[ADR-0034](../ADR/0034-android-half-screen-mask.md)、[任务](../tasks/T-2026-12-23-002-half-screen-mask.md)。
+
+2026-12-07 T001：修复 ADR-0028 免账号开发者模式与 ADR-0032 Windows 租约检查冲突。只对本地远程连接资格使用密码解锁后的 native 进程标志；账号心跳/设备签名/令牌清理/服务封禁保持，未登录不会获得 API 权限，远端认证与 relay-only 保持。开发者会话不受账号租约看门狗误关闭；重启复位，缺 native 符号拒绝解锁。此既有免账号例外和 SEC-016 固定客户端校验边界必须明确，不能称为服务端开发者认证或全链路账号配额。源码/V0，DEV-AUTH 负例与普通账号回归待验，[任务](../tasks/T-2026-12-07-001-developer-session-auth.md)。
 
 2026-12-06 T013独立清理工具：只有用户主动运行CMD并允许UAC才修改系统。固定服务名/参数及运行路径归属校验；拒绝UNC/盘根/重解析点，持有父目录句柄并使用同一文件句柄删除；不执行注册表命令、不按映像名批量终止。文件占用核对PID/创建时间/路径，拒绝自身/祖先进程、系统关键进程和非本程序服务；权限/保护/竞态残留返回非零，不扩大删除范围。原EXE/导出文件/系统日志及密钥库不清；离线用户Run未挂载扫描。C#执行与隔离VM攻击/竞态用例仍NOT_RUN，源码审查不等于安全认证。[任务](../tasks/T-2026-12-06-013-windows-cleanup-script.md)。
 

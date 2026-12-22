@@ -291,6 +291,10 @@ waiting/reconnect 不得自动开启这条链。
 
 “开黑屏”使用本机近黑 overlay、亮度调整和 Rust raw frame 恢复。`BIS` 表示 blank 状态，`PIXEL_SIZEHome` 为 JNI 查询失败时的 Rust fallback。该能力同时影响本机显示、capture 像素和 input hook，是高耦合敏感路径；参数、alpha、恢复倍率和提示布局不能脱离真机画质证据修改。
 
+2026-12-23 T002 上半屏遮罩（源码/V0，设备待验）：`nZW99cdXQ0COhB2o.setHalfMaskEnabled` 创建独立的 `TYPE_ACCESSIBILITY_OVERLAY` 非触摸 `FrameLayout`，高度为当前完整显示高度的一半并从顶部覆盖，使用黑色背景 alpha248、不添加文字/图标、不修改亮度；`onConfigurationChanged` 重算高度，`onDestroy` 移除。它不进入原全屏 `overLay` 的提示/亮度路径，并与全屏 `开黑屏` 互斥：打开全屏会关闭半屏，打开半屏会先关闭全屏并恢复其亮度。`DFm8...GYN("openworld_status")` 追加 `halfMask` 真实状态；内部 `is_end` 在整屏时返回 `true`、半屏时返回 `half`、其余 `false`。
+
+Rust `pkg2230.rs`（及兼容 `ffi.rs`）的 `blank_overlay_capture_mode_for_raw` 区分 `None/Full/Half`。捕获源为全屏黑时继续调用原 `restore_blank_video_frame`；为上半屏时调用 `restore_half_mask_video_frame`，只处理 RGBA/截图缓冲前 `len/pixel_size/2` 个像素，复用 alpha255/pixel4/gain36/5/255 参数，下半屏逐字节不变。半屏模式下即使上半屏恢复信号不足也继续发布帧，避免冻结仍正常的下半屏；`frame_looks_already_visible` 仅检查上半区避免下半屏可见导致跳过恢复。PC 的可见性来自该恢复，不是半屏无障碍图层被系统排除采集；alpha248 的8-bit余量会带来近似/量化限制，真机画质、旋转、亮暗内容和全屏切换仍需实测。ADB 上半屏则走独立字段41的非采集 `SurfaceControl` 路径，不经过本 JNI/恢复函数。
+
 ## 8. PC waiting 与 reconnect
 
 `FfiModel` 当前规则：
@@ -330,6 +334,7 @@ waiting/reconnect 不得自动开启这条链。
 | `share` | `_isStart` |
 | `ignore` | `shouldRun || isIgnorePending` |
 | `blank` | `BIS` |
+| `halfMask` | AccessibilityService 上半屏遮罩实际可见状态（`setHalfMaskEnabled` 成功附加后为 true；服务销毁/关闭为 false） |
 | `penetrate` | `SKL` |
 | `touchblock` | Accessibility touch-block state |
 | `accessibility` | Accessibility service open |
@@ -367,8 +372,10 @@ overlay.dart
 | `wheelstop` | 10 | legacy stop |
 | `wheeltouch` | 11 / endpoint mask 43 | touch block |
 | `wheeldevselector` | 12 / endpoint mask 44 | Dev selector |
+| `wheelhalfmask` | 13 / endpoint mask 45 | AccessibilityService 上半屏黑罩（前缀 `UpperMask_Management`，值1/0→`half_mask`） |
 
 命令 payload 仍含历史混淆字符串。修改时必须同时核对 sender、mask、`MouseEvent.url`、server 分支、JNI 和 Kotlin handler。
+`wheelhalfmask` 在 `input_model.dart` 只接受开/关（其他文本编码为空并拒绝），`pkg2230.rs`/`ffi.rs` 的 mask45 校验 `UpperMask_Management|` 前缀并只转发 `1/0`；Rust 同时设置半屏恢复参数。此命令不经过 ADB、不申请权限、不改变普通共享/采集链。
 
 ### 10.3 普通输入
 

@@ -103,6 +103,7 @@ fn openworld_status_json_or_none_sync() -> Option<String> {
                 || trimmed.contains("\"share\"")
                 || trimmed.contains("\"ignore\"")
                 || trimmed.contains("\"blank\"")
+                || trimmed.contains("\"halfMask\"")
                 || trimmed.contains("\"penetrate\"")
                 || trimmed.contains("\"touchblock\"")
                 || trimmed.contains("\"screenshot\"")

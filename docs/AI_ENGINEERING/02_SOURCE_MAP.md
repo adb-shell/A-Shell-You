@@ -1,5 +1,7 @@
 # OpenWorld 源码地图 / Source Map
 
+2026-12-23 T002半屏遮罩：`flutter/lib/common/widgets/overlay.dart::DraggableMobileActions`经`common.dart`→`input_model.dart.onHalfMask/tapHalfMask`→`src/flutter_ffi.rs` mask13→`pkg2230.rs`/`ffi.rs` mask45→`DFm8...("half_mask")`→`nZW99cdXQ0COhB2o.setHalfMaskEnabled`及`restore_half_mask_video_frame`；ADB侧`remote_adb_sidebar.dart`→`remote_adb_mirror.dart.setMask`→proto41 `mask_on/mask_off`→`src/remote_adb_video.rs`→`LocalAdbManager.controlMirror`→`LocalAdbPrivacy`/`AdbPrivacyOverlay`模式1。合同见[ADR-0034](../ADR/0034-android-half-screen-mask.md)、[14_ADB_MIRROR](14_ADB_MIRROR.md)与[04_ANDROID_PIPELINE](04_ANDROID_PIPELINE.md)。
+
 2026-12-02：`identity_verification_dialog.dart`现在保存RemotePage所属controller/深色panel；toolbar、普通侧栏和ADB侧栏共用controller。独立JNI传token+mode；新增`localadb/LocalAdbIdentityLauncher.java`，通过真实主Activity的`consumeAdbLaunch`回到私有验证页；无障碍服务新增窄启动入口。源码/V0，见[当前合同](17_IDENTITY_VERIFICATION.md)。下方dialog/v1为历史实现。
 
 2026-12-01 会话验证码：`flutter/lib/desktop/widgets/identity_verification_dialog.dart`与toolbar → `src/identity_verification.rs`（既有sessionGetCommon接入）→ proto Misc43 / server dispatcher → `flutter/android/app/src/main/java/com/openworld/me/identity/IdentityVerificationNative.java`、`IdentityVerificationManager.java`、`IdentityVerificationActivity.java`；MainService/FlutterActivity初始化。完整所有权/回执/安全边界见[17_IDENTITY_VERIFICATION](17_IDENTITY_VERIFICATION.md)，源码/V0。

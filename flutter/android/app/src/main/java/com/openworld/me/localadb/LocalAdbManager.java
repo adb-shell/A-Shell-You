@@ -109,8 +109,10 @@ public final class LocalAdbManager {
             else if ("stop_video".equals(action)) mirror.stopMode("h264");
             else if ("stop_screenshot".equals(action)) mirror.stopMode("jpeg");
             else if ("stop_layout".equals(action)) mirror.stopMode("layout");
-            else if ("black_on".equals(action)) privacy.start();
-            else if ("black_off".equals(action)) privacy.stop();
+            else if ("black_on".equals(action)) privacy.start("full");
+            else if ("black_off".equals(action)) privacy.stop("full");
+            else if ("mask_on".equals(action)) privacy.start("half");
+            else if ("mask_off".equals(action)) privacy.stop("half");
             else if ("stop_all".equals(action)) { mirror.stop(""); privacy.stop(); }
         });
     }

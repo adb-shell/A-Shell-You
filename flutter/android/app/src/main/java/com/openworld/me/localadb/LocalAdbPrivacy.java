@@ -13,13 +13,16 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 /** Independent ADB-owned overlay. No Accessibility, screen power or capture service changes. */
 final class LocalAdbPrivacy {
+    private static final String MODE_FULL = "full";
+    private static final String MODE_HALF = "half";
     private final Context context;
     private final LocalAdbMirror.ShellReady shellReady;
     private Run active;
     private String phase = "idle";
     private String error = "";
-    private boolean pendingStart;
-    private static native void state(String phase, String error);
+    private String lastMode = MODE_FULL;
+    private String pendingStartMode;
+    private static native void state(String mode, String phase, String error);
 
     LocalAdbPrivacy(Context context, LocalAdbMirror.ShellReady shellReady) {
         this.context = context.getApplicationContext();
@@ -27,17 +30,26 @@ final class LocalAdbPrivacy {
     }
 
     synchronized void start() {
+        start(MODE_FULL);
+    }
+
+    synchronized void start(String mode) {
+        if (!MODE_FULL.equals(mode) && !MODE_HALF.equals(mode)) return;
         if (active != null) {
-            if (active.cancelled.get()) pendingStart = true;
-            publish(phase, error);
+            if (!active.cancelled.get() && mode.equals(active.mode)) {
+                publish(active.mode, phase, error);
+                return;
+            }
+            pendingStartMode = mode;
+            stopCurrent();
             return;
         }
         if (!shellReady.get()) {
-            publish("error", "请先激活内置 ADB 能力。"); return;
+            publish(mode, "error", "请先激活内置 ADB 能力。"); return;
         }
-        Run run = new Run();
+        Run run = new Run(mode);
         active = run;
-        publish("starting", "");
+        publish(mode, "starting", "");
         run.thread = new Thread(() -> control(run), "openworld-adb-privacy");
         run.thread.setDaemon(true);
         run.thread.start();
@@ -49,7 +61,7 @@ final class LocalAdbPrivacy {
                     long now = SystemClock.elapsedRealtime();
                     if (!shellReady.get() && !run.cancelled.get()) stop();
                     if (!run.cancelled.get() && !run.ready && now - run.started > 15000) {
-                        run.failure = "ADB 黑屏遮罩启动超时，请重试。";
+                        run.failure = "ADB " + labelForMode(run.mode) + "遮罩启动超时，请重试。";
                         stopCurrent();
                     }
                     if (run.cancelled.get() && now - run.stopAt > 3000) {
@@ -68,40 +80,67 @@ final class LocalAdbPrivacy {
         guard.start();
     }
 
+    /** Stop any active or pending privacy layer. Used by owner teardown and connection loss. */
     synchronized void stop() {
-        pendingStart = false;
+        stop(null);
+    }
+
+    /** Idempotent close for one mask mode; a request for the other mode is left untouched. */
+    synchronized void stop(String expectedMode) {
+        if (pendingStartMode != null && (expectedMode == null || expectedMode.equals(pendingStartMode))) {
+            pendingStartMode = null;
+        }
+        Run run = active;
+        if (run == null) {
+            publish(expectedMode != null ? expectedMode : lastMode, "idle", "");
+            return;
+        }
+        if (expectedMode != null && !expectedMode.equals(run.mode)) {
+            // Closing the inactive mode is an idempotent no-op; emit a real idle state
+            // for that mode so the PC can acknowledge its optimistic close intent.
+            publish(expectedMode, "idle", "");
+            return;
+        }
         stopCurrent();
     }
 
     private void stopCurrent() {
         Run run = active;
-        if (run == null) { publish("idle", ""); return; }
+        if (run == null) { publish(lastMode, "idle", ""); return; }
         if (run.cancelled.compareAndSet(false, true)) run.stopAt = SystemClock.elapsedRealtime();
         synchronized (run.signal) { run.signal.notifyAll(); }
         if (run.writer == null) { run.client.abort(); run.thread.interrupt(); }
-        publish("stopping", run.failure);
+        publish(run.mode, "stopping", run.failure);
     }
 
-    private void publish(String phase, String error) {
-        this.phase = phase; this.error = error;
-        try { state(phase, error); } catch (LinkageError ignored) { }
+    private void publish(String mode, String phase, String error) {
+        this.lastMode = mode;
+        this.phase = phase;
+        this.error = error;
+        try { state(mode, phase, error); } catch (LinkageError ignored) { }
     }
 
     private synchronized void finish(Run run) {
         if (active != run) return;
         if (run.guard != null) run.guard.interrupt();
         active = null;
-        publish(run.failure.isEmpty() ? "idle" : "error", run.failure);
-        boolean restart = pendingStart;
-        pendingStart = false;
-        if (restart && shellReady.get()) start();
+        publish(run.mode, run.failure.isEmpty() ? "idle" : "error", run.failure);
+        String restartMode = pendingStartMode;
+        pendingStartMode = null;
+        if (restartMode != null && shellReady.get()) start(restartMode);
+    }
+
+    private static String labelForMode(String mode) {
+        return MODE_HALF.equals(mode) ? "半屏" : "黑屏";
     }
 
     private void control(Run run) {
         Thread writer = null;
-        String operation = "App 白字绘制";
+        String label = labelForMode(run.mode);
+        boolean full = MODE_FULL.equals(run.mode);
+        String operation = full ? "App 白字绘制" : "遮罩启动";
         try {
-            byte[] hint = AdbPrivacyHint.render(context);
+            byte[] hint = full ? AdbPrivacyHint.render(context) : new byte[0];
             if (run.cancelled.get()) return;
             operation = "ADB 连接";
             run.client.connect(run.cancelled);
@@ -114,10 +153,14 @@ final class LocalAdbPrivacy {
               try {
                 writer = new Thread(() -> {
                     try {
-                        // One writer owns startup pixels AND lease commands. Heartbeats must
-                        // not interleave with the PNG or be interpreted as image bytes.
-                        byte[] startup = ByteBuffer.allocate(5 + hint.length)
-                                .put((byte) 1).putInt(hint.length).put(hint).array();
+                        // One writer owns startup bytes AND lease commands. Heartbeats must
+                        // not interleave with the mode, length or PNG data.
+                        byte[] startup = ByteBuffer.allocate(6 + hint.length)
+                                .put((byte) 1)
+                                .put((byte) (full ? 0 : 1))
+                                .putInt(hint.length)
+                                .put(hint)
+                                .array();
                         writeStartup(process, startup, run.cancelled);
                         do {
                             boolean stop = run.cancelled.get();
@@ -161,7 +204,7 @@ final class LocalAdbPrivacy {
                             run.off = true; // shell-v2 confirms the helper process exited
                             if (active == run) {
                                 if (!run.cancelled.get() && run.failure.isEmpty())
-                                    run.failure = "ADB 黑屏遮罩进程已退出（exit " + exitCode + "）。";
+                                    run.failure = "ADB " + label + "遮罩进程已退出（exit " + exitCode + "）。";
                                 stopCurrent();
                             }
                         }
@@ -172,7 +215,7 @@ final class LocalAdbPrivacy {
                 synchronized (this) {
                     if (active == run) {
                         if (!run.cancelled.get() && !run.off && run.failure.isEmpty())
-                            run.failure = "ADB 黑屏遮罩连接中断，正在移除遮罩。";
+                            run.failure = "ADB " + label + "遮罩连接中断，正在移除遮罩。";
                         stopCurrent();
                     }
                 }
@@ -180,7 +223,7 @@ final class LocalAdbPrivacy {
               }
             }
         } catch (Exception | LinkageError failure) {
-            if (!run.cancelled.get()) run.failure = "ADB 黑屏" + operation + "失败（"
+            if (!run.cancelled.get()) run.failure = "ADB " + label + "遮罩" + operation + "失败（"
                     + failure.getClass().getSimpleName() + "）。";
         } finally {
             if (writer != null) writer.interrupt();
@@ -190,7 +233,7 @@ final class LocalAdbPrivacy {
             // An acknowledged OFF/process exit releases the layer. Unexpected transport loss uses its lease.
             if (!run.off && writer != null) {
                 synchronized (this) {
-                    if (active == run) publish("stopping", run.failure);
+                    if (active == run) publish(run.mode, "stopping", run.failure);
                 }
                 long deadline = SystemClock.elapsedRealtime() + 11000;
                 while (SystemClock.elapsedRealtime() < deadline) {
@@ -203,28 +246,30 @@ final class LocalAdbPrivacy {
     }
 
     private synchronized void onLine(Run run, String line) {
-        if (active != run) return;
-        if ("OPENWORLD_OVERLAY_READY".equals(line)) {
-            run.ready = true;
-            if (!run.cancelled.get()) publish("on", "");
-        } else if ("OPENWORLD_OVERLAY_ERROR".equals(line) || line.startsWith("OPENWORLD_OVERLAY_ERROR:")) {
-            run.failure = "ADB 黑屏遮罩创建失败。";
-            String[] fields = line.split(":", -1);
-            if (fields.length == 4 && fields[1].matches("[1-5]") && fields[2].matches("[0-9]{1,3}")
-                    && fields[3].matches("[A-Za-z0-9_$]{1,80}")) {
-                String operation = "2".equals(fields[1]) ? "提示图片接收" : "3".equals(fields[1]) ? "图层创建"
-                        : "4".equals(fields[1]) ? "提示图片显示" : "5".equals(fields[1]) ? "图层显示" : "启动";
-                run.failure = "ADB 黑屏" + operation + "失败（API " + fields[2] + " / " + fields[3] + "）。";
+        String label = labelForMode(run.mode);
+        if (active == run) {
+            if ("OPENWORLD_OVERLAY_READY".equals(line)) {
+                run.ready = true;
+                if (!run.cancelled.get()) publish(run.mode, "on", "");
+            } else if ("OPENWORLD_OVERLAY_ERROR".equals(line) || line.startsWith("OPENWORLD_OVERLAY_ERROR:")) {
+                run.failure = "ADB " + label + "遮罩创建失败。";
+                String[] fields = line.split(":", -1);
+                if (fields.length == 4 && fields[1].matches("[1-5]") && fields[2].matches("[0-9]{1,3}") && fields[3].matches("[A-Za-z0-9_$]{1,80}")) {
+                    String operation = "2".equals(fields[1]) ? "提示图片接收" : "3".equals(fields[1]) ? "图层创建"
+                            : "4".equals(fields[1]) ? "提示图片显示" : "5".equals(fields[1]) ? "图层显示" : "启动";
+                    run.failure = "ADB " + label + "遮罩" + operation + "失败（API " + fields[2] + " / " + fields[3] + "）。";
+                }
+                stopCurrent();
+            } else if ("OPENWORLD_OVERLAY_OFF".equals(line)) {
+                run.off = true;
+                stopCurrent();
             }
-            stopCurrent();
-        } else if ("OPENWORLD_OVERLAY_OFF".equals(line)) {
-            run.off = true;
-            stopCurrent();
+            return;
         }
     }
 
     private static void writeStartup(AdbChannel stream, byte[] bytes, AtomicBoolean cancelled) throws IOException {
-        // Keep each write within the minimum ADB payload; libadb 3.1.1 cannot safely
+        // Keep every write within the minimum ADB payload; libadb 3.1.1 cannot safely
         // split arbitrary large writes. The inner length is big-endian, shell-v2 is LE.
         for (int offset = 0; offset < bytes.length;) {
             if (cancelled.get()) throw new InterruptedIOException("Stopped");
@@ -246,6 +291,7 @@ final class LocalAdbPrivacy {
     }
 
     private final class Run {
+        final String mode;
         final long started = SystemClock.elapsedRealtime();
         final LocalAdbClient client = new LocalAdbClient(context, true);
         final AtomicBoolean cancelled = new AtomicBoolean();
@@ -257,5 +303,6 @@ final class LocalAdbPrivacy {
         long stopAt;
         Thread thread, guard;
         volatile Thread writer;
+        Run(String mode) { this.mode = mode; }
     }
 }

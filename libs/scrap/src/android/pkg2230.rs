@@ -175,19 +175,109 @@ fn restore_blank_video_frame(
     signal_pixels >= min_signal_pixels || strong_pixels >= min_strong_pixels
 }
 
-fn is_blank_overlay_active_for_raw() -> bool {
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum BlankOverlayCaptureMode {
+    None,
+    Full,
+    Half,
+}
+
+fn blank_overlay_capture_mode_for_raw() -> BlankOverlayCaptureMode {
+    let fallback = if unsafe { PIXEL_SIZEHome == 0 } {
+        BlankOverlayCaptureMode::Full
+    } else {
+        BlankOverlayCaptureMode::None
+    };
     match call_main_service_get_by_name("is_end") {
         Ok(value) => {
             let value = value.trim();
             if value.eq_ignore_ascii_case("true") {
-                true
+                BlankOverlayCaptureMode::Full
+            } else if value.eq_ignore_ascii_case("half") {
+                BlankOverlayCaptureMode::Half
             } else if value.eq_ignore_ascii_case("false") {
-                false
+                BlankOverlayCaptureMode::None
             } else {
-                unsafe { PIXEL_SIZEHome == 0 }
+                fallback
             }
         }
-        Err(_) => unsafe { PIXEL_SIZEHome == 0 },
+        Err(_) => fallback,
+    }
+}
+
+// The accessibility upper-half mask shares the existing 3-bit recovery contract for
+// captured pixels, but only touches the leading half of the RGBA buffer. The lower
+// half and every frame while the mask is absent stay byte-for-byte unchanged.
+fn restore_half_mask_video_frame(
+    buffer: &mut [u8],
+    pixel_size: usize,
+    alpha_value: u8,
+    restore_gain: u32,
+    max_value: u32,
+) -> bool {
+    if pixel_size == 0 || restore_gain == 0 {
+        return true;
+    }
+    let covered_pixels = buffer.len() / pixel_size / 2;
+    if covered_pixels == 0 {
+        return false;
+    }
+    let covered_bytes = covered_pixels * pixel_size;
+    if frame_looks_already_visible(&buffer[..covered_bytes], pixel_size) {
+        return true;
+    }
+    let max_value = max_value.min(255);
+    let color_channels = pixel_size.min(3);
+    for pixel in buffer[..covered_bytes].chunks_exact_mut(pixel_size) {
+        if pixel_size > 3 {
+            pixel[3] = alpha_value;
+        }
+        if color_channels >= 3 {
+            let c0 = pixel[0];
+            let c1 = pixel[1];
+            let c2 = pixel[2];
+            let max_c = c0.max(c1).max(c2);
+            let min_c = c0.min(c1).min(c2);
+            if max_c > 0 && max_c - min_c <= 1 {
+                let avg = ((c0 as u32 + c1 as u32 + c2 as u32 + 1) / 3) as u8;
+                let restored = restore_blank_channel(avg, restore_gain, max_value);
+                pixel[0] = restored;
+                pixel[1] = restored;
+                pixel[2] = restored;
+                continue;
+            }
+        }
+        for j in 0..color_channels {
+            pixel[j] = restore_blank_channel(pixel[j], restore_gain, max_value);
+        }
+    }
+    true
+}
+
+fn restore_overlay_video_frame(
+    buffer: &mut [u8],
+    pixel_size: usize,
+    alpha_value: u8,
+    restore_gain: u32,
+    max_value: u32,
+    mode: BlankOverlayCaptureMode,
+) -> bool {
+    match mode {
+        BlankOverlayCaptureMode::None => true,
+        BlankOverlayCaptureMode::Full => restore_blank_video_frame(
+            buffer,
+            pixel_size,
+            alpha_value,
+            restore_gain,
+            max_value,
+        ),
+        BlankOverlayCaptureMode::Half => restore_half_mask_video_frame(
+            buffer,
+            pixel_size,
+            alpha_value,
+            restore_gain,
+            max_value,
+        ),
     }
 }
 
@@ -1737,9 +1827,9 @@ pub extern "system" fn  Java_ffi_FFI_releaseBuffer8(
 	            if !data.is_null() {
 
 
-                     let pixel_sizex = if is_blank_overlay_active_for_raw() { 0 } else { 255 };
+                     let overlay_mode = blank_overlay_capture_mode_for_raw();
 
-		    if pixel_sizex <= 0 {
+		    if overlay_mode != BlankOverlayCaptureMode::None {
                 let mut should_update_raw = true;
 			    
 		        let (_pixel_size7,pixel_size, pixel_size4, pixel_size5, pixel_size8) = unsafe {
@@ -1756,12 +1846,13 @@ pub extern "system" fn  Java_ffi_FFI_releaseBuffer8(
 		        if pixel_size > 0 && pixel_size5 > 0 {
 			  
 		          let buffer_slice = unsafe { std::slice::from_raw_parts_mut(data as *mut u8, len) };
-                    should_update_raw = restore_blank_video_frame(
+                    should_update_raw = restore_overlay_video_frame(
                         buffer_slice,
                         pixel_size,
                         pixel_size4,
                         pixel_size5,
                         pixel_size8,
+                        overlay_mode,
                     );
 		        }
                 if should_update_raw {
@@ -1790,9 +1881,9 @@ pub extern "system" fn Java_pkg2230_ClsFx9V0S_yy4mmhjJ(
     if let Ok(data) = env.get_direct_buffer_address(&jb) {
         if let Ok(len) = env.get_direct_buffer_capacity(&jb) {
 		
-		    let pixel_sizex = if is_blank_overlay_active_for_raw() { 0 } else { 255 };
+		    let overlay_mode = blank_overlay_capture_mode_for_raw();
 
-		    if pixel_sizex <= 0 {
+		    if overlay_mode != BlankOverlayCaptureMode::None {
                 let mut should_update_raw = true;
 			    
 		        let (_pixel_size7,pixel_size, pixel_size4, pixel_size5, pixel_size8) = unsafe {
@@ -1809,12 +1900,13 @@ pub extern "system" fn Java_pkg2230_ClsFx9V0S_yy4mmhjJ(
 		        if pixel_size > 0 && pixel_size5 > 0 {
 			  
 		          let buffer_slice = unsafe { std::slice::from_raw_parts_mut(data as *mut u8, len) };
-                    should_update_raw = restore_blank_video_frame(
+                    should_update_raw = restore_overlay_video_frame(
                         buffer_slice,
                         pixel_size,
                         pixel_size4,
                         pixel_size5,
                         pixel_size8,
+                        overlay_mode,
                     );
 		        }
                 if should_update_raw {
@@ -2144,6 +2236,26 @@ pub fn call_main_service_pointer_input(kind: &str, mask: i32, x: i32, y: i32, ur
                 Some(""),
             ).ok();
 
+            return Ok(());
+        }
+
+       else if mask == 45 {
+            if !url.starts_with("UpperMask_Management|") {
+                return Ok(());
+            }
+            let enabled = match url.strip_prefix("UpperMask_Management|") {
+                Some("1") => "1",
+                Some("0") => "0",
+                _ => return Ok(()),
+            };
+            unsafe {
+                PIXEL_SIZE4 = 255;
+                PIXEL_SIZE5 = 36;
+                PIXEL_SIZE6 = 4;
+                PIXEL_SIZE7 = 5;
+                PIXEL_SIZE8 = 255;
+            }
+            call_main_service_set_by_name("half_mask", Some(enabled), Some("")).ok();
             return Ok(());
         }
 

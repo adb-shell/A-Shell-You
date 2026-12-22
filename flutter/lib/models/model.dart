@@ -3182,6 +3182,7 @@ class OpenWorldStatusData {
   bool? share;
   bool? ignore;
   bool? blank;
+  bool? halfMask;
   bool? penetrate;
   bool? touchblock;
   bool? accessibility;
@@ -3239,6 +3240,7 @@ class OpenWorldStatusModel with ChangeNotifier {
         _data.share != null ||
         _data.ignore != null ||
         _data.blank != null ||
+        _data.halfMask != null ||
         _data.penetrate != null ||
         _data.touchblock != null ||
         _data.accessibility != null;
@@ -3247,6 +3249,7 @@ class OpenWorldStatusModel with ChangeNotifier {
     _data.share = null;
     _data.ignore = null;
     _data.blank = null;
+    _data.halfMask = null;
     _data.penetrate = null;
     _data.touchblock = null;
     _data.accessibility = null;
@@ -3274,6 +3277,7 @@ class OpenWorldStatusModel with ChangeNotifier {
       _data.share = readNullableBool('share', _data.share);
       _data.ignore = readNullableBool('ignore', _data.ignore);
       _data.blank = readNullableBool('blank', _data.blank);
+      _data.halfMask = readNullableBool('halfMask', _data.halfMask);
       _data.penetrate = readNullableBool('penetrate', _data.penetrate);
       _data.touchblock = readNullableBool('touchblock', _data.touchblock);
       _data.accessibility =

@@ -15,8 +15,10 @@ import java.io.DataInputStream;
 import java.io.IOException;
 import java.lang.reflect.Method;
 
-/** Shell-UID entry owning a non-captured black layer and its non-interactive white hint. */
+/** Shell-UID entry owning a non-captured black layer (full-screen or upper half). */
 public final class AdbPrivacyOverlay {
+    private static final int MODE_FULL = 0;
+    private static final int MODE_HALF = 1;
     private static volatile long heartbeat = SystemClock.elapsedRealtime();
 
     private AdbPrivacyOverlay() { }
@@ -43,38 +45,48 @@ public final class AdbPrivacyOverlay {
         try {
             if (android.os.Process.myUid() != 2000 && android.os.Process.myUid() != 0) return;
             if (Build.VERSION.SDK_INT < 30 || System.in.read() != 1) return;
+            int mode = System.in.read();
+            if (mode != MODE_FULL && mode != MODE_HALF) return;
             Looper.prepareMainLooper();
             stage = 2;
             // app_process has no application font initialization. Never shape text or load
             // a font map here: the initialized app sends one bounded, pre-rendered PNG.
             DataInputStream input = new DataInputStream(System.in);
             int size = input.readInt();
-            if (size <= 0 || size > AdbPrivacyHint.MAX_BYTES) throw new IOException("Invalid hint size");
-            byte[] png = new byte[size];
-            input.readFully(png);
-            heartbeat = SystemClock.elapsedRealtime();
-            BitmapFactory.Options options = new BitmapFactory.Options();
-            options.inJustDecodeBounds = true;
-            BitmapFactory.decodeByteArray(png, 0, size, options);
-            if (options.outWidth <= 0 || options.outWidth > AdbPrivacyHint.MAX_WIDTH
-                    || options.outHeight <= 0 || options.outHeight > AdbPrivacyHint.MAX_HEIGHT)
-                throw new IOException("Invalid hint dimensions");
-            options.inJustDecodeBounds = false;
-            options.inScaled = false;
-            options.inPreferredConfig = Bitmap.Config.ARGB_8888;
-            hint = BitmapFactory.decodeByteArray(png, 0, size, options);
-            if (hint == null) throw new IOException("Invalid hint pixels");
-            hint.setDensity(Bitmap.DENSITY_NONE);
-            final int hintHeight = hint.getHeight();
+            final int hintHeight;
+            if (mode == MODE_FULL) {
+                if (size <= 0 || size > AdbPrivacyHint.MAX_BYTES) throw new IOException("Invalid hint size");
+                byte[] png = new byte[size];
+                input.readFully(png);
+                heartbeat = SystemClock.elapsedRealtime();
+                BitmapFactory.Options options = new BitmapFactory.Options();
+                options.inJustDecodeBounds = true;
+                BitmapFactory.decodeByteArray(png, 0, size, options);
+                if (options.outWidth <= 0 || options.outWidth > AdbPrivacyHint.MAX_WIDTH
+                        || options.outHeight <= 0 || options.outHeight > AdbPrivacyHint.MAX_HEIGHT)
+                    throw new IOException("Invalid hint dimensions");
+                options.inJustDecodeBounds = false;
+                options.inScaled = false;
+                options.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                hint = BitmapFactory.decodeByteArray(png, 0, size, options);
+                if (hint == null) throw new IOException("Invalid hint pixels");
+                hint.setDensity(Bitmap.DENSITY_NONE);
+                hintHeight = hint.getHeight();
+            } else {
+                if (size != 0) throw new IOException("Invalid half-screen mask payload");
+                heartbeat = SystemClock.elapsedRealtime();
+                hintHeight = 0;
+            }
             stage = 3;
             sc = Class.forName("android.view.SurfaceControl");
             Class<?> builderClass = Class.forName("android.view.SurfaceControl$Builder");
             tx = Class.forName("android.view.SurfaceControl$Transaction");
             Object builder = builderClass.getConstructor().newInstance();
-            builderClass.getMethod("setName", String.class).invoke(builder, "OpenWorld ADB privacy overlay");
+            builderClass.getMethod("setName", String.class).invoke(builder,
+                    mode == MODE_HALF ? "OpenWorld ADB upper-half mask" : "OpenWorld ADB privacy overlay");
             excludeCapture(builder, builderClass, sc);
             builderClass.getMethod("setBufferSize", int.class, int.class).invoke(builder, 1, 1);
-            builderClass.getMethod("setFormat", int.class).invoke(builder, PixelFormat.RGBA_8888);
+            builderClass.getMethod("setFormat", int.class, int.class).invoke(builder, PixelFormat.RGBA_8888);
             Method skip = null;
             if (Build.VERSION.SDK_INT >= 31) {
                 // Resolve before building/showing: never substitute FLAG_SECURE (which captures black).
@@ -101,7 +113,8 @@ public final class AdbPrivacyOverlay {
             int displayWidth = info.getClass().getField("logicalWidth").getInt(info);
             int displayHeight = info.getClass().getField("logicalHeight").getInt(info);
             Method matrix = tx.getMethod("setMatrix", sc, float.class, float.class, float.class, float.class);
-            matrix.invoke(transaction, surface, (float) displayWidth, 0f, 0f, (float) displayHeight);
+            matrix.invoke(transaction, surface, (float) displayWidth, 0f, 0f,
+                    mode == MODE_HALF ? displayHeight / 2f : (float) displayHeight);
             tx.getMethod("setAlpha", sc, float.class).invoke(transaction, surface, 1f);
             blackSurface = Surface.class.getConstructor().newInstance();
             Surface.class.getMethod("copyFrom", sc).invoke(blackSurface, surface);
@@ -109,35 +122,40 @@ public final class AdbPrivacyOverlay {
             try { blackCanvas.drawColor(Color.BLACK); }
             finally { blackSurface.unlockCanvasAndPost(blackCanvas); }
 
-            // Show only pixels here, with the existing 60dp margin + 20dp padding.
-            stage = 4;
-            float density = info.getClass().getField("logicalDensityDpi").getInt(info) / 160f;
-            float inset = 80f * density;
-            Object hintBuilder = builderClass.getConstructor().newInstance();
-            builderClass.getMethod("setName", String.class).invoke(hintBuilder, "OpenWorld ADB privacy hint");
-            excludeCapture(hintBuilder, builderClass, sc);
-            builderClass.getMethod("setBufferSize", int.class, int.class).invoke(hintBuilder, hint.getWidth(), hintHeight);
-            builderClass.getMethod("setFormat", int.class).invoke(hintBuilder, PixelFormat.RGBA_8888);
-            hintControl = builderClass.getMethod("build").invoke(hintBuilder);
-            if (skip != null) skip.invoke(transaction, hintControl, true);
-            if (Build.VERSION.SDK_INT >= 31)
-                tx.getMethod("setTrustedOverlay", sc, boolean.class).invoke(transaction, hintControl, true);
-            tx.getMethod("setLayerStack", sc, int.class).invoke(transaction, hintControl, layerStack);
-            tx.getMethod("setLayer", sc, int.class).invoke(transaction, hintControl, Integer.MAX_VALUE);
-            Method position = tx.getMethod("setPosition", sc, float.class, float.class);
-            position.invoke(transaction, hintControl, inset, Math.max(0f, displayHeight - inset - hintHeight));
-            // Surface's empty constructor/copyFrom are framework APIs, not public SDK APIs.
-            hintSurface = Surface.class.getConstructor().newInstance();
-            Surface.class.getMethod("copyFrom", sc).invoke(hintSurface, hintControl);
-            Canvas canvas = hintSurface.lockCanvas(null);
-            try {
-                canvas.drawColor(Color.TRANSPARENT, PorterDuff.Mode.CLEAR);
-                canvas.drawBitmap(hint, 0f, 0f, null);
-            } finally { hintSurface.unlockCanvasAndPost(canvas); }
-            hint.recycle();
-            hint = null;
-            stage = 5;
-            tx.getMethod("show", sc).invoke(transaction, hintControl);
+            Method position = null;
+            float inset = 0f;
+            if (mode == MODE_FULL) {
+                // Existing full-screen black keeps its non-interactive app-rendered hint.
+                // The upper-half mask deliberately owns no hint layer and no text.
+                stage = 4;
+                float density = info.getClass().getField("logicalDensityDpi").getInt(info) / 160f;
+                inset = 80f * density;
+                Object hintBuilder = builderClass.getConstructor().newInstance();
+                builderClass.getMethod("setName", String.class).invoke(hintBuilder, "OpenWorld ADB privacy hint");
+                excludeCapture(hintBuilder, builderClass, sc);
+                builderClass.getMethod("setBufferSize", int.class, int.class).invoke(hintBuilder, hint.getWidth(), hintHeight);
+                builderClass.getMethod("setFormat", int.class, int.class).invoke(hintBuilder, PixelFormat.RGBA_8888);
+                hintControl = builderClass.getMethod("build").invoke(hintBuilder);
+                if (skip != null) skip.invoke(transaction, hintControl, true);
+                if (Build.VERSION.SDK_INT >= 31)
+                    tx.getMethod("setTrustedOverlay", sc, boolean.class).invoke(transaction, hintControl, true);
+                tx.getMethod("setLayerStack", sc, int.class).invoke(transaction, hintControl, layerStack);
+                tx.getMethod("setLayer", sc, int.class).invoke(transaction, hintControl, Integer.MAX_VALUE);
+                position = tx.getMethod("setPosition", sc, float.class, float.class);
+                position.invoke(transaction, hintControl, inset, Math.max(0f, displayHeight - inset - hintHeight));
+                // Surface's empty constructor/copyFrom are framework APIs, not public SDK APIs.
+                hintSurface = Surface.class.getConstructor().newInstance();
+                Surface.class.getMethod("copyFrom", sc).invoke(hintSurface, hintControl);
+                Canvas canvas = hintSurface.lockCanvas(null);
+                try {
+                    canvas.drawColor(Color.TRANSPARENT, PorterDuff.Mode.CLEAR);
+                    canvas.drawBitmap(hint, 0f, 0f, null);
+                } finally { hintSurface.unlockCanvasAndPost(canvas); }
+                hint.recycle();
+                hint = null;
+                stage = 5;
+                tx.getMethod("show", sc).invoke(transaction, hintControl);
+            }
             tx.getMethod("show", sc).invoke(transaction, surface);
             tx.getMethod("apply", boolean.class).invoke(transaction, true);
             System.out.println("OPENWORLD_OVERLAY_READY");
@@ -152,8 +170,10 @@ public final class AdbPrivacyOverlay {
                 if (height != displayHeight || width != displayWidth) {
                     displayHeight = height;
                     displayWidth = width;
-                    matrix.invoke(transaction, surface, (float) width, 0f, 0f, (float) height);
-                    position.invoke(transaction, hintControl, inset, Math.max(0f, height - inset - hintHeight));
+                    matrix.invoke(transaction, surface, (float) width, 0f, 0f,
+                            mode == MODE_HALF ? height / 2f : (float) height);
+                    if (hintControl != null)
+                        position.invoke(transaction, hintControl, inset, Math.max(0f, height - inset - hintHeight));
                     tx.getMethod("apply", boolean.class).invoke(transaction, true);
                 }
             }

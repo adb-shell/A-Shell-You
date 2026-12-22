@@ -79,6 +79,7 @@ pub mod input {
      pub const MOUSE_TYPE_STOP: i32 = 10;
      pub const MOUSE_TYPE_TOUCHBLOCK: i32 = 11;
      pub const MOUSE_TYPE_DEV_SELECTOR: i32 = 12;
+     pub const MOUSE_TYPE_HALF_MASK: i32 = 13;
     
     pub const MOUSE_BUTTON_LEFT: i32 = 0x01;
     pub const MOUSE_BUTTON_RIGHT: i32 = 0x02;

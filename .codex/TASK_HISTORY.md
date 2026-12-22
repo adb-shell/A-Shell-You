@@ -1,5 +1,9 @@
 # OpenWorld Task History
 
+2026-12-23 [T002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) · 无障碍与ADB Shell双入口上半屏黑屏遮罩、两侧栏关穿透下方开/关遮罩与15行布局、字段41追加23—25和mask动作、Rust半幅恢复。D-042/ADR-0034，V0静态；test提交推送与单次Both常规云编译按授权待执行/回执更新，V3真机NOT_RUN。
+
+2026-12-23 [T001](../docs/tasks/T-2026-12-23-001-sidebar-order.md) · Shell栏开验证移到点亮屏之前，半屏遮罩未实现，任务部分完成。V0，未编译、运行或提交。
+
 2026-12-18 [T001](../docs/tasks/T-2026-12-18-001-windows-flutter-unzip.md) · 修复 Windows Git Bash 的 unzip 可见性，按提交核对 Windows 常规编译。
 
 2026-12-17 [T003](../docs/tasks/T-2026-12-17-003-repository-cleanup.md) · test/a20a3f1 起点，保留旧平台脚本并标注停用。范围与恢复见任务。

@@ -1,5 +1,7 @@
 # OpenWorld ADB 投屏、无视、穿透、黑屏与输入
 
+2026-12-23 T002：PC 无障碍栏与 ADB `Shell栏` 在“关穿透”下方新增独立分隔线及 `开遮罩 / 关遮罩`，两栏槽高统一为 `45×15×scale`。无障碍栏经 `wheelhalfmask`（endpoint mask 45）由 `TYPE_ACCESSIBILITY_OVERLAY` 遮挡上半屏并仅对 raw/截图缓冲前一半恢复；ADB 栏经字段41 `mask_on/mask_off` 驱动内置 shell helper 的排除采集 `SurfaceControl` 上半屏图层。整屏黑屏与上半屏遮罩互斥，不新增权限/资产/持久化；源码/V0，V2/V3 待验，详见[ADR-0034](../ADR/0034-android-half-screen-mask.md)与[任务](../tasks/T-2026-12-23-002-half-screen-mask.md)。
+
 2026-11-21传输更新：[内置权限服务](16_EMBEDDED_ADB.md)。LocalAdbMirror/Touch/Privacy/Screenshot/Layout/Paste/Keyboard使用独立AdbChannel描述符，不再为每个通道连接无线adbd；原helper、scrcpy资产、shell-v2帧、字段41与媒体几何/QoS规则保持。先激活能力再调用媒体，关闭无线调试后只要服务存活即可继续执行；Android/OEM/蜂窝实测尚未进行。下文“独立ADB连接/socket”在新后端指独立Binder授予的FD。
 
 当前规则（源码25bc2ce，纳入2026-11-11 main合并基线）：有开发者普通远控连接时，Android仅向开发者分发H.264/JPEG/layout；普通PC保持watch/状态/ACK及语音，清待显示旧图并显示暂停。暂停连接不能触摸、键盘/粘贴、操作Shell或切换采集/黑屏；设备本机操作保持。暂停只释放对应owner触摸/待剪贴板同步，不停止ADB源或其他PC资源。最后开发者离开后普通PC等待新关键帧/独立截图恢复。此前“所有PC接收/任意PC停止”的共享规则只在没有开发者优先限制时成立；来源与边界见[ADR-0028](../ADR/0028-developer-screen-priority.md)。V0，正式编译与设备矩阵未验。
@@ -9,6 +11,8 @@
 当前整合基线见[Baseline27](../BASELINE/27_MAIN_DEVELOPER_PRIORITY_BASELINE_2026-11-11.md)；ADB基础沿用`0dbe2027ceb3f1a72ae2700fe8e4942cfe67cec5`及后续身份迁移，新增开发者连接策略。历史[Baseline22](../BASELINE/22_RESTORED_SOURCE_BASELINE_2026-10-19.md)只用于追溯，不覆盖当前参数。仅V0文档/源码核对，不宣称构建、流畅度或全ROM兼容通过。
 
 ## 使用与界面
+
+Shell栏顶部依次排列标题、返回、主页、多任务、分隔线、开验证、点亮屏；2026-12-23 T001 将开验证移到点亮屏之前，T002 保持该顺序并追加遮罩按钮组。下方依次为投屏、无视、黑屏、穿透、遮罩五组开关与网址/搜索，均位于独立分隔线之间。源码/V0，运行验证待执行，见[T001 回执](../tasks/T-2026-12-23-001-sidebar-order.md)和[T002](../tasks/T-2026-12-23-002-half-screen-mask.md)。
 
 先通过 [本机 ADB](12_LOCAL_ADB.md) 或 [PC 远程 ADB](13_REMOTE_ADB.md) 配对、连接并验证 Shell。PC 顶栏“移动端操作”左侧的 ADB 开关控制“Shell栏”；ADB 从不可用变为可用时自动显示，持续可用时保留手动收起。侧栏独立拖动、缩放，按钮执行不会主动关闭侧栏。
 
@@ -20,10 +24,13 @@
 | 开无视 / 关无视 | 开启或关闭连续系统截图；启动提示为“正在启动无视…” |
 | 开穿透 / 关穿透 | 开启或关闭 Shell UiAutomation 节点边框、文字绘制 |
 | 开黑屏 / 关黑屏 | 独立手机黑色遮罩，与当前 ADB 画面模式分别控制 |
+| 开遮罩 / 关遮罩 | 手机上半屏纯黑、无文字的非采集 `SurfaceControl` 图层；PC 继续接收 ADB 底层画面；与整屏黑屏互斥切换 |
 | 网址栏 / 搜索 | 校验 HTTP/HTTPS URL，经独立 Shell 的 `am start` 打开手机浏览器；参数按单个 shell 参数引用 |
 | 底部收起按钮 | 仅隐藏当前 PC 的 Shell栏，不停止设备功能 |
 
-侧栏采用原无障碍栏的宽度 `70×scale`、高度 `45×12×scale`、缩放规则、背景/圆角、导航图标、按钮内距/阴影/分隔线及网址栏样式；小窗口允许滚动。Shell栏按钮不再显示鼠标悬浮小字提示，图标语义名称保留，回调和启用条件不变。无障碍栏的“开防触 / 关防触”仅移除按钮，其原实现保留；ADB 栏没有这两个按钮。
+两栏采用统一的宽度 `70×scale`、高度 `45×15×scale`、缩放规则、背景/圆角、导航图标、按钮内距/阴影/分隔线及网址栏样式；Shell栏小窗口允许滚动。无障碍栏的 `开遮罩 / 关遮罩` 在“关穿透”下方新增一组带分隔线按钮，回调经 `InputModel.onHalfMask → wheelhalfmask → MOUSE_TYPE_HALF_MASK(13) → endpoint mask 45 → MainService("half_mask") → AccessibilityService.setHalfMaskEnabled`，与旧 `开黑屏 / 关黑屏` 保持独立；旧端忽略未知命令。Shell栏按钮无鼠标悬浮小字提示，图标语义名称保留；无障碍栏的“开防触 / 关防触”仅移除按钮，其原实现保留；ADB 栏没有这两个按钮。
+
+无障碍上半屏使用独立的 `TYPE_ACCESSIBILITY_OVERLAY` 非触摸 `FrameLayout`，高度为当前显示完整高度的一半、自屏幕顶端覆盖，背景经 alpha248 视觉近黑且不含任何子视图/文字，不改亮度；与全屏黑屏互斥，服务销毁/配置旋转更新或移除。`openworld_status.halfMask` 和内部 `is_end="half"` 报告真实状态；`pkg2230.rs`/`ffi.rs` 只对 raw/截图缓冲区前一半执行既有恢复算法，下半屏逐字节不变。PC 可见性依赖该恢复，不是 capture-exclusion，受8-bit/alpha余量限制。ADB 上半屏由 `AdbPrivacyOverlay` 模式1创建1×1纯黑 `SurfaceControl`，以 `logicalWidth × logicalHeight/2` 矩阵铺满上半屏，不创建提示层，继续使用 Android11 `WINDOW_TYPE_DONT_SCREENSHOT` 与 Android12+ `setSkipScreenshot`，旋转后按新高度/2更新。两路径均不代替系统受保护内容策略。
 
 ADB 画面在主界面内显示：单源居中；双源左侧普通共享/无障碍画面、右侧 ADB，中间 1 逻辑像素竖线，两图向中线靠拢。一侧关闭后另一侧恢复居中。状态浮层位于整个主界面右上方。画面底部不常驻“ADB投屏 / ADB连续截图”标签，仍显示真实错误。只有 ADB 画面时，菜单、配对弹窗和 ADB 输入仍可使用。
 
@@ -34,10 +41,12 @@ ADB 画面在主界面内显示：单源居中；双源左侧普通共享/无障
 | 标签 | 状态来源与显示 |
 |---|---|
 | 投屏状态 / 无视状态 / 穿透状态 | 分别对应 `h264 / jpeg / layout`；目标模式 streaming 为开，其他模式或已停止为关；未就绪、waiting/error、目标模式启动/停止中显示“—” |
-| 黑屏状态 | `privacyPhase=on` 为开；未就绪、媒体waiting或黑屏启动/停止中显示“—”，其他状态为关 |
+| 黑屏状态 | 仅表示整屏 `privacyPhase`：`on` 为开；未就绪、媒体waiting或整屏启动/停止中显示“—”，其他状态为关；上半屏遮罩不改变该行 |
 | 命令状态 | 会话已就绪且 `RemoteAdbSessionState.available` 为可用，否则不可用 |
 
 实际排列为“投屏状态、无视状态、黑屏状态、穿透状态、命令状态”。这些显示使用现有状态通知，不增加PC三秒status轮询，也不以按钮点击直接宣告功能成功。
+
+字段41追加 `mask_supported=23`、`mask_state=24`、`mask_error=25` 与动作 `mask_on/mask_off`；与整屏 `black_on/black_off` 共用 `privacy_sequence`，避免快速相反对操作乱序。`LocalAdbPrivacy` 只允许一个活动模式 `full/half`：同模式幂等，异模式停止旧租约并释放后启动新模式，按模式关闭不会关闭另一模式；`unwatch` 最后订阅、ADB断开/撤销、服务停止和`stop_all`清理整个图层。Rust JNI 状态按 mode 更新17—19或23—25，新Android端同一时间只发布一个活动模式；旧PC忽略新字段，旧Android无`maskSupported`时新PC禁用遮罩按钮。PC `RemoteAdbMirror` 用真实 `maskPhase/maskError` 管理30秒确认、启用态与整屏/半屏互斥意图，不以点击假报成功。
 
 ### PC悬浮键盘 / 2026-11-29 T001、T003、T005、T006
 

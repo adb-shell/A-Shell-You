@@ -1,5 +1,7 @@
 # OpenWorld 当前状态
 
+2026-12-23 · STATE-20261223-002 · test/7d6e1b1 工作区在 T001 基础上完成 [T002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md)：无障碍栏/ADB Shell栏在“关穿透”下方新增独立分隔线及 `开遮罩/关遮罩`，两栏槽高15行；无障碍以 `TYPE_ACCESSIBILITY_OVERLAY` 上半屏无文字近黑层+Rust半幅恢复，ADB以 `AdbPrivacyOverlay` 模式1排除采集SurfaceControl上半屏纯黑层保障PC仍见底层；整屏/半屏互斥并同步状态。D-042/ADR-0034，V0静态检查；Git提交推送与单次Both常规云编译按用户授权待执行/回执更新，V3真机NOT_RUN。未改版本/依赖/签名/发布；原有未跟踪 scripts/ci/ci.lnk 与预览 artifacts 保留不提交。下方保留历史快照。
+
 2026-12-17 · STATE-20261217-003 · 工作区观察。每次接手重新核对 HEAD、分支和未提交内容。
 
 | 项目 | 已知事实 |

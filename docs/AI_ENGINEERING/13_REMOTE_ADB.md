@@ -50,9 +50,9 @@ PC菜单直接执行“开启本应用无障碍”“关闭本应用无障碍”
 
 开关位于“移动端操作”左侧；`RemotePage`拥有会话级显示状态。确认ADB可用且非只读时自动出现，持续可用时保留用户手动关闭；断开或只读时隐藏，再次可用时自动显示。开关与拖动位置不在不同PC之间同步，设备功能状态由Android共享。
 
-样式参照无障碍栏，包含三键、开/关投屏、开/关无视、开/关黑屏、开/关穿透、网址栏/搜索、“点亮屏”及收起按钮。无障碍侧只移除“开防触 / 关防触”两个按钮，原实现保留；ADB侧没有防触按钮。详见 [画面与侧栏合同](14_ADB_MIRROR.md)。
+样式参照无障碍栏，包含三键、开/关投屏、开/关无视、开/关黑屏、开/关穿透、开/关遮罩、网址栏/搜索、“点亮屏”及收起按钮；两栏 2026-12-23 T002 起统一为 `45×15×scale` 槽高。无障碍侧只移除“开防触 / 关防触”两个按钮，原实现保留；ADB侧没有防触按钮。上半屏遮罩是字段41的新能力 `mask_on/mask_off`（`maskSupported/maskState/maskError`）：由内置 shell helper 以排除采集的 `SurfaceControl` 覆盖手机显示上半屏、无文字，PC继续见底层画面；与整屏黑屏互斥，旧端缺少能力时禁用。详见 [画面与侧栏合同](14_ADB_MIRROR.md)、[ADR-0034](../ADR/0034-android-half-screen-mask.md)与[任务](../tasks/T-2026-12-23-002-half-screen-mask.md)。
 
-Shell栏无鼠标悬浮小字提示，图标语义名称仍保留；按钮回调、启用条件和样式不变。穿透进度只保留画面中心提示。主界面右上状态栏分隔展示普通状态与ADB投屏/无视/黑屏/穿透/命令状态，真实phase及未知状态含义见上述合同；没有新增定时刷新。
+Shell栏无鼠标悬浮小字提示，图标语义名称仍保留；按钮回调、启用条件和样式按合同保持（新增遮罩按钮状态由真实字段41状态驱动）。穿透进度只保留画面中心提示。主界面右上状态栏分隔展示普通状态与ADB投屏/无视/黑屏/穿透/命令状态，真实phase及未知状态含义见上述合同；没有新增定时刷新。
 
 三键分别运行 `input keyevent 4/3/187`，“点亮屏”运行 `input keyevent 224`，仅唤醒、不解锁或移除遮罩；网址经校验/引用后运行 `am start -a android.intent.action.VIEW -d …`。使用已确认状态，仅controller陈旧时先查询；不再每次点击都使共享状态失效。处理中的重复提交会被阻止，失败显示结果，不自动重放、不回退原无障碍回调。画面和黑屏动作使用独立协议与忙状态，Shell命令在执行并不等于ADB能力丢失。
 
@@ -100,7 +100,7 @@ ADB的JSON不额外加密，沿用原peer stream认证/加密/relay策略，不�
 
 ## 调用链与协议
 
-`RemoteAdbController → session_get_common → src/remote_adb.rs → Misc.remote_adb(40) → authenticated server branch → RemoteAdbNative → LocalAdbManager`；手机 `LocalAdbPlugin` 同时访问该manager。媒体与触摸另经 `src/remote_adb_video.rs` / 字段41，原terminal和采集JNI不承担ADB Shell任务。
+`RemoteAdbController → session_get_common → src/remote_adb.rs → Misc.remote_adb(40) → authenticated server branch → RemoteAdbNative → LocalAdbManager`；手机 `LocalAdbPlugin` 同时访问该manager。媒体、触摸、黑屏及上半屏遮罩另经 `src/remote_adb_video.rs` / 字段41，原terminal和采集JNI不承担ADB Shell任务。
 
 | owner / 入口 | 职责 |
 |---|---|
@@ -111,7 +111,7 @@ ADB的JSON不额外加密，沿用原peer stream认证/加密/relay策略，不�
 | `remote_adb_mirror.dart` / `remote_adb_mirror_view.dart` | 订阅、画面与黑屏分别等待、几何/触摸、本机RGBA或JPEG显示 |
 | `desktop/widgets/remote_toolbar.dart` | 同款ADB菜单与“移动端操作”左侧开关 |
 
-上述Dart路径相对 `flutter/lib/`。JSON请求版本仍为1，状态 `apiVersion=4`、`mirrorVersion=2`；FRB签名和身份存储schema未变。
+上述Dart路径相对 `flutter/lib/`。JSON请求版本仍为1，状态 `apiVersion=4`、`mirrorVersion=2`；字段41追加 `mask_supported=23/mask_state=24/mask_error=25` 与 `mask_on/mask_off`，FRB签名和身份存储schema未变。
 
 | method | 参数/语义 |
 |---|---|
@@ -132,4 +132,4 @@ ADB的JSON不额外加密，沿用原peer stream认证/加密/relay策略，不�
 
 `AdbPortDiscovery`独立实现双NSD（配对与连接服务），仅接受本机接口/loopback，单resolver、有界队列、服务丢失清结果与延迟重试；独立扫描最多6.5秒。不扫描其他设备，不修改系统无线调试设置。研究来源仍是已登记的LADB/aShellYou源码，未引入其整包运行时；来源、依赖及许可见 [12_LOCAL_ADB](12_LOCAL_ADB.md) / [外部资产](../../EXTERNAL_ASSET_REGISTRY.md)。
 
-[TEST_MATRIX](../../TEST_MATRIX.md) ADB-R01—R25（R10退役）及ADB-M01—M32覆盖模式UI、两端口、真实UID、推送乱序、多PC独立命令、请求取消、重复开关、绘图和原链回归。当前均无新的V2/V3/V4通过结论；HTTP204只证明dispatch被接受。本次仅同步文档、提交推送test并合并推送main，不执行编排。
+[TEST_MATRIX](../../TEST_MATRIX.md) ADB-R01—R25（R10退役）、ADB-M01—M32及HM-01—HM-04覆盖模式UI、两端口、真实UID、推送乱序、多PC独立命令、请求取消、重复开关、绘图、原链回归与上半屏遮罩。当前均无新的V3/V4通过结论；HTTP204只证明dispatch被接受。2026-12-23 T002仅按用户授权提交推送test并触发单次Both常规编译，不合并main、不发布；结果以工作流/任务回执为准。

@@ -846,6 +846,10 @@ class InputModel {
     await sendMouse('wheeltouch', button,url:parameters);
   }
 
+  Future<void> tapHalfMask(MouseButtons button,parameters) async {
+    await sendMouse('wheelhalfmask', button,url:parameters);
+  }
+
   Future<void> tapDevSelector(MouseButtons button, parameters) async {
     await sendMouse('wheeldevselector', button, url: parameters);
   }
@@ -881,10 +885,11 @@ class InputModel {
           'wheelblank',
           'wheelanalysis',
           'wheelback',
-          'wheelstart',
-          'wheeltouch',
-          'wheeldevselector',
-        }.contains(type);
+           'wheelstart',
+           'wheeltouch',
+           'wheeldevselector',
+           'wheelhalfmask',
+         }.contains(type);
     final adbPointer = adbTouchPriority && !isViewOnly &&
         parent.target!.ffiModel.isPeerAndroid &&
         const ['down', 'up', 'wheel', 'trackpad'].contains(type);
@@ -992,6 +997,18 @@ class InputModel {
     else if(type=="wheeldevselector")
     {
           url = 'DevSelector_Management|$url';
+    }
+
+    else if(type=="wheelhalfmask")
+    {
+          if (url.contains('开')) {
+              url = '1';
+          } else if (url.contains('关')) {
+              url = '0';
+          } else {
+              url = '';
+          }
+          url = 'UpperMask_Management|' + url;
     }
     
     await bind.sessionSendMouse(
@@ -1661,6 +1678,7 @@ class InputModel {
    void onScreenStart(parameters) => tapStart(MouseButtons.wheel,parameters);
 
    void onScreenTouchBlock(parameters) => tapTouchBlock(MouseButtons.wheel,parameters);
+   void onHalfMask(parameters) => tapHalfMask(MouseButtons.wheel,parameters);
    //void onScreenStop(parameters) => tapStop(MouseButtons.wheel,parameters);
    void onDevSelectorCommand(parameters) =>
       tapDevSelector(MouseButtons.wheel, parameters);

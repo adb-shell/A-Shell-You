@@ -2,7 +2,7 @@
 
 ## 1. Active Tasks
 
-无活动任务。工作区交接见 [PROJECT_STATE.md](PROJECT_STATE.md)，重新开始前核对已有差异。
+none。T001 的开验证位置调整已保留；剩余半屏遮罩由 T002 完成。
 
 ## 2. Concurrent Session Rules
 
@@ -18,4 +18,4 @@
 
 ## 4. Last Closed Task
 
-[T-2026-12-17-003](../docs/tasks/T-2026-12-17-003-repository-cleanup.md) · complete / T8 · CE-20261217-T003-01。客户端目录、文档和工具整理留在 test 工作区，未提交、推送或编译。
+[T-2026-12-23-002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) · complete / T8（源码/V0；Git与云构建回执待追加）· CE-20261223-T002-01。无障碍与ADB Shell双入口上半屏遮罩、两侧栏15行及遮罩按钮组、字段41追加23—25、ADR-0034/D-042、文档/矩阵/记忆同步；未运行真机，V3 NOT_RUN。未提交的本地预览artifacts与用户scripts/ci/ci.lnk排除。

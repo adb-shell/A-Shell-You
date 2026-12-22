@@ -1,5 +1,9 @@
 # OpenWorld AI Changelog
 
+2026-12-23 [T002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) · complete/T8（源码/V0；Git与云构建回执待追加）。无障碍栏与ADB Shell栏在关穿透下方新增独立分隔线及开/关遮罩、槽高15行；无障碍用上半屏`TYPE_ACCESSIBILITY_OVERLAY`近黑无文字层+仅上半幅raw/截图恢复，ADB用helper模式1排除采集`SurfaceControl`上半屏纯黑层，PC仍见底层；整屏/半屏互斥，字段41追加23—25与`mask_on/off`，旧端忽略/禁用。CE-20261223-T002-01，D-042/ADR-0034，V0静态；V2本次云构建与V3真机待回执，不改版本/依赖/发布。
+
+2026-12-23 [T001](../docs/tasks/T-2026-12-23-001-sidebar-order.md) · blocked/T8，Shell栏开验证位置已改，半屏遮罩未实现。CE-20261223-T001-01，V0，运行待验。N/A — no decision delta。
+
 2026-12-17 [T003](../docs/tasks/T-2026-12-17-003-repository-cleanup.md) · 整理 OpenWorld 导航和构建资料，去除冗余记录与未使用的工具代码。
 
 2026-12-08 T006 complete/T8：用户IP更新已提交57b4178并合main/test推送，main单次Both常规编译run47848533706全SUCCESS。APK/EXE/ZIP来源/摘要和两端构建信息核验通过，Windows14项密钥检查PASS；测试签名沿用，服务器联调未做。仅Markdown回执继续同步两支，主工作区test，不二次编译/部署，保全用户日志及WEB既有删除。[任务/下载](../docs/tasks/T-2026-12-07-006-server-ip-main-build.md)。

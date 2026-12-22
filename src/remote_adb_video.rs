@@ -28,8 +28,9 @@ pub fn dispatch(owner: i32, normal: bool, control: bool, packet: RemoteAdbVideo,
         || (packet.action != "touch" && !packet.data.is_empty()) || packet.data.len() > 20
         || packet.action.len() > 16 || !packet.error.is_empty() || !packet.state.is_empty()
         || !packet.input_error.is_empty() || !packet.format.is_empty()
-        || !packet.privacy_state.is_empty() || !packet.privacy_error.is_empty() { return; }
-    if !normal || (!control && matches!(packet.action.as_str(), "start" | "screenshot" | "layout" | "stop" | "stop_video" | "stop_screenshot" | "stop_layout" | "touch" | "black_on" | "black_off")) { return; }
+        || !packet.privacy_state.is_empty() || !packet.privacy_error.is_empty()
+        || !packet.mask_state.is_empty() || !packet.mask_error.is_empty() { return; }
+    if !normal || (!control && matches!(packet.action.as_str(), "start" | "screenshot" | "layout" | "stop" | "stop_video" | "stop_screenshot" | "stop_layout" | "touch" | "black_on" | "black_off" | "mask_on" | "mask_off")) { return; }
     #[cfg(target_os = "android")]
     android::dispatch(owner, packet, tx);
     #[cfg(not(target_os = "android"))]
@@ -57,7 +58,8 @@ pub mod android {
         static ref HUB: Mutex<Hub> = Mutex::new(Hub { viewers: HashMap::new(), adb_state: None, config: Vec::new(), sequence: 0,
             state: RemoteAdbVideo { action: "state".into(), state: "idle".into(), supported: true,
                 format: "h264".into(), screenshot_supported: true, layout_supported: true,
-                privacy_supported: true, privacy_state: "idle".into(), ..Default::default() } });
+                privacy_supported: true, privacy_state: "idle".into(),
+                mask_supported: true, mask_state: "idle".into(), ..Default::default() } });
     }
 
     #[no_mangle]
@@ -132,8 +134,8 @@ pub mod android {
         if viewer.token != packet.token { return; }
         if action == "screenshot" && !viewer.screenshots { return; }
         if action == "layout" && !viewer.layouts { return; }
-        if matches!(action, "start" | "screenshot" | "layout" | "stop" | "stop_video" | "stop_screenshot" | "stop_layout" | "black_on" | "black_off") && packet.sequence != 0 {
-            let sequence = if matches!(action, "black_on" | "black_off") { &mut viewer.privacy_sequence } else { &mut viewer.command_sequence };
+        if matches!(action, "start" | "screenshot" | "layout" | "stop" | "stop_video" | "stop_screenshot" | "stop_layout" | "black_on" | "black_off" | "mask_on" | "mask_off") && packet.sequence != 0 {
+            let sequence = if matches!(action, "black_on" | "black_off" | "mask_on" | "mask_off") { &mut viewer.privacy_sequence } else { &mut viewer.command_sequence };
             if packet.sequence <= *sequence { return; }
             *sequence = packet.sequence;
         }
@@ -164,7 +166,7 @@ pub mod android {
         } else { matches!(action, "stop" | "stop_video" | "stop_screenshot" | "stop_layout") };
         drop(hub);
         if action == "unwatch" { release_touch(owner); }
-        if !matches!(action, "start" | "screenshot" | "layout" | "black_on" | "black_off") && !stop { return; }
+        if !matches!(action, "start" | "screenshot" | "layout" | "black_on" | "black_off" | "mask_on" | "mask_off") && !stop { return; }
         if !invoke(if action == "unwatch" { "stop_all" } else { action }) {
             publish(0, "error".into(), "Android 投屏模块尚未初始化，请更新两端客户端。".into(), "h264".into());
         }
@@ -192,7 +194,9 @@ pub mod android {
                 adb_priority: hub.state.adb_priority, touch_ready: hub.state.touch_ready,
                 format, screenshot_supported: true, layout_supported: true,
                 input_error: hub.state.input_error.clone(), privacy_supported: true,
-                privacy_state: hub.state.privacy_state.clone(), privacy_error: hub.state.privacy_error.clone(), ..Default::default() };
+                privacy_state: hub.state.privacy_state.clone(), privacy_error: hub.state.privacy_error.clone(),
+                mask_supported: true, mask_state: hub.state.mask_state.clone(), mask_error: hub.state.mask_error.clone(),
+                ..Default::default() };
             // Repeated start requests can arrive after SPS/PPS but before the first frame.
             // Keep that generation's codec config until the source stops or is replaced.
             if new_generation || !matches!(hub.state.state.as_str(), "starting" | "streaming") { hub.config.clear(); }
@@ -257,13 +261,28 @@ pub mod android {
 
     #[no_mangle]
     pub extern "system" fn Java_com_openworld_me_localadb_LocalAdbPrivacy_state(mut env: JNIEnv, _class: JClass,
-        state: JString, error: JString) {
+        mode: JString, state: JString, error: JString) {
+        let Ok(mode) = env.get_string(&mode).map(|s| s.to_string_lossy().into_owned()) else { return; };
         let Ok(state) = env.get_string(&state).map(|s| s.to_string_lossy().into_owned()) else { return; };
         let Ok(error) = env.get_string(&error).map(|s| s.to_string_lossy().into_owned()) else { return; };
-        if state.len() > 16 || error.len() > 2048 { return; }
+        if (mode != "full" && mode != "half") || state.len() > 16 || error.len() > 2048 { return; }
         if let Ok(mut hub) = HUB.lock() {
-            hub.state.privacy_state = state;
-            hub.state.privacy_error = error;
+            if mode == "half" {
+                hub.state.mask_state = state.clone();
+                hub.state.mask_error = error;
+                // Android owns one privacy layer: a half-mask start proves full black is gone.
+                if state == "starting" || state == "on" {
+                    hub.state.privacy_state = "idle".into();
+                    hub.state.privacy_error.clear();
+                }
+            } else {
+                hub.state.privacy_state = state.clone();
+                hub.state.privacy_error = error;
+                if state == "starting" || state == "on" {
+                    hub.state.mask_state = "idle".into();
+                    hub.state.mask_error.clear();
+                }
+            }
             let snapshot = hub.state.clone();
             for viewer in hub.viewers.values() { send(viewer, snapshot.clone()); }
         }
@@ -378,7 +397,9 @@ pub mod pc {
 
     struct View { generation: u64, revision: u64, screen_epoch: u64, screen_paused: bool, adb_state: Option<Value>, state: String, error: String, image: Option<Vec<u8>>, supported: bool,
         adb_priority: bool, touch_ready: bool, input_error: String, format: String, screenshot_supported: bool,
-        privacy_supported: bool, privacy_state: String, privacy_error: String, paste_requests: u8, accessibility_paste_requests: u8, paste_key_down: bool,
+        privacy_supported: bool, privacy_state: String, privacy_error: String,
+        mask_supported: bool, mask_state: String, mask_error: String,
+        paste_requests: u8, accessibility_paste_requests: u8, paste_key_down: bool,
         layout_supported: bool, source_width: u32, source_height: u32, rgba_width: u32, rgba_height: u32 }
     type SessionSender = Arc<std::sync::RwLock<Option<hbb_common::tokio::sync::mpsc::UnboundedSender<Data>>>>;
     struct Entry { peer: String, token: String, queue: SyncSender<(u64, RemoteAdbVideo)>, view: Arc<Mutex<View>>,
@@ -572,7 +593,9 @@ pub mod pc {
             let (tx, rx) = sync_channel::<(u64, RemoteAdbVideo)>(MAX_PENDING_FRAMES);
             let view = Arc::new(Mutex::new(View { generation: 0, revision: 0, screen_epoch: 0, screen_paused: false, adb_state: None, state: "waiting".into(), error: String::new(), image: None, supported: false,
                 adb_priority: false, touch_ready: false, input_error: String::new(), format: String::new(), screenshot_supported: false,
-                privacy_supported: false, privacy_state: String::new(), privacy_error: String::new(), paste_requests: 0, accessibility_paste_requests: 0, paste_key_down: false,
+                privacy_supported: false, privacy_state: String::new(), privacy_error: String::new(),
+                mask_supported: false, mask_state: String::new(), mask_error: String::new(),
+                paste_requests: 0, accessibility_paste_requests: 0, paste_key_down: false,
                 layout_supported: false, source_width: 0, source_height: 0, rgba_width: 0, rgba_height: 0 }));
             let resync = Arc::new(AtomicBool::new(true));
             let live = Arc::new(AtomicBool::new(true));
@@ -710,7 +733,8 @@ pub mod pc {
                 "format":view.format,"screenshotSupported":view.screenshot_supported,"layoutSupported":view.layout_supported,
                 "sourceWidth":view.source_width,"sourceHeight":view.source_height,
                 "rgbaWidth":view.rgba_width,"rgbaHeight":view.rgba_height,
-                "privacySupported":view.privacy_supported,"privacyState":view.privacy_state,"privacyError":view.privacy_error});
+                "privacySupported":view.privacy_supported,"privacyState":view.privacy_state,"privacyError":view.privacy_error,
+                "maskSupported":view.mask_supported,"maskState":view.mask_state,"maskError":view.mask_error});
             drop(view);
             drop(entries);
             return Some(snapshot.to_string());
@@ -730,13 +754,14 @@ pub mod pc {
             if !send(session_id, RemoteAdbVideo { token: entry.token.clone(), action: "touch".into(), sequence: entry.touch_sequence, data: data.into(), ..Default::default() }) { return None; }
             return Some("{}".into());
         }
-        if !matches!(action, "start" | "screenshot" | "layout" | "stop" | "stop_video" | "stop_screenshot" | "stop_layout" | "black_on" | "black_off") { return None; }
+        if !matches!(action, "start" | "screenshot" | "layout" | "stop" | "stop_video" | "stop_screenshot" | "stop_layout" | "black_on" | "black_off" | "mask_on" | "mask_off") { return None; }
         if action == "screenshot" && !entry.view.lock().ok()?.screenshot_supported { return None; }
         if action == "layout" && !entry.view.lock().ok()?.layout_supported { return None; }
         if matches!(action, "black_on" | "black_off") && !entry.view.lock().ok()?.privacy_supported { return None; }
+        if matches!(action, "mask_on" | "mask_off") && !entry.view.lock().ok()?.mask_supported { return None; }
         let sequence = request["sequence"].as_u64().unwrap_or(0);
         if sequence != 0 {
-            let last = if matches!(action, "black_on" | "black_off") { &mut entry.privacy_sequence } else { &mut entry.command_sequence };
+            let last = if matches!(action, "black_on" | "black_off" | "mask_on" | "mask_off") { &mut entry.privacy_sequence } else { &mut entry.command_sequence };
             if sequence <= *last { return Some("{}".into()); }
             *last = sequence;
         }
@@ -766,6 +791,8 @@ pub mod pc {
                 view.touch_ready = false;
                 view.privacy_state = "idle".into();
                 view.privacy_error.clear();
+                view.mask_state = "idle".into();
+                view.mask_error.clear();
                 entry.resync.store(true, Ordering::Release);
             } else if view.adb_state.as_ref().and_then(|s| s["revision"].as_u64()).unwrap_or(0)
                 > state["revision"].as_u64().unwrap_or(0) { return; }
@@ -798,6 +825,7 @@ pub mod pc {
     pub fn receive(peer: &str, packet: RemoteAdbVideo) {
         if packet.data.len() > MAX_FRAME || packet.error.len() > 2048 || packet.input_error.len() > 2048 || packet.state.len() > 16
             || packet.privacy_error.len() > 2048 || packet.privacy_state.len() > 16
+            || packet.mask_error.len() > 2048 || packet.mask_state.len() > 16
             || !matches!(packet.format.as_str(), "" | "h264" | "jpeg" | "layout")
             || packet.source_width > 16384 || packet.source_height > 16384
             || (packet.source_width == 0) != (packet.source_height == 0) { return; }
@@ -824,6 +852,9 @@ pub mod pc {
                 view.privacy_supported = packet.privacy_supported;
                 view.privacy_state = packet.privacy_state;
                 view.privacy_error = packet.privacy_error;
+                view.mask_supported = packet.mask_supported;
+                view.mask_state = packet.mask_state;
+                view.mask_error = packet.mask_error;
                 view.state = packet.state;
                 view.error = packet.error;
             }

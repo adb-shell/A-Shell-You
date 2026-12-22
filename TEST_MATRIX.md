@@ -1,5 +1,16 @@
 # OpenWorld Commercial Test Matrix
 
+## 2026-12-23 半屏黑屏遮罩 / T002
+
+[任务](docs/tasks/T-2026-12-23-002-half-screen-mask.md) · [ADR-0034](docs/ADR/0034-android-half-screen-mask.md)。源码/V0；下列 V2/V3/V4 均待正式证据，不把静态检查或旧构建当成本批通过。
+
+| Case | 覆盖 | Level | Status |
+|---|---|---|---|
+| HM-01 无障碍上半屏 | Android侧栏开/关遮罩发送`wheelhalfmask`；`TYPE_ACCESSIBILITY_OVERLAY`顶端精确覆盖50%高度、无文字、不吞触摸、不改亮度；下半屏正常；与整屏黑屏互斥；旋转/服务销毁/断线清理；PC普通共享/无视/穿透画面经半幅恢复仍见底层；亮暗内容/过渡帧/画质限制记录 | V2+V3 | NOT_RUN |
+| HM-02 ADB Shell上半屏 | `mask_on/off`能力门与`privacy_sequence`；helper模式1不加载提示PNG/无提示层，纯黑图层仅覆盖上半屏且被ADB镜像/采集排除，PC仍见完整底层；整屏与半屏互斥切换；同模式幂等/按模式关闭；最后订阅、ADB断开/撤销/服务停止清理；Android11/12+/OEM/旋转 | V2+V3+V4 | NOT_RUN |
+| HM-03 PC侧栏与状态 | 双端新版本：无障碍栏与Shell栏在关穿透下出现独立分隔线+蓝开遮罩/红关遮罩，15行槽高、拖动/缩放/窄窗滚动；状态只来自真实回执，30秒确认/失败提示；旧PC忽略字段23—25，旧Android无maskSupported时按钮禁用；普通投屏/无视/穿透/黑屏/ADB/键盘不回归 | V2+V3 | NOT_RUN |
+| HM-04 安全与兼容 | 未认证/只读/无控制权限拒绝mask动作；不新增权限/外部资产/落盘；原生helper只见固定模式字节且不接受peer任意类/字体路径；无障碍alpha248恢复不宣称防截屏；旧端无障碍忽略mask45；日志无敏感内容 | V0+V2+V4 | NOT_RUN |
+
 2026-12-08 T006：服务器IP替换源码57b4178仅地址变化，API HTTPS/端口/PC_2/公钥保持，V0 PASS。main单次Both常规编译run47848533706三job全SUCCESS，V2 PASS；两端build-info与APK/EXE/ZIP来源/摘要核验、Android库清单、Windows14项设备密钥检查和4项测试签名Valid通过。新服务器TLS/ID/中继/API/语音/双端实机V3/V4仍NOT_RUN；仅Markdown回执继续main/test同步，不二次编译。[任务/证据](docs/tasks/T-2026-12-07-006-server-ip-main-build.md)。
 
 ## 2026-12-07 HTTPS 清除恢复 / T004

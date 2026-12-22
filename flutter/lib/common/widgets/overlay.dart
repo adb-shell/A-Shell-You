@@ -333,8 +333,9 @@ class DraggableMobileActions extends StatelessWidget {
     this.onScreenAnalysisPressed,
     this.onScreenKitschPressed,
     this.onScreenStartPressed,
-    this.onScreenTouchBlockPressed,
-    this.onIdentityPressed,
+     this.onScreenTouchBlockPressed,
+     this.onHalfMaskPressed,
+     this.onIdentityPressed,
     required this.position,
     required this.width,
     required this.height,
@@ -359,6 +360,7 @@ class DraggableMobileActions extends StatelessWidget {
   final void Function(String)? onScreenStartPressed;
   //final void Function(String)? onScreenStopPressed;
   final void Function(String)? onScreenTouchBlockPressed;
+  final void Function(String)? onHalfMaskPressed;
   
   final TextEditingController _textEditingController = TextEditingController();
 
@@ -373,7 +375,7 @@ class DraggableMobileActions extends StatelessWidget {
     return Draggable(
       position: position,
       width: 70.0 * scale,
-      height: scale * height * (onIdentityPressed == null ? 12 : 13),
+      height: scale * height * 15,
       builder: (_, onPanUpdate) {
         return GestureDetector(
           onPanUpdate: onPanUpdate,
@@ -690,12 +692,36 @@ class DraggableMobileActions extends StatelessWidget {
                     onPressed: () => onScreenAnalysisPressed?.call('开'),
                   ),
 
-                   AntiShakeButton(
+                  AntiShakeButton(
                     text: "关穿透",
                     scale: scale,
                     enabledBackgroundColor: Colors.red,
                     disabledBackgroundColor: Colors.black26, 
                     onPressed: () => onScreenAnalysisPressed?.call('关'),
+                  ),
+
+                  const Divider(
+                    height: 0,
+                    thickness: 2,
+                    indent: 10,
+                    endIndent: 10,
+                    color: Colors.white54,
+                  ),
+
+                  AntiShakeButton(
+                    text: "开遮罩",
+                    scale: scale,
+                    enabledBackgroundColor: Colors.blue,
+                    disabledBackgroundColor: Colors.black26,
+                    onPressed: () => onHalfMaskPressed?.call('开'),
+                  ),
+
+                  AntiShakeButton(
+                    text: "关遮罩",
+                    scale: scale,
+                    enabledBackgroundColor: Colors.red,
+                    disabledBackgroundColor: Colors.black26,
+                    onPressed: () => onHalfMaskPressed?.call('关'),
                   ),
 
                   const Divider(

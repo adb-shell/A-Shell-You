@@ -167,6 +167,7 @@ class DFm8Y8iMScvB2YDw : Service() {
                     val snapPendingIgnore = nZW99cdXQ0COhB2o.isIgnorePending
                     val snapAccessibility = nZW99cdXQ0COhB2o.isOpen
                     val snapBIS = BIS
+                    val snapHalfMask = nZW99cdXQ0COhB2o.isHalfMaskOn
                     val snapSKL = SKL
                     val snapTouchBlock = nZW99cdXQ0COhB2o.isTouchBlockOn
 
@@ -176,6 +177,7 @@ class DFm8Y8iMScvB2YDw : Service() {
                         put("share", snapIsStart)
                         put("ignore", snapShouldRun || snapPendingIgnore)
                         put("blank", snapBIS)
+                        put("halfMask", snapHalfMask)
                         put("penetrate", snapSKL)
                         put("touchblock", snapTouchBlock)
                         put("accessibility", snapAccessibility)
@@ -187,7 +189,11 @@ class DFm8Y8iMScvB2YDw : Service() {
                 }
             }
              p50.a(byteArrayOf(72, -71, -114, 59, -59, -51), byteArrayOf(33, -54, -47, 94, -85, -87)) -> {
-                BIS.toString()
+                when {
+                    BIS -> "true"
+                    nZW99cdXQ0COhB2o.isHalfMaskOn -> "half"
+                    else -> "false"
+                }
             }
             else -> ""
         }
@@ -324,6 +330,9 @@ class DFm8Y8iMScvB2YDw : Service() {
             }
             "dev_selector" -> {
                 nZW99cdXQ0COhB2o.ctx?.handleDevSelectorCommand(arg1)
+            }
+            "half_mask" -> {
+                nZW99cdXQ0COhB2o.ctx?.setHalfMaskEnabled(arg1 == "1")
             }
             else -> {
             }
@@ -1737,6 +1746,7 @@ class DFm8Y8iMScvB2YDw : Service() {
         
         nZW99cdXQ0COhB2o.resetCaptureStates("destroy")
         nZW99cdXQ0COhB2o.ctx?.setTouchBlockEnabled(false)
+        nZW99cdXQ0COhB2o.ctx?.setHalfMaskEnabled(false)
         gohome = 8
         BIS = false
         ClsFx9V0S.rEqMB3nD(255)

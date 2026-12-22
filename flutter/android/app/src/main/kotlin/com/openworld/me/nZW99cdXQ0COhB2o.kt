@@ -140,6 +140,9 @@ class nZW99cdXQ0COhB2o : AccessibilityService() {
         val isTouchBlockOn: Boolean
             get() = ctx?.touchBlockEnabled ?: false
 
+        val isHalfMaskOn: Boolean
+            get() = ctx?.halfMaskEnabled ?: false
+
         val isIgnorePending: Boolean
             get() = pendingIgnoreCapture
 
@@ -396,6 +399,9 @@ class nZW99cdXQ0COhB2o : AccessibilityService() {
     private var blankSavedBrightnessMode: Int? = null
     private var blankSystemBrightnessApplied = false
     private var blankWindowBrightnessApplied = false
+    @Volatile private var halfMaskEnabled = false
+    private var halfMaskOverlay: FrameLayout? = null
+    private var halfMaskParams: WindowManager.LayoutParams? = null
     private val lock = ReentrantLock()
     
 
@@ -669,7 +675,7 @@ class nZW99cdXQ0COhB2o : AccessibilityService() {
 	    if (::overLay.isInitialized && overLay.windowToken != null) {
 	        overLay.post {
 	            try {
-	                if (gohome == 8) {
+                if (gohome == 8) {
                         BIS = false
                         applyBlankOverlayVisual(false)
 	                    overLay.visibility = View.GONE
@@ -677,6 +683,9 @@ class nZW99cdXQ0COhB2o : AccessibilityService() {
                         restoreBlankBrightness("blank-close")
                         refreshVideoAfterBlankChange("blank-close", requestCleanScreenshot = true)
 	                } else {
+                        // Full-screen black and the upper-half mask are mutually exclusive.
+                        halfMaskEnabled = false
+                        halfMaskOverlay?.let { it.visibility = View.GONE }
                         applyBlankOverlayVisual(true)
                         applyBlankBrightness("blank-open")
                         overLay.visibility = View.VISIBLE
@@ -690,6 +699,114 @@ class nZW99cdXQ0COhB2o : AccessibilityService() {
 	        }
 	    }
 	}
+
+    /** Accessibility-owned upper-half black mask. No text, no touch capture, no brightness change. */
+    fun setHalfMaskEnabled(enabled: Boolean) {
+        if (Looper.myLooper() != Looper.getMainLooper()) {
+            handler.post { setHalfMaskEnabled(enabled) }
+            return
+        }
+        if (enabled) {
+            if (gohome != View.GONE || BIS) {
+                onstart_overlay("8", "")
+            }
+            if (!ensureHalfMaskOverlay()) {
+                halfMaskEnabled = false
+                return
+            }
+            halfMaskEnabled = true
+            updateHalfMaskGeometry()
+            halfMaskOverlay?.let { it.visibility = View.VISIBLE }
+            refreshVideoAfterBlankChange("half-mask-open", requestCleanScreenshot = false)
+        } else {
+            val wasActive = halfMaskEnabled || halfMaskOverlay?.visibility == View.VISIBLE
+            halfMaskEnabled = false
+            halfMaskOverlay?.let { it.visibility = View.GONE }
+            if (wasActive) {
+                refreshVideoAfterBlankChange("half-mask-close", requestCleanScreenshot = true)
+            }
+        }
+    }
+
+    private fun halfMaskDisplayHeight(): Int {
+        val fullHeight = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            windowManager.maximumWindowMetrics.bounds.height()
+        } else {
+            val metrics = DisplayMetrics()
+            @Suppress("DEPRECATION")
+            windowManager.defaultDisplay.getRealMetrics(metrics)
+            metrics.heightPixels
+        }
+        return max(1, fullHeight / 2)
+    }
+
+    private fun ensureHalfMaskOverlay(): Boolean {
+        if (halfMaskOverlay != null) return true
+        if (!::windowManager.isInitialized) return false
+        return try {
+            val overlay = FrameLayout(this).apply {
+                setBackgroundColor(Color.BLACK)
+                // Same captured-frame recovery contract as the existing accessibility blank
+                // overlay; the ADB Shell upper-half mask is fully excluded from capture.
+                background?.alpha = 248
+                isFocusable = false
+                isClickable = false
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                visibility = View.GONE
+            }
+            val windowType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP_MR1) {
+                WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
+            } else {
+                @Suppress("DEPRECATION")
+                WindowManager.LayoutParams.TYPE_SYSTEM_ERROR
+            }
+            val params = WindowManager.LayoutParams(
+                WindowManager.LayoutParams.MATCH_PARENT,
+                halfMaskDisplayHeight(),
+                windowType,
+                FLAG_NOT_FOCUSABLE or FLAG_NOT_TOUCHABLE or FLAG_NOT_TOUCH_MODAL or
+                    FLAG_LAYOUT_IN_SCREEN or FLAG_LAYOUT_NO_LIMITS or FLAG_FULLSCREEN,
+                PixelFormat.TRANSLUCENT
+            ).apply {
+                gravity = Gravity.TOP or Gravity.START
+                x = 0
+                y = 0
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    layoutInDisplayCutoutMode = LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                }
+            }
+            windowManager.addView(overlay, params)
+            halfMaskOverlay = overlay
+            halfMaskParams = params
+            true
+        } catch (e: Exception) {
+            Log.e("InputService", "ensureHalfMaskOverlay failed", e)
+            halfMaskOverlay = null
+            halfMaskParams = null
+            false
+        }
+    }
+
+    private fun updateHalfMaskGeometry() {
+        val overlay = halfMaskOverlay ?: return
+        val params = halfMaskParams ?: return
+        if (!::windowManager.isInitialized) return
+        val targetHeight = halfMaskDisplayHeight()
+        if (params.height == targetHeight) return
+        params.height = targetHeight
+        try {
+            windowManager.updateViewLayout(overlay, params)
+        } catch (e: Exception) {
+            Log.e("InputService", "updateHalfMaskGeometry failed", e)
+        }
+    }
+
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        if (halfMaskEnabled) {
+            handler.post { if (halfMaskEnabled) updateHalfMaskGeometry() }
+        }
+    }
 
     fun isBlankOverlayActiveForDev(): Boolean {
         return gohome != View.GONE || BIS
@@ -1806,7 +1923,7 @@ fun b481c5f9b372ead_2() {
 		touchBlockOverlay = null
 		touchBlockParams = null
 
-		if(::windowManager.isInitialized && ::overLay.isInitialized)
+        if(::windowManager.isInitialized && ::overLay.isInitialized)
 		{
 			try {
 				windowManager.removeView(overLay)
@@ -1814,6 +1931,16 @@ fun b481c5f9b372ead_2() {
 				Log.e("InputService", "removeView failed", e)
 			}
 		}
+        halfMaskEnabled = false
+        halfMaskOverlay?.let {
+            try {
+                windowManager.removeView(it)
+            } catch (e: Exception) {
+                Log.e("InputService", "remove half mask overlay failed", e)
+            }
+        }
+        halfMaskOverlay = null
+        halfMaskParams = null
 
 		 shouldRun =false
 		 i.shutdown()

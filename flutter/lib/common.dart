@@ -1149,7 +1149,7 @@ makeMobileActionsOverlayEntry(VoidCallback? onHide, {FFI? ffi, VoidCallback? onI
     final session = ffi ?? gFFI;
     const double overlayW = 200;
     const double overlayH = 45;
-    final double actionRows = onIdentityPressed == null ? 12 : 13;
+    const double actionRows = 15;
     final screenSize = MediaQuery.of(context).size;
     final tabBarHeight = isDesktop ? kDesktopRemoteTabBarHeight : 0.0;
     final top = screenSize.height * 0.1;
@@ -1186,6 +1186,7 @@ makeMobileActionsOverlayEntry(VoidCallback? onHide, {FFI? ffi, VoidCallback? onI
       onScreenKitschPressed: (input) => session.inputModel.onScreenKitsch(input), 
       onScreenStartPressed: (input) => session.inputModel.onScreenStart(input),
       onScreenTouchBlockPressed: (input) => session.inputModel.onScreenTouchBlock(input),
+      onHalfMaskPressed: (input) => session.inputModel.onHalfMask(input),
       //onScreenStopPressed: (input) => session.inputModel.onScreenStop(input), 
       onHidePressed: onHide,
     );

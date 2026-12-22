@@ -1,5 +1,9 @@
 # OpenWorld Change Event Log
 
+2026-12-23 [T002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) · CE-20261223-T002-01 · C2/C1，test/7d6e1b1 + T001工作区。实现无障碍与ADB Shell双入口上半屏遮罩、两侧栏关穿透下方遮罩按钮组/15行槽高、字段41追加23—25及mask动作、Rust半幅恢复/状态/清理；同步ADR-0034/D-042、域合同、TEST_MATRIX HM-01—04、任务/记忆。仅源码/V0，不改版本/依赖/签名/发布；用户未跟踪scripts/ci/ci.lnk与预览artifacts不提交，Git/云构建结果后续记录。
+
+2026-12-23 [T001](../docs/tasks/T-2026-12-23-001-sidebar-order.md) · CE-20261223-T001-01 · C2，test/7d6e1b1。remote_adb_sidebar.dart 将开验证移到点亮屏之前；14_ADB_MIRROR、任务回执和全局记忆同步。半屏遮罩未实现。V0，运行待验，原有 scripts/ci/ci.lnk 未动，无 Git/build/release 操作。
+
 2026-12-17 [T003](../docs/tasks/T-2026-12-17-003-repository-cleanup.md) · CE-20261217-T003-01 · 文档和辅助脚本本地变更。保留用户文件、旧任务、ADR 与基线，未执行构建或 Git 写入。
 
 2026-12-08 / CE-20261207-T006-03：run47848533706 completed/success，Android Native146730778112/APK146734422853/Windows146730778594全success；main/57b4178，单次Both常规编译，无重发。下载两端build-info并核验归档/源码/run/产物清单摘要，Windows14项密钥检查PASS与4签名Valid，APK库清单通过。最终仅Markdown交付回执提交并继续main/test同步，停test；不部署或改版本，日志/WEB删除保全。STATE/WORK-r3，complete/T8，[任务/产物](../docs/tasks/T-2026-12-07-006-server-ip-main-build.md)。
