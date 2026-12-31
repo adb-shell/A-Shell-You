@@ -9,6 +9,7 @@ import 'package:uuid/uuid.dart';
 import '../../common.dart' show showToast;
 import '../../models/model.dart';
 import '../../models/platform_model.dart' show bind;
+import 'call_mask_config.dart';
 import 'remote_adb_session_state.dart';
 import 'remote_adb_controller.dart';
 import 'adb_frame_native.dart' if (dart.library.html) 'adb_frame_stub.dart';
@@ -38,14 +39,15 @@ class RemoteAdbMirror extends ChangeNotifier {
   bool _touchSending = false;
   int _touchSequence = 0;
   int _controlSequence = 0;
-  int _videoRequest = 0, _privacyRequest = 0, _maskRequest = 0;
+  int _videoRequest = 0, _privacyRequest = 0, _maskRequest = 0, _callRequest = 0;
   int _stateRevision = 0;
   String? _remoteInstance;
-  bool? _desiredEnabled, _desiredPrivacyEnabled, _desiredMaskEnabled;
+  bool? _desiredEnabled, _desiredPrivacyEnabled, _desiredMaskEnabled, _desiredCallEnabled;
   String _desiredFormat = '';
   Timer? _commandDeadline;
   Timer? _privacyDeadline;
   Timer? _maskDeadline;
+  Timer? _callDeadline;
   String phase = 'idle';
   String _remoteError = '';
   String _requestError = '';
@@ -65,6 +67,11 @@ class RemoteAdbMirror extends ChangeNotifier {
   String _maskRemoteError = '';
   String _maskRequestError = '';
   String get maskError => _maskRequestError.isNotEmpty ? _maskRequestError : _maskRemoteError;
+  bool callSupported = false;
+  String callPhase = 'idle';
+  String _callRemoteError = '';
+  String _callRequestError = '';
+  String get callError => _callRequestError.isNotEmpty ? _callRequestError : _callRemoteError;
   final ValueNotifier<bool> hasFrame = ValueNotifier(false);
   final ValueNotifier<int> frameUpdates = ValueNotifier(0);
   bool adbPriority = false;
@@ -109,15 +116,25 @@ class RemoteAdbMirror extends ChangeNotifier {
       : maskPhase == 'on' ? '手机上半屏遮罩已开启；PC 继续接收底层画面'
       : maskPhase == 'starting' ? '正在建立手机上半屏遮罩…'
       : maskPhase == 'stopping' ? '正在移除手机上半屏遮罩…' : '手机上半屏遮罩未开启';
+  bool get callAvailable => _watching && callSupported && !ffi.ffiModel.viewOnly;
+  bool get canCallOn => callAvailable &&
+      (_desiredCallEnabled != null ? _desiredCallEnabled == false
+          : callPhase != 'starting' && callPhase != 'stopping');
+  bool get canCallOff => callAvailable && _desiredCallEnabled != false;
+  String get callSummary => callError.isNotEmpty ? callError
+      : callPhase == 'on' ? '手机显示通话遮罩；PC 继续看到底层画面'
+      : callPhase == 'starting' ? '正在建立通话遮罩…'
+      : callPhase == 'stopping' ? '正在移除通话遮罩…' : '通话遮罩未开启';
   String get summary => error.isNotEmpty ? error : phase == 'starting' ? (layoutMode ? '正在读取界面布局…' : screenshotMode ? '正在启动无视…' : '正在启动投屏…')
       : phase == 'stopping' ? '正在关闭所有 PC 的 ADB 画面…'
       : phase == 'streaming' ? (image == null ? '等待画面…' : '画面传输中')
       : phase == 'waiting' ? '正在确认画面能力…' : 'ADB 画面未开启';
 
-  Future<String?> _call(String action, {String? owner, int? sequence}) => bind.sessionGetCommon(
+  Future<String?> _call(String action, {String? owner, int? sequence,
+      Map<String, dynamic> extra = const {}, Duration timeout = const Duration(seconds: 5)}) => bind.sessionGetCommon(
       sessionId: ffi.sessionId, key: 'adb_video', param: jsonEncode({'action': action, 'owner': owner ?? _owner,
-        if (sequence != null) 'sequence': sequence}))
-      .timeout(const Duration(seconds: 5));
+        if (sequence != null) 'sequence': sequence, ...extra}))
+      .timeout(timeout);
 
   bool _canPaste(int epoch) => !_disposed && epoch == _epoch && _watching &&
       !ffi.ffiModel.viewOnly && ffi.ffiModel.permissions['clipboard'] != false &&
@@ -204,6 +221,7 @@ class RemoteAdbMirror extends ChangeNotifier {
     _commandDeadline?.cancel();
     _privacyDeadline?.cancel();
     _maskDeadline?.cancel();
+    _callDeadline?.cancel();
     privacySupported = false;
     privacyPhase = 'idle';
     _privacyRemoteError = '';
@@ -212,6 +230,10 @@ class RemoteAdbMirror extends ChangeNotifier {
     maskPhase = 'idle';
     _maskRemoteError = '';
     _maskRequestError = '';
+    callSupported = false;
+    callPhase = 'idle';
+    _callRemoteError = '';
+    _callRequestError = '';
     supported = false;
     screenshotSupported = false;
     layoutSupported = false;
@@ -219,10 +241,11 @@ class RemoteAdbMirror extends ChangeNotifier {
     _touchQueue.clear();
     _touchSequence = 0;
     _controlSequence = 0;
-    _videoRequest = 0; _privacyRequest = 0; _maskRequest = 0;
+    _videoRequest = 0; _privacyRequest = 0; _maskRequest = 0; _callRequest = 0;
     _stateRevision = 0;
     _remoteInstance = null;
     _desiredEnabled = null; _desiredPrivacyEnabled = null; _desiredMaskEnabled = null;
+    _desiredCallEnabled = null;
     _desiredFormat = '';
     format = '';
     adbPriority = false;
@@ -293,10 +316,10 @@ class RemoteAdbMirror extends ChangeNotifier {
       final instance = adbState is Map ? adbState['instance'] as String? : null;
       if (_remoteInstance != null && instance != null && instance != _remoteInstance) {
         _cancelPastes();
-        _desiredEnabled = null; _desiredPrivacyEnabled = null; _desiredMaskEnabled = null;
-        _commandDeadline?.cancel(); _privacyDeadline?.cancel(); _maskDeadline?.cancel();
+        _desiredEnabled = null; _desiredPrivacyEnabled = null; _desiredMaskEnabled = null; _desiredCallEnabled = null;
+        _commandDeadline?.cancel(); _privacyDeadline?.cancel(); _maskDeadline?.cancel(); _callDeadline?.cancel();
         _touchQueue.clear();
-        _requestError = ''; _privacyRequestError = ''; _maskRequestError = '';
+        _requestError = ''; _privacyRequestError = ''; _maskRequestError = ''; _callRequestError = '';
       }
       if (instance != null) _remoteInstance = instance;
       if (adbState is Map) sessionState?.acceptSnapshot(Map<String, dynamic>.from(adbState));
@@ -326,6 +349,9 @@ class RemoteAdbMirror extends ChangeNotifier {
       final nextMaskSupported = value['maskSupported'] == true;
       final nextMaskPhase = value['maskState'] as String? ?? 'idle';
       final nextMaskError = value['maskError'] as String? ?? '';
+      final nextCallSupported = value['callSupported'] == true;
+      final nextCallPhase = value['callState'] as String? ?? 'idle';
+      final nextCallError = value['callError'] as String? ?? '';
       final frame = next == 'streaming' && !ffi.ffiModel.screenPausedByDeveloper.value
           ? takeAdbFrame(ffi.sessionId.toString(), _owner, nextGeneration) : null;
       // Verified device Shell owns priority even while the private touch transport restarts.
@@ -382,6 +408,24 @@ class RemoteAdbMirror extends ChangeNotifier {
       maskSupported = nextMaskSupported;
       maskPhase = nextMaskPhase;
       _maskRemoteError = nextMaskError;
+      final callAcknowledged = newState && _desiredCallEnabled != null && (nextCallPhase == 'error' ||
+          (_desiredCallEnabled == true ? nextCallPhase == 'starting' || nextCallPhase == 'on'
+              : nextCallPhase == 'idle' || nextCallPhase == 'stopping'));
+      final callChanged = callPhase != nextCallPhase || _callRemoteError != nextCallError || callSupported != nextCallSupported;
+      if (callAcknowledged || (callChanged && _desiredCallEnabled == null)) {
+        _desiredCallEnabled = null;
+        _callDeadline?.cancel();
+        _callRequestError = '';
+        changed = true;
+      }
+      changed = changed || callChanged;
+      if (callChanged && nextCallPhase == 'error' &&
+          nextCallError.isNotEmpty && nextCallError != _callRemoteError) {
+        showToast(nextCallError);
+      }
+      callSupported = nextCallSupported;
+      callPhase = nextCallPhase;
+      _callRemoteError = nextCallError;
       adbPriority = priority;
       ffi.inputModel.adbTouchPriority = priority;
       touchReady = ready;
@@ -497,6 +541,9 @@ class RemoteAdbMirror extends ChangeNotifier {
     _desiredMaskEnabled = null;
     _maskDeadline?.cancel();
     _maskRequestError = '';
+    _desiredCallEnabled = null;
+    _callDeadline?.cancel();
+    _callRequestError = '';
     final epoch = _epoch;
     final request = _privacyRequest = ++_controlSequence;
     _desiredPrivacyEnabled = enabled;
@@ -527,6 +574,9 @@ class RemoteAdbMirror extends ChangeNotifier {
     _desiredPrivacyEnabled = null;
     _privacyDeadline?.cancel();
     _privacyRequestError = '';
+    _desiredCallEnabled = null;
+    _callDeadline?.cancel();
+    _callRequestError = '';
     final epoch = _epoch;
     final request = _maskRequest = ++_controlSequence;
     _desiredMaskEnabled = enabled;
@@ -551,6 +601,45 @@ class RemoteAdbMirror extends ChangeNotifier {
     }
   }
 
+  Future<void> setCallMask(bool enabled, {CallMaskConfig? config}) async {
+    if (enabled ? (!canCallOn || config == null || !config.valid) : !canCallOff) return;
+    // One privacy layer on Android: a call-mask request supersedes pending black/half intent.
+    _desiredPrivacyEnabled = null;
+    _privacyDeadline?.cancel();
+    _privacyRequestError = '';
+    _desiredMaskEnabled = null;
+    _maskDeadline?.cancel();
+    _maskRequestError = '';
+    final epoch = _epoch;
+    final request = _callRequest = ++_controlSequence;
+    _desiredCallEnabled = enabled;
+    _callRequestError = '';
+    _callDeadline?.cancel();
+    _callDeadline = Timer(const Duration(seconds: 30), () {
+      if (_disposed || epoch != _epoch || request != _callRequest) return;
+      _desiredCallEnabled = null;
+      _callRequestError = '通话遮罩操作未确认，请点击关闭后重试。';
+      notifyListeners();
+    });
+    notifyListeners();
+    try {
+      final result = await _call(
+        enabled ? 'call_on' : 'call_off',
+        sequence: request,
+        extra: enabled ? config!.toControllerJson() : const <String, dynamic>{},
+        timeout: Duration(seconds: enabled ? 15 : 5),
+      );
+      if (result == null) throw StateError('offline');
+    } catch (_) {
+      if (!_disposed && epoch == _epoch && request == _callRequest && _desiredCallEnabled != null) {
+        _desiredCallEnabled = null;
+        _callDeadline?.cancel();
+        _callRequestError = '通话遮罩请求未发送，请检查连接。';
+        notifyListeners();
+      }
+    }
+  }
+
   @override
   void dispose() {
     _disposed = true;
@@ -562,6 +651,7 @@ class RemoteAdbMirror extends ChangeNotifier {
     _commandDeadline?.cancel();
     _privacyDeadline?.cancel();
     _maskDeadline?.cancel();
+    _callDeadline?.cancel();
     ffi.ffiModel.removeListener(_peerChanged);
     hasFrame.dispose();
     frameUpdates.dispose();

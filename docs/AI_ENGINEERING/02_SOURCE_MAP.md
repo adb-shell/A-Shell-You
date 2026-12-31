@@ -1,5 +1,7 @@
 # OpenWorld 源码地图 / Source Map
 
+2026-12-31 T-2026-12-31-001 通话遮罩：`remote_toolbar.dart` 电话按钮 → `remote_page.dart` → `call_mask_panel.dart`（头像/名称/样式草稿）→ `call_mask_config.dart` → `remote_adb_mirror.dart.setCallMask` → 字段41 `call_on/call_off` → `src/remote_adb_video.rs` → `LocalAdbManager.controlCallMask` → `LocalAdbPrivacy`（`call` 模式）→ `AdbCallMaskRenderer`（App 进程 PNG）→ `AdbPrivacyOverlay` 模式2（黑层 + 透明 UI 层，均排除采集）。字段26—31、`privacy_sequence` 与单活动 `full/half/call` 合同见 [ADR-0035](../ADR/0035-android-adb-call-mask.md) 与 [14_ADB_MIRROR](14_ADB_MIRROR.md)；无障碍仅面板禁用说明。
+
 2026-12-23 T002半屏遮罩：`flutter/lib/common/widgets/overlay.dart::DraggableMobileActions`经`common.dart`→`input_model.dart.onHalfMask/tapHalfMask`→`src/flutter_ffi.rs` mask13→`pkg2230.rs`/`ffi.rs` mask45→`DFm8...("half_mask")`→`nZW99cdXQ0COhB2o.setHalfMaskEnabled`及`restore_half_mask_video_frame`；ADB侧`remote_adb_sidebar.dart`→`remote_adb_mirror.dart.setMask`→proto41 `mask_on/mask_off`→`src/remote_adb_video.rs`→`LocalAdbManager.controlMirror`→`LocalAdbPrivacy`/`AdbPrivacyOverlay`模式1。合同见[ADR-0034](../ADR/0034-android-half-screen-mask.md)、[14_ADB_MIRROR](14_ADB_MIRROR.md)与[04_ANDROID_PIPELINE](04_ANDROID_PIPELINE.md)。
 
 2026-12-02：`identity_verification_dialog.dart`现在保存RemotePage所属controller/深色panel；toolbar、普通侧栏和ADB侧栏共用controller。独立JNI传token+mode；新增`localadb/LocalAdbIdentityLauncher.java`，通过真实主Activity的`consumeAdbLaunch`回到私有验证页；无障碍服务新增窄启动入口。源码/V0，见[当前合同](17_IDENTITY_VERIFICATION.md)。下方dialog/v1为历史实现。

@@ -2,7 +2,7 @@
 
 ## 1. Active Tasks
 
-[T-2026-12-23-003](../docs/tasks/T-2026-12-23-003-adb-private-overlay-fix.md) · active / T6（修复已写入，V0静态通过；待提交/构建/真机复测）。修复T002的ADB helper反射签名回归：`setFormat(int)`单参数恢复；其余见任务。CE-20261223-T003-01。
+[T-2026-12-31-001](../docs/tasks/T-2026-12-31-001-android-call-mask.md) · implementing / T6（ADB通话遮罩源码与文档已写入，V0静态核对；待提交/push/双端云编译与回执）。CE-20261231-T001-01。
 
 ## 2. Concurrent Session Rules
 
@@ -18,4 +18,4 @@
 
 ## 4. Last Closed Task
 
-[T-2026-12-23-002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) · complete / T8（V0+V2 PASS；V3/V4 NOT_RUN）· CE-20261223-T002-01/02。无障碍与ADB Shell双入口上半屏遮罩、两侧栏15行及遮罩按钮组、字段41追加23—25、ADR-0034/D-042、文档/矩阵/记忆同步；源码26b5426已push test，用户并发712a48c/3eda090保留在其上；用户手动run51108909873/#57（3eda090）Android Native/APK与Windows EXE三job全success，V2 PASS。未运行真机/安全V3/V4；本地预览与CI日志artifacts未提交。
+[T-2026-12-23-003](../docs/tasks/T-2026-12-23-003-adb-private-overlay-fix.md) · 已提交 05c29b1 并同步 main/test（历史回执见任务与 TASK_HISTORY）；此前 [T-2026-12-23-002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) complete / V0+V2，V3/V4 NOT_RUN。

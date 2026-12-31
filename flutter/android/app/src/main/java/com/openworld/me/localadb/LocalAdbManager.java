@@ -113,8 +113,14 @@ public final class LocalAdbManager {
             else if ("black_off".equals(action)) privacy.stop("full");
             else if ("mask_on".equals(action)) privacy.start("half");
             else if ("mask_off".equals(action)) privacy.stop("half");
+            else if ("call_off".equals(action)) privacy.stop("call");
             else if ("stop_all".equals(action)) { mirror.stop(""); privacy.stop(); }
         });
+    }
+
+    // Called from the isolated JNI bridge on native threads. Bounded config only; no shell text.
+    public void controlCallMask(String style, String name, byte[] avatar) {
+        main.post(() -> privacy.startCall(style, name, avatar));
     }
 
     public boolean routeAdbTouch(int owner, int kind, int mask, int x, int y, boolean allowed) {

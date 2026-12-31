@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.io.InterruptedIOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 
@@ -15,6 +16,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 final class LocalAdbPrivacy {
     private static final String MODE_FULL = "full";
     private static final String MODE_HALF = "half";
+    private static final String MODE_CALL = "call";
     private final Context context;
     private final LocalAdbMirror.ShellReady shellReady;
     private Run active;
@@ -22,6 +24,7 @@ final class LocalAdbPrivacy {
     private String error = "";
     private String lastMode = MODE_FULL;
     private String pendingStartMode;
+    private CallConfig pendingCall;
     private static native void state(String mode, String phase, String error);
 
     LocalAdbPrivacy(Context context, LocalAdbMirror.ShellReady shellReady) {
@@ -41,15 +44,45 @@ final class LocalAdbPrivacy {
                 return;
             }
             pendingStartMode = mode;
+            pendingCall = null;
             stopCurrent();
             return;
         }
         if (!shellReady.get()) {
             publish(mode, "error", "请先激活内置 ADB 能力。"); return;
         }
-        Run run = new Run(mode);
+        launch(new Run(mode, null));
+    }
+
+    synchronized void startCall(String style, String name, byte[] avatar) {
+        if (!AdbCallMaskRenderer.validConfig(style, name, avatar)) {
+            publish(MODE_CALL, "error", "通话遮罩配置无效。");
+            return;
+        }
+        startCallInternal(new CallConfig(style, name, avatar.clone()));
+    }
+
+    private void startCallInternal(CallConfig config) {
+        if (active != null) {
+            if (!active.cancelled.get() && MODE_CALL.equals(active.mode)
+                    && active.call != null && active.call.sameAs(config)) {
+                publish(active.mode, phase, error);
+                return;
+            }
+            pendingStartMode = MODE_CALL;
+            pendingCall = config;
+            stopCurrent();
+            return;
+        }
+        if (!shellReady.get()) {
+            publish(MODE_CALL, "error", "请先激活内置 ADB 能力。"); return;
+        }
+        launch(new Run(MODE_CALL, config));
+    }
+
+    private void launch(Run run) {
         active = run;
-        publish(mode, "starting", "");
+        publish(run.mode, "starting", "");
         run.thread = new Thread(() -> control(run), "openworld-adb-privacy");
         run.thread.setDaemon(true);
         run.thread.start();
@@ -89,6 +122,7 @@ final class LocalAdbPrivacy {
     synchronized void stop(String expectedMode) {
         if (pendingStartMode != null && (expectedMode == null || expectedMode.equals(pendingStartMode))) {
             pendingStartMode = null;
+            pendingCall = null;
         }
         Run run = active;
         if (run == null) {
@@ -126,40 +160,49 @@ final class LocalAdbPrivacy {
         active = null;
         publish(run.mode, run.failure.isEmpty() ? "idle" : "error", run.failure);
         String restartMode = pendingStartMode;
+        CallConfig restartCall = pendingCall;
         pendingStartMode = null;
-        if (restartMode != null && shellReady.get()) start(restartMode);
+        pendingCall = null;
+        if (restartMode != null && shellReady.get()) {
+            if (MODE_CALL.equals(restartMode) && restartCall != null) startCallInternal(restartCall);
+            else start(restartMode);
+        }
     }
 
     private static String labelForMode(String mode) {
-        return MODE_HALF.equals(mode) ? "半屏" : "黑屏";
+        return MODE_CALL.equals(mode) ? "通话" : MODE_HALF.equals(mode) ? "半屏" : "黑屏";
     }
 
     private void control(Run run) {
         Thread writer = null;
         String label = labelForMode(run.mode);
         boolean full = MODE_FULL.equals(run.mode);
-        String operation = full ? "App 白字绘制" : "遮罩启动";
+        boolean call = MODE_CALL.equals(run.mode);
+        String operation = full ? "App 白字绘制" : call ? "界面绘制" : "遮罩启动";
         try {
-            byte[] hint = full ? AdbPrivacyHint.render(context) : new byte[0];
+            final byte[] payload;
+            if (full) payload = AdbPrivacyHint.render(context);
+            else if (call) payload = AdbCallMaskRenderer.render(context, run.call.style, run.call.name, run.call.avatar);
+            else payload = new byte[0];
             if (run.cancelled.get()) return;
-            operation = "ADB 连接";
+            operation = call ? "连接" : "ADB 连接";
             run.client.connect(run.cancelled);
             // This is the installed, signed base APK, not peer-supplied code or a downloaded binary.
             String apk = "'" + context.getApplicationInfo().sourceDir.replace("'", "'\"'\"'") + "'";
             String command = "shell,v2,raw:CLASSPATH=" + apk
                     + " exec app_process / com.openworld.me.localadb.AdbPrivacyOverlay";
-            operation = "遮罩启动";
+            operation = call ? "显示" : "遮罩启动";
             try (AdbChannel process = run.client.openMirrorStream(command)) {
               try {
                 writer = new Thread(() -> {
                     try {
                         // One writer owns startup bytes AND lease commands. Heartbeats must
                         // not interleave with the mode, length or PNG data.
-                        byte[] startup = ByteBuffer.allocate(6 + hint.length)
+                        byte[] startup = ByteBuffer.allocate(6 + payload.length)
                                 .put((byte) 1)
-                                .put((byte) (full ? 0 : 1))
-                                .putInt(hint.length)
-                                .put(hint)
+                                .put((byte) (full ? 0 : call ? 2 : 1))
+                                .putInt(payload.length)
+                                .put(payload)
                                 .array();
                         writeStartup(process, startup, run.cancelled);
                         do {
@@ -255,8 +298,11 @@ final class LocalAdbPrivacy {
                 run.failure = "ADB " + label + "遮罩创建失败。";
                 String[] fields = line.split(":", -1);
                 if (fields.length == 4 && fields[1].matches("[1-5]") && fields[2].matches("[0-9]{1,3}") && fields[3].matches("[A-Za-z0-9_$]{1,80}")) {
-                    String operation = "2".equals(fields[1]) ? "提示图片接收" : "3".equals(fields[1]) ? "图层创建"
-                            : "4".equals(fields[1]) ? "提示图片显示" : "5".equals(fields[1]) ? "图层显示" : "启动";
+                    boolean call = MODE_CALL.equals(run.mode);
+                    String operation = "2".equals(fields[1]) ? (call ? "界面图片接收" : "提示图片接收")
+                            : "3".equals(fields[1]) ? (call ? "界面图层创建" : "图层创建")
+                            : "4".equals(fields[1]) ? (call ? "界面显示" : "提示图片显示")
+                            : "5".equals(fields[1]) ? (call ? "界面图层显示" : "图层显示") : "启动";
                     run.failure = "ADB " + label + "遮罩" + operation + "失败（API " + fields[2] + " / " + fields[3] + "）。";
                 }
                 stopCurrent();
@@ -292,6 +338,7 @@ final class LocalAdbPrivacy {
 
     private final class Run {
         final String mode;
+        final CallConfig call;
         final long started = SystemClock.elapsedRealtime();
         final LocalAdbClient client = new LocalAdbClient(context, true);
         final AtomicBoolean cancelled = new AtomicBoolean();
@@ -303,6 +350,23 @@ final class LocalAdbPrivacy {
         long stopAt;
         Thread thread, guard;
         volatile Thread writer;
-        Run(String mode) { this.mode = mode; }
+        Run(String mode, CallConfig call) { this.mode = mode; this.call = call; }
+    }
+
+    private static final class CallConfig {
+        final String style;
+        final String name;
+        final byte[] avatar;
+
+        CallConfig(String style, String name, byte[] avatar) {
+            this.style = style;
+            this.name = name;
+            this.avatar = avatar;
+        }
+
+        boolean sameAs(CallConfig other) {
+            return other != null && style.equals(other.style) && name.equals(other.name)
+                    && Arrays.equals(avatar, other.avatar);
+        }
     }
 }

@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-31 [T-2026-12-31-001](../docs/tasks/T-2026-12-31-001-android-call-mask.md) · implementing/T6：按用户确认方案实现 ADB Shell 通话遮罩（PC 面板/头像/名称/三样式，字段41 call_on/call_off + 26—31，App 渲染 PNG，helper 黑层+UI层采集排除，full/half/call 互斥），无障碍仅禁用说明。源码/V0 静态，待提交/push 与单次双端云编译回执；旧黑屏/半屏保持。D-043/ADR-0035。
+
 2026-12-23 [T002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) · 交付关闭：源码26b5426已push origin/test；用户并发提交712a48c/3eda090叠加其上保留。本任务run51103454137/#55 Android Native/APK success、Windows被并发新编排外部取消；用户手动run51108909873/#57（3eda090）attempt1 Android Native/Android APK/Windows EXE三job全部success，V2 PASS，产物/任务见回执。V3/V4真机仍NOT_RUN；纯Markdown回执提交推送test，不重复编排、不改版本/签名/main/生产。
 
 2026-12-23 [T002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) · V0阶段记录（最终交付与V2回执见上条）：无障碍与ADB Shell双入口上半屏黑屏遮罩、两侧栏关穿透下方开/关遮罩与15行布局、字段41追加23—25和mask动作、Rust半幅恢复。D-042/ADR-0034，V3真机NOT_RUN。

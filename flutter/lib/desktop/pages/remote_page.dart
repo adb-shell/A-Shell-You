@@ -22,6 +22,7 @@ import '../../common/shared_state.dart';
 import '../../utils/image.dart';
 import '../widgets/remote_toolbar.dart';
 import '../widgets/remote_keyboard.dart';
+import '../widgets/call_mask_panel.dart';
 import '../widgets/identity_verification_dialog.dart';
 import '../widgets/kb_layout_type_chooser.dart';
 import '../widgets/tabbar_widget.dart';
@@ -113,6 +114,8 @@ class _RemotePageState extends State<RemotePage>
   late final RemoteAdbMirror _remoteAdbMirror;
   late final RemoteKeyboardController _remoteKeyboard;
   late final IdentityVerificationController _identityVerification;
+  late final CallMaskPanelController _callMaskPanel;
+  final ValueNotifier<bool> _callMaskPanelVisible = ValueNotifier(false);
 
   SessionID get sessionId => _ffi.sessionId;
 
@@ -134,6 +137,8 @@ class _RemotePageState extends State<RemotePage>
     _remoteAdbMirror = RemoteAdbMirror(_ffi, sessionState: _remoteAdbState);
     _remoteKeyboard = RemoteKeyboardController(_ffi, _remoteAdbMirror, _remoteAdbState);
     _identityVerification = IdentityVerificationController(_ffi);
+    _callMaskPanel = CallMaskPanelController(_remoteAdbMirror);
+    _callMaskPanel.addListener(_syncCallMaskPanelVisible);
     _remoteAdbMirror.hasFrame.addListener(_onAdbFrameAvailability);
     _ffi.zegoVoiceCallModel.addListener(_handleZegoVoiceCallPanelState);
     Get.put<FFI>(_ffi, tag: widget.id);
@@ -291,6 +296,9 @@ class _RemotePageState extends State<RemotePage>
     _rawKeyFocusNode.dispose();
     _remoteKeyboard.dispose();
     _identityVerification.dispose();
+    _callMaskPanel.removeListener(_syncCallMaskPanelVisible);
+    _callMaskPanel.dispose();
+    _callMaskPanelVisible.dispose();
     _remoteAdbState.dispose();
     _remoteAdbMirror.hasFrame.removeListener(_onAdbFrameAvailability);
     _remoteAdbMirror.dispose();
@@ -319,6 +327,17 @@ class _RemotePageState extends State<RemotePage>
         _ffi.dialogManager.dismissByTag('$sessionId-waiting-for-image');
       }
     });
+  }
+
+  void _syncCallMaskPanelVisible() {
+    if (!mounted) return;
+    if (_callMaskPanelVisible.value != _callMaskPanel.visible) {
+      _callMaskPanelVisible.value = _callMaskPanel.visible;
+    }
+  }
+
+  void _toggleCallMaskPanel() {
+    _callMaskPanel.setVisible(!_callMaskPanel.visible);
   }
 
   Widget emptyOverlay() => BlockableOverlay(
@@ -355,6 +374,8 @@ class _RemotePageState extends State<RemotePage>
             }
           },
           setRemoteState: setState,
+          onCallMaskPressed: _toggleCallMaskPanel,
+          callMaskPanelVisible: _callMaskPanelVisible,
         );
 
     bodyWidget() {
@@ -511,6 +532,7 @@ class _RemotePageState extends State<RemotePage>
                   ? SingleChildScrollView(child: _buildStatusMonitors())
                   : IgnorePointer(child: _buildStatusMonitors())),
             ))]))),
+          Positioned.fill(child: _buildCallMaskPanel()),
         ],
       ),
     );
@@ -548,6 +570,30 @@ class _RemotePageState extends State<RemotePage>
               ) : null);
         },
       );
+
+  Widget _buildCallMaskPanel() {
+    return AnimatedBuilder(
+      animation: _callMaskPanel,
+      builder: (context, _) {
+        if (!_callMaskPanel.visible ||
+            isWeb ||
+            _ffi.connType != ConnType.defaultConn ||
+            !_ffi.ffiModel.isPeerAndroid) {
+          return const SizedBox.shrink();
+        }
+        return LayoutBuilder(builder: (context, constraints) {
+          final maxHeight = math.max(320.0, constraints.maxHeight - 84);
+          return Align(
+            alignment: Alignment.topRight,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 64, right: 14, bottom: 12),
+              child: CallMaskPanel(controller: _callMaskPanel, maxHeight: maxHeight),
+            ),
+          );
+        });
+      },
+    );
+  }
 
   Widget _buildZegoVoiceCallPanel() {
     return AnimatedBuilder(

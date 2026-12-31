@@ -1,5 +1,7 @@
 # OpenWorld AI Changelog
 
+2026-12-31 [T-2026-12-31-001](../docs/tasks/T-2026-12-31-001-android-call-mask.md) · implementing/T6：按用户确认的 ADB 主方案实现通话遮罩——PC 顶栏电话按钮与 `CallMaskPanel`（头像≤2 MB/512 PNG、名称1–16字、三套样式默认客服式）、字段41追加 `call_on/call_off` 与字段26—31、Android `AdbCallMaskRenderer` 透明 PNG、`AdbPrivacyOverlay` 模式2黑层+UI层均排除采集、`LocalAdbPrivacy` `full/half/call` 单活动互斥；无障碍仅面板禁用说明。源码/V0 静态，待 push 与单次双端编译回执；无版本/签名/发布/工作流变更。
+
 2026-12-23 [T003](../docs/tasks/T-2026-12-23-003-adb-private-overlay-fix.md) · verifying/T6：用户报告ADB开黑屏/关黑屏无作用且开遮罩异常；源码确认T002重写helper误改`SurfaceControl.Builder#setFormat(int)`为双参数`(int,int)`导致运行期NoSuchMethodException、helper在stage3退出。已恢复单参数并与基线逐项核对全部`getMethod`；可选`setTrustedOverlay`不再阻断遮罩创建，`lockCanvas`显式Rect/null检查，helper行trim，移除隐私按钮的`adbPriority`前置条件，PC新增真实`privacyError/maskError` toast。保留`setSkipScreenshot`/Android11元数据排除采集，PC继续见底层。V0静态通过，Git/云构建/真机复测待续。
 
 2026-12-23 [T002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) · 交付回执：源码`26b5426`已push origin/test；本人run51103454137/#55 Android双job success、Windows被并发新编排取消（非编译失败）；用户随后手动提交最新run51108909873/#57（SHA`3eda090`，含26b5426及服务器配置712a48c/3eda090）attempt1 Android Native/Android APK/Windows EXE三job全部success，V2 PASS；APK/EXE/ZIP/build-info产物已列任务。未重复dispatch/取消用户编排；V3/V4真机仍NOT_RUN，tests仅Markdown回执提交推送test，不改版本/签名/main/生产。

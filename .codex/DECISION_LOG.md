@@ -1,5 +1,9 @@
 # OpenWorld Decision Log
 
+## D-043：Android 通话遮罩采用 ADB Shell 双排除采集图层
+
+2026-12-31 T-2026-12-31-001：用户确认预览与推荐方案。PC 顶栏电话按钮打开通话遮罩面板，头像/名称（1–16字）/三套样式（默认客服）仅驻留会话内存；字段41追加 `call_on/call_off` 与 26—31（能力/状态/错误/样式/名称/头像），与 black/mask 共用 `privacy_sequence`。Android App 进程 `AdbCallMaskRenderer` 绘制透明底 PNG，`AdbPrivacyOverlay` 模式2在 1×1 黑层上叠加同样 `excludeCapture`/`skipScreenshot` 的 UI 层，手机见纯黑+头像+名称，PC 见底层。`LocalAdbPrivacy` 单活动 `full/half/call` 互斥并沿用租约/清理。纯无障碍路径无法保留 PC 完整底层，故只保留面板禁用说明、不实现。源码/V0，双端构建与真机待验；[ADR-0035](../docs/ADR/0035-android-adb-call-mask.md)、[任务](../docs/tasks/T-2026-12-31-001-android-call-mask.md)。
+
 2026-12-23 T003：ADB隐私热修，不改变D-042架构决定。T002的`setFormat`反射签名误写导致ADB full/half均在helper stage3失败；恢复基线单参数，保留排除采集必需步骤，仅增强可选错误容忍/反馈和去掉无关`adbPriority`门槛。V0静态，待新构建与真机；N/A — no decision delta，[任务](../docs/tasks/T-2026-12-23-003-adb-private-overlay-fix.md)。
 
 ## D-042：Android 上半屏黑屏遮罩采用无障碍与 ADB Shell 双入口及单活动模式

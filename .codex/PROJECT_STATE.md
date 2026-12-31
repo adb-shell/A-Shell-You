@@ -1,6 +1,8 @@
 # OpenWorld 当前状态
 
-2026-12-23 · STATE-20261223-004 · test/02c5717（origin/test），工作区[T003](../docs/tasks/T-2026-12-23-003-adb-private-overlay-fix.md) ADB隐私热修未提交。[T002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md)已完成V0+V2（run51108909873 #57三job success）；用户真机反馈无障碍正常、ADB开黑屏/关黑屏无作用。源码确认T002重写helper误把`SurfaceControl.Builder#setFormat(int)`反射写成双参数`(int,int)`，编译通过但运行抛`NoSuchMethodException`，导致ADB full/half均在stage3失败。T003恢复单参数并逐项比对全部反射签名，另将`setTrustedOverlay`降为可选、`lockCanvas`显式bounds、隐私按钮不再依赖`adbPriority`、PC toast显示真实错误；保留采集排除以保PC见底层。V0静态检查通过，待提交/云构建/用户真机复测；未改版本/依赖/签名/main/发布，本地`artifacts/`不提交。下方保留历史快照。
+2026-12-31 · STATE-20261231-001 · test/05c29b1（origin/test；T003 热修已合入 main/test），工作区 [T-2026-12-31-001](../docs/tasks/T-2026-12-31-001-android-call-mask.md) 进行中。按用户确认的预览实现 ADB Shell 通话遮罩：PC 顶栏电话按钮 + `CallMaskPanel`（头像/名称/三样式，默认客服式）、字段41追加 `call_on/call_off` 与 26—31、`AdbCallMaskRenderer` App 进程绘制透明 PNG、helper 黑层+UI层均排除采集；`full/half/call` 单活动隐私模式互斥；无障碍仅面板禁用说明。V0 静态核对；双端云编译待提交后触发。不改 main/版本/签名/工作流；`artifacts/` 不提交。下方保留历史快照。
+
+2026-12-23 · STATE-20261223-004（历史）：test/02c5717，T003 ADB隐私热修随后提交为 05c29b1 并同步 main/test。T002 已完成 V0+V2（run51108909873 #57 三 job success），T003 恢复 `setFormat(int)` 单参数、可选 `setTrustedOverlay`、明确 lockCanvas/错误回执；保留采集排除保 PC 见底层。
 
 2026-12-17 · STATE-20261217-003 · 工作区观察。每次接手重新核对 HEAD、分支和未提交内容。
 

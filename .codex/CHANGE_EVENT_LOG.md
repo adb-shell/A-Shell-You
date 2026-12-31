@@ -1,5 +1,7 @@
 # OpenWorld Change Event Log
 
+2026-12-31 [T-2026-12-31-001](../docs/tasks/T-2026-12-31-001-android-call-mask.md) · CE-20261231-T001-01 · C2/C1，test/05c29b1 工作区。新增 ADB Shell 通话遮罩：`message.proto` 字段26—31与 `call_on/call_off`；`remote_adb_video.rs` call 配置/状态/JNI/互斥；Android `AdbCallMaskRenderer`、`LocalAdbPrivacy` call 模式、`AdbPrivacyOverlay` 模式2双采集排除图层、`LocalAdbManager.controlCallMask`、`local-adb.pro` keep；Flutter `call_mask_config.dart`、`call_mask_panel.dart`、`remote_adb_mirror.dart`、`remote_toolbar.dart`、`remote_page.dart`、`pubspec.yaml`（`characters` 既有依赖直接声明）。同步 ADR-0035/D-043、14/10/02 域文档、TEST_MATRIX CM-01—06、任务与记忆。仅源码/V0 静态，待提交/push/单次双端构建；无版本/签名/发布/工作流变更；无障碍仅面板禁用说明。
+
 2026-12-23 [T003](../docs/tasks/T-2026-12-23-003-adb-private-overlay-fix.md) · CE-20261223-T003-01 · C2/C1，test/02c5717工作区。修复T002引入的ADB helper `setFormat`反射签名回归：`AdbPrivacyOverlay.java`恢复`Builder#setFormat(int)`、可选trustedOverlay、lockCanvas显式Rect校验、helper输出trim；`remote_adb_mirror.dart`移除隐私按钮`adbPriority`门槛并显示真实错误toast。同步任务/TEST_MATRIX HM-05/14_ADB_MIRROR/ADR-0034与记忆。V0静态通过，待提交/云构建/真机复测；不改协议/版本/依赖/发布。
 
 2026-12-23 [T002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) · CE-20261223-T002-02 · Git/云构建与纯文档回执。源码26b5426已push origin/test；用户并发提交712a48c/3eda090保留在其上。本任务dispatch run51103454137/#55 Android Native/APK success、Windows因并发新编排被外部取消；用户手动run51108909873/#57（3eda090）attempt1三job全success，V2 PASS。同步任务/TEST_MATRIX/ADR/记忆回执；不改产品源码/版本/依赖/签名/main，V3/V4 NOT_RUN；本次receipt仅Markdown提交推送test，不重复编排。

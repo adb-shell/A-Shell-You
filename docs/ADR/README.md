@@ -1,5 +1,7 @@
 # OpenWorld Architecture Decision Records
 
+2026-12-31新增 [ADR-0035 Android ADB Shell 通话遮罩](0035-android-adb-call-mask.md)，D-043：PC 顶栏电话按钮打开通话遮罩面板，支持头像/名称/三套样式；字段41追加 `call_on/call_off` 与字段26—31；Android App 渲染透明底 PNG，ADB helper 在黑层上叠加同样排除采集的 UI 图层；旧全屏黑屏/半屏互斥保留，无障碍仅面板说明。源码/V0，正式双端/真机待验。
+
 2026-12-23新增 [ADR-0034 Android 上半屏黑屏遮罩（无障碍与 ADB Shell 双入口）](0034-android-half-screen-mask.md)，D-042：两侧栏在穿透下方增加开/关遮罩，无障碍用 `TYPE_ACCESSIBILITY_OVERLAY` 上半屏近黑 + 仅上半幅 raw 恢复，ADB 用排除采集的 `SurfaceControl` 上半屏图层；两种模式互斥，PC继续见底层画面。源码/V0，正式双端/真机待验。
 
 2026-12-06新增 [ADR-0033 便携Windows服务与托盘](0033-portable-windows-service.md)，D-041：单EXE经UAC配置服务/守护，主动退出也30秒恢复、卸载撤销；主窗口×断开远程并收托盘、－只最小化、托盘双击打开。源码/V0，运行待验。

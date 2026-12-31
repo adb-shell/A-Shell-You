@@ -864,7 +864,7 @@ message ScreenAccess {
 
 message RemoteAdbVideo {
   string token = 1;
-  string action = 2; // watch/unwatch/start/screenshot/layout/stop/black_on/black_off/mask_on/mask_off/ack/nack/touch/state/frame
+  string action = 2; // watch/unwatch/start/screenshot/layout/stop/black_on/black_off/mask_on/mask_off/call_on/call_off/ack/nack/touch/state/frame
   uint64 sequence = 3;
   uint64 generation = 4;
   uint32 width = 5;
@@ -888,6 +888,12 @@ message RemoteAdbVideo {
   bool mask_supported = 23; // upper-half ADB Shell mask, independent from full-screen black
   string mask_state = 24; // idle/starting/on/stopping/error
   string mask_error = 25;
+  bool call_supported = 26; // ADB Shell call-style privacy mask, mutually exclusive with black/mask
+  string call_state = 27; // idle/starting/on/stopping/error
+  string call_error = 28;
+  string call_style = 29; // incoming/service/minimal, present only on call_on
+  string call_name = 30; // bounded display name, present only on call_on
+  bytes call_avatar_png = 31; // bounded normalized avatar PNG, present only on call_on
 }
 
 message VoiceCallRequest {

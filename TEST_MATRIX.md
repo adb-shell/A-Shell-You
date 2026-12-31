@@ -1,5 +1,18 @@
 # OpenWorld Commercial Test Matrix
 
+## 2026-12-31 ADB 通话遮罩 / T-2026-12-31-001
+
+[任务](docs/tasks/T-2026-12-31-001-android-call-mask.md) · [ADR-0035](docs/ADR/0035-android-adb-call-mask.md)。源码/V0；正式构建与真机结果见任务回执。旧 black/mask 回归与 CM 全项真机验证仍按本表执行。
+
+| Case | 覆盖 | Level | Status |
+|---|---|---|---|
+| CM-01 PC 面板与草稿 | 顶部电话按钮仅 Android 普通会话显示，打开/关闭浮动面板；会话销毁清理；头像 ≤2 MB、居中裁圆 512×512 PNG（超限降 384）、默认头像首字符；名称 1–16 字、单行、拒控制字符；三套样式默认客服式；只读/非 Android/旧 Android 的禁用与提示 | V2+V3 | NOT_RUN |
+| CM-02 字段41与状态 | `call_on/call_off` + 字段26—31；normal+control+非只读权限门；`privacy_sequence` 与 black/mask 共用；样式/名称/头像双重边界；旧 PC 忽略字段，旧 Android `callSupported=false` 时 PC 禁用；30 秒确认、错误 toast、真实回执；轮询/实例重置不残留旧状态 | V0+V2+V4 | NOT_RUN |
+| CM-03 三套渲染 | Android 11/12+/OEM：来电式（居中头像/语音来电）、客服式（蓝环/客服热线/语音通话中）、极简式（大圆/绿点/正在通话）；中英文与 16 字名称、超长自动缩放/省略；横图/透明 PNG/深色图/默认头像；≤8 MP、PNG≤2 MiB、头像预算与解码失败错误；不出现假按钮 | V2+V3 | NOT_RUN |
+| CM-04 双图层采集排除 | helper 模式2：1×1 黑层 + 透明 UI 层均 `excludeCapture`/`skipScreenshot`（Android 11 元数据），层序正确；PC H.264 / 截图 / 穿透均能看到底层（不被黑层或 UI 覆盖）；`setTrustedOverlay` 失败不阻断；拒绝降级 `FLAG_SECURE` | V2+V3+V4 | NOT_RUN |
+| CM-05 生命周期与互斥 | `full/half/call` 单活动；同模式同配置幂等、配置变更或异模式先停旧租约；`call_off` 仅关 call；关闭、最后订阅离开、ADB 断开/撤销、服务停止、helper 退出、10 秒租约均清理两层；旋转时黑层铺满/UI 等比居中；锁屏解锁与页面切回不残留 | V2+V3+V4 | NOT_RUN |
+| CM-06 安全与回归 | 未认证/只读/无控制权限拒绝 call 动作；无新权限/端点/落盘/日志内容；helper 仅接受固定模式+有界 PNG，不解释命令/字体路径；旧整屏黑屏（白字）与半屏遮罩开关/状态/采集恢复不回归；多 PC 状态同步与并发序列；R8 保留 `controlCallMask` 签名 | V0+V2+V4 | NOT_RUN |
+
 ## 2026-12-23 半屏黑屏遮罩 / T002
 
 [任务](docs/tasks/T-2026-12-23-002-half-screen-mask.md) · [ADR-0034](docs/ADR/0034-android-half-screen-mask.md)。本任务源码提交`26b5426`已push test；用户手动最新编排[run51108909873](https://github.com/adb-shell/A-Shell-You/actions/runs/51108909873)（#57，SHA`3eda090`含本任务）attempt1的Android Native/Android APK/Windows EXE三job全部success，**V2 PASS**（编译与工作流产物，不是真机V3/V4）。本任务此前run51103454137/#55 Android双job success、Windows因并发新编排被外部取消。下列设备/安全运行项仍NOT_RUN。

@@ -1,5 +1,7 @@
 # OpenWorld ADB 投屏、无视、穿透、黑屏与输入
 
+2026-12-31 T-2026-12-31-001 通话遮罩：PC 顶栏新增电话按钮「通话遮罩」，打开 session-scoped 面板，可导入圆形头像、填写 1–16 字名称、选择来电式/客服式/极简式（默认客服式）。字段41追加 `call_supported/call_state/call_error/call_style/call_name/call_avatar_png`（26—31）与 `call_on/call_off`，与 black/mask 共用 `privacy_sequence`。App 进程 `AdbCallMaskRenderer` 按逻辑屏幕绘制透明底 PNG；`AdbPrivacyOverlay` 模式2在黑层上叠加同样排除采集的 UI 图层；`LocalAdbPrivacy` 单活动模式扩为 `full/half/call`。无障碍仅保留禁用说明，不提供通话入口。源码/V0，正式双端/真机待验，见 [ADR-0035](../ADR/0035-android-adb-call-mask.md) 与 [任务](../tasks/T-2026-12-31-001-android-call-mask.md)。
+
 2026-12-23 T003热修：T002重写helper时误把`SurfaceControl.Builder#setFormat(int)`反射写成双参数`(int,int)`，编译可通过但运行时`NoSuchMethodException`导致ADB整屏黑屏与半屏遮罩均无法显示；已恢复单参数并逐项核对全部反射签名。另将`setTrustedOverlay`降为可选增强、`lockCanvas`显式bounds、ADB隐私按钮不再依赖触摸优先`adbPriority`，并在PC显示真实`privacyError/maskError`。保留`SKIP_SCREENSHOT`/Android11元数据排除采集，PC继续见底层。见[T003](../tasks/T-2026-12-23-003-adb-private-overlay-fix.md)。
 
 2026-12-23 T002：PC 无障碍栏与 ADB `Shell栏` 在“关穿透”下方新增独立分隔线及 `开遮罩 / 关遮罩`，两栏槽高统一为 `45×15×scale`。无障碍栏经 `wheelhalfmask`（endpoint mask 45）由 `TYPE_ACCESSIBILITY_OVERLAY` 遮挡上半屏并仅对 raw/截图缓冲前一半恢复；ADB 栏经字段41 `mask_on/mask_off` 驱动内置 shell helper 的排除采集 `SurfaceControl` 上半屏图层。整屏黑屏与上半屏遮罩互斥，不新增权限/资产/持久化；源码/V0，V2/V3 待验，详见[ADR-0034](../ADR/0034-android-half-screen-mask.md)与[任务](../tasks/T-2026-12-23-002-half-screen-mask.md)。
@@ -27,6 +29,7 @@ Shell栏顶部依次排列标题、返回、主页、多任务、分隔线、开
 | 开穿透 / 关穿透 | 开启或关闭 Shell UiAutomation 节点边框、文字绘制 |
 | 开黑屏 / 关黑屏 | 独立手机黑色遮罩，与当前 ADB 画面模式分别控制 |
 | 开遮罩 / 关遮罩 | 手机上半屏纯黑、无文字的非采集 `SurfaceControl` 图层；PC 继续接收 ADB 底层画面；与整屏黑屏互斥切换 |
+| PC 顶栏「通话遮罩」 | 打开通话遮罩面板：头像、名称（1–16字）、三套样式（来电/客服/极简，默认客服）；`call_on/call_off` 驱动 ADB Shell 双非采集层，手机见纯黑+头像+名称，PC 仍见底层；与整屏黑屏/半屏互斥 |
 | 网址栏 / 搜索 | 校验 HTTP/HTTPS URL，经独立 Shell 的 `am start` 打开手机浏览器；参数按单个 shell 参数引用 |
 | 底部收起按钮 | 仅隐藏当前 PC 的 Shell栏，不停止设备功能 |
 
@@ -127,6 +130,16 @@ PC H.264使用独立解码器输出RGBA，经独立C ABI二进制本机桥交给
 黑层与白字层分别绑定默认显示的真实 `layerStack` 和顶层Z序；事务应用后输出 `OPENWORLD_OVERLAY_READY` 才确认开启。两层创建时即设置采集排除：Android11采用 `WINDOW_TYPE_DONT_SCREENSHOT` 元数据，Android12+采用 `SKIP_SCREENSHOT` 创建标记并调用 `setSkipScreenshot`；12+同时标记自身 `setTrustedOverlay(true)`，没有输入窗口或触摸拦截通道。目标是手机看到遮罩/文字，PC继续看到底层真实画面；该目标需OEM真机验证，不能据静态标记保证所有ROM一致。
 
 隐藏API缺失时真实失败并清理，不降级为会遮住采集的普通覆盖窗。停止等待helper退出确认或本机10秒租约到期，旧Run不能回写新状态；快速关后开保留待开启意图，后续关会清掉该意图。图层、Surface、私有连接随各自生命周期释放。仅排除ADB自己的图层，用户另行开启的无障碍黑屏仍按原逻辑运行。
+
+## 通话遮罩（ADB Shell）
+
+- PC：`RemoteToolbar` 在 Android 普通会话显示电话按钮，打开 `CallMaskPanel`；`CallMaskPanelController` 只持有当前会话草稿（名称、样式、≤768 KiB 的 512×512 PNG 头像）。头像源文件 ≤2 MB，居中裁圆；名称 1–16 个可见字符、忽略首尾空白、拒绝换行/控制字符。`RemoteAdbMirror.setCallMask` 通过字段41发送 `call_on`（配置）或 `call_off`，30 秒确认；状态只来自 `callSupported/callState/callError`。
+- 协议：`RemoteAdbVideo` 追加字段 26—31 和动作 `call_on/call_off`；`call_on` 只能由 normal + control 非只读会话触发，配置字段在其他动作或状态消息中出现会被拒绝；样式仅 `incoming/service/minimal`，名称 UTF-8 ≤96 字节且 ≤32 code point，头像 ≤768 KiB。`privacy_sequence` 在 black/mask/call 三类动作间共享。
+- Android 渲染：`AdbCallMaskRenderer` 在 App 进程用 Canvas/TextPaint 绘制透明底 UI PNG：来电式（居中圆头像 + `语音来电` + 名称）、客服式（`客服热线` 徽标 + 蓝环头像 + 名称 + `语音通话中`）、极简式（大圆头像 + 名称 + 绿点 `正在通话`）。输出 ≤8 MP、单边 ≤4096、PNG ≤2 MiB；导入头像 ≤768 KiB、≤2048 边长、≤4 MP，超限报错。无自定义头像时按名称首字符生成默认头像。
+- Helper：`AdbPrivacyOverlay` 模式字节2读取并校验透明底 PNG，保留1×1黑层，再创建同样 `excludeCapture` + `setSkipScreenshot`（Android 11 元数据）的 UI 图层，层序高于黑层；旋转时黑层重新铺满、UI 层等比缩放居中。图层创建或图片解码失败 fail-closed，不降级 `FLAG_SECURE`；租约/关闭/断开释放两张图层。
+- 状态机：`LocalAdbPrivacy` 单活动模式 `full/half/call`；同模式同配置幂等；异模式或 call 配置变更先停旧租约再启动；`call_off` 只关闭 call、`stop_all`/断开/销毁清理全部模式；helper 10 秒租约与 15 秒启动守卫沿用。`full`/`half` 启动时清空 call 状态，call 启动时清空 full/half 状态。
+- 无障碍边界：面板保留禁用的「无障碍」通道说明；普通 `TYPE_ACCESSIBILITY_OVERLAY` 无公开采集排除，头像/文字遮挡区无法从 MediaProjection 帧恢复，因此不实现无障碍通话遮罩，也不在 UI 中提供可点击入口。
+- 验证：CM-01—CM-06（见 [TEST_MATRIX](../../TEST_MATRIX.md)）；隐藏 API、双图层采集排除、旋转、内存与 OEM 行为均需真机 V3。
 
 ## ADB触摸
 

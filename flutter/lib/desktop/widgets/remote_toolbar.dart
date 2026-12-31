@@ -332,6 +332,8 @@ class RemoteToolbar extends StatefulWidget {
   final Function(int, Function(bool)) onEnterOrLeaveImageSetter;
   final Function(int) onEnterOrLeaveImageCleaner;
   final Function(VoidCallback) setRemoteState;
+  final VoidCallback? onCallMaskPressed;
+  final ValueListenable<bool>? callMaskPanelVisible;
 
   RemoteToolbar({
     Key? key,
@@ -341,6 +343,8 @@ class RemoteToolbar extends StatefulWidget {
     required this.onEnterOrLeaveImageSetter,
     required this.onEnterOrLeaveImageCleaner,
     required this.setRemoteState,
+    this.onCallMaskPressed,
+    this.callMaskPanelVisible,
   }) : super(key: key);
 
   @override
@@ -569,6 +573,25 @@ class _RemoteToolbarState extends State<RemoteToolbar> {
       )));
     }
     if (!isWeb) {
+      if (widget.ffi.connType == ConnType.defaultConn &&
+          widget.ffi.ffiModel.isPeerAndroid &&
+          widget.onCallMaskPressed != null &&
+          widget.callMaskPanelVisible != null) {
+        toolbarItems.add(ValueListenableBuilder<bool>(
+          valueListenable: widget.callMaskPanelVisible!,
+          builder: (context, open, _) => _IconMenuButton(
+            icon: const SizedBox(
+              width: 32,
+              height: 32,
+              child: Icon(Icons.call_outlined, color: Colors.white, size: 23),
+            ),
+            tooltip: widget.ffi.ffiModel.viewOnly ? '通话遮罩（会话只读）' : '通话遮罩',
+            onPressed: widget.ffi.ffiModel.viewOnly ? null : widget.onCallMaskPressed,
+            color: open ? _ToolbarTheme.blueColor : _ToolbarTheme.inactiveColor,
+            hoverColor: open ? _ToolbarTheme.hoverBlueColor : _ToolbarTheme.hoverInactiveColor,
+          ),
+        ));
+      }
       toolbarItems.add(_VoiceCallMenu(id: widget.id, ffi: widget.ffi));
     }
     if (!isWeb) toolbarItems.add(_RecordMenu());
