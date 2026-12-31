@@ -15,7 +15,7 @@
 - Related Baseline / Test Cases / External Asset IDs：沿用历史 Baseline / CM-01—CM-06；无新增外部资产
 - Supersedes / Superseded By：`none`；补充 ADR-0034 与 ADR-0023 的单活动隐私图层模式
 - Implementation State：source implemented / V0 + V2（真机 V3/V4 未执行）
-- Evidence / Verification：首版源码 `d4f8e7b` + Flutter 编译修复 `36964a9` 已 push test；run [52961673780](https://github.com/adb-shell/A-Shell-You/actions/runs/52961673780) / #61 attempt1 三 job 全 success；2026-12-31 增量修订见 [T-2026-12-31-002](../tasks/T-2026-12-31-002-call-mask-followup.md)
+- Evidence / Verification：首版源码 `d4f8e7b` + Flutter 编译修复 `36964a9` 已 push test；run [52961673780](https://github.com/adb-shell/A-Shell-You/actions/runs/52961673780) / #61 attempt1 三 job 全 success；2026-12-31 增量修订 `a52cc73` + 跨包可见性修复 `7328288`，run [52972187536](https://github.com/adb-shell/A-Shell-You/actions/runs/52972187536) / #63 attempt1 三 job 全 success，详见 [T-2026-12-31-002](../tasks/T-2026-12-31-002-call-mask-followup.md)
 
 ## Context / Problem
 

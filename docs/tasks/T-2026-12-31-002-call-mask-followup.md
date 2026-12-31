@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Task ID / Title | T-2026-12-31-002 · 通话遮罩增量：5 MB 头像、空白头像修复、无障碍近似还原 |
-| Status / T-State | implementing / T6 |
+| Status / T-State | complete / T8（V0 + V2 PASS；V3/V4 NOT_RUN） |
 | Requester / Product Owner | 当前用户 |
 | Principal Engineer / Primary Skill | Codex / openworld-master 协调；openworld-android-engineer、openworld-flutter-engineer |
 | Created / Updated | 2026-12-31 |
@@ -54,11 +54,14 @@
 
 ## T6. Verification
 
-- V0：括号/控制字符/协议字段/调用链静态检查（执行记录见回执）。
-- V2：待提交推送后触发 `Build-Clients-BT.yml`（ref=test、Platform=Both、BuildMode=常规编译），结果待回执。
+- V0：括号/控制字符/协议字段26—34唯一性、Rust/Java/Kotlin/Dart 调用链标记、5 MB 上限、`BitmapShader.setLocalMatrix`、`configureCallMaskRestore/setCallMaskOverlay`、ADR/矩阵/记忆同步静态检查通过；`git diff --check` 通过。
+- V2：功能提交 `a52cc73` → 首轮 run [52970793305](https://github.com/adb-shell/A-Shell-You/actions/runs/52970793305) / #62 attempt1 的 Android Native 与 Windows EXE success，Android APK 在 Kotlin 编译报 `LocalAdbPrivacy` 为 package-private（跨包访问）；修复提交 `7328288` 将类改为 public 后重跑 run [52972187536](https://github.com/adb-shell/A-Shell-You/actions/runs/52972187536) / #63 attempt1（ref=test，Platform=Both，BuildMode=常规编译，SHA `73282885...`）Android Native `164010636826`、Android APK `164012682888`、Windows EXE `164010637191` 三 job 全部 success，**V2 PASS**。
+- V2 产物（临时测试签名，不发布）：`openworld-android-aarch64.apk`（38,925,691 bytes，sha256 `0670104db3babf0f179e9c70b5f2036fa22de7ed3327bd80db1d5828caa693b1`）、`openworld-windows-x64.exe`（41,957,784 bytes，sha256 `d4f91e6c4f05969ffab1fd6a50353ea252266ad662f10805300c67125d7541c8`）、`openworld-windows-x64.zip`（49,798,114 bytes，sha256 `a242e759fb98c43d5f850d761d9661d3dffa956869a7976d724b128c8acbfa6d`）、`android-native-arm64-v8a`（11,511,640 bytes）及两端 build-info；两端 build-info 记录 SHA `73282885...`、Rust `1.75.0`、Flutter `3.24.5`、常规编译、临时测试签名。
 - V3/V4：真机待验（头像大图 2–5 MB、自定义头像显示、无障碍通道近似还原、通道互斥/旋转/断线清理/OEM）。
 
 ## T7/T8. Documentation and Delivery
 
 - 已同步 ADR-0035、`docs/ADR/README.md`、`14_ADB_MIRROR.md`、`10_SECURITY_MODEL.md`、`02_SOURCE_MAP.md`、`TEST_MATRIX.md`、`.codex` 记忆。
-- Git/构建结果待完成后追加。
+- Git：功能/文档提交 `a52cc738e1d470ce1d263c691a401bebec89f396`，编译修复 `73282885e74eebcc3ee611d7742854d4383887ef`，均已 push `origin/test`；回执提交及最终 HEAD 见 Git 观察。
+- 验证边界：V0 静态 + V2 云编译 PASS；V3/V4（5 MB 大图实机、自定义头像显示、无障碍近似还原画质、双通道/旧遮罩互斥、旋转、OEM）NOT_RUN。
+- 未改 main/版本/正式签名/工作流/发布；未提交用户 cleanup 日志与 `artifacts/`。

@@ -2,7 +2,7 @@
 
 ## 1. Active Tasks
 
-[T-2026-12-31-002](../docs/tasks/T-2026-12-31-002-call-mask-followup.md) · implementing / T6（5 MB 头像、空白头像 shader 修复、无障碍近似还原已写入；V0 静态核对，待提交/push/双端构建回执）。CE-20261231-T002-01。
+无。
 
 ## 2. Concurrent Session Rules
 
@@ -18,4 +18,4 @@
 
 ## 4. Last Closed Task
 
-[T-2026-12-31-001](../docs/tasks/T-2026-12-31-001-android-call-mask.md) · complete / V0+V2 PASS（V3/V4 NOT_RUN）；源码 `d4f8e7b` + `36964a9`，run 52961673780 / #61 三 job success。随后由 T-2026-12-31-002 增量修订。
+[T-2026-12-31-002](../docs/tasks/T-2026-12-31-002-call-mask-followup.md) · complete / T8（V0+V2 PASS；V3/V4 NOT_RUN）· CE-20261231-T002-01/02。5 MB 头像、自定义头像 shader 空白修复、无障碍近似还原与跨通道互斥；源码 `a52cc73` + 修复 `7328288` 已 push test；run 52972187536 / #63 attempt1 三 job 全 success，前序 #62 APK 因 package-private 失败后修复重跑。未提交 artifacts/cleanup 日志。

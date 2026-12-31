@@ -1,6 +1,6 @@
 # OpenWorld Decision Log
 
-2026-12-31 T-2026-12-31-002（D-043 增量）：用户要求头像上限 5 MB、修复上传头像后安卓空白、适配无障碍并尽量还原 PC 画面。`BitmapShader` 补本地矩阵修复空白；新增无障碍通话通道 `acc_call_on/off`（字段32—34），覆盖位图 ARGB 传给 `pkg2230`，逐像素按 `C=U(1-A)+CovA` 反推底色，alpha≥250 区用开启前最近干净 raw 帧补齐；明确近似恢复、不宣称无损。与 ADB 通话/旧黑屏/半屏互斥。源码/V0，待双端构建与真机；[ADR-0035](../docs/ADR/0035-android-adb-call-mask.md)、[任务](../docs/tasks/T-2026-12-31-002-call-mask-followup.md)。
+2026-12-31 T-2026-12-31-002（D-043 增量）：用户要求头像上限 5 MB、修复上传头像后安卓空白、适配无障碍并尽量还原 PC 画面。`BitmapShader` 补本地矩阵修复空白；新增无障碍通话通道 `acc_call_on/off`（字段32—34），覆盖位图 ARGB 传给 `pkg2230`，逐像素按 `C=U(1-A)+CovA` 反推底色，alpha≥250 区用开启前最近干净 raw 帧补齐；明确近似恢复、不宣称无损。与 ADB 通话/旧黑屏/半屏互斥。源码 `a52cc73` + 跨包可见性修复 `7328288` 已 push test；run 52972187536 / #63 attempt1 三 job 全 success（前序 #62 APK 因 package-private 失败）；V3/V4 真机待验；[ADR-0035](../docs/ADR/0035-android-adb-call-mask.md)、[任务](../docs/tasks/T-2026-12-31-002-call-mask-followup.md)。
 
 ## D-043：Android 通话遮罩采用 ADB Shell 双排除采集图层
 

@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-31 [T-2026-12-31-002](../docs/tasks/T-2026-12-31-002-call-mask-followup.md) · 交付关闭：功能/文档 `a52cc73` push test；run 52970793305 / #62 Android Native、Windows EXE success，Android APK 因 `LocalAdbPrivacy` package-private（Kotlin 跨包）失败；修复 `7328288` 后重跑 run [52972187536](https://github.com/adb-shell/A-Shell-You/actions/runs/52972187536) / #63 attempt1（SHA `73282885...`，test，Both，常规编译）三 job 全 success，V2 PASS。5 MB 头像上限、`BitmapShader.setLocalMatrix` 空白头像修复、无障碍通话（字段32—34/`acc_call_on/off`、覆盖位图、`pkg2230` ARGB 遮罩+干净帧缓存+逐像素反推、跨通道互斥）。V3/V4 真机 NOT_RUN；产物/摘要见任务，临时测试签名不发布；回执仅 Markdown 提交推送 test。
+
 2026-12-31 [T-2026-12-31-002](../docs/tasks/T-2026-12-31-002-call-mask-followup.md) · implementing/T6：头像源上限 5 MB；修复自定义头像 shader 本地矩阵空白；新增无障碍通话遮罩（字段32—34/`acc_call_on/off`、覆盖位图、`pkg2230` ARGB 遮罩+干净帧缓存+逐像素反推、跨通道互斥）。源码/V0 静态，待 push 与双端云编译回执。
 
 2026-12-31 [T-2026-12-31-001](../docs/tasks/T-2026-12-31-001-android-call-mask.md) · 交付关闭：功能+文档 `d4f8e7b` push test；首轮 run 52960224004 / #60 Android Native success，APK/Windows 因两处 Flutter 类型错误失败；修复 `36964a9` 后重跑 run [52961673780](https://github.com/adb-shell/A-Shell-You/actions/runs/52961673780) / #61 attempt1（SHA `36964a90...`，test，Both，常规编译）Android Native/Android APK/Windows EXE 三 job 全 success，V2 PASS。ADB Shell 通话遮罩（PC 面板/头像/名称/三样式、字段41 `call_on/call_off` + 26—31、App 渲染 PNG、helper 双层采集排除、full/half/call 互斥）；无障碍仅禁用说明。V3/V4 真机与安全矩阵 NOT_RUN；产物与 build-info 摘要见任务，临时测试签名不发布；回执仅 Markdown 提交推送 test，不二次编排。
