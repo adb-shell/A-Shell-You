@@ -1,6 +1,6 @@
 # OpenWorld Decision Log
 
-2026-12-31 T-2026-12-31-003（D-043 增量）：用户反馈无障碍仍透色且 PC 看到遮罩，ADB 路径正常。根因：alpha248 透出约2.7%底层；ImageReader 行 stride 使反推长度校验失败。API34+ 改为 alpha255 不透明覆盖 + `takeScreenshotOfWindow` 主应用窗口截图经 `pushCallCleanFrame` 注入，注入期丢弃被遮罩 raw；API<34 保留 alpha248 回退但按 row_stride 反推。明确 API34+ 约2–3fps、仅主窗口，不宣称系统栏/IME/无损；源码/V0，待构建与真机；[ADR-0035](../docs/ADR/0035-android-adb-call-mask.md)、[任务](../docs/tasks/T-2026-12-31-003-call-mask-opaque-accessibility.md)。
+2026-12-31 T-2026-12-31-003（D-043 增量）：用户反馈无障碍仍透色且 PC 看到遮罩，ADB 路径正常。根因：alpha248 透出约2.7%底层；ImageReader 行 stride 使反推长度校验失败。API34+ 改为 alpha255 不透明覆盖 + `takeScreenshotOfWindow` 主应用窗口截图经 `pushCallCleanFrame` 注入，注入期丢弃被遮罩 raw；API<34 保留 alpha248 回退但按 row_stride 反推；默认头像改为用户提供人形资产。明确 API34+ 约2–3fps、仅主窗口，不宣称系统栏/IME/无损。源码 `228cb97`→`de37e05`→`6a6ab09` 已 push test；run 52980414176 / #66 attempt1 三 job 全 success（#64/#65 APK 错误修复）；V3/V4 真机待验；[ADR-0035](../docs/ADR/0035-android-adb-call-mask.md)、[任务](../docs/tasks/T-2026-12-31-003-call-mask-opaque-accessibility.md)。
 
 2026-12-31 T-2026-12-31-002（D-043 增量）：用户要求头像上限 5 MB、修复上传头像后安卓空白、适配无障碍并尽量还原 PC 画面。`BitmapShader` 补本地矩阵修复空白；新增无障碍通话通道 `acc_call_on/off`（字段32—34），覆盖位图 ARGB 传给 `pkg2230`，逐像素按 `C=U(1-A)+CovA` 反推底色，alpha≥250 区用开启前最近干净 raw 帧补齐；明确近似恢复、不宣称无损。与 ADB 通话/旧黑屏/半屏互斥。源码 `a52cc73` + 跨包可见性修复 `7328288` 已 push test；run 52972187536 / #63 attempt1 三 job 全 success（前序 #62 APK 因 package-private 失败）；V3/V4 真机待验；[ADR-0035](../docs/ADR/0035-android-adb-call-mask.md)、[任务](../docs/tasks/T-2026-12-31-002-call-mask-followup.md)。
 

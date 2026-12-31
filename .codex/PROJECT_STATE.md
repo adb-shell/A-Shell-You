@@ -1,6 +1,8 @@
 # OpenWorld 当前状态
 
-2026-12-31 · STATE-20261231-005 · test/a4a0d81 起点，工作区 [T-2026-12-31-003](../docs/tasks/T-2026-12-31-003-call-mask-opaque-accessibility.md) 进行中：修复无障碍透色与 PC 看到遮罩——API34+ 使用 alpha255 不透明覆盖 + `takeScreenshotOfWindow` 干净主应用窗口截图经 `pushCallCleanFrame` 注入 `VIDEO_RAW`（`setCallCleanInjection(true)` 丢弃被遮罩 raw）；API<34 回退修复 ImageReader row stride 反推。V0 静态核对，待 push 与双端构建。未改 main/版本/签名/工作流；`artifacts/`/cleanup 日志不提交。下方保留历史快照。
+2026-12-31 · STATE-20261231-006 · test，工作区 [T-2026-12-31-003](../docs/tasks/T-2026-12-31-003-call-mask-opaque-accessibility.md) 完成 / T8（V0+V2 PASS；V3/V4 NOT_RUN）。无障碍通话修复：API34+ alpha255 不透明覆盖 + `takeScreenshotOfWindow` 主应用窗口干净截图经 `pushCallCleanFrame` 注入，注入期丢弃被遮罩 raw；API<34 回退修复 ImageReader row stride 反推。默认头像按用户提供人形占位图加入 Flutter/Android 资产。源码 `228cb97` → 默认头像/显式 getter `de37e05` → `getBoundsInScreen` 修复 `6a6ab09` 已 push test；run [52980414176](https://github.com/adb-shell/A-Shell-You/actions/runs/52980414176) / #66 attempt1 三 job 全 success，V2 PASS；前序 #64/#65 APK 失败均已修复。未改 main/版本/签名/工作流/发布；V3/V4 NOT_RUN；`artifacts/` 与用户 cleanup 日志不提交。下方保留历史快照。
+
+2026-12-31 · STATE-20261231-005（历史）：T-2026-12-31-003 实现中，见上方完成快照。
 
 2026-12-31 · STATE-20261231-004（历史）：[T-2026-12-31-002](../docs/tasks/T-2026-12-31-002-call-mask-followup.md) 完成 / V0+V2 PASS；功能 `a52cc73` + 跨包修复 `7328288`，run 52972187536 / #63 三 job success；前序 #62 APK 因 package-private 失败。V3/V4 NOT_RUN。
 

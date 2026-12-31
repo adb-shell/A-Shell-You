@@ -111,4 +111,4 @@
 - **API 34+**：覆盖位图改为 alpha 255 不透明黑底；通过 `AccessibilityService.takeScreenshotOfWindow` 截取遮罩下方应用窗口（优先最大可见 `TYPE_APPLICATION` 窗口，过滤 `title=OpenWorldCallMask` 与同包名窗口），按 bounds 合成并以约 340ms 节奏经 `pushCallCleanFrame` 注入原生 `VIDEO_RAW`；`setCallCleanInjection(true)` 期间原生丢弃被遮罩的 MediaProjection raw 帧。PC 看到干净窗口截图而非遮罩，手机无透色。
 - **API <34 回退**：保留 alpha 248 覆盖 + 原反推，但反推函数支持 `row_stride=buffer.len/height` 的 ImageReader 行对齐，修复 PC 因长度不匹配跳过反推的问题；图像尺寸不匹配时不写坏 clean 缓存并继续发帧。该回退仍有轻微透色，不能在旧系统上宣称无透色。
 - 默认头像改用用户提供的人形占位图（`flutter/assets/default_call_avatar.png` 与 Android `assets/default_call_avatar.png`），PC 预览与 Android 渲染共用该源资产。
-- 验证边界：takeScreenshotOfWindow 受系统限频（约 2–3fps），只取主应用窗口，状态栏/小键盘/小弹窗可能不完整；API<34 仍是近似恢复。真机 V3 未执行，见 [任务](../tasks/T-2026-12-31-003-call-mask-opaque-accessibility.md)。
+- 验证边界：takeScreenshotOfWindow 受系统限频（约 2–3fps），只取主应用窗口，状态栏/小键盘/小弹窗可能不完整；API<34 仍是近似恢复。源码 `228cb97` → `de37e05`（默认头像/显式 getter）→ `6a6ab09`（getBoundsInScreen）已 push test，run [52980414176](https://github.com/adb-shell/A-Shell-You/actions/runs/52980414176) / #66 attempt1 三 job 全 success，V2 PASS；前序 #64/#65 APK 失败均已修复；V3 真机未执行，见 [任务](../tasks/T-2026-12-31-003-call-mask-opaque-accessibility.md)。

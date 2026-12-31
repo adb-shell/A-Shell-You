@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-31 [T-2026-12-31-003](../docs/tasks/T-2026-12-31-003-call-mask-opaque-accessibility.md) · 交付关闭：功能 `228cb97`、默认头像/显式 getter `de37e05`、`getBoundsInScreen` 修复 `6a6ab09` 已 push test；#64/#65 APK 因 Kotlin 窗口 API 错误失败后修复；run [52980414176](https://github.com/adb-shell/A-Shell-You/actions/runs/52980414176) / #66 attempt1（SHA `6a6ab09...`，test，Both，常规编译）三 job 全 success，V2 PASS。API34+ alpha255 不透明覆盖 + `takeScreenshotOfWindow` 干净主窗口截图注入（注入期丢弃被遮罩 raw）；API<34 row stride 反推回退；默认头像改为用户提供人形资产。V3/V4 真机 NOT_RUN；临时测试签名不发布；回执仅 Markdown 提交推送 test。
+
 2026-12-31 [T-2026-12-31-003](../docs/tasks/T-2026-12-31-003-call-mask-opaque-accessibility.md) · implementing/T6：修复无障碍透色与 PC 看遮罩——API34+ alpha255 覆盖 + `takeScreenshotOfWindow` 干净主窗口截图 `pushCallCleanFrame` 注入、丢弃被遮罩 raw；API<34 row stride 反推回退。源码/V0，待 push 与双端构建回执。
 
 2026-12-31 [T-2026-12-31-002](../docs/tasks/T-2026-12-31-002-call-mask-followup.md) · 交付关闭：功能/文档 `a52cc73` push test；run 52970793305 / #62 Android Native、Windows EXE success，Android APK 因 `LocalAdbPrivacy` package-private（Kotlin 跨包）失败；修复 `7328288` 后重跑 run [52972187536](https://github.com/adb-shell/A-Shell-You/actions/runs/52972187536) / #63 attempt1（SHA `73282885...`，test，Both，常规编译）三 job 全 success，V2 PASS。5 MB 头像上限、`BitmapShader.setLocalMatrix` 空白头像修复、无障碍通话（字段32—34/`acc_call_on/off`、覆盖位图、`pkg2230` ARGB 遮罩+干净帧缓存+逐像素反推、跨通道互斥）。V3/V4 真机 NOT_RUN；产物/摘要见任务，临时测试签名不发布；回执仅 Markdown 提交推送 test。

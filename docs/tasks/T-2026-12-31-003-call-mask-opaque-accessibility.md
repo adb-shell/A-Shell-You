@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Task ID / Title | T-2026-12-31-003 · 无障碍通话遮罩：不透明显示与 PC 原始画面 |
-| Status / T-State | implementing / T6 |
+| Status / T-State | complete / T8（V0 + V2 PASS；V3/V4 NOT_RUN） |
 | Requester / Product Owner | 当前用户 |
 | Principal Engineer / Primary Skill | Codex / openworld-master 协调；openworld-android-engineer |
 | Created / Updated | 2026-12-31 |
@@ -52,10 +52,13 @@
 
 ## T6. Verification
 
-- V0：静态括号/字符串平衡、接口名/协议链核对、diff check。
-- V2：提交后触发 `Build-Clients-BT.yml`（test，Both，常规编译），结果待回执。
+- V0：静态括号/字符串平衡、接口名/协议链核对、diff check；默认头像 PNG 同时加入 Flutter 与 Android 源资产并配置 `.gitignore` 例外。
+- V2：功能提交 `228cb97` → run 52977418191 / #64 Android Native、Windows EXE success，Android APK 因 Kotlin `bounds`/`isVisible` 未解析失败；加入默认头像并改用显式 getter 的 `de37e05` → run 52978986822 / #65 Native/Windows success，APK 因 `AccessibilityWindowInfo` 无 `getBounds` 失败；修复为 `getBoundsInScreen(Rect)` 的 `6a6ab09` → run [52980414176](https://github.com/adb-shell/A-Shell-You/actions/runs/52980414176) / #66 attempt1（ref=test，Both，常规编译，SHA `6a6ab09...`）Android Native `164037932979`、Android APK `164040270485`、Windows EXE `164037932633` 全 success，**V2 PASS**。
+- V2 产物（临时测试签名，不发布）：`openworld-android-aarch64.apk`（38,974,898 bytes，sha256 `4267afa1d889c3617737eff63749820745f24579aaf18a9f7b5e5d72d2766472`）、`openworld-windows-x64.exe`（41,980,824 bytes，sha256 `25186553b113fd93760445c67e4410d3ded8bdf04aec73cda121031ac679e7a5`）、`openworld-windows-x64.zip`（49,820,577 bytes，sha256 `f52f01042b81f1f3a665885a00eb01121a38d671989d4f0fbbebf69680e62cef`）、`android-native-arm64-v8a`（11,513,489 bytes）及两端 build-info。
 - V3：真机验证 API34+ 手机端无透色、PC 看到遮罩下应用窗口（非遮罩）、旋转/关闭/切 ADB/旧遮罩；API<34 验证回退路径 stride 修复。未执行。
 
 ## T7/T8. Delivery
 
-- 待 Git/构建结果补充。
+- Git：功能提交 `228cb97`，默认头像/显式 getter 修复 `de37e05`，`getBoundsInScreen` 修复 `6a6ab09` 均已 push `origin/test`；回执提交与最终 HEAD 见 Git 观察。
+- 验证边界：V0 静态 + V2 云编译 PASS；V3/V4 真机（API34+ 干净窗口采集/无透色、默认头像资产显示、回退 stride、跨通道互斥、OEM 限频/失败恢复）NOT_RUN。
+- 未改 main/版本/正式签名/工作流/发布；未提交用户 cleanup 日志与 `artifacts/`。
