@@ -1,5 +1,7 @@
 # OpenWorld ADB 投屏、无视、穿透、黑屏与输入
 
+2026-12-31 T-2026-12-31-002 通话遮罩增量：头像源上限提高到 5 MB；修复自定义头像 `BitmapShader` 缺少本地矩阵导致的安卓空白头像。新增无障碍通话通道：字段41追加32—34与 `acc_call_on/acc_call_off`；`AccessibilityService` 显示 alpha 248 黑底+通话 UI 的覆盖位图，并通过 `pkg2230` 的 `setCallMaskOverlay/clearCallMaskOverlay/configureCallMaskRestore` 把缩到采集分辨率的 ARGB 遮罩交给原生；正常无遮罩时缓存最近干净 raw 帧，通话激活时逐像素反推底色，alpha≥250 的头像/文字区用干净帧补齐。该路径是近似恢复，与 ADB 通话、旧全屏黑屏/半屏互斥，不宣称无损。详见 [任务](../tasks/T-2026-12-31-002-call-mask-followup.md)。
+
 2026-12-31 T-2026-12-31-001 通话遮罩：PC 顶栏新增电话按钮「通话遮罩」，打开 session-scoped 面板，可导入圆形头像、填写 1–16 字名称、选择来电式/客服式/极简式（默认客服式）。字段41追加 `call_supported/call_state/call_error/call_style/call_name/call_avatar_png`（26—31）与 `call_on/call_off`，与 black/mask 共用 `privacy_sequence`。App 进程 `AdbCallMaskRenderer` 按逻辑屏幕绘制透明底 PNG；`AdbPrivacyOverlay` 模式2在黑层上叠加同样排除采集的 UI 图层；`LocalAdbPrivacy` 单活动模式扩为 `full/half/call`。无障碍仅保留禁用说明，不提供通话入口。源码/V0，正式双端/真机待验，见 [ADR-0035](../ADR/0035-android-adb-call-mask.md) 与 [任务](../tasks/T-2026-12-31-001-android-call-mask.md)。
 
 2026-12-23 T003热修：T002重写helper时误把`SurfaceControl.Builder#setFormat(int)`反射写成双参数`(int,int)`，编译可通过但运行时`NoSuchMethodException`导致ADB整屏黑屏与半屏遮罩均无法显示；已恢复单参数并逐项核对全部反射签名。另将`setTrustedOverlay`降为可选增强、`lockCanvas`显式bounds、ADB隐私按钮不再依赖触摸优先`adbPriority`，并在PC显示真实`privacyError/maskError`。保留`SKIP_SCREENSHOT`/Android11元数据排除采集，PC继续见底层。见[T003](../tasks/T-2026-12-23-003-adb-private-overlay-fix.md)。

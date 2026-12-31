@@ -1,5 +1,7 @@
 # OpenWorld AI Changelog
 
+2026-12-31 [T-2026-12-31-002](../docs/tasks/T-2026-12-31-002-call-mask-followup.md) · implementing/T6：头像源上限 2 MB→5 MB；修复自定义头像 `BitmapShader` 缺少本地矩阵导致安卓头像空白；实现无障碍通话遮罩——PC 通道选择、字段41追加32—34与 `acc_call_on/acc_call_off`、`nZW` 覆盖位图、`pkg2230` 遮罩 ARGB/干净 raw 帧缓存/逐像素反推（头像/文字不透明区旧帧补齐）、跨通道互斥与原生状态 Hub。源码/V0 静态，待 push 与双端构建回执；无版本/签名/发布/工作流变更。
+
 2026-12-31 [T-2026-12-31-001](../docs/tasks/T-2026-12-31-001-android-call-mask.md) · 交付回执：功能提交 `d4f8e7b` 已 push `origin/test`；首轮 run 52960224004 / #60 的 Android Native success，Android APK/Windows EXE 因两处 Flutter 类型错误失败；修复提交 `36964a9` 后重跑 run [52961673780](https://github.com/adb-shell/A-Shell-You/actions/runs/52961673780) / #61 attempt1（ref=test，Both，常规编译，SHA `36964a90...`）Android Native/Android APK/Windows EXE 三 job 全 success，**V2 PASS**。产物：`openworld-android-aarch64.apk`（38,921,935 bytes，sha256 `dcc1f7df...`）、`openworld-windows-x64.exe`（41,944,984 bytes，sha256 `2cb8fcbd...`）、`openworld-windows-x64.zip`（49,796,029 bytes，sha256 `97415227...`）及两端 build-info；均临时测试签名，不发布。V3/V4 真机与安全仍 NOT_RUN；回执纯文档提交推送 test，不二次编排。
 
 2026-12-31 [T-2026-12-31-001](../docs/tasks/T-2026-12-31-001-android-call-mask.md) · implementing/T6：按用户确认的 ADB 主方案实现通话遮罩——PC 顶栏电话按钮与 `CallMaskPanel`（头像≤2 MB/512 PNG、名称1–16字、三套样式默认客服式）、字段41追加 `call_on/call_off` 与字段26—31、Android `AdbCallMaskRenderer` 透明 PNG、`AdbPrivacyOverlay` 模式2黑层+UI层均排除采集、`LocalAdbPrivacy` `full/half/call` 单活动互斥；无障碍仅面板禁用说明。源码/V0 静态，待 push 与单次双端编译回执；无版本/签名/发布/工作流变更。

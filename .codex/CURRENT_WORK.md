@@ -2,7 +2,7 @@
 
 ## 1. Active Tasks
 
-无。
+[T-2026-12-31-002](../docs/tasks/T-2026-12-31-002-call-mask-followup.md) · implementing / T6（5 MB 头像、空白头像 shader 修复、无障碍近似还原已写入；V0 静态核对，待提交/push/双端构建回执）。CE-20261231-T002-01。
 
 ## 2. Concurrent Session Rules
 
@@ -18,4 +18,4 @@
 
 ## 4. Last Closed Task
 
-[T-2026-12-31-001](../docs/tasks/T-2026-12-31-001-android-call-mask.md) · complete / T8（V0+V2 PASS；V3/V4 NOT_RUN）· CE-20261231-T001-01/02。ADB Shell 通话遮罩（PC 面板/头像/名称/三样式、字段41 `call_on/call_off` + 26—31、App 渲染 PNG、helper 双非采集层、`full/half/call` 互斥）；源码 `d4f8e7b` + 修复 `36964a9` 已 push test；run 52961673780 / #61 attempt1 三 job 全 success；前序 #60 失败已修复重跑。未运行真机/安全 V3/V4；`artifacts/` 不提交。
+[T-2026-12-31-001](../docs/tasks/T-2026-12-31-001-android-call-mask.md) · complete / V0+V2 PASS（V3/V4 NOT_RUN）；源码 `d4f8e7b` + `36964a9`，run 52961673780 / #61 三 job success。随后由 T-2026-12-31-002 增量修订。

@@ -7,6 +7,7 @@ import android.graphics.BitmapShader;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.Shader;
@@ -18,8 +19,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
-/** Render the ADB call mask in the initialized app process; the shell helper only shows pixels. */
-final class AdbCallMaskRenderer {
+/** Render the call mask in the initialized app process; helpers only show pixels. */
+public final class AdbCallMaskRenderer {
     static final String STYLE_INCOMING = "incoming";
     static final String STYLE_SERVICE = "service";
     static final String STYLE_MINIMAL = "minimal";
@@ -54,7 +55,25 @@ final class AdbCallMaskRenderer {
         return validStyle(style) && validName(name) && avatar != null && avatar.length <= MAX_AVATAR_BYTES;
     }
 
+    public static Bitmap renderAccessibilityOverlay(Context context, String style, String name, byte[] avatarBytes) throws IOException {
+        return renderInternal(context, style, name, avatarBytes, true);
+    }
+
     static byte[] render(Context context, String style, String name, byte[] avatarBytes) throws IOException {
+        Bitmap output = renderInternal(context, style, name, avatarBytes, false);
+        try {
+            ByteArrayOutputStream png = new ByteArrayOutputStream();
+            if (!output.compress(Bitmap.CompressFormat.PNG, 100, png) || png.size() > MAX_PNG_BYTES) {
+                throw new IOException("Call mask encode failed");
+            }
+            return png.toByteArray();
+        } finally {
+            output.recycle();
+        }
+    }
+
+    private static Bitmap renderInternal(Context context, String style, String name, byte[] avatarBytes,
+            boolean accessibilityBackground) throws IOException {
         if (!validConfig(style, name, avatarBytes)) throw new IOException("Invalid call mask config");
         AdbCaptureProfile profile = AdbCaptureProfile.current(context);
         final int sourceWidth = profile.sourceWidth;
@@ -71,6 +90,7 @@ final class AdbCallMaskRenderer {
             int outHeight = Math.max(1, (int) Math.floor(sourceHeight * scale));
             output = Bitmap.createBitmap(outWidth, outHeight, Bitmap.Config.ARGB_8888);
             Canvas canvas = new Canvas(output);
+            if (accessibilityBackground) canvas.drawColor(Color.argb(248, 0, 0, 0));
             final float width = sourceWidth;
             final float height = sourceHeight;
             canvas.scale(outWidth / width, outHeight / height);
@@ -81,11 +101,9 @@ final class AdbCallMaskRenderer {
             } else {
                 drawMinimal(canvas, width, height, name, avatar);
             }
-            ByteArrayOutputStream png = new ByteArrayOutputStream();
-            if (!output.compress(Bitmap.CompressFormat.PNG, 100, png) || png.size() > MAX_PNG_BYTES) {
-                throw new IOException("Call mask encode failed");
-            }
-            return png.toByteArray();
+            Bitmap rendered = output;
+            output = null;
+            return rendered;
         } finally {
             if (avatar != null) avatar.recycle();
             if (output != null) output.recycle();
@@ -219,7 +237,15 @@ final class AdbCallMaskRenderer {
             int size = Math.max(64, Math.min(512, Math.round(radius * 2f)));
             Bitmap square = squareAvatar(avatar, size);
             Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-            paint.setShader(new BitmapShader(square, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
+            BitmapShader shader = new BitmapShader(square, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+            // BitmapShader coordinates start at (0, 0); place the avatar under the circle
+            // instead of sampling the clamped edge far outside the bitmap.
+            float scale = radius * 2f / square.getWidth();
+            Matrix shaderMatrix = new Matrix();
+            shaderMatrix.setScale(scale, scale);
+            shaderMatrix.postTranslate(cx - radius, cy - radius);
+            shader.setLocalMatrix(shaderMatrix);
+            paint.setShader(shader);
             canvas.drawCircle(cx, cy, radius, paint);
             if (square != avatar) square.recycle();
             return;

@@ -10,7 +10,7 @@ class CallMaskConfig {
   static const styleMinimal = 'minimal';
   static const styles = [styleIncoming, styleService, styleMinimal];
   static const maxNameCharacters = 16;
-  static const maxAvatarSourceBytes = 2 * 1024 * 1024;
+  static const maxAvatarSourceBytes = 5 * 1024 * 1024;
   static const avatarOutputSize = 512;
   static const maxAvatarPngBytes = 768 * 1024;
 

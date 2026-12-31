@@ -864,7 +864,7 @@ message ScreenAccess {
 
 message RemoteAdbVideo {
   string token = 1;
-  string action = 2; // watch/unwatch/start/screenshot/layout/stop/black_on/black_off/mask_on/mask_off/call_on/call_off/ack/nack/touch/state/frame
+  string action = 2; // watch/unwatch/start/screenshot/layout/stop/black_on/black_off/mask_on/mask_off/call_on/call_off/acc_call_on/acc_call_off/ack/nack/touch/state/frame
   uint64 sequence = 3;
   uint64 generation = 4;
   uint32 width = 5;
@@ -894,6 +894,9 @@ message RemoteAdbVideo {
   string call_style = 29; // incoming/service/minimal, present only on call_on
   string call_name = 30; // bounded display name, present only on call_on
   bytes call_avatar_png = 31; // bounded normalized avatar PNG, present only on call_on
+  bool acc_call_supported = 32; // accessibility call mask (visual + approximated raw restore)
+  string acc_call_state = 33; // idle/starting/on/stopping/error
+  string acc_call_error = 34;
 }
 
 message VoiceCallRequest {

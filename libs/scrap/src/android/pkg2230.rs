@@ -1,5 +1,5 @@
 use jni::objects::JByteBuffer;
-use jni::objects::JString;
+use jni::objects::{JIntArray, JString};
 use jni::objects::JValue;
 //use jni::sys::jboolean;
 use jni::sys::{jboolean, jlong, jint, jfloat,jobject};
@@ -21,6 +21,20 @@ use std::sync::atomic::{AtomicPtr, Ordering::SeqCst};
 use std::sync::{Mutex, RwLock};
 use std::time::{Duration, Instant};
 
+const MAX_CALL_MASK_PIXELS: usize = 8 * 1024 * 1024;
+const MAX_CLEAN_RAW_BYTES: usize = 32 * 1024 * 1024;
+
+struct CallMaskOverlay {
+    width: usize,
+    height: usize,
+    pixels: Vec<u32>,
+}
+
+struct CleanRawFrame {
+    pixel_size: usize,
+    data: Vec<u8>,
+}
+
 lazy_static! {
     static ref JVM: RwLock<Option<JavaVM>> = RwLock::new(None);
     static ref MAIN_SERVICE_CTX: RwLock<Option<GlobalRef>> = RwLock::new(None); // MainService -> video service / audio service / info
@@ -36,6 +50,8 @@ lazy_static! {
     static ref PIXEL_SIZE11: usize = 2; // 
 
     static ref BUFFER_LOCK: Mutex<()> = Mutex::new(());
+    static ref CALL_MASK_OVERLAY: Mutex<Option<CallMaskOverlay>> = Mutex::new(None);
+    static ref CALL_CLEAN_RAW: Mutex<Option<CleanRawFrame>> = Mutex::new(None);
 }
 
 static mut PIXEL_SIZE4: u8 = 0;
@@ -279,6 +295,88 @@ fn restore_overlay_video_frame(
             max_value,
         ),
     }
+}
+
+fn cache_clean_raw_frame(buffer: &[u8], pixel_size: usize) {
+    if pixel_size == 0 || buffer.is_empty() || buffer.len() > MAX_CLEAN_RAW_BYTES {
+        return;
+    }
+    if let Ok(mut cache) = CALL_CLEAN_RAW.lock() {
+        if let Some(frame) = cache.as_mut() {
+            if frame.pixel_size == pixel_size && frame.data.len() == buffer.len() {
+                frame.data.copy_from_slice(buffer);
+                return;
+            }
+        }
+        *cache = Some(CleanRawFrame { pixel_size, data: buffer.to_vec() });
+    }
+}
+
+fn restore_call_overlay_frame(
+    buffer: &mut [u8],
+    pixel_size: usize,
+    mask: &CallMaskOverlay,
+    clean: Option<&CleanRawFrame>,
+) -> bool {
+    if pixel_size < 3 || mask.width == 0 || mask.height == 0
+        || buffer.len() != mask.width.saturating_mul(mask.height).saturating_mul(pixel_size) {
+        return false;
+    }
+    let clean_bytes = clean
+        .filter(|frame| frame.pixel_size == pixel_size && frame.data.len() == buffer.len())
+        .map(|frame| frame.data.as_slice());
+    for (index, pixel) in buffer.chunks_exact_mut(pixel_size).enumerate() {
+        let argb = mask.pixels[index];
+        let alpha = ((argb >> 24) & 0xff) as f32 / 255.0;
+        let rgb = argb & 0x00ff_ffff;
+        if pixel_size > 3 {
+            pixel[3] = 255;
+        }
+        // Opaque avatar/text has no recoverable underlying signal; patch its small area
+        // from the most recent clean pre-overlay frame instead of showing a bright ghost.
+        if alpha >= 250.0 / 255.0 {
+            if let Some(clean) = clean_bytes {
+                let offset = index * pixel_size;
+                pixel[0] = clean[offset];
+                pixel[1] = clean[offset + 1];
+                pixel[2] = clean[offset + 2];
+            } else {
+                pixel[0] = 0;
+                pixel[1] = 0;
+                pixel[2] = 0;
+            }
+            continue;
+        }
+        if rgb == 0 {
+            if alpha == 0.0 {
+                continue;
+            }
+            let denominator = (1.0 - alpha).max(1.0 / 255.0);
+            for channel in 0..3 {
+                pixel[channel] = ((pixel[channel] as f32) / denominator).round().clamp(0.0, 255.0) as u8;
+            }
+            continue;
+        }
+        let denominator = (1.0 - alpha).max(1.0 / 255.0);
+        let colors = [
+            ((argb >> 16) & 0xff) as f32,
+            ((argb >> 8) & 0xff) as f32,
+            (argb & 0xff) as f32,
+        ];
+        for channel in 0..3 {
+            let value = (pixel[channel] as f32 - alpha * colors[channel]) / denominator;
+            pixel[channel] = value.round().clamp(0.0, 255.0) as u8;
+        }
+    }
+    true
+}
+
+fn restore_call_if_active(buffer: &mut [u8], pixel_size: usize) -> Option<bool> {
+    let mask_guard = CALL_MASK_OVERLAY.lock().ok()?;
+    let mask = mask_guard.as_ref()?;
+    let clean_guard = CALL_CLEAN_RAW.lock().ok();
+    let clean = clean_guard.as_ref().and_then(|frame| frame.as_ref());
+    Some(restore_call_overlay_frame(buffer, pixel_size, mask, clean))
 }
 
 struct FrameRaw {
@@ -1806,6 +1904,49 @@ pub extern "system" fn  Java_ffi_FFI_releaseBuffer(
 
 
 
+unsafe fn process_raw_buffer(data: *mut u8, len: usize) {
+    let (pixel_size, pixel_size4, pixel_size5, pixel_size8) = (
+        PIXEL_SIZE6,
+        PIXEL_SIZE4,
+        PIXEL_SIZE5,
+        PIXEL_SIZE8,
+    );
+    let buffer_slice = std::slice::from_raw_parts_mut(data, len);
+    let mut call_mask_present = false;
+    if pixel_size > 0 {
+        if let Some(should_update_raw) = restore_call_if_active(buffer_slice, pixel_size) {
+            call_mask_present = true;
+            if should_update_raw {
+                VIDEO_RAW.lock().unwrap().update(data, len);
+                return;
+            }
+        }
+    }
+    let overlay_mode = blank_overlay_capture_mode_for_raw();
+    if overlay_mode != BlankOverlayCaptureMode::None {
+        let mut should_update_raw = true;
+        if pixel_size > 0 && pixel_size5 > 0 {
+            should_update_raw = restore_overlay_video_frame(
+                buffer_slice,
+                pixel_size,
+                pixel_size4,
+                pixel_size5,
+                pixel_size8,
+                overlay_mode,
+            );
+        }
+        if should_update_raw {
+            VIDEO_RAW.lock().unwrap().update(data, len);
+        }
+        return;
+    }
+    // Keep the newest clean pre-overlay frame only while no blackout/call mask is active.
+    if !call_mask_present {
+        cache_clean_raw_frame(buffer_slice, if pixel_size > 0 { pixel_size } else { 4 });
+    }
+    VIDEO_RAW.lock().unwrap().update(data, len);
+}
+
 #[no_mangle]
 pub extern "system" fn  Java_ffi_FFI_releaseBuffer8(
     env: JNIEnv,
@@ -1825,45 +1966,7 @@ pub extern "system" fn  Java_ffi_FFI_releaseBuffer8(
             {  
 		   
 	            if !data.is_null() {
-
-
-                     let overlay_mode = blank_overlay_capture_mode_for_raw();
-
-		    if overlay_mode != BlankOverlayCaptureMode::None {
-                let mut should_update_raw = true;
-			    
-		        let (_pixel_size7,pixel_size, pixel_size4, pixel_size5, pixel_size8) = unsafe {
-		            (
-				PIXEL_SIZE7,
-		                PIXEL_SIZE6,  
-		                PIXEL_SIZE4,  
-		                PIXEL_SIZE5,  
-		                PIXEL_SIZE8,  
-		            )
-		        };
-		
-		       
-		        if pixel_size > 0 && pixel_size5 > 0 {
-			  
-		          let buffer_slice = unsafe { std::slice::from_raw_parts_mut(data as *mut u8, len) };
-                    should_update_raw = restore_overlay_video_frame(
-                        buffer_slice,
-                        pixel_size,
-                        pixel_size4,
-                        pixel_size5,
-                        pixel_size8,
-                        overlay_mode,
-                    );
-		        }
-                if should_update_raw {
-                    VIDEO_RAW.lock().unwrap().update(data, len);
-                }
-                return;
-		    }
-			    
-	                VIDEO_RAW.lock().unwrap().update(data, len);
-	            } else {
-	               
+                    unsafe { process_raw_buffer(data as *mut u8, len); }
 	            }
 	   }
            
@@ -1877,48 +1980,63 @@ pub extern "system" fn Java_pkg2230_ClsFx9V0S_yy4mmhjJ(
     _class: JClass,
     buffer: JObject,
 ) {
-    let jb = JByteBuffer::from(buffer);
-    if let Ok(data) = env.get_direct_buffer_address(&jb) {
-        if let Ok(len) = env.get_direct_buffer_capacity(&jb) {
-		
-		    let overlay_mode = blank_overlay_capture_mode_for_raw();
+	    let jb = JByteBuffer::from(buffer);
+	    if let Ok(data) = env.get_direct_buffer_address(&jb) {
+	        if let Ok(len) = env.get_direct_buffer_capacity(&jb) {
+	            if !data.is_null() {
+	                unsafe { process_raw_buffer(data as *mut u8, len); }
+	            }
+	        }
+	    }
+}
 
-		    if overlay_mode != BlankOverlayCaptureMode::None {
-                let mut should_update_raw = true;
-			    
-		        let (_pixel_size7,pixel_size, pixel_size4, pixel_size5, pixel_size8) = unsafe {
-		            (
-				PIXEL_SIZE7,
-		                PIXEL_SIZE6,  
-		                PIXEL_SIZE4, 
-		                PIXEL_SIZE5,  
-		                PIXEL_SIZE8,  
-		            )
-		        };
-		
-		     
-		        if pixel_size > 0 && pixel_size5 > 0 {
-			  
-		          let buffer_slice = unsafe { std::slice::from_raw_parts_mut(data as *mut u8, len) };
-                    should_update_raw = restore_overlay_video_frame(
-                        buffer_slice,
-                        pixel_size,
-                        pixel_size4,
-                        pixel_size5,
-                        pixel_size8,
-                        overlay_mode,
-                    );
-		        }
-                if should_update_raw {
-                    VIDEO_RAW.lock().unwrap().update(data, len);
-                }
-                return;
-		    }
-		
-		    
-		    VIDEO_RAW.lock().unwrap().update(data, len);
-		}
-     }
+#[no_mangle]
+pub extern "system" fn Java_pkg2230_ClsFx9V0S_setCallMaskOverlay(
+    mut env: JNIEnv,
+    _class: JClass,
+    width: jint,
+    height: jint,
+    pixels: JIntArray,
+) {
+    if width <= 0 || height <= 0 {
+        return;
+    }
+    let width = width as usize;
+    let height = height as usize;
+    let Some(count) = width.checked_mul(height) else { return; };
+    if count == 0 || count > MAX_CALL_MASK_PIXELS {
+        return;
+    }
+    let Ok(length) = env.get_array_length(&pixels) else { return; };
+    if length < 0 || length as usize != count {
+        return;
+    }
+    let mut data = vec![0i32; count];
+    if env.get_int_array_region(&pixels, 0, &mut data).is_err() {
+        return;
+    }
+    let pixels: Vec<u32> = data.into_iter().map(|value| value as u32).collect();
+    if let Ok(mut mask) = CALL_MASK_OVERLAY.lock() {
+        *mask = Some(CallMaskOverlay { width, height, pixels });
+    }
+}
+
+#[no_mangle]
+pub extern "system" fn Java_pkg2230_ClsFx9V0S_clearCallMaskOverlay(_env: JNIEnv, _class: JClass) {
+    if let Ok(mut mask) = CALL_MASK_OVERLAY.lock() {
+        *mask = None;
+    }
+}
+
+#[no_mangle]
+pub extern "system" fn Java_pkg2230_ClsFx9V0S_configureCallMaskRestore(_env: JNIEnv, _class: JClass) {
+    unsafe {
+        PIXEL_SIZE4 = 255;
+        PIXEL_SIZE5 = 36;
+        PIXEL_SIZE6 = 4;
+        PIXEL_SIZE7 = 5;
+        PIXEL_SIZE8 = 255;
+    }
 }
 
 

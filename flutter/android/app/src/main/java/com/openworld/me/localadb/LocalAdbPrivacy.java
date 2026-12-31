@@ -32,6 +32,13 @@ final class LocalAdbPrivacy {
         this.shellReady = shellReady;
     }
 
+    /** AccessibilityService call mask shares the same field-41 privacy state hub. */
+    public static void publishAccessibilityCallState(String state, String error) {
+        try {
+            state("acc_call", state == null ? "error" : state, error == null ? "" : error);
+        } catch (LinkageError ignored) { }
+    }
+
     synchronized void start() {
         start(MODE_FULL);
     }

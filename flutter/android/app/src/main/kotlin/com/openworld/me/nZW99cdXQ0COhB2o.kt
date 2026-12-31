@@ -38,6 +38,7 @@ import hbb.KeyEventConverter
 import android.view.WindowManager
 import android.view.WindowManager.LayoutParams.*
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.graphics.Color
 import android.annotation.SuppressLint
 import android.graphics.PixelFormat
@@ -53,6 +54,8 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import pkg2230.ClsFx9V0S
+import com.openworld.me.localadb.AdbCallMaskRenderer
+import com.openworld.me.localadb.LocalAdbPrivacy
 
 
 import android.graphics.*
@@ -142,6 +145,30 @@ class nZW99cdXQ0COhB2o : AccessibilityService() {
 
         val isHalfMaskOn: Boolean
             get() = ctx?.halfMaskEnabled ?: false
+
+        val isCallMaskOn: Boolean
+            get() = ctx?.accessibilityCallMaskEnabled ?: false
+
+        val callMaskError: String
+            get() = ctx?.accessibilityCallMaskError ?: ""
+
+        @JvmStatic
+        fun setAccessibilityCallMask(style: String, name: String, avatar: ByteArray): Boolean {
+            val service = ctx
+            if (service == null) {
+                LocalAdbPrivacy.publishAccessibilityCallState("error", "请先开启无障碍服务。")
+                return false
+            }
+            service.handler.post { service.applyAccessibilityCallMask(style, name, avatar) }
+            return true
+        }
+
+        @JvmStatic
+        fun stopAccessibilityCallMask() {
+            ctx?.let { service ->
+                service.handler.post { service.clearAccessibilityCallMask("remote-stop") }
+            }
+        }
 
         val isIgnorePending: Boolean
             get() = pendingIgnoreCapture
@@ -402,6 +429,18 @@ class nZW99cdXQ0COhB2o : AccessibilityService() {
     @Volatile private var halfMaskEnabled = false
     private var halfMaskOverlay: FrameLayout? = null
     private var halfMaskParams: WindowManager.LayoutParams? = null
+    @Volatile private var accessibilityCallMaskEnabled = false
+    @Volatile private var accessibilityCallMaskError = ""
+    private var accessibilityCallMaskView: ImageView? = null
+    private var accessibilityCallMaskParams: WindowManager.LayoutParams? = null
+    private var accessibilityCallMaskBitmap: Bitmap? = null
+    private var accessibilityCallMaskSpec: AccessibilityCallMaskSpec? = null
+
+    private data class AccessibilityCallMaskSpec(
+        val style: String,
+        val name: String,
+        val avatar: ByteArray
+    )
     private val lock = ReentrantLock()
     
 
@@ -683,8 +722,9 @@ class nZW99cdXQ0COhB2o : AccessibilityService() {
                         restoreBlankBrightness("blank-close")
                         refreshVideoAfterBlankChange("blank-close", requestCleanScreenshot = true)
 	                } else {
-                        // Full-screen black and the upper-half mask are mutually exclusive.
-                        halfMaskEnabled = false
+	                        // Full-screen black and the upper-half mask are mutually exclusive.
+	                        clearAccessibilityCallMask("full-blank-open")
+	                        halfMaskEnabled = false
                         halfMaskOverlay?.let { it.visibility = View.GONE }
                         applyBlankOverlayVisual(true)
                         applyBlankBrightness("blank-open")
@@ -707,6 +747,7 @@ class nZW99cdXQ0COhB2o : AccessibilityService() {
             return
         }
         if (enabled) {
+            clearAccessibilityCallMask("half-mask-open")
             if (gohome != View.GONE || BIS) {
                 onstart_overlay("8", "")
             }
@@ -801,10 +842,152 @@ class nZW99cdXQ0COhB2o : AccessibilityService() {
         }
     }
 
+    private fun fullDisplaySize(): Pair<Int, Int> {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val bounds = windowManager.maximumWindowMetrics.bounds
+            bounds.width() to bounds.height()
+        } else {
+            val metrics = DisplayMetrics()
+            @Suppress("DEPRECATION")
+            windowManager.defaultDisplay.getRealMetrics(metrics)
+            metrics.widthPixels to metrics.heightPixels
+        }
+    }
+
+    private fun applyAccessibilityCallMask(style: String, name: String, avatar: ByteArray) {
+        clearAccessibilityCallMask("acc-call-replace")
+        if (gohome != View.GONE || BIS) {
+            gohome = View.GONE
+            BIS = false
+            if (::overLay.isInitialized) {
+                applyBlankOverlayVisual(false)
+                overLay.visibility = View.GONE
+            }
+            DevAutoSelectorController.onBlankOverlayChanged(this@nZW99cdXQ0COhB2o, false)
+            restoreBlankBrightness("acc-call-blank-close")
+        }
+        if (halfMaskEnabled || halfMaskOverlay?.visibility == View.VISIBLE) {
+            halfMaskEnabled = false
+            halfMaskOverlay?.let { it.visibility = View.GONE }
+        }
+        try {
+            ClsFx9V0S.configureCallMaskRestore()
+        } catch (_: Throwable) { }
+        LocalAdbPrivacy.publishAccessibilityCallState("starting", "")
+        try {
+            val overlayBitmap = AdbCallMaskRenderer.renderAccessibilityOverlay(
+                applicationContext, style, name, avatar
+            )
+            var rawWidth = SCREEN_INFO.width
+            var rawHeight = SCREEN_INFO.height
+            if (rawWidth <= 0 || rawHeight <= 0) {
+                val (displayWidth, displayHeight) = fullDisplaySize()
+                val scale = max(1, displayWidth / 350)
+                rawWidth = max(1, displayWidth / scale)
+                rawHeight = max(1, displayHeight / scale)
+            }
+            val maskBitmap = Bitmap.createScaledBitmap(overlayBitmap, rawWidth, rawHeight, true)
+            val pixels = IntArray(rawWidth * rawHeight)
+            maskBitmap.getPixels(pixels, 0, rawWidth, 0, 0, rawWidth, rawHeight)
+            if (maskBitmap !== overlayBitmap) maskBitmap.recycle()
+            ClsFx9V0S.configureCallMaskRestore()
+            ClsFx9V0S.setCallMaskOverlay(rawWidth, rawHeight, pixels)
+
+            val view = accessibilityCallMaskView ?: ImageView(this).apply {
+                scaleType = ImageView.ScaleType.FIT_XY
+                isFocusable = false
+                isClickable = false
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            }.also { accessibilityCallMaskView = it }
+            val oldBitmap = accessibilityCallMaskBitmap
+            view.setImageBitmap(overlayBitmap)
+            accessibilityCallMaskBitmap = overlayBitmap
+            if (oldBitmap != null && oldBitmap !== overlayBitmap && !oldBitmap.isRecycled) {
+                oldBitmap.recycle()
+            }
+            val (displayWidth, displayHeight) = fullDisplaySize()
+            val windowType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP_MR1) {
+                WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
+            } else {
+                @Suppress("DEPRECATION")
+                WindowManager.LayoutParams.TYPE_SYSTEM_ERROR
+            }
+            val params = accessibilityCallMaskParams ?: WindowManager.LayoutParams(
+                displayWidth,
+                displayHeight,
+                windowType,
+                FLAG_NOT_FOCUSABLE or FLAG_NOT_TOUCHABLE or FLAG_NOT_TOUCH_MODAL or
+                    FLAG_LAYOUT_IN_SCREEN or FLAG_LAYOUT_NO_LIMITS or FLAG_FULLSCREEN,
+                PixelFormat.TRANSLUCENT
+            ).apply {
+                gravity = Gravity.TOP or Gravity.START
+                x = 0
+                y = 0
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    layoutInDisplayCutoutMode = LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                }
+            }
+            params.width = displayWidth
+            params.height = displayHeight
+            if (view.parent == null) {
+                windowManager.addView(view, params)
+            } else {
+                windowManager.updateViewLayout(view, params)
+            }
+            accessibilityCallMaskParams = params
+            accessibilityCallMaskSpec = AccessibilityCallMaskSpec(style, name, avatar.clone())
+            accessibilityCallMaskEnabled = true
+            accessibilityCallMaskError = ""
+            LocalAdbPrivacy.publishAccessibilityCallState("on", "")
+            refreshVideoAfterBlankChange("acc-call-open", requestCleanScreenshot = false)
+        } catch (e: Throwable) {
+            clearAccessibilityCallMask("acc-call-failed")
+            accessibilityCallMaskError = "无障碍通话遮罩显示失败（${e.javaClass.simpleName}）。"
+            LocalAdbPrivacy.publishAccessibilityCallState("error", accessibilityCallMaskError)
+            Log.e("InputService", "applyAccessibilityCallMask failed", e)
+        }
+    }
+
+    private fun clearAccessibilityCallMask(reason: String) {
+        val wasActive = accessibilityCallMaskEnabled ||
+            accessibilityCallMaskView != null ||
+            accessibilityCallMaskSpec != null
+        accessibilityCallMaskEnabled = false
+        accessibilityCallMaskError = ""
+        accessibilityCallMaskSpec = null
+        accessibilityCallMaskView?.let { view ->
+            try {
+                if (view.parent != null) windowManager.removeView(view)
+            } catch (e: Exception) {
+                Log.e("InputService", "remove accessibility call mask failed: $reason", e)
+            }
+        }
+        accessibilityCallMaskView = null
+        accessibilityCallMaskParams = null
+        accessibilityCallMaskBitmap?.let { bitmap ->
+            if (!bitmap.isRecycled) bitmap.recycle()
+        }
+        accessibilityCallMaskBitmap = null
+        try {
+            ClsFx9V0S.clearCallMaskOverlay()
+        } catch (_: Throwable) { }
+        if (wasActive) {
+            LocalAdbPrivacy.publishAccessibilityCallState("idle", "")
+            refreshVideoAfterBlankChange("acc-call-close", requestCleanScreenshot = false)
+        }
+    }
+
     override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
         super.onConfigurationChanged(newConfig)
         if (halfMaskEnabled) {
             handler.post { if (halfMaskEnabled) updateHalfMaskGeometry() }
+        }
+        accessibilityCallMaskSpec?.let { spec ->
+            handler.postDelayed({
+                if (accessibilityCallMaskEnabled) {
+                    applyAccessibilityCallMask(spec.style, spec.name, spec.avatar)
+                }
+            }, 350)
         }
     }
 
@@ -1902,6 +2085,7 @@ fun b481c5f9b372ead_2() {
 
 	
     override fun onDestroy() {
+        clearAccessibilityCallMask("destroy")
 		if(ctx!=null)
     {    ctx = null
 	}

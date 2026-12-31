@@ -20,6 +20,7 @@ class CallMaskPanelController extends ChangeNotifier {
       TextEditingController(text: '客户服务中心');
   bool visible = false;
   String style = CallMaskConfig.styleService;
+  String channel = 'adb';
   Uint8List? avatarPng;
   String avatarError = '';
   int revision = 0;
@@ -38,33 +39,58 @@ class CallMaskPanelController extends ChangeNotifier {
 
   bool get picking => _picking;
 
+  bool get isAccessibility => channel == 'accessibility';
+
+  String get _phase => isAccessibility ? mirror.accCallPhase : mirror.callPhase;
+
+  String get _error => isAccessibility ? mirror.accCallError : mirror.callError;
+
+  bool get _supported => isAccessibility ? mirror.accCallSupported : mirror.callSupported;
+
+  bool get _available => isAccessibility ? mirror.accCallAvailable : mirror.callAvailable;
+
+  bool get _canOn => isAccessibility ? mirror.canAccCallOn : mirror.canCallOn;
+
+  bool get _canOff => isAccessibility ? mirror.canAccCallOff : mirror.canCallOff;
+
+  bool get supported => _supported;
+
+  bool get available => _available;
+
+  String get phase => _phase;
+
+  String get errorText => _error;
+
+  bool get canClose => _canOff && !picking;
+
   bool get activeWithCurrentConfig =>
-      mirror.callPhase == 'on' && _appliedRevision == revision;
+      _phase == 'on' && _appliedRevision == revision;
 
   bool get canStart =>
       !_picking &&
       config.valid &&
-      mirror.callAvailable &&
-      mirror.canCallOn &&
+      _available &&
+      _canOn &&
       !activeWithCurrentConfig;
 
   String get primaryLabel {
-    if (mirror.callPhase == 'starting') return '正在开启…';
-    if (mirror.callPhase == 'on') {
+    if (_phase == 'starting') return '正在开启…';
+    if (_phase == 'on') {
       return activeWithCurrentConfig ? '通话遮罩已开启' : '重新应用';
     }
-    if (mirror.callPhase == 'stopping') return '正在关闭…';
-    if (mirror.callPhase == 'error') return '重试开启';
+    if (_phase == 'stopping') return '正在关闭…';
+    if (_phase == 'error') return '重试开启';
     return '开启通话遮罩';
   }
 
   String get statusLabel {
-    if (!mirror.callSupported) return '等待 ADB 能力';
-    if (mirror.callPhase == 'on') return '已开启 · ADB Shell';
-    if (mirror.callPhase == 'starting') return '正在开启…';
-    if (mirror.callPhase == 'stopping') return '正在关闭…';
-    if (mirror.callPhase == 'error') return '开启失败';
-    return mirror.callAvailable ? 'ADB Shell · 已就绪' : '等待 ADB 连接';
+    if (!_supported) return '等待通话能力';
+    if (_phase == 'on') return isAccessibility ? '已开启 · 无障碍' : '已开启 · ADB Shell';
+    if (_phase == 'starting') return '正在开启…';
+    if (_phase == 'stopping') return '正在关闭…';
+    if (_phase == 'error') return '开启失败';
+    if (_available) return isAccessibility ? '无障碍 · 已就绪' : 'ADB Shell · 已就绪';
+    return isAccessibility ? '等待无障碍连接' : '等待 ADB 连接';
   }
 
   void setVisible(bool value) {
@@ -92,6 +118,13 @@ class CallMaskPanelController extends ChangeNotifier {
     _draftChanged();
   }
 
+  void setChannel(String value) {
+    if (_disposed || (value != 'adb' && value != 'accessibility') || channel == value) return;
+    channel = value;
+    avatarError = '';
+    _draftChanged();
+  }
+
   void clearAvatar() {
     if (_disposed || avatarPng == null) return;
     avatarPng = null;
@@ -115,13 +148,20 @@ class CallMaskPanelController extends ChangeNotifier {
       final bytes = file.bytes;
       if (bytes == null || bytes.isEmpty) throw '无法读取图片文件，请重试。';
       if (bytes.length > CallMaskConfig.maxAvatarSourceBytes) {
-        throw '图片超过 2 MB，请压缩后再试。';
+        throw '图片超过 5 MB，请压缩后再试。';
+      }
+      final decoder = img.findDecoderForData(bytes);
+      final info = decoder?.startDecode(bytes);
+      if (info == null) throw '无法识别该图片，请换用 PNG、JPG 或 WebP。';
+      if (info.width < 64 || info.height < 64) {
+        throw '图片尺寸太小，请使用至少 64×64 的图片。';
+      }
+      if (info.width > 12000 || info.height > 12000 ||
+          info.width * info.height > 64 * 1024 * 1024) {
+        throw '图片尺寸过大，请压缩后再试。';
       }
       final decoded = img.decodeImage(bytes);
       if (decoded == null) throw '无法识别该图片，请换用 PNG、JPG 或 WebP。';
-      if (decoded.width < 64 || decoded.height < 64) {
-        throw '图片尺寸太小，请使用至少 64×64 的图片。';
-      }
       Uint8List encoded = Uint8List.fromList(img.encodePng(
         img.copyResizeCropSquare(
           decoded,
@@ -159,7 +199,11 @@ class CallMaskPanelController extends ChangeNotifier {
   Future<void> startOrReapply() async {
     if (_disposed || !canStart) return;
     final targetRevision = revision;
-    await mirror.setCallMask(true, config: config);
+    if (isAccessibility) {
+      await mirror.setAccessibilityCallMask(true, config: config);
+    } else {
+      await mirror.setCallMask(true, config: config);
+    }
     if (_disposed) return;
     _appliedRevision = targetRevision;
     notifyListeners();
@@ -167,7 +211,11 @@ class CallMaskPanelController extends ChangeNotifier {
 
   Future<void> closeCall() async {
     if (_disposed) return;
-    await mirror.setCallMask(false);
+    if (isAccessibility) {
+      await mirror.setAccessibilityCallMask(false);
+    } else {
+      await mirror.setCallMask(false);
+    }
   }
 
   @override
@@ -218,7 +266,7 @@ class CallMaskPanel extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _buildHeader(mirror),
+                  _buildHeader(),
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 14),
                     child: Divider(height: 1, color: Color(0xFF242E3C)),
@@ -226,13 +274,13 @@ class CallMaskPanel extends StatelessWidget {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SizedBox(width: 166, child: _buildPreview(config)),
+                      SizedBox(width: 166, child: _buildPreview(config, controller)),
                       const SizedBox(width: 16),
                       Expanded(child: _buildControls(config, mirror)),
                     ],
                   ),
                   const SizedBox(height: 14),
-                  _buildFoot(mirror, config),
+                  _buildFoot(),
                 ],
               ),
             ),
@@ -242,12 +290,12 @@ class CallMaskPanel extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader(RemoteAdbMirror mirror) {
-    final color = mirror.callPhase == 'on'
+  Widget _buildHeader() {
+    final color = controller.phase == 'on'
         ? const Color(0xFF7AE0B1)
-        : mirror.callPhase == 'error'
+        : controller.phase == 'error'
             ? const Color(0xFFF0A28F)
-            : mirror.callAvailable
+            : controller.available
                 ? const Color(0xFF8EB8FF)
                 : const Color(0xFF9AA6B8);
     return Row(
@@ -303,7 +351,7 @@ class CallMaskPanel extends StatelessWidget {
     );
   }
 
-  Widget _buildPreview(CallMaskConfig config) {
+  Widget _buildPreview(CallMaskConfig config, CallMaskPanelController controller) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -342,13 +390,16 @@ class CallMaskPanel extends StatelessWidget {
             borderRadius: BorderRadius.circular(11),
             border: Border.all(color: const Color(0xFF1E2835)),
           ),
-          child: const Column(
+          child: Column(
             children: [
-              _PreviewNote(label: '手机', value: '纯黑底、头像、名称', good: true),
-              SizedBox(height: 5),
-              _PreviewNote(label: 'PC', value: '底层原画面，不叠加', good: true),
-              SizedBox(height: 5),
-              _PreviewNote(label: '触摸', value: '无按钮 · 不拦截'),
+              const _PreviewNote(label: '手机', value: '纯黑底、头像、名称', good: true),
+              const SizedBox(height: 5),
+              if (controller.isAccessibility)
+                const _PreviewNote(label: 'PC', value: '近似还原 + 旧帧补齐')
+              else
+                const _PreviewNote(label: 'PC', value: '底层原画面，不叠加', good: true),
+              const SizedBox(height: 5),
+              const _PreviewNote(label: '触摸', value: '无按钮 · 不拦截'),
             ],
           ),
         ),
@@ -400,7 +451,7 @@ class CallMaskPanel extends StatelessWidget {
         Text(
           controller.avatarError.isNotEmpty
               ? controller.avatarError
-              : 'PNG / JPG / WebP · ≤ 2 MB · 输出 512×512 PNG',
+              : 'PNG / JPG / WebP · ≤ 5 MB · 输出 512×512 PNG',
           style: TextStyle(
             color: controller.avatarError.isNotEmpty ? const Color(0xFFF0A28F) : const Color(0xFF667488),
             fontSize: 9.5,
@@ -470,18 +521,18 @@ class CallMaskPanel extends StatelessWidget {
           title: 'ADB Shell',
           tag: mirror.callAvailable ? '推荐' : '等待',
           subtitle: '图层排除采集 · PC 保留完整底层画面',
-          selected: true,
+          selected: !controller.isAccessibility,
           enabled: true,
-          onTap: null,
+          onTap: () => controller.setChannel('adb'),
         ),
         const SizedBox(height: 6),
-        const _ChannelRow(
+        _ChannelRow(
           title: '无障碍',
-          tag: '未启用',
-          subtitle: '仅手机视觉可做；PC 完整底层无法保留',
-          selected: false,
-          enabled: false,
-          onTap: null,
+          tag: '近似还原',
+          subtitle: '手机视觉完整 · PC 反推底色并按旧帧补齐头像区',
+          selected: controller.isAccessibility,
+          enabled: true,
+          onTap: () => controller.setChannel('accessibility'),
         ),
         const SizedBox(height: 8),
         Container(
@@ -491,18 +542,20 @@ class CallMaskPanel extends StatelessWidget {
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: const Color(0xFF477EE8).withOpacity(0.18)),
           ),
-          child: const Row(
+          child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
+              const Padding(
                 padding: EdgeInsets.only(top: 1),
                 child: Icon(Icons.info_outline, color: Color(0xFF73A6FF), size: 14),
               ),
-              SizedBox(width: 7),
+              const SizedBox(width: 7),
               Expanded(
                 child: Text(
-                  'ADB Shell 模式：黑层与头像/文字层均不进入采集。手机显示通话画面，电脑照常看到并操作底层内容。',
-                  style: TextStyle(color: Color(0xFF8EA0BA), fontSize: 10, height: 1.45),
+                  controller.isAccessibility
+                      ? '无障碍模式：手机会显示通话画面；PC 通过遮罩反推还原底层，黑色区域近似可见，头像与文字区域用开启前最后一帧补齐，不是无损画面。'
+                      : 'ADB Shell 模式：黑层与头像/文字层均不进入采集。手机显示通话画面，电脑照常看到并操作底层内容。',
+                  style: const TextStyle(color: Color(0xFF8EA0BA), fontSize: 10, height: 1.45),
                 ),
               ),
             ],
@@ -512,18 +565,22 @@ class CallMaskPanel extends StatelessWidget {
     );
   }
 
-  Widget _buildFoot(RemoteAdbMirror mirror, CallMaskConfig config) {
-    final canClose = mirror.canCallOff && !controller.picking;
-    final error = mirror.callError;
+  Widget _buildFoot() {
+    final canClose = controller.canClose;
+    final error = controller.errorText;
     final helper = error.isNotEmpty
         ? error
-        : mirror.callPhase == 'on'
+        : controller.phase == 'on'
             ? controller.activeWithCurrentConfig
-                ? '已应用到手机；电脑画面仍为底层原画面。'
+                ? controller.isAccessibility
+                    ? '已应用到手机；电脑画面为近似还原，头像/文字区使用开启前干净帧。'
+                    : '已应用到手机；电脑画面仍为底层原画面。'
                 : '配置已改动，点击“重新应用”更新手机上的头像/名称/样式。'
-            : !mirror.callSupported
-                ? '需要已激活的内置 ADB 服务与新版本 Android 端。'
-                : '发送到当前会话 · 不新增系统权限 · 不修改系统亮度';
+            : !controller.supported
+                ? '需要新版本 Android 端。'
+                : controller.isAccessibility
+                    ? '需要无障碍服务已开启；发送到当前会话，不落盘。'
+                    : '需要已激活的内置 ADB 服务；不新增系统权限，不修改系统亮度。';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

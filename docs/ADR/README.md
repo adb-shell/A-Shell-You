@@ -1,5 +1,7 @@
 # OpenWorld Architecture Decision Records
 
+2026-12-31 [ADR-0035 增量修订](0035-android-adb-call-mask.md)（T-2026-12-31-002 / D-043 增量）：头像源上限 5 MB；修复自定义头像 shader 矩阵导致的安卓空白；实现无障碍通道——`acc_call_on/off`、字段32—34、覆盖位图原生 ARGB 遮罩、逐像素反推 + 最近干净 raw 帧补齐头像/文字区；明确为近似还原而非无损。
+
 2026-12-31新增 [ADR-0035 Android ADB Shell 通话遮罩](0035-android-adb-call-mask.md)，D-043：PC 顶栏电话按钮打开通话遮罩面板，支持头像/名称/三套样式；字段41追加 `call_on/call_off` 与字段26—31；Android App 渲染透明底 PNG，ADB helper 在黑层上叠加同样排除采集的 UI 图层；旧全屏黑屏/半屏互斥保留，无障碍仅面板说明。源码/V0，正式双端/真机待验。
 
 2026-12-23新增 [ADR-0034 Android 上半屏黑屏遮罩（无障碍与 ADB Shell 双入口）](0034-android-half-screen-mask.md)，D-042：两侧栏在穿透下方增加开/关遮罩，无障碍用 `TYPE_ACCESSIBILITY_OVERLAY` 上半屏近黑 + 仅上半幅 raw 恢复，ADB 用排除采集的 `SurfaceControl` 上半屏图层；两种模式互斥，PC继续见底层画面。源码/V0，正式双端/真机待验。

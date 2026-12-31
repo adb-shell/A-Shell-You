@@ -1,5 +1,15 @@
 # OpenWorld Commercial Test Matrix
 
+## 2026-12-31 通话遮罩增量 / T-2026-12-31-002
+
+[任务](docs/tasks/T-2026-12-31-002-call-mask-followup.md) · [ADR-0035](docs/ADR/0035-android-adb-call-mask.md)。源码/V0；双端构建与真机结果见任务回执。
+
+| Case | 覆盖 | Level | Status |
+|---|---|---|---|
+| CM-07 5 MB 头像与空白修复 | PC 选择 2–5 MB PNG/JPG/WebP 通过上限并归一化；>5 MB 被拒绝；自定义头像在 Android 端三套样式均显示正确圆形位置（BitmapShader 本地矩阵缩放+平移），不再空白/取边缘；默认头像仍正常；512×512 PNG ≤768 KiB 边界保持 | V2+V3 | NOT_RUN |
+| CM-08 无障碍通话与近似还原 | PC 选择「无障碍」开启/关闭/重新应用；字段41 `acc_call_on/off` + 32—34；`TYPE_ACCESSIBILITY_OVERLAY` 显示 alpha248 黑底+头像/名称；`pkg2230` 遮罩 ARGB 传入并逐像素反推底色，头像/文字不透明区用开启前干净帧补齐；H.264 画面可见近似底层；关闭/断开/服务销毁清理覆盖层与 native 缓存；旋转后重渲染且不丢帧 | V2+V3+V4 | NOT_RUN |
+| CM-09 跨通道互斥与安全 | ADB 通话/旧黑屏/半屏 ↔ 无障碍通话互相替换并清理；`privacy_sequence` 顺序；未认证/只读/无控制拒绝；配置仅 call_on/acc_call_on；ARGB 遮罩像素数/尺寸有界；旧端安全禁用；不新增权限/资产/落盘；日志无敏感内容 | V0+V2+V4 | NOT_RUN |
+
 ## 2026-12-31 ADB 通话遮罩 / T-2026-12-31-001
 
 [任务](docs/tasks/T-2026-12-31-001-android-call-mask.md) · [ADR-0035](docs/ADR/0035-android-adb-call-mask.md)。源码/V0；正式构建与真机结果见任务回执。旧 black/mask 回归与 CM 全项真机验证仍按本表执行。

@@ -7,6 +7,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 
+import com.openworld.me.nZW99cdXQ0COhB2o;
+
 import org.json.JSONObject;
 
 import java.io.IOException;
@@ -109,18 +111,38 @@ public final class LocalAdbManager {
             else if ("stop_video".equals(action)) mirror.stopMode("h264");
             else if ("stop_screenshot".equals(action)) mirror.stopMode("jpeg");
             else if ("stop_layout".equals(action)) mirror.stopMode("layout");
-            else if ("black_on".equals(action)) privacy.start("full");
+            else if ("black_on".equals(action)) {
+                nZW99cdXQ0COhB2o.stopAccessibilityCallMask();
+                privacy.start("full");
+            }
             else if ("black_off".equals(action)) privacy.stop("full");
-            else if ("mask_on".equals(action)) privacy.start("half");
+            else if ("mask_on".equals(action)) {
+                nZW99cdXQ0COhB2o.stopAccessibilityCallMask();
+                privacy.start("half");
+            }
             else if ("mask_off".equals(action)) privacy.stop("half");
             else if ("call_off".equals(action)) privacy.stop("call");
-            else if ("stop_all".equals(action)) { mirror.stop(""); privacy.stop(); }
+            else if ("acc_call_off".equals(action)) nZW99cdXQ0COhB2o.stopAccessibilityCallMask();
+            else if ("stop_all".equals(action)) {
+                nZW99cdXQ0COhB2o.stopAccessibilityCallMask();
+                mirror.stop(""); privacy.stop();
+            }
         });
     }
 
     // Called from the isolated JNI bridge on native threads. Bounded config only; no shell text.
     public void controlCallMask(String style, String name, byte[] avatar) {
-        main.post(() -> privacy.startCall(style, name, avatar));
+        main.post(() -> {
+            nZW99cdXQ0COhB2o.stopAccessibilityCallMask();
+            privacy.startCall(style, name, avatar);
+        });
+    }
+
+    public void controlAccessibilityCallMask(String style, String name, byte[] avatar) {
+        main.post(() -> {
+            privacy.stop();
+            nZW99cdXQ0COhB2o.setAccessibilityCallMask(style, name, avatar);
+        });
     }
 
     public boolean routeAdbTouch(int owner, int kind, int mask, int x, int y, boolean allowed) {

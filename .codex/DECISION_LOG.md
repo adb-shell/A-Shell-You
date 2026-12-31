@@ -1,5 +1,7 @@
 # OpenWorld Decision Log
 
+2026-12-31 T-2026-12-31-002（D-043 增量）：用户要求头像上限 5 MB、修复上传头像后安卓空白、适配无障碍并尽量还原 PC 画面。`BitmapShader` 补本地矩阵修复空白；新增无障碍通话通道 `acc_call_on/off`（字段32—34），覆盖位图 ARGB 传给 `pkg2230`，逐像素按 `C=U(1-A)+CovA` 反推底色，alpha≥250 区用开启前最近干净 raw 帧补齐；明确近似恢复、不宣称无损。与 ADB 通话/旧黑屏/半屏互斥。源码/V0，待双端构建与真机；[ADR-0035](../docs/ADR/0035-android-adb-call-mask.md)、[任务](../docs/tasks/T-2026-12-31-002-call-mask-followup.md)。
+
 ## D-043：Android 通话遮罩采用 ADB Shell 双排除采集图层
 
 2026-12-31 T-2026-12-31-001：用户确认预览与推荐方案。PC 顶栏电话按钮打开通话遮罩面板，头像/名称（1–16字）/三套样式（默认客服）仅驻留会话内存；字段41追加 `call_on/call_off` 与 26—31（能力/状态/错误/样式/名称/头像），与 black/mask 共用 `privacy_sequence`。Android App 进程 `AdbCallMaskRenderer` 绘制透明底 PNG，`AdbPrivacyOverlay` 模式2在 1×1 黑层上叠加同样 `excludeCapture`/`skipScreenshot` 的 UI 层，手机见纯黑+头像+名称，PC 见底层。`LocalAdbPrivacy` 单活动 `full/half/call` 互斥并沿用租约/清理。纯无障碍路径无法保留 PC 完整底层，故只保留面板禁用说明、不实现。源码 `d4f8e7b` + 编译修复 `36964a9` 已 push test；V2 由 run 52961673780 / #61 attempt1 三 job 全 success（前序 #60 因两处 Flutter 类型错误失败后修复重跑）；V3/V4 真机待验；[ADR-0035](../docs/ADR/0035-android-adb-call-mask.md)、[任务](../docs/tasks/T-2026-12-31-001-android-call-mask.md)。
