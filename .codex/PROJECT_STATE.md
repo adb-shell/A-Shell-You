@@ -1,6 +1,8 @@
 # OpenWorld 当前状态
 
-2026-12-31 · STATE-20261231-004 · test，工作区 [T-2026-12-31-002](../docs/tasks/T-2026-12-31-002-call-mask-followup.md) 完成 / T8（V0+V2 PASS；V3/V4 NOT_RUN）。头像源上限 5 MB；修复自定义头像 `BitmapShader` 缺本地矩阵导致的安卓空白；实现无障碍通话遮罩 `acc_call_on/off`（字段32—34、覆盖位图 + 原生逐像素反推 + 开启前干净 raw 帧补齐不透明区），PC 面板可选 ADB/无障碍通道。功能 `a52cc73`，修复 `LocalAdbPrivacy` 跨包可见性后 `7328288`，已 push test；run [52972187536](https://github.com/adb-shell/A-Shell-You/actions/runs/52972187536) / #63 attempt1 三 job 全 success，V2 PASS；前序 #62 的 Android APK 因 package-private 失败、Native/Windows success。未改 main/版本/签名/工作流/发布；V3/V4 NOT_RUN；`artifacts/` 与用户 cleanup 日志不提交。下方保留历史快照。
+2026-12-31 · STATE-20261231-005 · test/a4a0d81 起点，工作区 [T-2026-12-31-003](../docs/tasks/T-2026-12-31-003-call-mask-opaque-accessibility.md) 进行中：修复无障碍透色与 PC 看到遮罩——API34+ 使用 alpha255 不透明覆盖 + `takeScreenshotOfWindow` 干净主应用窗口截图经 `pushCallCleanFrame` 注入 `VIDEO_RAW`（`setCallCleanInjection(true)` 丢弃被遮罩 raw）；API<34 回退修复 ImageReader row stride 反推。V0 静态核对，待 push 与双端构建。未改 main/版本/签名/工作流；`artifacts/`/cleanup 日志不提交。下方保留历史快照。
+
+2026-12-31 · STATE-20261231-004（历史）：[T-2026-12-31-002](../docs/tasks/T-2026-12-31-002-call-mask-followup.md) 完成 / V0+V2 PASS；功能 `a52cc73` + 跨包修复 `7328288`，run 52972187536 / #63 三 job success；前序 #62 APK 因 package-private 失败。V3/V4 NOT_RUN。
 
 2026-12-31 · STATE-20261231-003（历史）：[T-2026-12-31-002](../docs/tasks/T-2026-12-31-002-call-mask-followup.md) 实现中，见上方完成快照。
 

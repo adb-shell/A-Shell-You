@@ -1,5 +1,14 @@
 # OpenWorld Commercial Test Matrix
 
+## 2026-12-31 无障碍通话不透明与 PC 原始画面 / T-2026-12-31-003
+
+[任务](docs/tasks/T-2026-12-31-003-call-mask-opaque-accessibility.md) · [ADR-0035](docs/ADR/0035-android-adb-call-mask.md)。源码/V0；构建与真机结果见任务回执。
+
+| Case | 覆盖 | Level | Status |
+|---|---|---|---|
+| CM-10 API34+ 不透明覆盖 + 干净窗口 | Android 14+ 开启无障碍通话：覆盖位图黑底 alpha255，手机看不到底层透色；`takeScreenshotOfWindow` 取遮罩下主应用窗口（过滤自身 title/同包），约340ms 注入 `VIDEO_RAW`，`setCallCleanInjection(true)` 期间 MediaProjection 遮罩帧被丢弃，PC 显示应用原始内容而非遮罩；旋转/关闭/切 ADB/旧黑屏清理截屏回调与注入标志；窗口切换、无窗口、回调失败不崩溃不残留 | V2+V3+V4 | NOT_RUN |
+| CM-11 API<34 回退与 stride | Android 11–13 fallback：覆盖保持 alpha248 近似、PC 反推正确识别 ImageReader 行 stride（row_stride=buffer.len/height），不再因 len!=w*h*4 跳过而显示遮罩；尺寸不匹配不写坏 clean 缓存并继续出帧；关闭/断流清理；旧黑屏/半屏/ADB 通话不回归 | V2+V3+V4 | NOT_RUN |
+
 ## 2026-12-31 通话遮罩增量 / T-2026-12-31-002
 
 [任务](docs/tasks/T-2026-12-31-002-call-mask-followup.md) · [ADR-0035](docs/ADR/0035-android-adb-call-mask.md)。源码/V0；双端构建与真机结果见任务回执。

@@ -1,5 +1,7 @@
 # OpenWorld 源码地图 / Source Map
 
+2026-12-31 T-2026-12-31-003 无障碍通话修复：`nZW99cdXQ0COhB2o.kt` 在 API34+ 用 `takeScreenshotOfWindow` 捕获遮罩下应用窗口 → `Canvas` 合成到采集分辨率 → `pkg2230.ClsFx9V0S.pushCallCleanFrame(IntArray,w,h)` → `pkg2230.rs::CALL_INJECTED_FRAME`/`VIDEO_RAW`；`setCallCleanInjection(true)` 让 `process_raw_buffer` 丢弃被遮罩的 MediaProjection raw 帧。API<34 回退的 `restore_call_overlay_frame` 支持 `row_stride=buffer.len/height` 行对齐。其余 ADB/PC 链路不变。
+
 2026-12-31 T-2026-12-31-002 通话遮罩增量：PC `CallMaskPanelController` 增加 `channel=adb|accessibility`，无障碍走 `RemoteAdbMirror.setAccessibilityCallMask` → 字段41 `acc_call_on/off` → `remote_adb_video.rs` → `LocalAdbManager.controlAccessibilityCallMask` → `nZW99cdXQ0COhB2o.applyAccessibilityCallMask`；`AdbCallMaskRenderer.renderAccessibilityOverlay` 生成 alpha 248 黑底+UI 位图，缩到采集分辨率后经 `pkg2230.ClsFx9V0S.setCallMaskOverlay` 进入 `libs/scrap/src/android/pkg2230.rs` 的 `CALL_MASK_OVERLAY/CALL_CLEAN_RAW`，在 `process_raw_buffer` 中反推底色并用开启前干净帧补齐不透明区域。另含 5 MB 头像上限与 `BitmapShader.setLocalMatrix` 空白头像修复。
 
 2026-12-31 T-2026-12-31-001 通话遮罩：`remote_toolbar.dart` 电话按钮 → `remote_page.dart` → `call_mask_panel.dart`（头像/名称/样式草稿）→ `call_mask_config.dart` → `remote_adb_mirror.dart.setCallMask` → 字段41 `call_on/call_off` → `src/remote_adb_video.rs` → `LocalAdbManager.controlCallMask` → `LocalAdbPrivacy`（`call` 模式）→ `AdbCallMaskRenderer`（App 进程 PNG）→ `AdbPrivacyOverlay` 模式2（黑层 + 透明 UI 层，均排除采集）。字段26—31、`privacy_sequence` 与单活动 `full/half/call` 合同见 [ADR-0035](../ADR/0035-android-adb-call-mask.md) 与 [14_ADB_MIRROR](14_ADB_MIRROR.md)；无障碍仅面板禁用说明。

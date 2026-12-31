@@ -104,3 +104,10 @@
 - 修复自定义头像在 Android 端显示空白：`BitmapShader` 增加 `setLocalMatrix`，把头像缩放并平移到圆形区域，不再从画布原点外采样钳制边缘。
 - 实现无障碍通话遮罩（`acc_call_on/off`，字段32—34）：覆盖位图 + 原生逐像素反推 + 开启前干净 raw 帧补齐不透明头像/文字区；`pkg2230` 在非遮罩状态缓存最近干净 raw 帧，并新增 `setCallMaskOverlay` / `clearCallMaskOverlay` / `configureCallMaskRestore` JNI。该路径与 ADB 通话遮罩、旧全屏黑屏/半屏遮罩互斥。
 - 验证：V0 静态与新的双端云编译回执见 [任务](../tasks/T-2026-12-31-002-call-mask-followup.md)。
+
+### 2026-12-31 再修订（T-2026-12-31-003）
+
+- 无障碍 alpha 248 覆盖会在亮色底层上透出约 2.7% 内容，且 `ImageReader` RGBA 行 stride 对齐使原反推长度校验失败，PC 看到遮罩。ADB Shell 路径不受影响。
+- **API 34+**：覆盖位图改为 alpha 255 不透明黑底；通过 `AccessibilityService.takeScreenshotOfWindow` 截取遮罩下方应用窗口（优先最大可见 `TYPE_APPLICATION` 窗口，过滤 `title=OpenWorldCallMask` 与同包名窗口），按 bounds 合成并以约 340ms 节奏经 `pushCallCleanFrame` 注入原生 `VIDEO_RAW`；`setCallCleanInjection(true)` 期间原生丢弃被遮罩的 MediaProjection raw 帧。PC 看到干净窗口截图而非遮罩，手机无透色。
+- **API <34 回退**：保留 alpha 248 覆盖 + 原反推，但反推函数支持 `row_stride=buffer.len/height` 的 ImageReader 行对齐，修复 PC 因长度不匹配跳过反推的问题；图像尺寸不匹配时不写坏 clean 缓存并继续发帧。该回退仍有轻微透色，不能在旧系统上宣称无透色。
+- 验证边界：takeScreenshotOfWindow 受系统限频（约 2–3fps），只取主应用窗口，状态栏/小键盘/小弹窗可能不完整；API<34 仍是近似恢复。真机 V3 未执行，见 [任务](../tasks/T-2026-12-31-003-call-mask-opaque-accessibility.md)。

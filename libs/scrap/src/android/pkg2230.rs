@@ -17,7 +17,7 @@ use lazy_static::lazy_static;
 use serde::Deserialize;
 use std::ops::Not;
 use std::os::raw::c_void;
-use std::sync::atomic::{AtomicPtr, Ordering::SeqCst};
+use std::sync::atomic::{AtomicBool, AtomicPtr, Ordering::{Relaxed, SeqCst}};
 use std::sync::{Mutex, RwLock};
 use std::time::{Duration, Instant};
 
@@ -52,6 +52,8 @@ lazy_static! {
     static ref BUFFER_LOCK: Mutex<()> = Mutex::new(());
     static ref CALL_MASK_OVERLAY: Mutex<Option<CallMaskOverlay>> = Mutex::new(None);
     static ref CALL_CLEAN_RAW: Mutex<Option<CleanRawFrame>> = Mutex::new(None);
+    static ref CALL_INJECTED_FRAME: Mutex<Vec<u8>> = Mutex::new(Vec::new());
+    static ref CALL_CLEAN_INJECTION: AtomicBool = AtomicBool::new(false);
 }
 
 static mut PIXEL_SIZE4: u8 = 0;
@@ -318,54 +320,70 @@ fn restore_call_overlay_frame(
     mask: &CallMaskOverlay,
     clean: Option<&CleanRawFrame>,
 ) -> bool {
-    if pixel_size < 3 || mask.width == 0 || mask.height == 0
-        || buffer.len() != mask.width.saturating_mul(mask.height).saturating_mul(pixel_size) {
+    if pixel_size < 3 || mask.width == 0 || mask.height == 0 {
         return false;
     }
+    let row_bytes = mask.width.saturating_mul(pixel_size);
+    let needed = row_bytes.saturating_mul(mask.height);
+    let row_stride = if buffer.len() == needed {
+        row_bytes
+    } else if buffer.len() % mask.height == 0 && buffer.len() / mask.height >= row_bytes {
+        // ImageReader RGBA_8888 rows can be padded for GPU alignment.
+        buffer.len() / mask.height
+    } else {
+        return false;
+    };
     let clean_bytes = clean
         .filter(|frame| frame.pixel_size == pixel_size && frame.data.len() == buffer.len())
         .map(|frame| frame.data.as_slice());
-    for (index, pixel) in buffer.chunks_exact_mut(pixel_size).enumerate() {
-        let argb = mask.pixels[index];
-        let alpha = ((argb >> 24) & 0xff) as f32 / 255.0;
-        let rgb = argb & 0x00ff_ffff;
-        if pixel_size > 3 {
-            pixel[3] = 255;
-        }
-        // Opaque avatar/text has no recoverable underlying signal; patch its small area
-        // from the most recent clean pre-overlay frame instead of showing a bright ghost.
-        if alpha >= 250.0 / 255.0 {
-            if let Some(clean) = clean_bytes {
-                let offset = index * pixel_size;
-                pixel[0] = clean[offset];
-                pixel[1] = clean[offset + 1];
-                pixel[2] = clean[offset + 2];
-            } else {
-                pixel[0] = 0;
-                pixel[1] = 0;
-                pixel[2] = 0;
+    for y in 0..mask.height {
+        let row_start = y * row_stride;
+        let row = &mut buffer[row_start..row_start + row_bytes];
+        for x in 0..mask.width {
+            let argb = mask.pixels[y * mask.width + x];
+            let alpha = ((argb >> 24) & 0xff) as f32 / 255.0;
+            let rgb = argb & 0x00ff_ffff;
+            let pixel_offset = x * pixel_size;
+            let pixel = &mut row[pixel_offset..pixel_offset + pixel_size];
+            if pixel_size > 3 {
+                pixel[3] = 255;
             }
-            continue;
-        }
-        if rgb == 0 {
-            if alpha == 0.0 {
+            // Opaque avatar/text has no recoverable underlying signal; patch its small area
+            // from the most recent clean pre-overlay frame instead of showing a bright ghost.
+            if alpha >= 250.0 / 255.0 {
+                if let Some(clean) = clean_bytes {
+                    let offset = row_start + pixel_offset;
+                    pixel[0] = clean[offset];
+                    pixel[1] = clean[offset + 1];
+                    pixel[2] = clean[offset + 2];
+                } else {
+                    pixel[0] = 0;
+                    pixel[1] = 0;
+                    pixel[2] = 0;
+                }
+                continue;
+            }
+            if rgb == 0 {
+                if alpha == 0.0 {
+                    continue;
+                }
+                let denominator = (1.0 - alpha).max(1.0 / 255.0);
+                for channel in 0..3 {
+                    pixel[channel] = ((pixel[channel] as f32) / denominator)
+                        .round().clamp(0.0, 255.0) as u8;
+                }
                 continue;
             }
             let denominator = (1.0 - alpha).max(1.0 / 255.0);
+            let colors = [
+                ((argb >> 16) & 0xff) as f32,
+                ((argb >> 8) & 0xff) as f32,
+                (argb & 0xff) as f32,
+            ];
             for channel in 0..3 {
-                pixel[channel] = ((pixel[channel] as f32) / denominator).round().clamp(0.0, 255.0) as u8;
+                let value = (pixel[channel] as f32 - alpha * colors[channel]) / denominator;
+                pixel[channel] = value.round().clamp(0.0, 255.0) as u8;
             }
-            continue;
-        }
-        let denominator = (1.0 - alpha).max(1.0 / 255.0);
-        let colors = [
-            ((argb >> 16) & 0xff) as f32,
-            ((argb >> 8) & 0xff) as f32,
-            (argb & 0xff) as f32,
-        ];
-        for channel in 0..3 {
-            let value = (pixel[channel] as f32 - alpha * colors[channel]) / denominator;
-            pixel[channel] = value.round().clamp(0.0, 255.0) as u8;
         }
     }
     true
@@ -1905,6 +1923,10 @@ pub extern "system" fn  Java_ffi_FFI_releaseBuffer(
 
 
 unsafe fn process_raw_buffer(data: *mut u8, len: usize) {
+    if CALL_CLEAN_INJECTION.load(Relaxed) {
+        // API 34+ accessibility call mask uses clean per-window screenshots instead.
+        return;
+    }
     let (pixel_size, pixel_size4, pixel_size5, pixel_size8) = (
         PIXEL_SIZE6,
         PIXEL_SIZE4,
@@ -2036,6 +2058,57 @@ pub extern "system" fn Java_pkg2230_ClsFx9V0S_configureCallMaskRestore(_env: JNI
         PIXEL_SIZE6 = 4;
         PIXEL_SIZE7 = 5;
         PIXEL_SIZE8 = 255;
+    }
+}
+
+#[no_mangle]
+pub extern "system" fn Java_pkg2230_ClsFx9V0S_setCallCleanInjection(
+    _env: JNIEnv,
+    _class: JClass,
+    enabled: jboolean,
+) {
+    CALL_CLEAN_INJECTION.store(enabled != 0, Relaxed);
+}
+
+#[no_mangle]
+pub extern "system" fn Java_pkg2230_ClsFx9V0S_pushCallCleanFrame(
+    mut env: JNIEnv,
+    _class: JClass,
+    pixels: JIntArray,
+    width: jint,
+    height: jint,
+) {
+    if width <= 0 || height <= 0 {
+        return;
+    }
+    let width = width as usize;
+    let height = height as usize;
+    let Some(count) = width.checked_mul(height) else { return; };
+    if count == 0 || count.saturating_mul(4) > MAX_CLEAN_RAW_BYTES {
+        return;
+    }
+    let Ok(length) = env.get_array_length(&pixels) else { return; };
+    if length < 0 || length as usize != count {
+        return;
+    }
+    let mut argb = vec![0i32; count];
+    if env.get_int_array_region(&pixels, 0, &mut argb).is_err() {
+        return;
+    }
+    let Ok(mut buffer) = CALL_INJECTED_FRAME.lock() else { return; };
+    buffer.resize(count * 4, 0);
+    for (index, value) in argb.into_iter().enumerate() {
+        let value = value as u32;
+        let offset = index * 4;
+        buffer[offset] = ((value >> 16) & 0xff) as u8;
+        buffer[offset + 1] = ((value >> 8) & 0xff) as u8;
+        buffer[offset + 2] = (value & 0xff) as u8;
+        buffer[offset + 3] = 255;
+    }
+    let ptr = buffer.as_mut_ptr();
+    let length = buffer.len();
+    if let Ok(mut raw) = VIDEO_RAW.lock() {
+        raw.update(ptr, length);
     }
 }
 

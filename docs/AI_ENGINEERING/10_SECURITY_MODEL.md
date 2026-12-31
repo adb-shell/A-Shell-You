@@ -1,5 +1,7 @@
 # OpenWorld 安全模型 / Security Model
 
+2026-12-31 T-2026-12-31-003：无障碍通话在 API34+ 使用 alpha255 覆盖窗（无透色）+ `takeScreenshotOfWindow` 读取遮罩下应用窗口，仅将窗口内容经有界 `pushCallCleanFrame` 注入 `VIDEO_RAW`，`setCallCleanInjection(true)` 期间丢弃被遮罩 raw 帧；过滤自身覆盖窗（title）与同包窗口，不读取 overlay 内容。API<34 保留 alpha248 回退，但按 ImageReader row_stride 修正反推，尺寸不符不写坏缓存。takeScreenshotOfWindow 受 333ms 级限频与仅主应用窗口限制，不宣称完整系统栏/IME/无损；无新增权限、外部资产、落盘或日志；V3/V4 NOT_RUN，详见 [任务](../tasks/T-2026-12-31-003-call-mask-opaque-accessibility.md)。
+
 2026-12-31 T-2026-12-31-002：通话遮罩头像源上限 5 MB（PC 归一化 512×512 PNG/≤768 KiB），修复 shader 本地矩阵空白头像。无障碍通话新增 `acc_call_on/off`，沿用字段41 normal+control 非只读门、共享 `privacy_sequence` 与双重配置校验；覆盖位图经 `TYPE_ACCESSIBILITY_OVERLAY` 显示，缩到采集分辨率的 ARGB 遮罩经 JNI `setCallMaskOverlay` 有界传入（≤8 MP），原生仅缓存最近干净 raw 帧并按 alpha 反推底色，不透明头像/文字区回退到缓存帧；不落盘、不新增权限/外部资产；与 ADB 通话/旧黑屏/半屏互斥。近似恢复不宣称无损或防截屏；隐藏 API/OEM/多 PC 与安全性 V3/V4 NOT_RUN，详见 [任务](../tasks/T-2026-12-31-002-call-mask-followup.md)。
 
 2026-12-31 T-2026-12-31-001 通话遮罩：ADB 主方案复用字段41 normal+control+非只读权限门与 `privacy_sequence`，`call_on` 的样式/名称/头像在 Rust 与 Android 双重有界校验（样式枚举、名称≤96字节/≤32 code point/无控制符、头像≤768 KiB且手机端再验尺寸≤2048/≤4 MP）；PC 草稿仅会话内存，不落盘。helper 仍只由 shell/root 运行 APK 内固定类，接收有界 PNG 像素并由 App 进程渲染文本；黑层和透明 UI 层均设采集排除，失败 fail-closed，不降级 `FLAG_SECURE`。`LocalAdbPrivacy` 单活动 `full/half/call` 互斥，最后订阅/断开/撤销/销毁/租约清理两层。无障碍仅保留禁用说明；不新增权限、端点、外部资产或凭据。V0 自审，双图层采集排除、OEM/旋转、内存与多 PC 负例 V3/V4 NOT_RUN，见 [ADR-0035](../ADR/0035-android-adb-call-mask.md) 与 [任务](../tasks/T-2026-12-31-001-android-call-mask.md)。

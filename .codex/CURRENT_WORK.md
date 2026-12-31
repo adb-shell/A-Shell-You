@@ -2,7 +2,7 @@
 
 ## 1. Active Tasks
 
-无。
+[T-2026-12-31-003](../docs/tasks/T-2026-12-31-003-call-mask-opaque-accessibility.md) · implementing / T6（API34+ 不透明覆盖 + 干净窗口截图注入，API<34 row stride 回退；待提交/push/双端构建）。CE-20261231-T003-01。
 
 ## 2. Concurrent Session Rules
 
@@ -18,4 +18,4 @@
 
 ## 4. Last Closed Task
 
-[T-2026-12-31-002](../docs/tasks/T-2026-12-31-002-call-mask-followup.md) · complete / T8（V0+V2 PASS；V3/V4 NOT_RUN）· CE-20261231-T002-01/02。5 MB 头像、自定义头像 shader 空白修复、无障碍近似还原与跨通道互斥；源码 `a52cc73` + 修复 `7328288` 已 push test；run 52972187536 / #63 attempt1 三 job 全 success，前序 #62 APK 因 package-private 失败后修复重跑。未提交 artifacts/cleanup 日志。
+[T-2026-12-31-002](../docs/tasks/T-2026-12-31-002-call-mask-followup.md) · complete / V0+V2 PASS（V3/V4 NOT_RUN）；源码 `a52cc73` + `7328288`，run 52972187536 / #63 三 job success；随后由 T-2026-12-31-003 再修订。

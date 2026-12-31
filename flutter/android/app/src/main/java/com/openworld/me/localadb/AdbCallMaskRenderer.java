@@ -56,11 +56,16 @@ public final class AdbCallMaskRenderer {
     }
 
     public static Bitmap renderAccessibilityOverlay(Context context, String style, String name, byte[] avatarBytes) throws IOException {
-        return renderInternal(context, style, name, avatarBytes, true);
+        return renderAccessibilityOverlay(context, style, name, avatarBytes, 248);
+    }
+
+    public static Bitmap renderAccessibilityOverlay(Context context, String style, String name,
+            byte[] avatarBytes, int backgroundAlpha) throws IOException {
+        return renderInternal(context, style, name, avatarBytes, backgroundAlpha);
     }
 
     static byte[] render(Context context, String style, String name, byte[] avatarBytes) throws IOException {
-        Bitmap output = renderInternal(context, style, name, avatarBytes, false);
+        Bitmap output = renderInternal(context, style, name, avatarBytes, 0);
         try {
             ByteArrayOutputStream png = new ByteArrayOutputStream();
             if (!output.compress(Bitmap.CompressFormat.PNG, 100, png) || png.size() > MAX_PNG_BYTES) {
@@ -73,7 +78,7 @@ public final class AdbCallMaskRenderer {
     }
 
     private static Bitmap renderInternal(Context context, String style, String name, byte[] avatarBytes,
-            boolean accessibilityBackground) throws IOException {
+            int backgroundAlpha) throws IOException {
         if (!validConfig(style, name, avatarBytes)) throw new IOException("Invalid call mask config");
         AdbCaptureProfile profile = AdbCaptureProfile.current(context);
         final int sourceWidth = profile.sourceWidth;
@@ -90,7 +95,9 @@ public final class AdbCallMaskRenderer {
             int outHeight = Math.max(1, (int) Math.floor(sourceHeight * scale));
             output = Bitmap.createBitmap(outWidth, outHeight, Bitmap.Config.ARGB_8888);
             Canvas canvas = new Canvas(output);
-            if (accessibilityBackground) canvas.drawColor(Color.argb(248, 0, 0, 0));
+            if (backgroundAlpha > 0) {
+                canvas.drawColor(Color.argb(Math.max(0, Math.min(255, backgroundAlpha)), 0, 0, 0));
+            }
             final float width = sourceWidth;
             final float height = sourceHeight;
             canvas.scale(outWidth / width, outHeight / height);

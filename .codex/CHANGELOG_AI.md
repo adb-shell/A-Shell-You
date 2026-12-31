@@ -1,5 +1,7 @@
 # OpenWorld AI Changelog
 
+2026-12-31 [T-2026-12-31-003](../docs/tasks/T-2026-12-31-003-call-mask-opaque-accessibility.md) · implementing/T6：修复无障碍透色与 PC 看到遮罩。API34+ 覆盖改 alpha255 不透明 + `takeScreenshotOfWindow` 主应用窗口干净截图 → `pushCallCleanFrame` 注入，`setCallCleanInjection(true)` 期间丢弃 MediaProjection 遮罩帧；API<34 回退修复 ImageReader row_stride 反推并避免写坏 clean 缓存。源码/V0 静态，待 push 与双端构建回执；无版本/签名/发布/工作流变更。
+
 2026-12-31 [T-2026-12-31-002](../docs/tasks/T-2026-12-31-002-call-mask-followup.md) · 交付回执：功能/文档 `a52cc73` push test；首轮 run 52970793305 / #62 Android Native 与 Windows EXE success，Android APK 因 `LocalAdbPrivacy` 为 package-private（Kotlin 跨包访问）失败。修复提交 `7328288` 将其改为 public 后重跑 run [52972187536](https://github.com/adb-shell/A-Shell-You/actions/runs/52972187536) / #63 attempt1（ref=test，Both，常规编译，SHA `73282885...`）Android Native/Android APK/Windows EXE 三 job 全 success，**V2 PASS**。产物：APK 38,925,691 bytes sha256 `0670104d...`；Windows EXE 41,957,784 bytes sha256 `d4f91e6c...`；ZIP 49,798,114 bytes sha256 `a242e759...`；临时测试签名不发布。V3/V4 真机仍 NOT_RUN；回执纯文档提交推送 test，不再编排。
 
 2026-12-31 [T-2026-12-31-002](../docs/tasks/T-2026-12-31-002-call-mask-followup.md) · implementing/T6：头像源上限 2 MB→5 MB；修复自定义头像 `BitmapShader` 缺少本地矩阵导致安卓头像空白；实现无障碍通话遮罩——PC 通道选择、字段41追加32—34与 `acc_call_on/acc_call_off`、`nZW` 覆盖位图、`pkg2230` 遮罩 ARGB/干净 raw 帧缓存/逐像素反推（头像/文字不透明区旧帧补齐）、跨通道互斥与原生状态 Hub。源码/V0 静态，待 push 与双端构建回执；无版本/签名/发布/工作流变更。
