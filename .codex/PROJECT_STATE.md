@@ -1,6 +1,8 @@
 # OpenWorld 当前状态
 
-2026-12-31 · STATE-20261231-007 · test/3b9527b 起点，工作区 [T-2026-12-31-004](../docs/tasks/T-2026-12-31-004-call-clean-frame-frozen.md) 进行中：修复无障碍通话遮罩 PC 卡最后一帧——`pushCleanWindowBitmap` 把 `wrapHardwareBuffer` 的 HARDWARE 位图 `copy(ARGB_8888,false)` 软件化后再画到软件 Canvas（原先抛 `Software rendering doesn't support hardware bitmaps` 被静默吞掉，注入帧从未送达）；原生 `FrameRaw::take` 注入期跳过 100ms 过期判断。V0 静态核对，待 push 与双端构建。未改 main/版本/签名/工作流；`artifacts/`/cleanup 日志不提交。下方保留历史快照。
+2026-12-31 · STATE-20261231-007 · test，工作区 [T-2026-12-31-004](../docs/tasks/T-2026-12-31-004-call-clean-frame-frozen.md) 完成 / T8（V0+V2 PASS；V3 NOT_RUN）。修复无障碍通话遮罩 PC 卡最后一帧：`pushCleanWindowBitmap` 把 `wrapHardwareBuffer` 的 HARDWARE 位图 `copy(ARGB_8888,false)` 软件化后再画到软件 Canvas（原先抛 `Software rendering doesn't support hardware bitmaps` 被静默吞掉，注入帧从未送达 `VIDEO_RAW`），异常 5s 限频 `Log.w`；原生 `FrameRaw::take` 注入期跳过 100ms 过期判断。源码 `945c4d6` 已 push test；run [52984022558](https://github.com/adb-shell/A-Shell-You/actions/runs/52984022558) / #67 attempt1 三 job 全 success（Android Native `164049936956`、Android APK `164052078928`、Windows EXE `164049936557`），V2 PASS。未改 main/版本/签名/工作流/发布；V3/V4 NOT_RUN；`artifacts/` 与用户 cleanup 日志不提交。下方保留历史快照。
+
+2026-12-31 · STATE-20261231-007（历史）：T-2026-12-31-004 实现中（HARDWARE 位图软件化 + 注入期跳过 100ms 过期判断），见上方完成快照。
 
 2026-12-31 · STATE-20261231-006（历史）：[T-2026-12-31-003](../docs/tasks/T-2026-12-31-003-call-mask-opaque-accessibility.md) 完成 / V0+V2 PASS；run 52980414176 / #66 三 job success；V3/V4 NOT_RUN。
 

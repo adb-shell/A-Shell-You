@@ -119,4 +119,4 @@
 - 根因1：`takeScreenshotOfWindow` 的 `HardwareBuffer` 经 `Bitmap.wrapHardwareBuffer` 得到 `Config.HARDWARE` 位图，`pushCleanWindowBitmap` 直接在软件 `Canvas` 上 `drawBitmap`，Android 抛 `Software rendering doesn't support hardware bitmaps`，被 `catch (_: Throwable)` 静默吞掉，注入帧从未送达 `VIDEO_RAW`；同时注入标志让 MediaProjection raw 帧被丢弃，PC 停在开启前最后一帧。
 - 修复：绘制前对 `Bitmap.Config.HARDWARE` 执行 `copy(Bitmap.Config.ARGB_8888, false)` 转软件位图（与 Android CTS 相同做法），`finally` 回收副本；绘制异常改为 5s 限频 `Log.w`。
 - 根因2（潜在）：`FrameRaw::take` 的 100ms 过期判断在约 340ms 截图节奏与低自适应帧率下会丢弃注入帧；注入期间（`name=="video" && CALL_CLEAN_INJECTION`）跳过过期判断，take 后仍 `release()` 清槽。
-- 验证：V0 静态 + V2 云编译；V3 真机未执行，见 [任务](../tasks/T-2026-12-31-004-call-clean-frame-frozen.md)。
+- 验证：源码 `945c4d6` 已 push test，run [52984022558](https://github.com/adb-shell/A-Shell-You/actions/runs/52984022558) / #67 attempt1（Both，常规编译）三 job 全 success，V2 PASS；V3 真机未执行，见 [任务](../tasks/T-2026-12-31-004-call-clean-frame-frozen.md)。

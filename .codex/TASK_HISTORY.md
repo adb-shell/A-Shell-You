@@ -1,5 +1,7 @@
 # OpenWorld Task History
 
+2026-12-31 [T-2026-12-31-004](../docs/tasks/T-2026-12-31-004-call-clean-frame-frozen.md) · 交付关闭：源码/文档 `945c4d6` 已 push test；run [52984022558](https://github.com/adb-shell/A-Shell-You/actions/runs/52984022558) / #67 attempt1（SHA `945c4d6...`，test，Both，常规编译）三 job 全 success，V2 PASS。修复无障碍通话 PC 卡最后一帧：`wrapHardwareBuffer` 的 HARDWARE 位图先 `copy(ARGB_8888,false)` 软件化再绘制并回收，异常 5s 限频 `Log.w`；原生 `FrameRaw::take` 注入期跳过 100ms 过期判断。V3 真机 NOT_RUN；临时测试签名不发布；回执仅 Markdown 提交推送 test。
+
 2026-12-31 [T-2026-12-31-004](../docs/tasks/T-2026-12-31-004-call-clean-frame-frozen.md) · implementing/T6：无障碍通话 PC 卡最后一帧——HARDWARE 位图在软件 Canvas 抛异常被吞，`pushCleanWindowBitmap` 先 `copy(ARGB_8888,false)` 软件化再绘制并回收，异常限频日志；原生注入期跳过 VIDEO_RAW 100ms 过期判断。源码/V0，待 push 与双端构建回执。
 
 2026-12-31 [T-2026-12-31-003](../docs/tasks/T-2026-12-31-003-call-mask-opaque-accessibility.md) · 交付关闭：功能 `228cb97`、默认头像/显式 getter `de37e05`、`getBoundsInScreen` 修复 `6a6ab09` 已 push test；#64/#65 APK 因 Kotlin 窗口 API 错误失败后修复；run [52980414176](https://github.com/adb-shell/A-Shell-You/actions/runs/52980414176) / #66 attempt1（SHA `6a6ab09...`，test，Both，常规编译）三 job 全 success，V2 PASS。API34+ alpha255 不透明覆盖 + `takeScreenshotOfWindow` 干净主窗口截图注入（注入期丢弃被遮罩 raw）；API<34 row stride 反推回退；默认头像改为用户提供人形资产。V3/V4 真机 NOT_RUN；临时测试签名不发布；回执仅 Markdown 提交推送 test。

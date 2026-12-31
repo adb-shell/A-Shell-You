@@ -1,5 +1,7 @@
 # OpenWorld Change Event Log
 
+2026-12-31 [T-2026-12-31-004](../docs/tasks/T-2026-12-31-004-call-clean-frame-frozen.md) · CE-20261231-T004-02 · Git/云编译与回执。源码/文档 `945c4d6` push test；run [52984022558](https://github.com/adb-shell/A-Shell-You/actions/runs/52984022558) / #67 attempt1（SHA `945c4d6...`，test，Both，常规编译）Android Native/Android APK/Windows EXE 三 job 全 success，V2 PASS；产物摘要见任务。同步任务/ADR/矩阵/记忆；不改 main/版本/依赖/签名/工作流/发布，V3 仍 NOT_RUN；本回执仅 Markdown 提交推送 test。
+
 2026-12-31 [T-2026-12-31-004](../docs/tasks/T-2026-12-31-004-call-clean-frame-frozen.md) · CE-20261231-T004-01 · C2/C1，test/3b9527b 工作区。`nZW99cdXQ0COhB2o.kt` `pushCleanWindowBitmap` 将 `Bitmap.Config.HARDWARE` 位图 `copy(Bitmap.Config.ARGB_8888, false)` 软件化后再 `Canvas.drawBitmap`，并回收副本；异常由静默改为 5s 限频 `Log.w`；`pkg2230.rs` `FrameRaw::take` 在 `name=="video" && CALL_CLEAN_INJECTION` 时跳过 100ms 过期判断。同步 ADR-0035/TEST_MATRIX CM-12/任务/记忆。仅源码/V0，待提交/push/双端构建。
 
 2026-12-31 [T-2026-12-31-003](../docs/tasks/T-2026-12-31-003-call-mask-opaque-accessibility.md) · CE-20261231-T003-02 · Git/云编译与回执。功能 `228cb97` push test；#64 Android APK 因 `bounds/isVisible` 未解析失败，#65 因 `AccessibilityWindowInfo` 无 `getBounds` 失败（两次 Native/Windows 均 success）；`de37e05` 加入默认头像资产并改显式 getter，`6a6ab09` 改 `getBoundsInScreen` 后重跑 run [52980414176](https://github.com/adb-shell/A-Shell-You/actions/runs/52980414176) / #66 attempt1 三 job 全 success，V2 PASS；产物摘要见任务。同步任务/ADR/矩阵/记忆；不改 main/版本/依赖/签名/工作流/发布，V3/V4 仍 NOT_RUN；本回执仅 Markdown 提交推送 test。

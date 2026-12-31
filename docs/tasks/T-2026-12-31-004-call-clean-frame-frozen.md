@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Task ID / Title | T-2026-12-31-004 · 无障碍通话遮罩：PC 卡在最后一帧 |
-| Status / T-State | implementing / T6 |
+| Status / T-State | complete / T8（V0 + V2 PASS；V3 NOT_RUN） |
 | Requester / Product Owner | 当前用户 |
 | Principal Engineer / Primary Skill | openworld-android-engineer |
 | Created / Updated | 2026-12-31 |
@@ -42,10 +42,13 @@
 
 ## T6. Verification
 
-- V0：静态平衡/接口名核对、diff check。
-- V2：提交后 `Build-Clients-BT.yml`（test，Both，常规编译），结果见回执。
+- V0：Kotlin/Rust 括号与字符串平衡、关键字面量（`Bitmap.Config.HARDWARE`、`bitmap.copy(Bitmap.Config.ARGB_8888, false)`、`injected_video` 判断）及 `git diff --check` 通过。
+- V2：功能提交 `945c4d6` 已 push test，触发 `Build-Clients-BT.yml` → run [52984022558](https://github.com/adb-shell/A-Shell-You/actions/runs/52984022558) / #67 attempt1（ref=test，Platform=Both，BuildMode=常规编译，SHA `945c4d6292bc398b719f657009810a309d41713d`）：Android Native `164049936956`、Android APK `164052078928`、Windows EXE `164049936557` 三 job 全 success，**V2 PASS**。
+- V2 产物（临时测试签名，不发布）：`openworld-android-aarch64.apk`（38,975,173 bytes，sha256 `fa7c7087c14f7656c992c3cd4d8374fa490f13ceae2e3952ced4818bf490910c`）、`openworld-windows-x64.exe`（41,980,824 bytes，sha256 `f4145874a0aabba83222c548800ee786f0bda3bb5160ecef27368b3706d51cdf`）、`openworld-windows-x64.zip`（49,820,593 bytes，sha256 `840d1999470e595cbed060c4b829fa563642d3a63535b8ed4f3bb658c90c61db`）、`android-native-arm64-v8a`（11,513,273 bytes，sha256 `c698f169e9afdbcff8d9f32e9db2bb58877733a9848b937052c542fe76f36d7e`）。
 - V3：真机 API34+ 无障碍开启后 PC 随手机画面刷新（约 2–3fps）、关闭/旋转/切 ADB 正常。未执行。
 
 ## T7/T8. Delivery
 
-- 待 Git/构建回执补充。
+- Git：功能/文档提交 `945c4d6292bc398b719f657009810a309d41713d` 已 push `origin/test`；回执提交与最终 HEAD 见 Git 观察。
+- 验证边界：V0 静态 + V2 双端云编译 PASS；V3 真机（API34+ 无障碍通话开启后 PC 随手机画面以约 2–3fps 刷新、低帧率下不丢注入帧、关闭/旋转/切 ADB 正常）NOT_RUN。
+- 未改 main/版本/正式签名/工作流/发布；未提交用户 cleanup 日志与 `artifacts/`。
