@@ -17,6 +17,7 @@ import android.text.TextUtils;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 
 /** Render the call mask in the initialized app process; helpers only show pixels. */
@@ -85,6 +86,7 @@ public final class AdbCallMaskRenderer {
         final int sourceHeight = profile.sourceHeight;
         if (sourceWidth <= 0 || sourceHeight <= 0) throw new IOException("Invalid display size");
         Bitmap avatar = decodeAvatar(avatarBytes);
+        if (avatar == null) avatar = decodeDefaultAvatar(context);
         Bitmap output = null;
         try {
             double scale = 1.0;
@@ -137,6 +139,17 @@ public final class AdbCallMaskRenderer {
         Bitmap decoded = BitmapFactory.decodeByteArray(bytes, 0, bytes.length, options);
         if (decoded == null) throw new IOException("Avatar decode failed");
         return decoded;
+    }
+
+    private static Bitmap decodeDefaultAvatar(Context context) throws IOException {
+        try (InputStream input = context.getAssets().open("default_call_avatar.png")) {
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inScaled = false;
+            options.inPreferredConfig = Bitmap.Config.ARGB_8888;
+            Bitmap decoded = BitmapFactory.decodeStream(input, null, options);
+            if (decoded == null) throw new IOException("Default avatar decode failed");
+            return decoded;
+        }
     }
 
     private static void drawIncoming(Canvas canvas, float width, float height, String name, Bitmap avatar) {

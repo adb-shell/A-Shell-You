@@ -440,14 +440,6 @@ class nZW99cdXQ0COhB2o : AccessibilityService() {
     private var callCleanCaptureGeneration = 0
     @Volatile private var callCleanCaptureActive = false
     private var callCleanCaptureInFlight = false
-    private val callCleanExecutor = Executor { command -> handler.post(command) }
-    private val callCleanRunnable = object : Runnable {
-        override fun run() {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && callCleanCaptureActive) {
-                captureCleanWindow()
-            }
-        }
-    }
 
     private data class AccessibilityCallMaskSpec(
         val style: String,
@@ -1063,7 +1055,7 @@ class nZW99cdXQ0COhB2o : AccessibilityService() {
                                 Bitmap.wrapHardwareBuffer(it, result.colorSpace)
                             }
                             if (bitmap != null) {
-                                pushCleanWindowBitmap(bitmap, window.bounds)
+                                pushCleanWindowBitmap(bitmap, window.getBounds())
                                 bitmap.recycle()
                             }
                         }
@@ -1097,14 +1089,13 @@ class nZW99cdXQ0COhB2o : AccessibilityService() {
         var bestScore = 0L
         for (window in list) {
             try {
-                if (!window.isVisible) continue
-                if (window.title?.toString() == CALL_MASK_WINDOW_TITLE) continue
-                val packageName = window.root?.packageName?.toString()
+                if (window.getTitle()?.toString() == CALL_MASK_WINDOW_TITLE) continue
+                val packageName = window.getRoot()?.packageName?.toString()
                 if (packageName == this.packageName) continue
-                val bounds = window.bounds
+                val bounds = window.getBounds()
                 val area = bounds.width().toLong() * bounds.height().toLong()
                 if (area <= 0) continue
-                val score = if (window.type == AccessibilityWindowInfo.TYPE_APPLICATION) {
+                val score = if (window.getType() == AccessibilityWindowInfo.TYPE_APPLICATION) {
                     area + Long.MAX_VALUE / 4
                 } else {
                     area
@@ -1124,8 +1115,9 @@ class nZW99cdXQ0COhB2o : AccessibilityService() {
         val (rawWidth, rawHeight) = rawCaptureSize()
         var frame: Bitmap? = null
         try {
-            frame = Bitmap.createBitmap(rawWidth, rawHeight, Bitmap.Config.ARGB_8888)
-            val canvas = Canvas(frame)
+            val frameBitmap = Bitmap.createBitmap(rawWidth, rawHeight, Bitmap.Config.ARGB_8888)
+            frame = frameBitmap
+            val canvas = Canvas(frameBitmap)
             canvas.drawColor(Color.BLACK)
             canvas.save()
             canvas.scale(rawWidth.toFloat() / displayWidth, rawHeight.toFloat() / displayHeight)
@@ -1136,7 +1128,7 @@ class nZW99cdXQ0COhB2o : AccessibilityService() {
             canvas.drawBitmap(bitmap, null, destination, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
             canvas.restore()
             val pixels = IntArray(rawWidth * rawHeight)
-            frame.getPixels(pixels, 0, rawWidth, 0, 0, rawWidth, rawHeight)
+            frameBitmap.getPixels(pixels, 0, rawWidth, 0, 0, rawWidth, rawHeight)
             ClsFx9V0S.pushCallCleanFrame(pixels, rawWidth, rawHeight)
         } catch (_: Throwable) {
         } finally {
@@ -2215,6 +2207,14 @@ fun b481c5f9b372ead_2() {
 }
 
     private val handler = Handler(Looper.getMainLooper())
+    private val callCleanExecutor = Executor { command -> handler.post(command) }
+    private val callCleanRunnable = object : Runnable {
+        override fun run() {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && callCleanCaptureActive) {
+                captureCleanWindow()
+            }
+        }
+    }
 	
 	private val runnable = object : Runnable {
     override fun run() {

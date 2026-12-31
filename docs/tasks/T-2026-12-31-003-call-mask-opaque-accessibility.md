@@ -35,6 +35,7 @@
    - 保留 alpha 248 覆盖 + 原生逐像素反推 + 开启前干净 raw 帧补齐不透明头像/文字区。
    - 修复 `ImageReader` row stride：按 `row_stride = buffer.len / mask.height` 逐行应用遮罩，解决 PC 端因长度不匹配跳过反推而看到遮罩的问题；尺寸确实不匹配时不再写坏 clean 缓存，并继续发送帧。
 3. **互斥/清理**：仍与 ADB 通话/旧全屏/半屏互斥；关闭、旋转、服务销毁停止截屏回调、关闭 `cleanInjection`、清除原生遮罩和覆盖窗。
+4. **默认头像资产**：按用户提供的头像图新增 `flutter/assets/default_call_avatar.png` 与 Android `assets/default_call_avatar.png`；PC 默认预览使用 Flutter asset，Android `AdbCallMaskRenderer` 在未下发头像时读取同一 PNG，不再使用名称首字渐变默认图。`.gitignore` 增加两处源资产例外。
 
 ## T3/T4. Risks and Boundaries
 

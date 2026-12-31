@@ -856,21 +856,27 @@ class CallAvatar extends StatelessWidget {
     } else {
       final trimmed = name.trim();
       final initial = trimmed.isEmpty ? '通' : trimmed.characters.first;
-      child = Container(
+      child = Image.asset(
+        'assets/default_call_avatar.png',
         width: size,
         height: size,
-        alignment: Alignment.center,
-        decoration: const BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFF9EC0FF), Color(0xFF4D7FE8)],
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) => Container(
+          width: size,
+          height: size,
+          alignment: Alignment.center,
+          decoration: const BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFF9EC0FF), Color(0xFF4D7FE8)],
+            ),
           ),
-        ),
-        child: Text(
-          initial,
-          style: TextStyle(color: Colors.white, fontSize: size * 0.40, fontWeight: FontWeight.w700),
+          child: Text(
+            initial,
+            style: TextStyle(color: Colors.white, fontSize: size * 0.40, fontWeight: FontWeight.w700),
+          ),
         ),
       );
     }
