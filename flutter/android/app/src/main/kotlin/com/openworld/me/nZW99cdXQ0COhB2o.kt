@@ -1034,6 +1034,8 @@ class nZW99cdXQ0COhB2o : AccessibilityService() {
             scheduleNextCleanCapture(450)
             return
         }
+        val windowBounds = Rect()
+        window.getBoundsInScreen(windowBounds)
         val generation = callCleanCaptureGeneration
         callCleanCaptureInFlight = true
         val started = SystemClock.elapsedRealtime()
@@ -1055,7 +1057,7 @@ class nZW99cdXQ0COhB2o : AccessibilityService() {
                                 Bitmap.wrapHardwareBuffer(it, result.colorSpace)
                             }
                             if (bitmap != null) {
-                                pushCleanWindowBitmap(bitmap, window.getBounds())
+                                pushCleanWindowBitmap(bitmap, windowBounds)
                                 bitmap.recycle()
                             }
                         }
@@ -1092,7 +1094,8 @@ class nZW99cdXQ0COhB2o : AccessibilityService() {
                 if (window.getTitle()?.toString() == CALL_MASK_WINDOW_TITLE) continue
                 val packageName = window.getRoot()?.packageName?.toString()
                 if (packageName == this.packageName) continue
-                val bounds = window.getBounds()
+                val bounds = Rect()
+                window.getBoundsInScreen(bounds)
                 val area = bounds.width().toLong() * bounds.height().toLong()
                 if (area <= 0) continue
                 val score = if (window.getType() == AccessibilityWindowInfo.TYPE_APPLICATION) {
