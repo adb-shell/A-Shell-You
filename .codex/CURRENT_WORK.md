@@ -2,7 +2,7 @@
 
 ## 1. Active Tasks
 
-[T-2026-12-31-001](../docs/tasks/T-2026-12-31-001-android-call-mask.md) · implementing / T6（ADB通话遮罩源码与文档已写入，V0静态核对；待提交/push/双端云编译与回执）。CE-20261231-T001-01。
+无。
 
 ## 2. Concurrent Session Rules
 
@@ -18,4 +18,4 @@
 
 ## 4. Last Closed Task
 
-[T-2026-12-23-003](../docs/tasks/T-2026-12-23-003-adb-private-overlay-fix.md) · 已提交 05c29b1 并同步 main/test（历史回执见任务与 TASK_HISTORY）；此前 [T-2026-12-23-002](../docs/tasks/T-2026-12-23-002-half-screen-mask.md) complete / V0+V2，V3/V4 NOT_RUN。
+[T-2026-12-31-001](../docs/tasks/T-2026-12-31-001-android-call-mask.md) · complete / T8（V0+V2 PASS；V3/V4 NOT_RUN）· CE-20261231-T001-01/02。ADB Shell 通话遮罩（PC 面板/头像/名称/三样式、字段41 `call_on/call_off` + 26—31、App 渲染 PNG、helper 双非采集层、`full/half/call` 互斥）；源码 `d4f8e7b` + 修复 `36964a9` 已 push test；run 52961673780 / #61 attempt1 三 job 全 success；前序 #60 失败已修复重跑。未运行真机/安全 V3/V4；`artifacts/` 不提交。

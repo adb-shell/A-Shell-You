@@ -14,8 +14,8 @@
 - Related Decision Log：D-043
 - Related Baseline / Test Cases / External Asset IDs：沿用历史 Baseline / CM-01—CM-06；无新增外部资产
 - Supersedes / Superseded By：`none`；补充 ADR-0034 与 ADR-0023 的单活动隐私图层模式
-- Implementation State：source implemented / V0（正式构建与真机结果见任务回执）
-- Evidence / Verification：见 [T-2026-12-31-001](../tasks/T-2026-12-31-001-android-call-mask.md)
+- Implementation State：source implemented / V0 + V2（真机 V3/V4 未执行）
+- Evidence / Verification：源码 `d4f8e7b` + Flutter 编译修复 `36964a9` 已 push test；run [52961673780](https://github.com/adb-shell/A-Shell-You/actions/runs/52961673780) / #61 attempt1 三 job 全 success；前序 #60 因两处 Flutter 类型错误失败并修复重跑；详见 [T-2026-12-31-001](../tasks/T-2026-12-31-001-android-call-mask.md)
 
 ## Context / Problem
 

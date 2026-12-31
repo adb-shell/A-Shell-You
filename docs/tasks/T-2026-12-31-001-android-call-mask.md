@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Task ID / Title | T-2026-12-31-001 · Android ADB 通话遮罩（头像 / 名称 / 三套样式） |
-| Status / T-State | implementing / T6（源码与文档已写入，待静态核验、Git 交付与双端编译） |
+| Status / T-State | complete / T8（V0 + V2 PASS；V3/V4 NOT_RUN） |
 | Requester / Product Owner | 当前用户 |
 | Principal Engineer / Primary Skill | Codex / openworld-master（协调）；openworld-flutter-engineer、openworld-android-engineer |
 | Domain Owners | Flutter 面板/模型/工具栏、Android 渲染与 ADB helper、Rust 字段41、文档/矩阵/记忆 |
@@ -162,26 +162,32 @@
 | 依赖声明 | `flutter/pubspec.yaml` | tracked | 既有传递依赖 `characters` 改直接声明 | 不新增版本 |
 | 文档/记忆 | 任务/ADR-0035/14_ADB_MIRROR/10_SECURITY_MODEL/02_SOURCE_MAP/TEST_MATRIX/.codex | tracked | 合同/验证/回执同步 | 保留历史正文 |
 
-- Out-of-plan discoveries：待 V0/构建回执更新。
+- Out-of-plan discoveries：首轮双端构建（run 52960224004 / #60）在 Flutter 编译阶段暴露两处类型错误：`remote_toolbar.dart` 未显式导入 `ValueListenable`、`call_mask_panel.dart` 的 `_ChannelRow` 跨类引用私有常量 `_text`。已在 `36964a9` 修复并重跑，Android Native/APK 与 Windows EXE 全部通过。
 - Reconfirmation performed：无范围扩大；用户已明确确认推荐方案。
 - Dependency/version/artifact changes：无新包/版本；`characters` 直接依赖声明。
 - Generated output handling：proto 在构建时生成；未手改生成文件；`pubspec.lock` 由 CI `pub get` 刷新。
-- Logical Change Event IDs：CE-20261231-T001-01（源码/文档）；构建回执另记。
+- Logical Change Event IDs：CE-20261231-T001-01（源码/文档）；CE-20261231-T001-02（构建修复与回执）。
 
 ## T6. Verification
 
 | Level | Required | Executed | Result | Evidence / Notes |
 |---|---|---|---|---|
-| V0 静态 | Yes | 待执行 | 待记录 | 括号/差异/协议/边界/PNG 参数静态核对 |
-| V1 lint/unit/analyzer | CI 内既有检查 | 待 V2 | 待记录 | 本地不执行 Flutter/Gradle/Cargo 产品命令 |
-| V2 正式双端构建 | Yes | 待推送后单次触发 | 待记录 | Android Native/Android APK/Windows EXE |
+| V0 静态 | Yes | 是（提交前） | PASS | `git diff --check`、Python 括号/字符串平衡检查、协议字段号 26—31 唯一性与动作注释、Rust/Java/Dart 调用链 token、`controlCallMask` R8 keep、`characters` 依赖声明核对；只读静态，不等于编译 |
+| V1 lint/unit/analyzer | CI 内既有检查 | 随 V2 | 由构建覆盖 | 本地不执行 Flutter/Gradle/Cargo 产品命令 |
+| V2 正式双端构建 | Yes | 是（修复后重跑一次） | PASS | run [52961673780](https://github.com/adb-shell/A-Shell-You/actions/runs/52961673780) / #61 attempt1，SHA `36964a90ebc7295b0866bcfa3a3cc2a9756b5c94`，ref=test，Platform=Both，BuildMode=常规编译；Android Native `163975761215`、Android APK `163977739429`、Windows EXE `163975761610` 全部 success。首轮 run [52960224004](https://github.com/adb-shell/A-Shell-You/actions/runs/52960224004) / #60 attempt1 的 Android Native success，APK/Windows 因上述两处 Flutter 类型错误失败，已由 `36964a9` 修复后重跑 |
 | V3 真机 | 期望 | No | NOT_RUN | Android 11+ / OEM / Windows 成品矩阵 |
 | V4 安全/集成 | 期望 | No | NOT_RUN | 只读/未认证/多 PC/断开 |
 
+- V2 产物（GitHub Artifacts，测试签名，不发布）：`openworld-android-aarch64.apk`（38,921,935 bytes，sha256 `dcc1f7df6a9aab9e40570cc8ffd21f0594b9943296ee788e92b725a152cf936c`）、`openworld-windows-x64.exe`（41,944,984 bytes，sha256 `2cb8fcbd9f594abb3a95abeb06c1a8a42dbef43eb503e33bc5f70f5ed53c5d22`）、`openworld-windows-x64.zip`（49,796,029 bytes，sha256 `9741522777b8fa5259f245a341adda05e548a01267c806f2f71c7751a2dad5a3`）、`android-native-arm64-v8a`（11,509,078 bytes）、两端 build-info。两端 build-info 均记录 SHA `36964a90...`、Rust `1.75.0`、Flutter `3.24.5`、BuildMode 常规编译、临时测试签名；Windows `device-key-tests.json` 已生成。
+- 首轮失败日志证据：Android APK job `163972855265` step 13 `Resolve Flutter dependencies and compile Release APK`，错误为 `remote_toolbar.dart:336 Type 'ValueListenable' not found` 与 `call_mask_panel.dart:754 Undefined name '_text'`；修复提交 `36964a9` 后重跑成功。
+
 ## T7. Documentation and Memory
 
-- 待同步：ADR-0035、`docs/ADR/README.md`、`docs/AI_ENGINEERING/14_ADB_MIRROR.md`、`10_SECURITY_MODEL.md`、`02_SOURCE_MAP.md`、`TEST_MATRIX.md`、本任务、`.codex` 记忆。
+- 已同步：ADR-0035、`docs/ADR/README.md`、`docs/AI_ENGINEERING/14_ADB_MIRROR.md`、`10_SECURITY_MODEL.md`、`02_SOURCE_MAP.md`、`TEST_MATRIX.md` CM-01—06、本任务与 `.codex` 记忆；无新外部资产，`EXTERNAL_ASSET_REGISTRY.md` N/A。
 
 ## T8. Delivery
 
-- 待 V0 与云构建回执后补齐最终提交 SHA、run/job 结果、产物与未验证项。
+- 源码提交：`d4f8e7b3a453fb3460143dbfc28f8d2463de4826`（功能与文档）→ `36964a90ebc7295b0866bcfa3a3cc2a9756b5c94`（Flutter 编译修复）已 push `origin/test`；回执提交及最终 HEAD 以 Git 观察为准。
+- 双端构建：`Build-Clients-BT.yml` run [52961673780](https://github.com/adb-shell/A-Shell-You/actions/runs/52961673780)（#61 attempt1）completed/success，Android Native、Android APK、Windows EXE 三 job 全部 success；前序 #60 因两处 Flutter 类型错误失败，已修复后重跑，未重试/取消其他运行。
+- 验证边界：V0 静态 + V2 云编译 PASS；V3 真机（双图层采集排除、三套样式、旋转、锁屏、多 PC、OEM）与 V4 安全/集成 NOT_RUN，不能用构建成功代替设备验收。
+- 未改 main、版本、正式签名、工作流或发布；未操作设备/生产/secret；`artifacts/` 预览与本地 CI 日志不提交。
