@@ -751,7 +751,7 @@ class _ChannelRow extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Text(title, style: const TextStyle(color: _text, fontSize: 11.5, fontWeight: FontWeight.w700)),
+                    Text(title, style: const TextStyle(color: CallMaskPanel._text, fontSize: 11.5, fontWeight: FontWeight.w700)),
                     const SizedBox(width: 6),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
