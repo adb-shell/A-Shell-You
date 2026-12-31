@@ -1,5 +1,13 @@
 # OpenWorld Commercial Test Matrix
 
+## 2026-12-31 无障碍遮罩 PC 卡帧 / T-2026-12-31-004
+
+[任务](docs/tasks/T-2026-12-31-004-call-clean-frame-frozen.md) · [ADR-0035](docs/ADR/0035-android-adb-call-mask.md)。
+
+| Case | 覆盖 | Level | Status |
+|---|---|---|---|
+| CM-12 干净窗口帧刷新 | API34+ 无障碍通话开启后：`wrapHardwareBuffer` 硬件位图经 `copy(ARGB_8888,false)` 软件化，`Canvas.drawBitmap` 不再抛异常，`pushCallCleanFrame` 约 340ms 持续更新 `VIDEO_RAW`；手机画面变化时 PC 同步刷新（约 2–3fps），不再冻结在最后一帧；低自适应帧率（轮询 >100ms）下注入帧不被 100ms 过期判断丢弃；绘制失败限频日志；关闭/旋转/切 ADB 不残留 | V1+V2+V3 | NOT_RUN |
+
 ## 2026-12-31 无障碍通话不透明与 PC 原始画面 / T-2026-12-31-003
 
 [任务](docs/tasks/T-2026-12-31-003-call-mask-opaque-accessibility.md) · [ADR-0035](docs/ADR/0035-android-adb-call-mask.md)。源码/V0；构建与真机结果见任务回执。

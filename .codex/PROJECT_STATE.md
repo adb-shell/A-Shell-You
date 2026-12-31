@@ -1,5 +1,9 @@
 # OpenWorld 当前状态
 
+2026-12-31 · STATE-20261231-007 · test/3b9527b 起点，工作区 [T-2026-12-31-004](../docs/tasks/T-2026-12-31-004-call-clean-frame-frozen.md) 进行中：修复无障碍通话遮罩 PC 卡最后一帧——`pushCleanWindowBitmap` 把 `wrapHardwareBuffer` 的 HARDWARE 位图 `copy(ARGB_8888,false)` 软件化后再画到软件 Canvas（原先抛 `Software rendering doesn't support hardware bitmaps` 被静默吞掉，注入帧从未送达）；原生 `FrameRaw::take` 注入期跳过 100ms 过期判断。V0 静态核对，待 push 与双端构建。未改 main/版本/签名/工作流；`artifacts/`/cleanup 日志不提交。下方保留历史快照。
+
+2026-12-31 · STATE-20261231-006（历史）：[T-2026-12-31-003](../docs/tasks/T-2026-12-31-003-call-mask-opaque-accessibility.md) 完成 / V0+V2 PASS；run 52980414176 / #66 三 job success；V3/V4 NOT_RUN。
+
 2026-12-31 · STATE-20261231-006 · test，工作区 [T-2026-12-31-003](../docs/tasks/T-2026-12-31-003-call-mask-opaque-accessibility.md) 完成 / T8（V0+V2 PASS；V3/V4 NOT_RUN）。无障碍通话修复：API34+ alpha255 不透明覆盖 + `takeScreenshotOfWindow` 主应用窗口干净截图经 `pushCallCleanFrame` 注入，注入期丢弃被遮罩 raw；API<34 回退修复 ImageReader row stride 反推。默认头像按用户提供人形占位图加入 Flutter/Android 资产。源码 `228cb97` → 默认头像/显式 getter `de37e05` → `getBoundsInScreen` 修复 `6a6ab09` 已 push test；run [52980414176](https://github.com/adb-shell/A-Shell-You/actions/runs/52980414176) / #66 attempt1 三 job 全 success，V2 PASS；前序 #64/#65 APK 失败均已修复。未改 main/版本/签名/工作流/发布；V3/V4 NOT_RUN；`artifacts/` 与用户 cleanup 日志不提交。下方保留历史快照。
 
 2026-12-31 · STATE-20261231-005（历史）：T-2026-12-31-003 实现中，见上方完成快照。

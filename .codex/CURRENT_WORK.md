@@ -2,7 +2,7 @@
 
 ## 1. Active Tasks
 
-无。
+[T-2026-12-31-004](../docs/tasks/T-2026-12-31-004-call-clean-frame-frozen.md) · implementing / T6（HARDWARE 位图软件化修复 PC 卡帧；原生注入期跳过 100ms 过期判断；待提交/push/双端构建）。CE-20261231-T004-01。
 
 ## 2. Concurrent Session Rules
 

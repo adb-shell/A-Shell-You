@@ -446,7 +446,13 @@ impl FrameRaw {
         if ptr.is_null() || self.len == 0 {
             None
         } else {
-            if self.last_update.elapsed() > self.timeout {
+            // API34+ accessibility clean-frame injection refreshes VIDEO_RAW only at the
+            // screenshot cadence (~340ms) and the native frame source is suppressed meanwhile.
+            // Keep the injected frame deliverable until the video loop polls it, otherwise low
+            // adaptive FPS (>100ms per poll) makes every injected frame look stale and the PC
+            // freezes on the last frame again. `release()` below still clears the slot on take.
+            let injected_video = self.name == "video" && CALL_CLEAN_INJECTION.load(Relaxed);
+            if !injected_video && self.last_update.elapsed() > self.timeout {
                 log::trace!("Failed to take {} raw,timeout!", self.name);
                 return None;
             }

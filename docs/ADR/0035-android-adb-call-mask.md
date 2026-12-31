@@ -112,3 +112,11 @@
 - **API <34 回退**：保留 alpha 248 覆盖 + 原反推，但反推函数支持 `row_stride=buffer.len/height` 的 ImageReader 行对齐，修复 PC 因长度不匹配跳过反推的问题；图像尺寸不匹配时不写坏 clean 缓存并继续发帧。该回退仍有轻微透色，不能在旧系统上宣称无透色。
 - 默认头像改用用户提供的人形占位图（`flutter/assets/default_call_avatar.png` 与 Android `assets/default_call_avatar.png`），PC 预览与 Android 渲染共用该源资产。
 - 验证边界：takeScreenshotOfWindow 受系统限频（约 2–3fps），只取主应用窗口，状态栏/小键盘/小弹窗可能不完整；API<34 仍是近似恢复。源码 `228cb97` → `de37e05`（默认头像/显式 getter）→ `6a6ab09`（getBoundsInScreen）已 push test，run [52980414176](https://github.com/adb-shell/A-Shell-You/actions/runs/52980414176) / #66 attempt1 三 job 全 success，V2 PASS；前序 #64/#65 APK 失败均已修复；V3 真机未执行，见 [任务](../tasks/T-2026-12-31-003-call-mask-opaque-accessibility.md)。
+
+### 2026-12-31 再修订（T-2026-12-31-004）：PC 卡在最后一帧
+
+- 现象：无障碍通话开启后 PC 不是黑屏，而是冻结在最后一帧，手机画面变化也不刷新。
+- 根因1：`takeScreenshotOfWindow` 的 `HardwareBuffer` 经 `Bitmap.wrapHardwareBuffer` 得到 `Config.HARDWARE` 位图，`pushCleanWindowBitmap` 直接在软件 `Canvas` 上 `drawBitmap`，Android 抛 `Software rendering doesn't support hardware bitmaps`，被 `catch (_: Throwable)` 静默吞掉，注入帧从未送达 `VIDEO_RAW`；同时注入标志让 MediaProjection raw 帧被丢弃，PC 停在开启前最后一帧。
+- 修复：绘制前对 `Bitmap.Config.HARDWARE` 执行 `copy(Bitmap.Config.ARGB_8888, false)` 转软件位图（与 Android CTS 相同做法），`finally` 回收副本；绘制异常改为 5s 限频 `Log.w`。
+- 根因2（潜在）：`FrameRaw::take` 的 100ms 过期判断在约 340ms 截图节奏与低自适应帧率下会丢弃注入帧；注入期间（`name=="video" && CALL_CLEAN_INJECTION`）跳过过期判断，take 后仍 `release()` 清槽。
+- 验证：V0 静态 + V2 云编译；V3 真机未执行，见 [任务](../tasks/T-2026-12-31-004-call-clean-frame-frozen.md)。

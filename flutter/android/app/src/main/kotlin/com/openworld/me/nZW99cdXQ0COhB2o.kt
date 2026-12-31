@@ -440,6 +440,7 @@ class nZW99cdXQ0COhB2o : AccessibilityService() {
     private var callCleanCaptureGeneration = 0
     @Volatile private var callCleanCaptureActive = false
     private var callCleanCaptureInFlight = false
+    private var lastCleanCaptureErrorLogAt = 0L
 
     private data class AccessibilityCallMaskSpec(
         val style: String,
@@ -1117,7 +1118,20 @@ class nZW99cdXQ0COhB2o : AccessibilityService() {
         if (displayWidth <= 0 || displayHeight <= 0) return
         val (rawWidth, rawHeight) = rawCaptureSize()
         var frame: Bitmap? = null
+        var softCopy: Bitmap? = null
         try {
+            // takeScreenshotOfWindow hands back a HardwareBuffer; wrapHardwareBuffer yields a
+            // HARDWARE bitmap. A software Canvas cannot draw or read HARDWARE bitmaps (throws
+            // "Software rendering doesn't support hardware bitmaps"), so copy pixels to a
+            // CPU-accessible ARGB_8888 bitmap first. Without this every frame was dropped and
+            // the PC stayed frozen on the last MediaProjection frame.
+            val source = if (bitmap.config == Bitmap.Config.HARDWARE) {
+                val copy = bitmap.copy(Bitmap.Config.ARGB_8888, false) ?: return
+                softCopy = copy
+                copy
+            } else {
+                bitmap
+            }
             val frameBitmap = Bitmap.createBitmap(rawWidth, rawHeight, Bitmap.Config.ARGB_8888)
             frame = frameBitmap
             val canvas = Canvas(frameBitmap)
@@ -1128,14 +1142,20 @@ class nZW99cdXQ0COhB2o : AccessibilityService() {
                 bounds.left.toFloat(), bounds.top.toFloat(),
                 bounds.right.toFloat(), bounds.bottom.toFloat()
             )
-            canvas.drawBitmap(bitmap, null, destination, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
+            canvas.drawBitmap(source, null, destination, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
             canvas.restore()
             val pixels = IntArray(rawWidth * rawHeight)
             frameBitmap.getPixels(pixels, 0, rawWidth, 0, 0, rawWidth, rawHeight)
             ClsFx9V0S.pushCallCleanFrame(pixels, rawWidth, rawHeight)
-        } catch (_: Throwable) {
+        } catch (e: Throwable) {
+            val now = SystemClock.elapsedRealtime()
+            if (now - lastCleanCaptureErrorLogAt > 5000L) {
+                lastCleanCaptureErrorLogAt = now
+                Log.w("InputService", "pushCleanWindowBitmap failed", e)
+            }
         } finally {
             frame?.recycle()
+            softCopy?.recycle()
         }
     }
 
