@@ -13,7 +13,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 
 /** Independent ADB-owned overlay. No Accessibility, screen power or capture service changes. */
-final class LocalAdbPrivacy {
+public final class LocalAdbPrivacy {
     private static final String MODE_FULL = "full";
     private static final String MODE_HALF = "half";
     private static final String MODE_CALL = "call";
